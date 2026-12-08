@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tasks.schema.json",
+  "title": "data/tasks.json",
+  "description": "Pending actions, including steps that need the owner. requires_authorization: true means the step involves money, contracts, accounts or legal commitments and needs the owner's explicit authorization. Owner: coordinator.",
+  "type": "object",
+  "required": ["updated", "tasks"],
+  "properties": {
+    "updated": { "$ref": "common.schema.json#/$defs/date" },
+    "tasks": { "type": "array", "items": { "$ref": "#/$defs/task" } }
+  },
+  "$defs": {
+    "task": {
+      "type": "object",
+      "required": ["id", "title", "area", "status", "requires_human", "requires_authorization"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/slug" },
+        "title": { "type": "string", "minLength": 1 },
+        "area": { "enum": ["infra", "legal", "payments", "supplier", "marketing", "store", "research"] },
+        "status": { "enum": ["open", "in-progress", "blocked", "done"] },
+        "requires_human": { "type": "boolean" },
+        "requires_authorization": { "type": "boolean" },
+        "why": { "type": "string" },
+        "how": { "type": "string" },
+        "blocks": { "$ref": "common.schema.json#/$defs/stringList" }
+      },
+      "not": { "required": ["requires_adult"] }
+    }
+  }
+}

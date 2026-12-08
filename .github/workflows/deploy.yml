@@ -1,0 +1,168 @@
+# Build every site and deploy.
+#   - GitHub Pages (staging + dashboard): https://numaborelli.github.io/Claude-Cloud/
+#   - Cloudflare Pages (live stores, one project per store): only when the
+#     secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID exist.
+# Building (job "build") is separate from deploying, so hosting targets can be
+# swapped without touching the build. The project lives in Dropshipping/.
+name: deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Dropshipping/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+    inputs:
+      cloudflare_include_preview:
+        description: 'Also deploy preview stores to Cloudflare Pages (needs the Cloudflare secrets)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  SITE_ORIGIN: https://numaborelli.github.io
+  BASE_PREFIX: /Claude-Cloud
+  ASTRO_TELEMETRY_DISABLED: '1'
+
+defaults:
+  run:
+    working-directory: Dropshipping
+
+jobs:
+  build:
+    name: Validate, test, build, check links
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Dropshipping/package-lock.json
+      - run: npm ci
+      - run: npm run validate
+      - run: npm test
+      - name: Build all sites into _site/
+        run: node scripts/build-all.mjs
+        env:
+          OPERATOR_JSON: ${{ secrets.OPERATOR_JSON }}
+      - name: Check internal links
+        run: node scripts/check-links.mjs
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: Dropshipping/_site
+          retention-days: 3
+
+  deploy-pages:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - name: Check that GitHub Pages is enabled
+        id: pages
+        uses: actions/configure-pages@v6
+      - name: Explain the missing Pages setup
+        if: failure() && steps.pages.outcome == 'failure'
+        run: |
+          echo "::error title=GitHub Pages is not enabled::Nothing was deployed. The owner must enable Pages once: repository Settings > Pages > Build and deployment > Source: GitHub Actions (task enable-github-pages in Dropshipping/data/tasks.json). Then re-run this workflow."
+          exit 1
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5
+
+  cloudflare-plan:
+    name: Plan Cloudflare Pages deploys
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      enabled: ${{ steps.plan.outputs.enabled }}
+      stores: ${{ steps.plan.outputs.stores }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: List the stores to deploy
+        id: plan
+        env:
+          HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+          HAS_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+          INCLUDE_PREVIEW: ${{ inputs.cloudflare_include_preview == true || vars.CLOUDFLARE_DEPLOY_PREVIEW == 'true' }}
+          OPERATOR_JSON: ${{ secrets.OPERATOR_JSON }}
+        run: |
+          if [ "$HAS_TOKEN" != "true" ] || [ "$HAS_ACCOUNT" != "true" ]; then
+            echo "::notice title=Cloudflare Pages deploy skipped::The secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are not set. Live stores deploy to Cloudflare Pages once the owner adds them."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "stores=[]" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          flags=""
+          if [ "$INCLUDE_PREVIEW" = "true" ]; then flags="--include-preview"; fi
+          node scripts/build-all.mjs --target cloudflare --list $flags --github-output
+          echo "enabled=true" >> "$GITHUB_OUTPUT"
+
+  cloudflare-deploy:
+    name: Cloudflare Pages (${{ matrix.store.slug }})
+    needs: cloudflare-plan
+    if: needs.cloudflare-plan.outputs.enabled == 'true' && needs.cloudflare-plan.outputs.stores != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        store: ${{ fromJSON(needs.cloudflare-plan.outputs.stores) }}
+    concurrency:
+      group: cloudflare-${{ matrix.store.slug }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Dropshipping/package-lock.json
+      - run: npm ci
+      - name: Build the store for its own origin (base /)
+        id: build
+        env:
+          STORE_SLUG: ${{ matrix.store.slug }}
+          OPERATOR_JSON: ${{ secrets.OPERATOR_JSON }}
+        run: node scripts/build-all.mjs --target cloudflare --store "$STORE_SLUG" --github-output
+      - name: Copy the output outside the npm workspace
+        env:
+          DIST: ${{ steps.build.outputs.dir }}
+        run: cp -r "$DIST" "$RUNNER_TEMP/cf-site"
+      - name: Deploy with Wrangler (Direct Upload)
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy ${{ runner.temp }}/cf-site --project-name=${{ matrix.store.project }} --branch=main --commit-dirty=true

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common.schema.json",
+  "title": "Shared definitions",
+  "description": "Building blocks referenced by the other schemas. Owner: platform.",
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "kebab-case identifier"
+    },
+    "date": { "type": "string", "format": "date", "description": "YYYY-MM-DD" },
+    "nullableDate": { "type": ["string", "null"], "format": "date" },
+    "httpUrl": { "type": "string", "format": "uri", "pattern": "^https?://" },
+    "nullableHttpUrl": {
+      "anyOf": [{ "$ref": "#/$defs/httpUrl" }, { "type": "null" }]
+    },
+    "nullableString": { "type": ["string", "null"] },
+    "nullableNumber": { "type": ["number", "null"] },
+    "nullableBoolean": { "type": ["boolean", "null"] },
+    "stringList": { "type": "array", "items": { "type": "string" } },
+    "currency": { "type": "string", "pattern": "^[A-Z]{3}$", "description": "ISO 4217 code" },
+    "country": { "type": "string", "pattern": "^[A-Z]{2}$", "description": "ISO 3166-1 alpha-2 code" },
+    "lang": { "type": "string", "enum": ["en", "de", "fr", "it"] },
+    "money": {
+      "type": "object",
+      "required": ["amount", "currency"],
+      "properties": {
+        "amount": { "type": "number", "minimum": 0 },
+        "currency": { "$ref": "#/$defs/currency" }
+      }
+    },
+    "nullableMoney": { "anyOf": [{ "$ref": "#/$defs/money" }, { "type": "null" }] },
+    "score": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "scores": {
+      "type": "object",
+      "description": "Every score is 1-5 where 5 is best. competition 5 = low competition; risk 5 = low risk.",
+      "properties": {
+        "demand": { "$ref": "#/$defs/score" },
+        "competition": { "$ref": "#/$defs/score" },
+        "margin": { "$ref": "#/$defs/score" },
+        "organic_marketing": { "$ref": "#/$defs/score" },
+        "shipping_feasibility": { "$ref": "#/$defs/score" },
+        "risk": { "$ref": "#/$defs/score" },
+        "longevity": { "$ref": "#/$defs/score" }
+      },
+      "additionalProperties": { "$ref": "#/$defs/score" }
+    },
+    "evidence": {
+      "type": "object",
+      "description": "Sources or it didn't happen: every claim has a source URL and an access date.",
+      "required": ["claim", "source", "accessed"],
+      "properties": {
+        "claim": { "type": "string", "minLength": 1 },
+        "source": { "$ref": "#/$defs/httpUrl" },
+        "accessed": { "$ref": "#/$defs/date" }
+      }
+    },
+    "evidenceList": { "type": "array", "items": { "$ref": "#/$defs/evidence" } }
+  }
+}

@@ -1,0 +1,135 @@
+---
+import { nav, store, t, url } from '../lib/site.js';
+import Icon from './Icon.astro';
+
+interface Props {
+  active?: string | null;
+}
+const { active = null } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={url('')}>
+      <span class="brand-name">{store.name}</span>
+    </a>
+    <nav class="site-nav" aria-label={t.nav_label}>
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={active === item.key ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href={url('search/')} aria-current={active === 'search' ? 'page' : undefined}>
+        <Icon name="search" />
+        <span class="visually-hidden">{t.nav_search}</span>
+      </a>
+      <a class="icon-btn cart-button" href={url('cart/')} data-cart-open aria-current={active === 'cart' ? 'page' : undefined}>
+        <Icon name="bag" />
+        <span class="visually-hidden" data-cart-label>{t.cart}</span>
+        <span class="cart-badge" data-cart-count aria-hidden="true" hidden>0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+    backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--space-4);
+    min-height: var(--header-height);
+  }
+  .brand {
+    margin-right: auto;
+    color: var(--color-text);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    line-height: 1;
+    padding-block: var(--space-3);
+  }
+  .site-nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+  }
+  .site-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .site-nav ul {
+    display: flex;
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0 0 var(--space-3);
+    list-style: none;
+    white-space: nowrap;
+  }
+  .site-nav a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: var(--text-sm);
+    padding-block: var(--space-2);
+    display: inline-block;
+    border-bottom: 2px solid transparent;
+  }
+  .site-nav a:hover,
+  .site-nav a[aria-current='page'] {
+    color: var(--color-text);
+    border-bottom-color: var(--color-accent);
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+  .cart-button {
+    position: relative;
+  }
+  .cart-badge {
+    position: absolute;
+    top: 0.2rem;
+    right: 0.15rem;
+    min-width: 1.15rem;
+    height: 1.15rem;
+    padding: 0 0.3rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+    color: var(--color-accent-contrast);
+    font-size: 0.6875rem;
+    font-weight: var(--weight-semibold);
+    line-height: 1.15rem;
+    text-align: center;
+  }
+  @media (min-width: 48rem) {
+    .site-nav {
+      order: 0;
+      width: auto;
+      margin: 0 var(--space-4) 0 0;
+      padding: 0;
+      overflow: visible;
+    }
+    .site-nav ul {
+      padding: 0;
+    }
+  }
+</style>

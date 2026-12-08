@@ -8,7 +8,19 @@
     "apps/*"
   ],
   "engines": {
-    "node": ">=22"
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "validate": "node scripts/validate-data.mjs",
+    "test": "node --test \"packages/commerce/test/*.test.js\" \"scripts/test/*.test.mjs\" \"workers/checkout/test/*.test.mjs\"",
+    "build": "node scripts/build-all.mjs",
+    "build:template": "node scripts/build-all.mjs --with-template",
+    "check-links": "node scripts/check-links.mjs",
+    "health-check": "node scripts/health-check.mjs",
+    "new-store": "node scripts/new-store.mjs",
+    "serve": "node scripts/serve-site.mjs",
+    "dev:template": "npm run dev --workspace stores/_template",
+    "check:stripe-prices": "node scripts/check-stripe-prices.mjs"
   },
   "devDependencies": {
     "ajv": "^8.20.0",

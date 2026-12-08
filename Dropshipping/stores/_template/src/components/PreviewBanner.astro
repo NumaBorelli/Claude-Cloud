@@ -1,0 +1,33 @@
+---
+// Mandatory in preview mode (docs/ARCHITECTURE.md hard constraint 5).
+// Do not remove or hide this component in a fork; restyle it via tokens only.
+import { demo, preview, t } from '../lib/site.js';
+---
+
+{
+  preview && (
+    <div class="preview-banner" role="note" data-preview-banner>
+      <div class="container preview-inner">
+        <strong>{t.preview_banner}</strong>
+        <span>{demo ? t.demo_banner_detail : t.preview_banner_detail}</span>
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .preview-banner {
+    background: var(--color-notice-bg);
+    color: var(--color-notice-text);
+    border-bottom: var(--border-width) solid var(--color-notice-border);
+    font-size: var(--text-sm);
+  }
+  .preview-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    justify-content: center;
+    padding-block: var(--space-2);
+    text-align: center;
+  }
+</style>

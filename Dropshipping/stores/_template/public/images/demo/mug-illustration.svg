@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Illustration of a mug">
+  <rect width="800" height="1000" fill="#efe9e1"/>
+  <circle cx="620" cy="190" r="260" fill="#e4eeeb"/>
+  <ellipse cx="400" cy="780" rx="230" ry="34" fill="#d9d1c5"/>
+  <path d="M230 380h300v330c0 46-37 84-84 84H314c-46 0-84-38-84-84V380z" fill="#c9b8a1"/>
+  <path d="M530 450h36c48 0 86 39 86 86s-38 86-86 86h-36v-46h34c22 0 40-18 40-40s-18-40-40-40h-34v-46z" fill="#b8a68d"/>
+  <ellipse cx="380" cy="380" rx="150" ry="30" fill="#a8977f"/>
+  <ellipse cx="380" cy="378" rx="134" ry="22" fill="#6f5f4c"/>
+  <path d="M250 520c40 20 220 20 260 0" stroke="#efe9e1" stroke-width="10" fill="none" stroke-linecap="round" opacity=".6"/>
+</svg>

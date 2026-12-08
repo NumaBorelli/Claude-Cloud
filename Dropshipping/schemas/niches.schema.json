@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "niches.schema.json",
+  "title": "data/niches.json",
+  "description": "Niche research database. Owner: market-research.",
+  "type": "object",
+  "required": ["updated", "niches"],
+  "properties": {
+    "updated": { "$ref": "common.schema.json#/$defs/date" },
+    "niches": { "type": "array", "items": { "$ref": "#/$defs/niche" } }
+  },
+  "$defs": {
+    "niche": {
+      "type": "object",
+      "required": ["id", "name", "status", "scores", "evidence"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/slug" },
+        "name": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["candidate", "watch", "selected", "rejected"] },
+        "summary": { "type": "string" },
+        "target_markets": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/country" } },
+        "audience": { "$ref": "common.schema.json#/$defs/nullableString" },
+        "scores": { "$ref": "common.schema.json#/$defs/scores" },
+        "score_total": { "type": ["number", "null"] },
+        "evidence": { "$ref": "common.schema.json#/$defs/evidenceList" },
+        "risks": { "$ref": "common.schema.json#/$defs/stringList" },
+        "decision_notes": { "$ref": "common.schema.json#/$defs/nullableString" }
+      }
+    }
+  }
+}

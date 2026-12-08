@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "analytics.schema.json",
+  "title": "data/metrics/analytics.json",
+  "description": "Measured business numbers (analytics exports, orders). Every measured value is nullable: null means not measured, never a guess. est_profit is an estimate and says its basis.",
+  "type": "object",
+  "anyOf": [
+    {
+      "required": [
+        "updated"
+      ]
+    },
+    {
+      "required": [
+        "captured_at"
+      ]
+    }
+  ],
+  "required": [
+    "source"
+  ],
+  "properties": {
+    "updated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "captured_at": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "period": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "from": {
+          "$ref": "common.schema.json#/$defs/nullableDate"
+        },
+        "to": {
+          "$ref": "common.schema.json#/$defs/nullableDate"
+        }
+      }
+    },
+    "totals": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/figures"
+        }
+      ]
+    },
+    "stores": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/figures"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "store"
+        ],
+        "properties": {
+          "store": {
+            "$ref": "common.schema.json#/$defs/slug"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "figures": {
+      "type": "object",
+      "properties": {
+        "visitors": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "orders": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "revenue": {
+          "description": "Measured revenue",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "amount",
+                "currency"
+              ],
+              "properties": {
+                "amount": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "currency": {
+                  "$ref": "common.schema.json#/$defs/currency"
+                },
+                "basis": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "est_profit": {
+          "description": "Estimated profit (estimate; give the basis)",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "amount",
+                "currency"
+              ],
+              "properties": {
+                "amount": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "currency": {
+                  "$ref": "common.schema.json#/$defs/currency"
+                },
+                "basis": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

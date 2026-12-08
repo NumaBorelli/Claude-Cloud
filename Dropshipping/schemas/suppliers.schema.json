@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "suppliers.schema.json",
+  "title": "data/suppliers.json",
+  "description": "Supplier platforms and their terms. Owner: supplier-research. Unknown values are null plus a note, never a guess.",
+  "type": "object",
+  "required": ["updated", "suppliers"],
+  "properties": {
+    "updated": { "$ref": "common.schema.json#/$defs/date" },
+    "suppliers": { "type": "array", "items": { "$ref": "#/$defs/supplier" } }
+  },
+  "$defs": {
+    "supplier": {
+      "type": "object",
+      "required": ["id", "name", "type", "url", "verdict", "evidence"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/slug" },
+        "name": { "type": "string", "minLength": 1 },
+        "type": { "enum": ["marketplace", "dropship-agent", "wholesale", "print-on-demand"] },
+        "url": { "$ref": "common.schema.json#/$defs/httpUrl" },
+        "cost_model": { "$ref": "common.schema.json#/$defs/nullableString" },
+        "free_to_use": { "$ref": "common.schema.json#/$defs/nullableBoolean" },
+        "card_required": { "$ref": "common.schema.json#/$defs/nullableBoolean" },
+        "min_age": { "type": ["integer", "string", "null"] },
+        "account_needed_for": { "$ref": "common.schema.json#/$defs/stringList" },
+        "api": {
+          "type": ["object", "null"],
+          "properties": {
+            "available": { "$ref": "common.schema.json#/$defs/nullableBoolean" },
+            "free": { "$ref": "common.schema.json#/$defs/nullableBoolean" },
+            "notes": { "$ref": "common.schema.json#/$defs/nullableString" }
+          }
+        },
+        "ships_to_ch": { "$ref": "common.schema.json#/$defs/nullableBoolean" },
+        "typical_days_to_ch": { "$ref": "common.schema.json#/$defs/nullableString" },
+        "tracking": { "$ref": "common.schema.json#/$defs/nullableString" },
+        "returns": { "$ref": "common.schema.json#/$defs/nullableString" },
+        "reliability_notes": { "$ref": "common.schema.json#/$defs/nullableString" },
+        "risks": { "$ref": "common.schema.json#/$defs/stringList" },
+        "verdict": { "enum": ["recommended", "usable", "avoid"] },
+        "evidence": { "$ref": "common.schema.json#/$defs/evidenceList" }
+      }
+    }
+  }
+}

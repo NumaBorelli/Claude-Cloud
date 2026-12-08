@@ -1,0 +1,94 @@
+---
+// General FAQ built from the store policies (no invented facts). Product-
+// specific questions live on each product page (catalog item faq[]).
+import Base from '../layouts/Base.astro';
+import { checkout, facts, lang, policies, store, t, url } from '../lib/site.js';
+import { legalTitle } from '@portfolio/commerce/legal';
+
+const de = lang === 'de';
+const pending = t.trust_policy_pending;
+const entries = [
+  {
+    q: de ? 'Wohin liefern Sie?' : 'Where do you deliver?',
+    a: de ? `Wir liefern nach: ${facts.shipsTo}.` : `We deliver to: ${facts.shipsTo}.`,
+  },
+  {
+    q: de ? 'Wie lange dauert die Lieferung?' : 'How long does delivery take?',
+    a: facts.deliveryDays
+      ? de
+        ? `Voraussichtlich ${policies.processing_days ? `${policies.processing_days} Werktage Bearbeitung plus ` : ''}${facts.deliveryDays} Werktage Versand. Das ist eine Schätzung, keine Garantie.`
+        : `An estimated ${policies.processing_days ? `${policies.processing_days} business days of processing plus ` : ''}${facts.deliveryDays} business days in transit. This is an estimate, not a guarantee.`
+      : pending,
+  },
+  {
+    q: de ? 'Fallen Zollgebühren oder Einfuhrsteuern an?' : 'Will I pay customs duties or import VAT?',
+    a:
+      policies.duties === 'included'
+        ? de
+          ? 'Nein. Allfällige Einfuhrabgaben übernehmen wir.'
+          : 'No. We cover any import charges.'
+        : policies.duties === 'customer'
+          ? de
+            ? 'Möglicherweise. Bei Sendungen aus dem Ausland können Einfuhrabgaben und Gebühren des Zustellers anfallen, die Sie bei der Zustellung bezahlen. Details auf der Versandseite.'
+            : 'Possibly. Parcels from abroad can be charged import VAT, duties and carrier fees, which you pay on delivery. See the shipping page.'
+          : pending,
+  },
+  {
+    q: de ? 'Kann ich zurückgeben?' : 'Can I return an item?',
+    a:
+      facts.returnsDays !== null && facts.returnsDays !== undefined
+        ? facts.returnsDays > 0
+          ? de
+            ? `Ja, innerhalb von ${facts.returnsDays} Tagen nach Erhalt. Bedingungen auf der Seite «${legalTitle('returns', lang)}».`
+            : `Yes, within ${facts.returnsDays} days of delivery. Conditions are on the ${legalTitle('returns', lang)} page.`
+          : de
+            ? 'Wir bieten keine freiwillige Rückgabe an; die gesetzliche Gewährleistung gilt.'
+            : 'We do not offer voluntary returns; the statutory warranty applies.'
+        : pending,
+  },
+  {
+    q: de ? 'Wie kann ich bezahlen?' : 'How can I pay?',
+    a: checkout.enabled
+      ? de
+        ? `Über ${checkout.label}. Sie bezahlen auf der sicheren Seite des Anbieters.`
+        : `With ${checkout.label}. You pay on the provider's secure page.`
+      : de
+        ? 'Dieser Shop nimmt noch keine Bestellungen an.'
+        : 'This store does not accept orders yet.',
+  },
+  {
+    q: de ? 'Wie erreiche ich Sie?' : 'How can I contact you?',
+    a: de ? 'Über das Kontaktformular oder per E-Mail; die Adresse steht im Impressum.' : 'Through the contact form or by email; the address is in the Impressum.',
+  },
+];
+---
+
+<Base title={t.faq_title} active="faq">
+  <div class="container">
+    <header class="page-header">
+      <h1>{t.faq_title}</h1>
+    </header>
+    <div class="prose">
+      {
+        entries.map((e) => (
+          <details class="disclosure">
+            <summary>{e.q}</summary>
+            <div class="disclosure-body">
+              <p>{e.a}</p>
+            </div>
+          </details>
+        ))
+      }
+      <p class="small muted faq-links">
+        <a href={url('shipping/')}>{legalTitle('shipping', lang)}</a> · <a href={url('returns/')}>{legalTitle('returns', lang)}</a> ·
+        <a href={url('contact/')}>{t.nav_contact}</a>
+      </p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .faq-links {
+    margin-top: var(--space-6);
+  }
+</style>

@@ -1,0 +1,103 @@
+---
+// Renders one legal page from @portfolio/commerce/legal (templates + store
+// config + OPERATOR_JSON). Missing data shows as highlighted placeholders and
+// keeps the store in preview mode.
+import { renderLegalPage } from '@portfolio/commerce/legal';
+import Base from '../layouts/Base.astro';
+import { altLangs, buildDate, fill, hosting, lang, operator, preview, store, t, termsVersion, url } from '../lib/site.js';
+import { dictionary } from '../lib/i18n.js';
+
+interface Props {
+  page: 'impressum' | 'privacy' | 'terms' | 'shipping' | 'returns';
+  pageLang?: string;
+  active?: string | null;
+}
+const { page, pageLang = lang, active = null } = Astro.props;
+const doc = renderLegalPage(page, {
+  lang: pageLang,
+  store,
+  operator,
+  siteUrl: url(''),
+  hosting,
+  preview,
+  updated: buildDate,
+});
+const d = dictionary(pageLang);
+const allLangs = [lang, ...altLangs];
+const hrefFor = (l: string) => (l === lang ? url(`${page}/`) : url(`${l}/${page}/`));
+const others = allLangs.filter((l) => l !== pageLang);
+---
+
+<Base title={doc.title} description={`${doc.title} · ${store.name}`} active={active} pageLang={pageLang}>
+  <div class="container legal">
+    <header class="page-header">
+      <h1>{doc.title}</h1>
+      <p class="small">
+        {d.legal_updated}: <time datetime={doc.updated}>{doc.updated}</time>
+        {page === 'terms' && <> · {d.terms_version} <code data-terms-version>{termsVersion}</code></>}
+      </p>
+      {
+        others.length > 0 && (
+          <p class="small">
+            {d.legal_other_lang}:{' '}
+            {others.map((l, i) => (
+              <>
+                {i > 0 && ', '}
+                <a href={hrefFor(l)} hreflang={l} lang={l}>
+                  {t.lang_names[l as 'en' | 'de'] ?? l}
+                </a>
+              </>
+            ))}
+          </p>
+        )
+      }
+    </header>
+    <div class="legal-layout">
+      {
+        doc.toc.length > 2 && (
+          <nav class="legal-toc" aria-label={d.legal_contents}>
+            <p class="eyebrow">{d.legal_contents}</p>
+            <ol>
+              {doc.toc.map((e) => (
+                <li>
+                  <a href={`#${e.id}`}>{e.heading}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+      <article class="prose legal-body" set:html={doc.html} data-placeholders={doc.placeholders.length} />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .legal-layout {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .legal-toc ol {
+    margin: 0;
+    padding-left: var(--space-5);
+    font-size: var(--text-sm);
+    display: grid;
+    gap: var(--space-1);
+  }
+  @media (min-width: 64rem) {
+    .legal-layout {
+      grid-template-columns: 15rem minmax(0, 1fr);
+      align-items: start;
+    }
+    .legal-toc {
+      position: sticky;
+      top: calc(var(--header-height) + var(--space-5));
+    }
+  }
+  .legal-body :global(section) {
+    margin-bottom: var(--space-6);
+  }
+  .legal-body :global(address) {
+    font-style: normal;
+  }
+</style>

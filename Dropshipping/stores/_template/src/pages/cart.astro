@@ -1,0 +1,152 @@
+---
+import Base from '../layouts/Base.astro';
+import { safeJson } from '@portfolio/commerce/html';
+import { importCharges, shipsFromAbroad } from '@portfolio/commerce/import-charges';
+import { toMinor } from '@portfolio/commerce/format';
+import { checkout, fill, items, lang, preview, productPath, store, t, termsVersion, url } from '../lib/site.js';
+
+// Catalog snapshot for re-pricing the stored cart (prices come from here, not from localStorage).
+const catalogData = Object.fromEntries(
+  items.map((item) => [
+    item.id,
+    {
+      title: item.title,
+      price: item.price.amount,
+      currency: item.price.currency,
+      image: item.images[0]?.src ?? null,
+      url: productPath(item),
+      variants: Object.fromEntries(item.variants.map((v: any) => [v.id, { label: v.label, price: v.price }])),
+    },
+  ]),
+);
+const charges = importCharges(store.policies);
+const importNotice = fill(t.import_notice, {
+  threshold: charges.threshold_chf,
+  rate: lang === 'de' ? String(charges.vat_rate_pct).replace('.', ',') : charges.vat_rate_pct,
+  carrier: lang === 'de' && charges.carrier_example.carrier === 'Swiss Post' ? 'Post' : charges.carrier_example.carrier,
+  fee: charges.carrier_example.base_fee_chf,
+  percent: charges.carrier_example.percent,
+});
+const termsNote = fill(t.terms_applied, { version: termsVersion });
+const cartConfig = {
+  currency: store.currency,
+  termsNote,
+  importNotice: {
+    thresholdMinor: toMinor(charges.threshold_chf),
+    applies: store.currency === 'CHF' && (store.policies?.ships_to ?? store.markets).includes('CH') && store.policies?.duties !== 'included' && shipsFromAbroad(store.policies),
+  },
+  policies: { shipping_fee: store.policies?.shipping_fee ?? null, free_shipping_from: store.policies?.free_shipping_from ?? null },
+  checkout: { provider: checkout.provider, enabled: checkout.enabled, capabilities: checkout.capabilities, config: checkout.config },
+};
+---
+
+<Base title={t.cart_title} active="cart">
+  <script is:inline type="application/json" id="catalog-data" set:html={safeJson(catalogData)} slot="head" />
+  <script is:inline type="application/json" id="cart-config" set:html={safeJson(cartConfig)} slot="head" />
+  <div class="container" data-cart-page>
+    <header class="page-header">
+      <h1>{t.cart_title}</h1>
+    </header>
+    <p class="notice" role="status" data-cart-flash hidden></p>
+    <noscript><p class="notice">{t.cart_requires_js}</p></noscript>
+
+    <div class="cart-layout">
+      <div>
+        <ul class="cart-lines" data-cart-lines></ul>
+        <div data-cart-empty>
+          <p class="muted">{t.cart_empty}</p>
+          <a class="btn btn-secondary" href={url('shop/')}>{t.cart_continue}</a>
+        </div>
+      </div>
+
+      <aside class="summary" data-cart-summary hidden aria-labelledby="summary-title">
+        <h2 id="summary-title" class="visually-hidden">{t.cart_total}</h2>
+        <dl>
+          <div><dt>{t.cart_subtotal}</dt><dd data-cart-subtotal></dd></div>
+          <div><dt>{t.cart_shipping}</dt><dd data-cart-shipping></dd></div>
+          <div class="summary-total"><dt>{t.cart_total}</dt><dd data-cart-total></dd></div>
+        </dl>
+        <p class="notice small import-notice" data-import-notice hidden>
+          {importNotice} <a href={url('shipping/')}>{t.shipping_link}</a>
+        </p>
+        {
+          checkout.enabled ? (
+            <div class="checkout">
+              {checkout.testMode && <p class="notice small">{t.checkout_test_mode}</p>}
+              <button class="btn btn-primary btn-block" type="button" data-checkout>
+                {t.checkout}
+              </button>
+              <p class="small muted">{fill(t.checkout_redirect, { provider: checkout.label })}</p>
+              <p class="small muted">
+                {termsNote} <a href={url('terms/')}>{t.terms_link}</a>
+              </p>
+              <p class="small" role="alert" data-checkout-message hidden />
+            </div>
+          ) : (
+            <div class="notice checkout-disabled" data-checkout-disabled>
+              <p><strong>{t.checkout_disabled_title}</strong></p>
+              <p class="small">{t.checkout_disabled_body}</p>
+            </div>
+          )
+        }
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import '../scripts/cart-page.js';
+</script>
+
+<style>
+  .cart-layout {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .summary {
+    padding: var(--space-5);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    align-self: start;
+  }
+  .summary dl {
+    margin: 0 0 var(--space-5);
+  }
+  .summary dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-block: var(--space-2);
+  }
+  .summary dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .summary-total {
+    border-top: var(--border-width) solid var(--color-border);
+    margin-top: var(--space-2);
+    padding-top: var(--space-3) !important;
+    font-weight: var(--weight-semibold);
+  }
+  .import-notice {
+    margin-bottom: var(--space-4);
+  }
+  .checkout {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .checkout p {
+    margin: 0;
+  }
+  .checkout-disabled p {
+    margin-bottom: var(--space-2);
+  }
+  @media (min-width: 56rem) {
+    .cart-layout {
+      grid-template-columns: minmax(0, 1fr) 22rem;
+      gap: var(--space-7);
+    }
+  }
+</style>

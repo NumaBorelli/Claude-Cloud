@@ -1,0 +1,34 @@
+---
+// Final price per PBV: the amount the buyer pays for the item, in the store
+// currency. No struck-through reference prices unless compare_at is real.
+import { money, priceRange, t } from '../lib/site.js';
+
+interface Props {
+  item: any;
+  showCompare?: boolean;
+}
+const { item, showCompare = false } = Astro.props;
+const { min, max } = priceRange(item);
+const compare = showCompare && item.compare_at ? item.compare_at.amount : null;
+---
+
+<span class="price">
+  {min !== max && <span class="from">{t.price_from} </span>}
+  <span class="amount" data-price-display>{money(min, item.price.currency)}</span>
+  {compare && <s class="compare">{money(compare, item.price.currency)}</s>}
+</span>
+
+<style>
+  .price {
+    font-variant-numeric: tabular-nums;
+  }
+  .from {
+    color: var(--color-text-muted);
+    font-size: 0.9em;
+  }
+  .compare {
+    margin-left: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: 0.9em;
+  }
+</style>

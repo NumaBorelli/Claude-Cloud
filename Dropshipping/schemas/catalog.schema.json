@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "catalog.schema.json",
+  "title": "data/catalog/<slug>.json",
+  "description": "The catalog of one store. Owner: that store's agent. compare_at stays null unless the item really sold at that price for a meaningful period (Swiss PBV). An image of kind 'product' must show the actual item sold (normally a supplier image used with permission). Image src is a path relative to the store's public/ folder; external URLs (hotlinking) are not allowed.",
+  "type": "object",
+  "required": [
+    "updated",
+    "store",
+    "items"
+  ],
+  "properties": {
+    "updated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "store": {
+      "type": "string",
+      "pattern": "^(_template|[a-z0-9]+(?:-[a-z0-9]+)*)$"
+    },
+    "demo": {
+      "type": "boolean",
+      "description": "true only for the DEMO fixture data/catalog/_template.json"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    }
+  },
+  "$defs": {
+    "item": {
+      "type": "object",
+      "required": [
+        "id",
+        "research_id",
+        "status",
+        "title",
+        "price",
+        "images"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/slug"
+        },
+        "research_id": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/slug"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "listed",
+            "hidden"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "price": {
+          "$ref": "common.schema.json#/$defs/money"
+        },
+        "compare_at": {
+          "$ref": "common.schema.json#/$defs/nullableMoney"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "description_md": {
+          "type": "string"
+        },
+        "benefits": {
+          "$ref": "common.schema.json#/$defs/stringList"
+        },
+        "specs": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "price": {
+                "description": "null = same as the item price; a number = amount in the item currency",
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "images": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "src",
+              "alt",
+              "kind"
+            ],
+            "properties": {
+              "src": {
+                "type": "string",
+                "minLength": 1,
+                "not": {
+                  "pattern": "^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|//)"
+                },
+                "description": "Path relative to the store's public/ folder, e.g. images/products/x.webp. No external URLs."
+              },
+              "alt": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "product",
+                  "lifestyle",
+                  "illustration"
+                ]
+              },
+              "credit": {
+                "type": "string"
+              },
+              "license": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "shipping": {
+          "type": "object",
+          "properties": {
+            "estimate_days": {
+              "$ref": "common.schema.json#/$defs/nullableString"
+            },
+            "ships_from": {
+              "$ref": "common.schema.json#/$defs/nullableString"
+            },
+            "basis": {
+              "$ref": "common.schema.json#/$defs/nullableString"
+            }
+          }
+        },
+        "faq": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "q",
+              "a"
+            ],
+            "properties": {
+              "q": {
+                "type": "string",
+                "minLength": 1
+              },
+              "a": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "tags": {
+          "$ref": "common.schema.json#/$defs/stringList"
+        },
+        "compare_at_evidence": {
+          "description": "Required when compare_at is set: when the item really sold at the compare_at price (PBV). The period must cover at least 30 days.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "from",
+            "to",
+            "source"
+          ],
+          "properties": {
+            "from": {
+              "$ref": "common.schema.json#/$defs/date"
+            },
+            "to": {
+              "$ref": "common.schema.json#/$defs/date"
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "rating"
+            ]
+          },
+          {
+            "required": [
+              "reviews"
+            ]
+          },
+          {
+            "required": [
+              "aggregateRating"
+            ]
+          },
+          {
+            "required": [
+              "stock"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

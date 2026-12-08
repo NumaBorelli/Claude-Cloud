@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "products.schema.json",
+  "title": "data/products.json",
+  "description": "Product research database (candidates, scores, evidence, supplier offers). Owner: market-research, then the supplier agent. Cross-checked by scripts/validate-data.mjs: niche must exist in niches.json, store in stores.json, supplier_offers[].supplier in suppliers.json.",
+  "type": "object",
+  "required": ["updated", "products"],
+  "properties": {
+    "updated": { "$ref": "common.schema.json#/$defs/date" },
+    "products": { "type": "array", "items": { "$ref": "#/$defs/product" } }
+  },
+  "$defs": {
+    "product": {
+      "type": "object",
+      "required": ["id", "name", "niche", "status"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/slug" },
+        "name": { "type": "string", "minLength": 1 },
+        "niche": { "$ref": "common.schema.json#/$defs/slug" },
+        "store": { "anyOf": [{ "$ref": "common.schema.json#/$defs/slug" }, { "type": "null" }] },
+        "status": { "enum": ["candidate", "shortlisted", "selected", "listed", "rejected", "retired"] },
+        "summary": { "type": "string" },
+        "why": { "$ref": "common.schema.json#/$defs/nullableString" },
+        "target_price": { "$ref": "common.schema.json#/$defs/nullableMoney" },
+        "est_unit_cost": {
+          "type": ["object", "null"],
+          "properties": {
+            "product": { "$ref": "common.schema.json#/$defs/nullableNumber" },
+            "shipping": { "$ref": "common.schema.json#/$defs/nullableNumber" },
+            "currency": { "$ref": "common.schema.json#/$defs/currency" },
+            "basis": { "$ref": "common.schema.json#/$defs/nullableString" }
+          }
+        },
+        "est_gross_margin_pct": { "type": ["number", "null"], "maximum": 100 },
+        "scores": { "$ref": "common.schema.json#/$defs/scores" },
+        "evidence": { "$ref": "common.schema.json#/$defs/evidenceList" },
+        "risks": { "$ref": "common.schema.json#/$defs/stringList" },
+        "supplier_offers": { "type": "array", "items": { "$ref": "#/$defs/offer" } },
+        "rejection_reason": { "$ref": "common.schema.json#/$defs/nullableString" }
+      }
+    },
+    "offer": {
+      "type": "object",
+      "required": ["supplier"],
+      "properties": {
+        "supplier": { "$ref": "common.schema.json#/$defs/slug" },
+        "url": { "$ref": "common.schema.json#/$defs/nullableHttpUrl" },
+        "price": { "type": ["number", "null"], "minimum": 0 },
+        "currency": { "$ref": "common.schema.json#/$defs/currency" },
+        "shipping_cost": { "type": ["number", "null"], "minimum": 0 },
+        "shipping_days": { "type": ["string", "null"] },
+        "ships_to": { "type": ["array", "null"], "items": { "$ref": "common.schema.json#/$defs/country" } },
+        "rating": { "type": ["number", "null"] },
+        "orders": { "type": ["integer", "string", "null"] },
+        "checked": { "$ref": "common.schema.json#/$defs/nullableDate" },
+        "notes": { "$ref": "common.schema.json#/$defs/nullableString" }
+      }
+    }
+  }
+}

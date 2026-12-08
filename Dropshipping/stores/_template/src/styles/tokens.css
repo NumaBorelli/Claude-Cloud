@@ -1,0 +1,138 @@
+/*
+ * DESIGN TOKENS — the single place that defines this store's look.
+ * Every other stylesheet and component uses only these custom properties.
+ * To re-brand a fork: change the values here (and, if you add a brand font,
+ * self-host it under public/fonts/ with its OFL licence file and add the
+ * @font-face rule below). Never load fonts from a third-party CDN.
+ *
+ * Contrast: text colours below meet WCAG 2.2 AA (4.5:1) on --color-bg and
+ * --color-surface. Re-check if you change them.
+ */
+
+/* @font-face { font-family: 'Brand'; src: url('../fonts/brand.woff2') format('woff2'); font-display: swap; } */
+
+:root {
+  color-scheme: light;
+
+  /* Colour */
+  --color-bg: #faf8f5;
+  --color-surface: #ffffff;
+  --color-surface-2: #f2eee8;
+  --color-text: #1d1b18;
+  --color-text-muted: #5c5750;
+  --color-border: #e3ddd4;
+  --color-border-strong: #c9c1b5;
+  --color-accent: #234e46;
+  --color-accent-hover: #1a3c36;
+  --color-accent-contrast: #ffffff;
+  --color-accent-soft: #e4eeeb;
+  --color-link: #1f5a50;
+  --color-focus: #2f6fdb;
+  --color-success: #1e6b3a;
+  --color-danger: #a12b2b;
+  --color-notice-bg: #fff3d1;
+  --color-notice-text: #4d3800;
+  --color-notice-border: #e8c766;
+  --color-placeholder-bg: #ffe8a3;
+  --color-overlay: rgb(20 18 15 / 0.45);
+  /* Image fallback: a hue per product (set inline as --fallback-hue) */
+  --fallback-saturation: 22%;
+  --fallback-light: 90%;
+  --fallback-ink-light: 32%;
+
+  /* Typography */
+  --font-body: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'URW Palladio L', P052, Georgia, serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.25rem + 1.1vw, 2rem);
+  --text-3xl: clamp(1.875rem, 1.4rem + 2.2vw, 3rem);
+  --text-hero: clamp(2.25rem, 1.5rem + 3.6vw, 4.25rem);
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-body: 1.6;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --tracking-caps: 0.08em;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-section: clamp(3rem, 2rem + 4vw, 6rem);
+
+  /* Layout */
+  --width-page: 76rem;
+  --width-prose: 42rem;
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --header-height: 4rem;
+  --card-min: 15rem;
+
+  /* Shape and depth */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --shadow-sm: 0 1px 2px rgb(29 27 24 / 0.06);
+  --shadow-md: 0 4px 16px rgb(29 27 24 / 0.08);
+  --shadow-lg: 0 18px 48px rgb(29 27 24 / 0.18);
+  --image-ratio: 4 / 5;
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-base: 220ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Layers */
+  --z-header: 20;
+  --z-drawer: 50;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-bg: #151412;
+    --color-surface: #1d1c19;
+    --color-surface-2: #26241f;
+    --color-text: #f2efe9;
+    --color-text-muted: #b5aea3;
+    --color-border: #34312b;
+    --color-border-strong: #4a463e;
+    --color-accent: #8fcfc0;
+    --color-accent-hover: #a9ddd0;
+    --color-accent-contrast: #0f2420;
+    --color-accent-soft: #1f302c;
+    --color-link: #9fd8ca;
+    --color-focus: #7fb0ff;
+    --color-success: #7fd39a;
+    --color-danger: #ff9c9c;
+    --color-notice-bg: #3a2f10;
+    --color-notice-text: #ffe7a6;
+    --color-notice-border: #6b5414;
+    --color-placeholder-bg: #5a4a12;
+    --color-overlay: rgb(0 0 0 / 0.6);
+    --fallback-saturation: 14%;
+    --fallback-light: 22%;
+    --fallback-ink-light: 78%;
+    --shadow-md: 0 4px 16px rgb(0 0 0 / 0.4);
+    --shadow-lg: 0 18px 48px rgb(0 0 0 / 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+  }
+}

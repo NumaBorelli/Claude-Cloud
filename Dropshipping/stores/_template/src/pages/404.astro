@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, url } from '../lib/site.js';
+---
+
+<Base title={t.not_found_title} noUrl>
+  <div class="container not-found">
+    <p class="eyebrow">404</p>
+    <h1>{t.not_found_title}</h1>
+    <p class="muted">{t.not_found_body}</p>
+    <p>
+      <a class="btn btn-primary" href={url('')}>{t.back_home}</a>
+      <a class="btn btn-secondary" href={url('shop/')}>{t.nav_shop}</a>
+    </p>
+  </div>
+</Base>
+
+<style>
+  .not-found {
+    padding-block: var(--space-8);
+    text-align: center;
+  }
+  .not-found p:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    justify-content: center;
+  }
+</style>

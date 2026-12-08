@@ -10,8 +10,17 @@
       "free_to_use": true,
       "card_required": false,
       "min_age": "Age of majority in country of residence (CJ ToS section 1); user agreement also mentions civil capacity",
-      "account_needed_for": ["browsing with shipping calculator", "placing orders", "API key", "store authorisation"],
-      "api": { "available": true, "free": null, "notes": "Public developer API with API-key to access-token exchange (token valid 180 days, 1 call/second on auth endpoint). Developer docs do not state any fee, but they also do not explicitly say it is free; verify in the account whether the API app is unlocked for a free account." },
+      "account_needed_for": [
+        "browsing with shipping calculator",
+        "placing orders",
+        "API key",
+        "store authorisation"
+      ],
+      "api": {
+        "available": true,
+        "free": null,
+        "notes": "Public developer API with API-key to access-token exchange (token valid 180 days, 1 call/second on auth endpoint). Developer docs do not state any fee, but they also do not explicitly say it is free; verify in the account whether the API app is unlocked for a free account."
+      },
       "ships_to_ch": true,
       "typical_days_to_ch": "Not verified for CH specifically. Third-party tracking median China to CH about 10 days (range 7-16), not CJ-specific. CJ has a Frankfurt warehouse for EU fulfilment. Confirm per SKU in CJ's shipping calculator.",
       "tracking": "Tracking numbers provided; Trustpilot reviewers report orders marked dispatched that the carrier never received, so sync and verify.",
@@ -27,12 +36,36 @@
       ],
       "verdict": "recommended",
       "evidence": [
-        { "claim": "Account is free to create, no credit card needed (third-party guide, citing CJ)", "source": "https://revenuegeeks.com/?p=28142", "accessed": "2026-12-08" },
-        { "claim": "ToS: user represents being at least the age of majority in country of residence; CJ may refuse service or orders; prices change without notice; shipping charged once including returns", "source": "https://cjdropshipping.com/termsofservice", "accessed": "2026-12-08" },
-        { "claim": "API key to access token, 180-day token, QPS 1 on token endpoint", "source": "https://developers.cjdropshipping.com/en/api/api2/api/auth.html", "accessed": "2026-12-08" },
-        { "claim": "Trustpilot: TrustScore unavailable due to guideline breach, 13,508 reviews, complaints on dispatch, tracking, price increases", "source": "https://www.trustpilot.com/review/cjdropshipping.com", "accessed": "2026-12-08" },
-        { "claim": "EU low-value duty per item from 1 July 2026; CJPacket Euro Ordinary routes 0-1 kg at USD 1.80/kg + USD 0.80 per shipment (subsidised); LX routes reference EUR 2 per package", "source": "https://cjdropshipping.com/blogs/cj-news/EU-Customs-Duty-Update-for-July-2026", "accessed": "2026-12-08" },
-        { "claim": "Frankfurt, Germany warehouse; median China to CH delivery about 10 days (all services)", "source": "https://parcelsapp.com/en/delivery-times/china/switzerland", "accessed": "2026-12-08" }
+        {
+          "claim": "Account is free to create, no credit card needed (third-party guide, citing CJ)",
+          "source": "https://revenuegeeks.com/?p=28142",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "ToS: user represents being at least the age of majority in country of residence; CJ may refuse service or orders; prices change without notice; shipping charged once including returns",
+          "source": "https://cjdropshipping.com/termsofservice",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "API key to access token, 180-day token, QPS 1 on token endpoint",
+          "source": "https://developers.cjdropshipping.com/en/api/api2/api/auth.html",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Trustpilot: TrustScore unavailable due to guideline breach, 13,508 reviews, complaints on dispatch, tracking, price increases",
+          "source": "https://www.trustpilot.com/review/cjdropshipping.com",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "EU low-value duty per item from 1 July 2026; CJPacket Euro Ordinary routes 0-1 kg at USD 1.80/kg + USD 0.80 per shipment (subsidised); LX routes reference EUR 2 per package",
+          "source": "https://cjdropshipping.com/blogs/cj-news/EU-Customs-Duty-Update-for-July-2026",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Frankfurt, Germany warehouse; median China to CH delivery about 10 days (all services)",
+          "source": "https://parcelsapp.com/en/delivery-times/china/switzerland",
+          "accessed": "2026-12-08"
+        }
       ]
     },
     {
@@ -44,8 +77,15 @@
       "free_to_use": true,
       "card_required": true,
       "min_age": "Adult account required: EU guide says AliExpress is for users over 18; the core Terms of Use clause could not be retrieved",
-      "account_needed_for": ["placing orders", "saving addresses and payment methods"],
-      "api": { "available": false, "free": false, "notes": "Consumer site has no ordering API for us. A separate AliExpress Dropshipping API exists for approved developers/partners (not verified, treat as unavailable)." },
+      "account_needed_for": [
+        "placing orders",
+        "saving addresses and payment methods"
+      ],
+      "api": {
+        "available": false,
+        "free": false,
+        "notes": "Consumer site has no ordering API for us. A separate AliExpress Dropshipping API exists for approved developers/partners (not verified, treat as unavailable)."
+      },
       "ships_to_ch": true,
       "typical_days_to_ch": "About 7-16 days median 10 (all China to CH services, third-party tracking data, not AliExpress-specific); per-product estimates vary",
       "tracking": "Tracking numbers per order, quality varies by carrier",
@@ -59,9 +99,21 @@
       ],
       "verdict": "usable",
       "evidence": [
-        { "claim": "AliExpress is aimed at adults, users must be over 18 (EU Better Internet for Kids guide)", "source": "https://better-internet-for-kids.europa.eu/en/guide-to-apps/aliexpress", "accessed": "2026-12-08" },
-        { "claim": "Median China to CH delivery 10 days, typical 7-16 (all services)", "source": "https://parcelsapp.com/en/delivery-times/china/switzerland", "accessed": "2026-12-08" },
-        { "claim": "AliExpress terms page fetch returned 404, core age clause not verified", "source": "https://www.aliexpress.com/p/policy/terms-of-use.html", "accessed": "2026-12-08" }
+        {
+          "claim": "AliExpress is aimed at adults, users must be over 18 (EU Better Internet for Kids guide)",
+          "source": "https://better-internet-for-kids.europa.eu/en/guide-to-apps/aliexpress",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Median China to CH delivery 10 days, typical 7-16 (all services)",
+          "source": "https://parcelsapp.com/en/delivery-times/china/switzerland",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "AliExpress terms page fetch returned 404, core age clause not verified",
+          "source": "https://www.aliexpress.com/p/policy/terms-of-use.html",
+          "accessed": "2026-12-08"
+        }
       ]
     },
     {
@@ -73,8 +125,16 @@
       "free_to_use": true,
       "card_required": null,
       "min_age": "18 (DSers ToS: 'you represent that you are at least eighteen (18) years old')",
-      "account_needed_for": ["connecting a store", "bulk ordering AliExpress items", "tracking sync"],
-      "api": { "available": false, "free": false, "notes": "Distributed as a Shopify app (also WooCommerce per a review). No public ordering API or custom-store connector found; so it does not fit our static Astro stores. MCP connection is on paid plans." },
+      "account_needed_for": [
+        "connecting a store",
+        "bulk ordering AliExpress items",
+        "tracking sync"
+      ],
+      "api": {
+        "available": false,
+        "free": false,
+        "notes": "Distributed as a Shopify app (also WooCommerce per a review). No public ordering API or custom-store connector found; so it does not fit our static Astro stores. MCP connection is on paid plans."
+      },
       "ships_to_ch": true,
       "typical_days_to_ch": "Same as AliExpress products ordered (about 10 days median, 7-16)",
       "tracking": "Syncs AliExpress tracking to the connected store (Shopify/Woo); not usable with our stack as is",
@@ -87,9 +147,21 @@
       ],
       "verdict": "usable",
       "evidence": [
-        { "claim": "Free plan: 3 stores, 3K products, 500 imports/day; paid USD 19.9 / 49.9 / 499.9; 14-day trial", "source": "https://www.dsers.com/pricing", "accessed": "2026-12-08" },
-        { "claim": "ToS: at least 18; no refunds on termination; one account per customer", "source": "https://www.dsers.com/terms-of-service", "accessed": "2026-12-08" },
-        { "claim": "Distributed through the Shopify App Store with free plan and trial", "source": "https://apps.shopify.com/dsers", "accessed": "2026-12-08" }
+        {
+          "claim": "Free plan: 3 stores, 3K products, 500 imports/day; paid USD 19.9 / 49.9 / 499.9; 14-day trial",
+          "source": "https://www.dsers.com/pricing",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "ToS: at least 18; no refunds on termination; one account per customer",
+          "source": "https://www.dsers.com/terms-of-service",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Distributed through the Shopify App Store with free plan and trial",
+          "source": "https://apps.shopify.com/dsers",
+          "accessed": "2026-12-08"
+        }
       ]
     },
     {
@@ -101,8 +173,16 @@
       "free_to_use": true,
       "card_required": true,
       "min_age": null,
-      "account_needed_for": ["sample orders", "Trade Assurance orders", "Dropshipping Center"],
-      "api": { "available": false, "free": false, "notes": "No ordering API for buyers found." },
+      "account_needed_for": [
+        "sample orders",
+        "Trade Assurance orders",
+        "Dropshipping Center"
+      ],
+      "api": {
+        "available": false,
+        "free": false,
+        "notes": "No ordering API for buyers found."
+      },
       "ships_to_ch": true,
       "typical_days_to_ch": "null: depends on supplier and freight (air express vs sea); not verified",
       "tracking": "Depends on carrier chosen",
@@ -116,8 +196,16 @@
       ],
       "verdict": "usable",
       "evidence": [
-        { "claim": "Trade Assurance escrow; samples 1-10 units; MOQ 1 listings exist; Dropshipping Center via buyer account", "source": "https://www.salehoo.com/learn/alibaba-dropshipping", "accessed": "2026-12-08" },
-        { "claim": "Sample ordering guide from Alibaba", "source": "https://activity.alibaba.com/page/resources/how-to-request-samples.html", "accessed": "2026-12-08" }
+        {
+          "claim": "Trade Assurance escrow; samples 1-10 units; MOQ 1 listings exist; Dropshipping Center via buyer account",
+          "source": "https://www.salehoo.com/learn/alibaba-dropshipping",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Sample ordering guide from Alibaba",
+          "source": "https://activity.alibaba.com/page/resources/how-to-request-samples.html",
+          "accessed": "2026-12-08"
+        }
       ]
     },
     {
@@ -129,18 +217,36 @@
       "free_to_use": null,
       "card_required": null,
       "min_age": null,
-      "account_needed_for": ["product import", "order fulfilment"],
-      "api": { "available": null, "free": null, "notes": "Not verified; integrates with Shopify/Woo; custom API not confirmed." },
+      "account_needed_for": [
+        "product import",
+        "order fulfilment"
+      ],
+      "api": {
+        "available": null,
+        "free": null,
+        "notes": "Not verified; integrates with Shopify/Woo; custom API not confirmed."
+      },
       "ships_to_ch": null,
       "typical_days_to_ch": null,
       "tracking": "null: not verified",
       "returns": "null: not verified",
       "reliability_notes": "Shopify App Store about 2,300 reviews, mostly positive per the search summary; unverified details.",
-      "risks": ["Little verifiable terms data; no CH shipping data found", "Likely tied to Shopify/Woo integration"],
+      "risks": [
+        "Little verifiable terms data; no CH shipping data found",
+        "Likely tied to Shopify/Woo integration"
+      ],
       "verdict": "usable",
       "evidence": [
-        { "claim": "Capterra lists EPROLO as free version available (flat rate)", "source": "https://www.capterra.com/p/233157/EPROLO/", "accessed": "2026-12-08" },
-        { "claim": "Review: registration free, branding optional paid", "source": "https://ecommerce-platforms.com/articles/eprolo-review", "accessed": "2026-12-08" }
+        {
+          "claim": "Capterra lists EPROLO as free version available (flat rate)",
+          "source": "https://www.capterra.com/p/233157/EPROLO/",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Review: registration free, branding optional paid",
+          "source": "https://ecommerce-platforms.com/articles/eprolo-review",
+          "accessed": "2026-12-08"
+        }
       ]
     },
     {
@@ -152,18 +258,24 @@
       "free_to_use": null,
       "card_required": null,
       "min_age": null,
-      "account_needed_for": ["unknown"],
-      "api": { "available": null, "free": null, "notes": "Not researched successfully." },
+      "account_needed_for": [
+        "unknown"
+      ],
+      "api": {
+        "available": null,
+        "free": null,
+        "notes": "Not researched successfully."
+      },
       "ships_to_ch": null,
       "typical_days_to_ch": null,
       "tracking": "null",
       "returns": "null",
-      "reliability_notes": "null: search returned nothing about HyperSKU.",
-      "risks": ["Unverified: do not use until a verification pass is completed"],
-      "verdict": "usable",
-      "evidence": [
-        { "claim": "A web search for HyperSKU fees returned no relevant results (nothing verified)", "source": "none: web search 2026-12-08 returned no HyperSKU pages", "accessed": "2026-12-08" }
-      ]
+      "reliability_notes": "Unverified: a web search on 2026-12-08 returned no usable public information about fees, terms or reliability. Excluded until verified (coordinator decision).",
+      "risks": [
+        "Unverified: do not use until a verification pass is completed"
+      ],
+      "verdict": "avoid",
+      "evidence": []
     },
     {
       "id": "zendrop",
@@ -174,17 +286,31 @@
       "free_to_use": false,
       "card_required": null,
       "min_age": null,
-      "account_needed_for": ["product import", "automated fulfilment"],
-      "api": { "available": null, "free": false, "notes": "Shopify-centred app; no public API for custom stores found." },
+      "account_needed_for": [
+        "product import",
+        "automated fulfilment"
+      ],
+      "api": {
+        "available": null,
+        "free": false,
+        "notes": "Shopify-centred app; no public API for custom stores found."
+      },
       "ships_to_ch": null,
       "typical_days_to_ch": null,
       "tracking": "null",
       "returns": "null",
       "reliability_notes": "Third-party reviews only; not checked on Trustpilot.",
-      "risks": ["Automation needs a paid plan: CHF 0 budget fails", "Shopify dependency"],
+      "risks": [
+        "Automation needs a paid plan: CHF 0 budget fails",
+        "Shopify dependency"
+      ],
       "verdict": "avoid",
       "evidence": [
-        { "claim": "Zendrop free plan has no automated fulfilment; imports need paid plan (pricing page Nov 24 2026, per third-party summary)", "source": "https://www.dropified.com/blog/dropshipping-app-pricing-compared/", "accessed": "2026-12-08" }
+        {
+          "claim": "Zendrop free plan has no automated fulfilment; imports need paid plan (pricing page Nov 24 2026, per third-party summary)",
+          "source": "https://www.dropified.com/blog/dropshipping-app-pricing-compared/",
+          "accessed": "2026-12-08"
+        }
       ]
     },
     {
@@ -196,18 +322,36 @@
       "free_to_use": false,
       "card_required": null,
       "min_age": null,
-      "account_needed_for": ["importing products", "ordering"],
-      "api": { "available": null, "free": false, "notes": "Not verified." },
+      "account_needed_for": [
+        "importing products",
+        "ordering"
+      ],
+      "api": {
+        "available": null,
+        "free": false,
+        "notes": "Not verified."
+      },
       "ships_to_ch": null,
       "typical_days_to_ch": null,
       "tracking": "null",
       "returns": "Supplier-specific",
       "reliability_notes": "G2 shows 4.2/5 from 71 reviews (not Trustpilot).",
-      "risks": ["Paid plan needed", "Free trial may need card and auto-upgrade: not verified"],
+      "risks": [
+        "Paid plan needed",
+        "Free trial may need card and auto-upgrade: not verified"
+      ],
       "verdict": "avoid",
       "evidence": [
-        { "claim": "Spocket Starter about USD 39.99/mo, free trial/tier disputed", "source": "https://www.capterra.com/p/205029/Spocket/pricing/", "accessed": "2026-12-08" },
-        { "claim": "G2 4.2/5 from 71 reviews", "source": "https://www.g2.com/compare/printful-vs-spocket", "accessed": "2026-12-08" }
+        {
+          "claim": "Spocket Starter about USD 39.99/mo, free trial/tier disputed",
+          "source": "https://www.capterra.com/p/205029/Spocket/pricing/",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "G2 4.2/5 from 71 reviews",
+          "source": "https://www.g2.com/compare/printful-vs-spocket",
+          "accessed": "2026-12-08"
+        }
       ]
     },
     {
@@ -219,18 +363,35 @@
       "free_to_use": false,
       "card_required": null,
       "min_age": null,
-      "account_needed_for": ["listing automation", "auto ordering"],
-      "api": { "available": null, "free": false, "notes": "Not verified." },
+      "account_needed_for": [
+        "listing automation",
+        "auto ordering"
+      ],
+      "api": {
+        "available": null,
+        "free": false,
+        "notes": "Not verified."
+      },
       "ships_to_ch": null,
       "typical_days_to_ch": null,
       "tracking": "null",
       "returns": "null",
       "reliability_notes": "Not checked.",
-      "risks": ["Paid subscription; trial-to-paid conversion trap likely"],
+      "risks": [
+        "Paid subscription; trial-to-paid conversion trap likely"
+      ],
       "verdict": "avoid",
       "evidence": [
-        { "claim": "AutoDS has no permanent free plan, trial then USD 9.90+ per month", "source": "https://www.dropified.com/blog/dropshipping-app-pricing-compared/", "accessed": "2026-12-08" },
-        { "claim": "Pricing varies by source", "source": "https://www.capterra.com/p/210453/AutoDS/pricing/", "accessed": "2026-12-08" }
+        {
+          "claim": "AutoDS has no permanent free plan, trial then USD 9.90+ per month",
+          "source": "https://www.dropified.com/blog/dropshipping-app-pricing-compared/",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Pricing varies by source",
+          "source": "https://www.capterra.com/p/210453/AutoDS/pricing/",
+          "accessed": "2026-12-08"
+        }
       ]
     },
     {
@@ -242,18 +403,36 @@
       "free_to_use": false,
       "card_required": null,
       "min_age": null,
-      "account_needed_for": ["browsing suppliers", "pushing products"],
-      "api": { "available": null, "free": false, "notes": "Not verified." },
+      "account_needed_for": [
+        "browsing suppliers",
+        "pushing products"
+      ],
+      "api": {
+        "available": null,
+        "free": false,
+        "notes": "Not verified."
+      },
       "ships_to_ch": null,
       "typical_days_to_ch": null,
       "tracking": "null",
       "returns": "Per supplier",
       "reliability_notes": "Not checked.",
-      "risks": ["Core features paywalled", "Supplier-by-supplier terms"],
+      "risks": [
+        "Core features paywalled",
+        "Supplier-by-supplier terms"
+      ],
       "verdict": "avoid",
       "evidence": [
-        { "claim": "Free plan is browse and upload only; paid plan needed to manage listings", "source": "https://help.syncee.com/en/articles/8885619-before-subscribing", "accessed": "2026-12-08" },
-        { "claim": "Pricing starts around USD 19", "source": "https://www.trustradius.com/products/syncee/pricing", "accessed": "2026-12-08" }
+        {
+          "claim": "Free plan is browse and upload only; paid plan needed to manage listings",
+          "source": "https://help.syncee.com/en/articles/8885619-before-subscribing",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Pricing starts around USD 19",
+          "source": "https://www.trustradius.com/products/syncee/pricing",
+          "accessed": "2026-12-08"
+        }
       ]
     },
     {
@@ -265,19 +444,43 @@
       "free_to_use": false,
       "card_required": null,
       "min_age": null,
-      "account_needed_for": ["catalogue", "dropship orders", "API"],
-      "api": { "available": true, "free": null, "notes": "Catalogue, orders, shipping-cost and tracking endpoints, for developers; whether API is free not found." },
+      "account_needed_for": [
+        "catalogue",
+        "dropship orders",
+        "API"
+      ],
+      "api": {
+        "available": true,
+        "free": null,
+        "notes": "Catalogue, orders, shipping-cost and tracking endpoints, for developers; whether API is free not found."
+      },
       "ships_to_ch": null,
       "typical_days_to_ch": null,
       "tracking": "Tracking endpoint in the API",
       "returns": "null",
       "reliability_notes": "Third-party reviews only.",
-      "risks": ["Likely requires a registered business with an EU VAT number", "Cost model unverified, likely paid", "CH shipment not confirmed"],
+      "risks": [
+        "Likely requires a registered business with an EU VAT number",
+        "Cost model unverified, likely paid",
+        "CH shipment not confirmed"
+      ],
       "verdict": "avoid",
       "evidence": [
-        { "claim": "API with catalogue, order, shipping cost, tracking endpoints", "source": "https://bigbuy.eu/en/api_bigbuy.html", "accessed": "2026-12-08" },
-        { "claim": "VAT numbers validated on VIES; destination VAT otherwise", "source": "https://www.bigbuy.eu/en/taxes.html", "accessed": "2026-12-08" },
-        { "claim": "Review notes a plan with up to 3 dropshipping shipments a month and cites paid subscription", "source": "https://www.bigbuy.eu/en/wholesaler-packs.html", "accessed": "2026-12-08" }
+        {
+          "claim": "API with catalogue, order, shipping cost, tracking endpoints",
+          "source": "https://bigbuy.eu/en/api_bigbuy.html",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "VAT numbers validated on VIES; destination VAT otherwise",
+          "source": "https://www.bigbuy.eu/en/taxes.html",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Review notes a plan with up to 3 dropshipping shipments a month and cites paid subscription",
+          "source": "https://www.bigbuy.eu/en/wholesaler-packs.html",
+          "accessed": "2026-12-08"
+        }
       ]
     },
     {
@@ -289,19 +492,42 @@
       "free_to_use": true,
       "card_required": null,
       "min_age": null,
-      "account_needed_for": ["connecting store/API", "ordering and paying for prints"],
-      "api": { "available": true, "free": true, "notes": "Free plan lists API as a sales channel (secondary source). Order, webhook details not verified from Gelato docs." },
+      "account_needed_for": [
+        "connecting store/API",
+        "ordering and paying for prints"
+      ],
+      "api": {
+        "available": true,
+        "free": true,
+        "notes": "Free plan lists API as a sales channel (secondary source). Order, webhook details not verified from Gelato docs."
+      },
       "ships_to_ch": true,
       "typical_days_to_ch": "null for CH specifically. Gelato claims about 90% of orders arrive within 5 days (company claim, not CH-specific); over 85% of orders are produced in the destination country.",
       "tracking": "Not verified (docs not retrieved); webhooks expected",
       "returns": "null: POD items made to order typically not returnable except for defects; confirm in Gelato's policy.",
       "reliability_notes": "No independent rating retrieved. Switzerland is on Gelato's list of countries with production hubs.",
-      "risks": ["Local Swiss production means no import VAT/duty/clearance fee for Swiss customers, if the order is actually produced in CH; routing can fall back to other countries", "Only works for print-on-demand products", "Product-image/mockup rights belong to the designer, so our own designs are needed"],
+      "risks": [
+        "Local Swiss production means no import VAT/duty/clearance fee for Swiss customers, if the order is actually produced in CH; routing can fall back to other countries",
+        "Only works for print-on-demand products",
+        "Product-image/mockup rights belong to the designer, so our own designs are needed"
+      ],
       "verdict": "recommended",
       "evidence": [
-        { "claim": "Switzerland is listed among Gelato production-hub countries; over 85% of orders produced in destination country", "source": "https://support.gelato.com/en/articles/8996076-where-do-you-print-locally", "accessed": "2026-12-08" },
-        { "claim": "Gelato's Swiss page states local production in Switzerland", "source": "https://www.gelato.com/print-on-demand/switzerland", "accessed": "2026-12-08" },
-        { "claim": "Free plan, 2 stores, API; Gelato+ USD 19.99-29.99", "source": "https://ecommerce-platforms.com/articles/gelato-print-on-demand-pricing", "accessed": "2026-12-08" }
+        {
+          "claim": "Switzerland is listed among Gelato production-hub countries; over 85% of orders produced in destination country",
+          "source": "https://support.gelato.com/en/articles/8996076-where-do-you-print-locally",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Gelato's Swiss page states local production in Switzerland",
+          "source": "https://www.gelato.com/print-on-demand/switzerland",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Free plan, 2 stores, API; Gelato+ USD 19.99-29.99",
+          "source": "https://ecommerce-platforms.com/articles/gelato-print-on-demand-pricing",
+          "accessed": "2026-12-08"
+        }
       ]
     },
     {
@@ -313,19 +539,41 @@
       "free_to_use": true,
       "card_required": null,
       "min_age": null,
-      "account_needed_for": ["API token", "ordering"],
-      "api": { "available": true, "free": null, "notes": "Private token API with Package shipped webhook, 120 calls/min; developer docs do not state pricing." },
+      "account_needed_for": [
+        "API token",
+        "ordering"
+      ],
+      "api": {
+        "available": true,
+        "free": null,
+        "notes": "Private token API with Package shipped webhook, 120 calls/min; developer docs do not state pricing."
+      },
       "ships_to_ch": true,
       "typical_days_to_ch": null,
       "tracking": "Package shipped webhook",
       "returns": "null",
       "reliability_notes": "Trustpilot about 4.5/5 from about 7.5K-8K reviews (AU Trustpilot page via search summary); verify.",
-      "risks": ["Collects 8.1% Swiss VAT but customers still owe customs duties directly; Printful DDP listed only for Canada and UK", "Higher prices than Gelato for local products"],
+      "risks": [
+        "Collects 8.1% Swiss VAT but customers still owe customs duties directly; Printful DDP listed only for Canada and UK",
+        "Higher prices than Gelato for local products"
+      ],
       "verdict": "usable",
       "evidence": [
-        { "claim": "Printful is registered for Swiss VAT and collects 8.1% on Swiss orders; duties paid by end customer; DDP only CA/UK", "source": "https://help.printful.com/hc/en-us/articles/4883595323036-Why-am-I-charged-VAT-for-orders-shipped-to-Switzerland-", "accessed": "2026-12-08" },
-        { "claim": "API: private token, Package shipped webhook, 120 calls/min", "source": "https://developers.printful.com/docs/", "accessed": "2026-12-08" },
-        { "claim": "Trustpilot 4.5/5", "source": "https://au.trustpilot.com/review/printful.com?page=7", "accessed": "2026-12-08" }
+        {
+          "claim": "Printful is registered for Swiss VAT and collects 8.1% on Swiss orders; duties paid by end customer; DDP only CA/UK",
+          "source": "https://help.printful.com/hc/en-us/articles/4883595323036-Why-am-I-charged-VAT-for-orders-shipped-to-Switzerland-",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "API: private token, Package shipped webhook, 120 calls/min",
+          "source": "https://developers.printful.com/docs/",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Trustpilot 4.5/5",
+          "source": "https://au.trustpilot.com/review/printful.com?page=7",
+          "accessed": "2026-12-08"
+        }
       ]
     },
     {
@@ -337,18 +585,36 @@
       "free_to_use": true,
       "card_required": null,
       "min_age": null,
-      "account_needed_for": ["personal access token", "ordering"],
-      "api": { "available": true, "free": null, "notes": "Personal access token valid one year; 600 req/min; webhooks with webhooks.write scope; custom_integration channel. Whether the API is free on the free plan was not stated." },
+      "account_needed_for": [
+        "personal access token",
+        "ordering"
+      ],
+      "api": {
+        "available": true,
+        "free": null,
+        "notes": "Personal access token valid one year; 600 req/min; webhooks with webhooks.write scope; custom_integration channel. Whether the API is free on the free plan was not stated."
+      },
       "ships_to_ch": null,
       "typical_days_to_ch": null,
       "tracking": "Webhooks can send tracking",
       "returns": "null",
       "reliability_notes": "About 7K Trustpilot reviews (score not retrieved); provider quality varies by print provider chosen.",
-      "risks": ["Many print providers are in US/Asia: choose EU providers only", "Swiss customers pay import VAT/duty unless product is made in CH"],
+      "risks": [
+        "Many print providers are in US/Asia: choose EU providers only",
+        "Swiss customers pay import VAT/duty unless product is made in CH"
+      ],
       "verdict": "usable",
       "evidence": [
-        { "claim": "Premium price rose to USD 39/mo on 17 Feb 2026; free plan pays full base price", "source": "https://help.printify.com/hc/en-us/articles/42641734110225", "accessed": "2026-12-08" },
-        { "claim": "API rate limits, PAT valid one year, webhooks", "source": "https://developers.printify.com/", "accessed": "2026-12-08" }
+        {
+          "claim": "Premium price rose to USD 39/mo on 17 Feb 2026; free plan pays full base price",
+          "source": "https://help.printify.com/hc/en-us/articles/42641734110225",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "API rate limits, PAT valid one year, webhooks",
+          "source": "https://developers.printify.com/",
+          "accessed": "2026-12-08"
+        }
       ]
     }
   ]

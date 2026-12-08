@@ -1,0 +1,93 @@
+---
+// Honest trust section: real policies only. A payment badge appears only once
+// a checkout provider is enabled; unknown facts say so instead of guessing.
+import { checkout, facts, fill, paymentProvider, t, url } from '../lib/site.js';
+import Icon from './Icon.astro';
+
+const rows = [
+  {
+    icon: 'truck',
+    title: t.trust_shipping,
+    body: facts.deliveryDays ? fill(t.trust_shipping_body, { to: facts.shipsTo, days: facts.deliveryDays }) : t.trust_policy_pending,
+    href: url('shipping/'),
+  },
+  {
+    icon: 'return',
+    title: t.trust_returns,
+    body: facts.returnsDays ? fill(t.trust_returns_body, { days: facts.returnsDays }) : t.trust_returns_none,
+    href: url('returns/'),
+  },
+  {
+    icon: 'lock',
+    title: t.trust_payment,
+    body: checkout.enabled && paymentProvider ? fill(t.trust_payment_body, { provider: paymentProvider }) : t.trust_payment_none,
+    href: url('terms/'),
+  },
+  { icon: 'mail', title: t.trust_contact, body: t.trust_contact_body, href: url('contact/') },
+] as const;
+---
+
+<section class="trust" aria-labelledby="trust-title">
+  <h2 id="trust-title" class="visually-hidden">{t.home_trust}</h2>
+  <ul>
+    {
+      rows.map((r) => (
+        <li>
+          <span class="trust-icon">
+            <Icon name={r.icon} />
+          </span>
+          <div>
+            <h3>
+              <a href={r.href}>{r.title}</a>
+            </h3>
+            <p>{r.body}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .trust ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--space-5);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .trust li {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+  }
+  .trust-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+  }
+  .trust h3 {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    font-weight: var(--weight-semibold);
+    margin: 0 0 var(--space-1);
+  }
+  .trust h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .trust h3 a:hover {
+    text-decoration: underline;
+  }
+  .trust p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+</style>

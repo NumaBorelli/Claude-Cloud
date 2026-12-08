@@ -1,0 +1,503 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "stores.schema.json",
+  "title": "data/stores.json",
+  "description": "Store registry. Owner: coordinator. Also validates stores/_template/store.fixture.json (DEMO). A store is rendered in preview mode unless status is live AND OPERATOR_JSON is complete AND checkout.status is tested AND the policies are filled in; scripts/build-all.mjs fails when a live store lacks these.",
+  "type": "object",
+  "required": [
+    "updated",
+    "stores"
+  ],
+  "properties": {
+    "updated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "stores": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/store"
+      }
+    }
+  },
+  "$defs": {
+    "store": {
+      "type": "object",
+      "required": [
+        "slug",
+        "name",
+        "status",
+        "markets",
+        "currency",
+        "languages",
+        "checkout",
+        "analytics"
+      ],
+      "properties": {
+        "slug": {
+          "$ref": "common.schema.json#/$defs/slug"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "niche": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/slug"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "building",
+            "preview",
+            "live",
+            "paused",
+            "retired"
+          ]
+        },
+        "tagline": {
+          "type": "string"
+        },
+        "markets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "common.schema.json#/$defs/country"
+          }
+        },
+        "currency": {
+          "$ref": "common.schema.json#/$defs/currency"
+        },
+        "languages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "common.schema.json#/$defs/lang"
+          }
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^stores/[a-z0-9_-]+$"
+        },
+        "url": {
+          "description": "Public URL once deployed (e.g. the Cloudflare Pages URL of a live store). null = derived.",
+          "$ref": "common.schema.json#/$defs/nullableHttpUrl"
+        },
+        "cloudflare_project": {
+          "description": "Cloudflare Pages project name for live hosting. null/absent = the slug.",
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/slug"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "checkout": {
+          "$ref": "#/$defs/checkout"
+        },
+        "analytics": {
+          "$ref": "#/$defs/analytics"
+        },
+        "contact": {
+          "$ref": "#/$defs/contact"
+        },
+        "policies": {
+          "$ref": "#/$defs/policies"
+        },
+        "created": {
+          "$ref": "common.schema.json#/$defs/date"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "checkout": {
+      "type": "object",
+      "required": [
+        "provider",
+        "status"
+      ],
+      "properties": {
+        "provider": {
+          "enum": [
+            "none",
+            "stripe-checkout",
+            "stripe-payment-links",
+            "paypal-standard-cart"
+          ],
+          "description": "stripe-checkout = primary (server-side prices via workers/checkout). stripe-payment-links = fallback, one product per order. paypal-standard-cart is DEPRECATED and blocked for live stores (tamperable amounts; research/legal/payments.md 5d)."
+        },
+        "status": {
+          "enum": [
+            "awaiting-configuration",
+            "configured",
+            "tested"
+          ],
+          "description": "configured = public IDs set but no end-to-end purchase verified; tested = the owner verified an end-to-end purchase (required for live)."
+        },
+        "test_mode": {
+          "type": "boolean",
+          "description": "Enable checkout in preview builds for an end-to-end test with sandbox/test credentials."
+        },
+        "merchant_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9]{13}$",
+          "description": "PayPal Merchant ID (public). Never an email address: the repo is public."
+        },
+        "sandbox": {
+          "type": "boolean"
+        },
+        "payment_links": {
+          "type": "object",
+          "description": "Stripe Payment Links: item id (or item-id::variant-id) -> https://buy.stripe.com/... URL",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^https://buy\\.stripe\\.com/[A-Za-z0-9_]+$"
+          }
+        },
+        "adjustable_quantity": {
+          "type": "boolean"
+        },
+        "endpoint": {
+          "description": "stripe-checkout: URL of the checkout Worker (public), e.g. https://portfolio-checkout.<account>.workers.dev/checkout",
+          "$ref": "common.schema.json#/$defs/httpUrl"
+        },
+        "stripe_prices": {
+          "description": "stripe-checkout (optional): Stripe Price IDs per cart line key (item id, or item id::variant id). Public IDs, not secrets. Without one the Worker sends the catalog price as price_data. scripts/check-stripe-prices.mjs compares them with the catalog.",
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9][a-z0-9-]*(::[a-z0-9][a-z0-9-]*)?$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^price_[A-Za-z0-9]+$"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "provider": {
+                "const": "paypal-standard-cart"
+              }
+            },
+            "required": [
+              "provider"
+            ]
+          },
+          "then": {
+            "if": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "configured",
+                    "tested"
+                  ]
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "required": [
+                "merchant_id"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "provider": {
+                "const": "stripe-payment-links"
+              }
+            },
+            "required": [
+              "provider"
+            ]
+          },
+          "then": {
+            "if": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "configured",
+                    "tested"
+                  ]
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "required": [
+                "payment_links"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "provider": {
+                "const": "none"
+              }
+            },
+            "required": [
+              "provider"
+            ]
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "const": "awaiting-configuration"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "provider": {
+                "const": "stripe-checkout"
+              }
+            },
+            "required": [
+              "provider"
+            ]
+          },
+          "then": {
+            "if": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "configured",
+                    "tested"
+                  ]
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "required": [
+                "endpoint"
+              ]
+            }
+          }
+        }
+      ],
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "secret"
+            ]
+          },
+          {
+            "required": [
+              "secret_key"
+            ]
+          },
+          {
+            "required": [
+              "client_secret"
+            ]
+          },
+          {
+            "required": [
+              "api_key"
+            ]
+          }
+        ]
+      }
+    },
+    "analytics": {
+      "type": "object",
+      "required": [
+        "provider"
+      ],
+      "properties": {
+        "provider": {
+          "enum": [
+            "none",
+            "cloudflare-web-analytics",
+            "goatcounter"
+          ]
+        },
+        "token": {
+          "type": "string",
+          "pattern": "^[A-Fa-f0-9]{32}$",
+          "description": "Cloudflare Web Analytics beacon token (public)"
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+          "description": "GoatCounter site code"
+        },
+        "eu_consent": {
+          "type": "boolean",
+          "description": "EU/EEA stores: true only when a consent mechanism gates analytics. The template has none, so it never loads analytics for stores with EU markets."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "provider": {
+                "const": "cloudflare-web-analytics"
+              }
+            },
+            "required": [
+              "provider"
+            ]
+          },
+          "then": {
+            "required": [
+              "token"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "provider": {
+                "const": "goatcounter"
+              }
+            },
+            "required": [
+              "provider"
+            ]
+          },
+          "then": {
+            "required": [
+              "code"
+            ]
+          }
+        }
+      ]
+    },
+    "contact": {
+      "type": "object",
+      "description": "Contact form. Without form_endpoint the store uses a mailto: fallback to the operator email.",
+      "properties": {
+        "form_endpoint": {
+          "$ref": "common.schema.json#/$defs/nullableHttpUrl"
+        },
+        "form_provider": {
+          "$ref": "common.schema.json#/$defs/nullableString"
+        },
+        "form_privacy_url": {
+          "$ref": "common.schema.json#/$defs/nullableHttpUrl"
+        },
+        "mailbox_provider": {
+          "description": "Optional: who stores the store's email (named in the privacy notice), e.g. 'Infomaniak Network SA, Switzerland'.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 160
+        },
+        "mailbox_privacy_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^https://"
+        }
+      }
+    },
+    "policies": {
+      "type": "object",
+      "description": "Business policies rendered into the shipping, returns and terms pages. null = not decided yet (rendered as a visible placeholder; blocks live).",
+      "properties": {
+        "ships_to": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "common.schema.json#/$defs/country"
+          }
+        },
+        "ships_from": {
+          "$ref": "common.schema.json#/$defs/nullableString"
+        },
+        "processing_days": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d+(-\\d+)?$"
+        },
+        "delivery_days": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d+(-\\d+)?$"
+        },
+        "shipping_fee": {
+          "$ref": "common.schema.json#/$defs/nullableMoney"
+        },
+        "free_shipping_from": {
+          "$ref": "common.schema.json#/$defs/nullableMoney"
+        },
+        "duties": {
+          "enum": [
+            "included",
+            "customer",
+            null
+          ]
+        },
+        "returns_window_days": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 365
+        },
+        "return_shipping_paid_by": {
+          "enum": [
+            "customer",
+            "seller",
+            null
+          ]
+        },
+        "refund_days": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 60
+        },
+        "return_to": {
+          "description": "Country (ISO code or name) of the return address shown on the returns page",
+          "$ref": "common.schema.json#/$defs/nullableString"
+        },
+        "withdrawal_url": {
+          "description": "EU stores: URL of the online withdrawal function (Art. 11a Directive 2011/83/EU)",
+          "$ref": "common.schema.json#/$defs/nullableHttpUrl"
+        },
+        "eu_representative": {
+          "description": "EU stores: EU representative under Art. 27 GDPR (name and address, or a statement), decided by the operator",
+          "$ref": "common.schema.json#/$defs/nullableString"
+        }
+      }
+    }
+  }
+}

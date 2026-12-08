@@ -1,0 +1,33 @@
+{
+  "_comment": "DEMO fixture for the reference template only. This is not a real store, it is never registered in data/stores.json, and it is never deployed. scripts/new-store.mjs does not copy this file.",
+  "store": {
+    "slug": "_template",
+    "name": "Demo Store",
+    "niche": null,
+    "status": "preview",
+    "tagline": "Reference storefront with sample data",
+    "markets": ["CH"],
+    "currency": "CHF",
+    "languages": ["de", "en"],
+    "path": "stores/_template",
+    "url": null,
+    "checkout": { "provider": "none", "status": "awaiting-configuration" },
+    "analytics": { "provider": "none" },
+    "contact": { "form_endpoint": null, "form_provider": null, "form_privacy_url": null },
+    "policies": {
+      "ships_to": ["CH"],
+      "ships_from": "China",
+      "processing_days": "1-3",
+      "delivery_days": "10-18",
+      "shipping_fee": { "amount": 4.9, "currency": "CHF" },
+      "free_shipping_from": { "amount": 60, "currency": "CHF" },
+      "duties": null,
+      "returns_window_days": 14,
+      "return_shipping_paid_by": "customer",
+      "refund_days": null,
+      "return_to": null
+    },
+    "created": "2026-12-08",
+    "notes": "DEMO fixture. duties and refund_days are left null on purpose to show the placeholder rendering."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "metrics.schema.json",
+  "title": "data/metrics/*.json (other than health.json)",
+  "description": "Measured data only (e.g. analytics exports). Must be a JSON object that says when and where the numbers came from.",
+  "type": "object",
+  "anyOf": [{ "required": ["updated"] }, { "required": ["captured_at"] }, { "required": ["checked_at"] }],
+  "properties": {
+    "updated": { "$ref": "common.schema.json#/$defs/date" },
+    "captured_at": { "type": "string" },
+    "checked_at": { "type": "string" },
+    "source": { "type": "string" }
+  }
+}

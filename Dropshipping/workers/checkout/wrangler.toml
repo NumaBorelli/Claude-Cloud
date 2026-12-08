@@ -1,0 +1,15 @@
+# Cloudflare Worker for the stripe-checkout provider. STATUS: implemented, untested.
+# Deploy (the owner, after creating the Cloudflare and Stripe accounts):
+#   npx wrangler deploy                      (from workers/checkout/)
+#   npx wrangler secret put STRIPE_SECRET_KEY   (restricted key: Checkout Sessions write)
+# No secrets in this file: it is in a PUBLIC repository.
+name = "portfolio-checkout"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# store slug -> public base URL of the live store (ends with /)
+STORES = '{}'
+MAX_LINES = "20"
+TERMS_CONSENT = "required"
