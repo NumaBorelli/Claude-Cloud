@@ -1,71 +1,575 @@
 ---
+// Fadenabend home: hero, how an evening works, the three collections, entry
+// sets, Punch Needle vs. Sticken, the reading collection, honest facts, FAQ.
+// Copy: "Du", no time promises, no superlatives (BRAND.md).
 import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
 import TrustSection from '../components/TrustSection.astro';
 import Icon from '../components/Icon.astro';
-import { items, store, t, url } from '../lib/site.js';
+import { assetPath, collections, store, t, url } from '../lib/site.js';
 
-const featured = items.slice(0, 8);
+// One entry set per collection (the first main item of each), catalog order.
+const starters = collections.map((c) => c.items.find((i) => !i.addon_only)).filter(Boolean);
+const leseabend = collections.find((c) => c.slug === 'leseabend');
+const punch = collections.find((c) => c.slug === 'punch-needle');
+const sticken = collections.find((c) => c.slug === 'sticken');
+
+const steps = [
+  {
+    icon: 'hoop',
+    title: 'Set aussuchen',
+    body: 'Punch Needle oder Sticken, für den Anfang oder für ein bisschen mehr. Bei jedem Set steht, was drin ist und für wen es passt.',
+  },
+  {
+    icon: 'box',
+    title: 'Auspacken',
+    body: 'Rahmen, Stoff, Garn und Nadel liegen bereit. Eine Schere legst du selbst dazu.',
+  },
+  {
+    icon: 'needle',
+    title: 'Loslegen',
+    body: 'Die Anleitung auf Deutsch zeigt dir jeden Schritt, als PDF und als Video. Du machst so lange, wie du Lust hast, und morgen weiter.',
+  },
+] as const;
+
+const compare = [
+  {
+    c: punch,
+    points: ['Eine Bewegung: stechen, zurückziehen, weiter.', 'Es entstehen weiche Schlaufen, flächig wie ein kleiner Teppich.', 'Passt, wenn du gern Flächen füllst.'],
+  },
+  {
+    c: sticken,
+    points: ['Ein paar Grundstiche, die dir die Anleitung einzeln zeigt.', 'Es entstehen feine Linien und kleine Details.', 'Passt, wenn du gern genau arbeitest.'],
+  },
+];
+
+const faq = [
+  { q: 'Brauche ich Vorkenntnisse?', a: 'Nein. Unsere Einsteiger-Sets beginnen beim Einspannen des Stoffs, und die Anleitung zeigt dir jeden Schritt.' },
+  {
+    q: 'Wie lange dauert ein Projekt?',
+    a: 'Das sagen wir dir erst, wenn wir jedes Set selbst gemacht und die Zeit gemessen haben. Bis dahin versprechen wir keine Zeit.',
+  },
+  { q: 'Woher kommen die Sets?', a: 'Aus China. Darum dauert die Lieferung länger als aus einem Lager in der Schweiz: voraussichtlich 2–3 Wochen, wird vor dem Verkaufsstart bestätigt.' },
+];
 ---
 
-<Base description={store.tagline}>
+<Base description={`${store.tagline} Sets zum Punchen, Sticken und Lesen, mit Anleitung auf Deutsch. Versand inklusive.`}>
   <section class="hero">
     <div class="container hero-inner">
-      <p class="eyebrow">{store.name}</p>
-      <h1>{store.tagline || store.name}</h1>
-      <a class="btn btn-primary" href={url('shop/')}>
-        {t.home_cta}
-        <Icon name="arrow" size={18} />
-      </a>
-    </div>
-  </section>
-
-  <section class="container section" aria-labelledby="featured-title">
-    <div class="section-head">
-      <h2 id="featured-title">{t.home_featured}</h2>
-      {items.length > featured.length && <a href={url('shop/')}>{t.home_cta}</a>}
-    </div>
-    {
-      featured.length ? (
-        <ul class="grid-products">
-          {featured.map((item, i) => (
-            <ProductCard item={item} eager={i < 2} />
-          ))}
+      <div class="hero-copy">
+        <p class="eyebrow">Sets zum Punchen, Sticken und Lesen</p>
+        <h1>
+          <span class="stitched">Faden</span> statt Feed.
+        </h1>
+        <p class="hero-lead">
+          Ein Abend, an dem deine Hände etwas machen und dein Handy Pause hat. Unsere Sets bringen Material und Anleitung mit, du bringst eine Schere und einen freien Abend.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={url('shop/')}>
+            {t.home_cta}
+            <Icon name="arrow" size={18} />
+          </a>
+          <a class="btn btn-secondary" href="#so-gehts">So läuft dein Fadenabend</a>
+        </div>
+        <ul class="hero-facts small" aria-label="Kurz gesagt">
+          <li>Versand inklusive</li>
+          <li>Anleitung auf Deutsch</li>
+          <li>Ab 14 Jahren</li>
         </ul>
-      ) : (
-        <p class="muted">{t.shop_empty}</p>
-      )
-    }
+      </div>
+      <figure class="hero-art">
+        <img
+          src={assetPath('images/illustrations/hero-fadenabend.svg')}
+          alt="Illustration: ein Rahmen mit halb gepunchtem Blumenmotiv, eine Punch-Nadel, Garn, ein offenes Buch mit Seitenhalter und eine Tasse."
+          width="800"
+          height="1000"
+          fetchpriority="high"
+        />
+      </figure>
+    </div>
   </section>
 
-  <div class="container">
-    <TrustSection />
-  </div>
+  <section class="container section steps-section" id="so-gehts" aria-labelledby="steps-title">
+    <h2 id="steps-title" class="section-title">So läuft dein Fadenabend</h2>
+    <ol class="steps">
+      {
+        steps.map((s, i) => (
+          <li>
+            <span class="step-mark" aria-hidden="true">
+              <span class="step-no">{i + 1}</span>
+            </span>
+            <h3>
+              <Icon name={s.icon} size={20} />
+              {s.title}
+            </h3>
+            <p>{s.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="container section collections-section" aria-labelledby="collections-title">
+    <div class="section-head">
+      <h2 id="collections-title" class="section-title">Drei Arten, den Abend zu verbringen</h2>
+      <a href={url('shop/')}>{t.nav_shop}</a>
+    </div>
+    <ul class="collection-tiles">
+      {
+        collections.map((c) => (
+          <li class:list={['tile', `tone-${c.tone}`]}>
+            <a href={c.href}>
+              <img src={assetPath(c.image)} alt="" width="800" height="1000" loading="lazy" />
+              <span class="tile-body">
+                <span class="tile-title">{c.title}</span>
+                <span class="tile-lead">{c.lead}</span>
+                <span class="tile-more">
+                  {c.items.length === 1 ? '1 Artikel' : `${c.items.length} Artikel`}
+                  <Icon name="arrow" size={18} />
+                </span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="container section" aria-labelledby="starters-title">
+    <div class="section-head">
+      <h2 id="starters-title" class="section-title">Zum Anfangen</h2>
+      <a href={url('shop/')}>{t.nav_shop}</a>
+    </div>
+    <ul class="grid-products grid-three">
+      {starters.map((item, i) => <ProductCard item={item} eager={i < 1} />)}
+    </ul>
+  </section>
+
+  <section class="container section" aria-labelledby="compare-title">
+    <h2 id="compare-title" class="section-title">Punch Needle oder Sticken?</h2>
+    <div class="compare">
+      {
+        compare.map(({ c, points }) => (
+          <article class="compare-card">
+            <h3>{c?.title}</h3>
+            <ul>
+              {points.map((p) => (
+                <li>{p}</li>
+              ))}
+            </ul>
+            <a href={c?.href}>
+              {c?.title} ansehen <Icon name="arrow" size={16} />
+            </a>
+          </article>
+        ))
+      }
+    </div>
+    <p class="compare-both small muted">Für beides gilt: keine Vorkenntnisse nötig, ab 14 Jahren, die Nadeln sind spitz.</p>
+  </section>
+
+  {
+    leseabend && (
+      <section class="band reading" aria-labelledby="reading-title">
+        <div class="container reading-inner">
+          <img src={assetPath('images/illustrations/leseset.svg')} alt="" width="800" height="1000" loading="lazy" />
+          <div>
+            <p class="eyebrow">Leseabend</p>
+            <h2 id="reading-title">Lieber lesen?</h2>
+            <p class="lead">{leseabend.lead}</p>
+            <a class="btn btn-primary" href={leseabend.href}>
+              Zum Leseabend
+              <Icon name="arrow" size={18} />
+            </a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="band band-linen honest">
+    <div class="container">
+      <TrustSection showHeading intro="Was du vor dem Bestellen wissen solltest, ohne Kleingedrucktes." />
+    </div>
+  </section>
+
+  <section class="container section faq-teaser" aria-labelledby="faq-title">
+    <div class="section-head">
+      <h2 id="faq-title" class="section-title">Fragen?</h2>
+      <a href={url('faq/')}>Alle Fragen und Antworten</a>
+    </div>
+    <div class="faq-list">
+      {
+        faq.map((f) => (
+          <details class="disclosure">
+            <summary>{f.q}</summary>
+            <div class="disclosure-body">
+              <p>{f.a}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </section>
 </Base>
 
 <style>
+  /* ---- Hero ---- */
   .hero {
-    background:
-      radial-gradient(80% 120% at 85% 0%, var(--color-accent-soft) 0%, transparent 60%),
-      var(--color-surface-2);
-    border-bottom: var(--border-width) solid var(--color-border);
+    overflow: hidden;
   }
   .hero-inner {
-    padding-block: clamp(4rem, 3rem + 6vw, 8rem);
+    display: grid;
+    gap: var(--space-6);
+    padding-block: var(--space-6) var(--space-7);
   }
   .hero h1 {
     font-size: var(--text-hero);
-    max-width: 18ch;
-    margin-bottom: var(--space-6);
-  }
-  .section-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-4);
+    max-width: 11ch;
     margin-bottom: var(--space-5);
   }
-  .section-head h2 {
+  .stitched {
+    position: relative;
+    white-space: nowrap;
+  }
+  .stitched::after {
+    content: '';
+    position: absolute;
+    left: 0.04em;
+    right: 0.04em;
+    bottom: -0.06em;
+    height: max(3px, 0.06em);
+    background: repeating-linear-gradient(90deg, var(--color-stitch) 0 0.28em, transparent 0.28em 0.46em);
+    border-radius: 2px;
+  }
+  .hero-lead {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    max-width: 34rem;
+    margin-bottom: var(--space-6);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  @media (max-width: 30rem) {
+    .hero-actions .btn {
+      flex: 1 1 100%;
+    }
+    .hero-art {
+      max-width: 20rem;
+    }
+  }
+  .hero-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin: var(--space-5) 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-text-muted);
+  }
+  .hero-facts li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .hero-facts li::before {
+    content: '';
+    width: 0.55rem;
+    height: 0.55rem;
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-round);
+  }
+  .hero-art {
     margin: 0;
+    max-width: 26rem;
+    justify-self: center;
+  }
+  .hero-art img {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+  @media (min-width: 56rem) {
+    .hero-inner {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      align-items: center;
+      gap: var(--space-8);
+      padding-block: var(--space-8);
+    }
+    .hero-art {
+      max-width: none;
+      transform: rotate(1.5deg);
+    }
+  }
+
+  /* ---- Steps ---- */
+  .steps {
+    display: grid;
+    gap: var(--space-6);
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  .steps li {
+    position: relative;
+    padding-left: 4.25rem;
+  }
+  .step-mark {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border: 2px dashed var(--color-accent);
+    border-radius: var(--radius-round);
+    background: var(--color-surface);
+  }
+  .step-no {
+    font-family: var(--font-display);
+    font-weight: var(--weight-display);
+    font-size: var(--text-xl);
+    color: var(--color-accent-ink);
+    line-height: 1;
+  }
+  .steps h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0.35rem 0 var(--space-2);
+    font-size: var(--text-xl);
+  }
+  .steps h3 :global(.icon) {
+    color: var(--color-secondary-ink);
+  }
+  .steps p {
+    margin: 0;
+    color: var(--color-text-muted);
+    max-width: 30rem;
+  }
+  @media (min-width: 56rem) {
+    .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-7);
+    }
+    .steps li {
+      padding: 4.5rem 0 0;
+    }
+    /* the thread that runs from step to step */
+    .steps li:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 1.6rem;
+      left: 4.25rem;
+      right: calc(var(--space-7) * -1 + 0.75rem);
+      height: var(--stitch-width);
+      background: var(--pattern-stitch-x);
+    }
+  }
+
+  /* ---- Collections ---- */
+  .collection-tiles {
+    display: grid;
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tile a {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: center;
+    height: 100%;
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    background: var(--tile-bg);
+    color: var(--color-text);
+    text-decoration: none;
+    transition:
+      transform var(--duration-base) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out);
+  }
+  .tile a:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+  .tone-accent {
+    --tile-bg: var(--color-accent-soft);
+  }
+  .tone-secondary {
+    --tile-bg: var(--color-secondary-soft);
+  }
+  .tone-notice {
+    --tile-bg: var(--color-surface-3);
+  }
+  .tile img {
+    width: 100%;
+    border-radius: var(--radius-image);
+    box-shadow: var(--shadow-sm);
+  }
+  .tile-body {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .tile-title {
+    font-family: var(--font-display);
+    font-weight: var(--weight-display);
+    font-size: var(--text-xl);
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-tight);
+  }
+  .tile-lead {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+  }
+  .tile-more {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-accent-ink);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+  }
+  .tile a:hover .tile-more :global(.icon) {
+    transform: translateX(3px);
+  }
+  .tile-more :global(.icon) {
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+  @media (min-width: 56rem) {
+    .collection-tiles {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .tile a {
+      grid-template-columns: 1fr;
+      align-items: start;
+      align-content: start;
+      padding: var(--space-5);
+    }
+  }
+
+  /* ---- Entry sets: a swipeable row on phones, three columns above ---- */
+  @media (max-width: 39.99rem) {
+    .grid-three {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 72%;
+      gap: var(--space-4);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: var(--gutter);
+      scroll-padding-inline: var(--gutter);
+    }
+    .grid-three::-webkit-scrollbar {
+      display: none;
+    }
+    .grid-three > :global(li) {
+      scroll-snap-align: start;
+    }
+  }
+  @media (min-width: 40rem) {
+    .grid-three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* ---- Compare ---- */
+  .compare {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .compare-card {
+    position: relative;
+    padding: var(--space-5) var(--space-5) var(--space-5);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+  .compare-card h3 {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-4);
+  }
+  .compare-card ul {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0 0 var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+  .compare-card li {
+    position: relative;
+    padding-left: var(--space-5);
+  }
+  .compare-card li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 0.75rem;
+    height: var(--stitch-width);
+    background: var(--color-stitch);
+    border-radius: 1px;
+  }
+  .compare-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: var(--weight-bold);
+  }
+  .compare-both {
+    margin: var(--space-4) 0 0;
+  }
+  @media (min-width: 48rem) {
+    .compare {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .compare-card {
+      padding: var(--space-6);
+    }
+  }
+
+  /* ---- Reading band ---- */
+  .reading-inner {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+  }
+  .reading img {
+    justify-self: center;
+    width: min(100%, 15rem);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    transform: rotate(-2deg);
+  }
+  .reading h2 {
+    font-size: var(--text-3xl);
+  }
+  .reading .lead {
+    margin-bottom: var(--space-5);
+  }
+  @media (min-width: 48rem) {
+    .reading-inner {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: var(--space-8);
+    }
+    .reading img {
+      width: min(100%, 20rem);
+    }
+  }
+
+  /* ---- Honest facts / FAQ ---- */
+  .honest {
+    margin-top: 0;
+  }
+  .faq-list {
+    max-width: var(--width-prose);
   }
 </style>

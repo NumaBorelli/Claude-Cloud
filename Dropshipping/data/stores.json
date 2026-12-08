@@ -32,12 +32,15 @@
         "ships_to": [
           "CH"
         ],
-        "ships_from": null,
+        "ships_from": "China",
         "processing_days": null,
         "delivery_days": null,
-        "shipping_fee": null,
+        "shipping_fee": {
+          "amount": 0,
+          "currency": "CHF"
+        },
         "free_shipping_from": null,
-        "duties": null,
+        "duties": "customer",
         "returns_window_days": null,
         "return_shipping_paid_by": null,
         "refund_days": null,

@@ -1,7 +1,9 @@
 // Build-time context of the store: config, catalog, preview gate, URLs, i18n.
 // Every page and component imports from here. Runs only at build time (Node).
 
-import { listedItems, loadCatalog, loadProducts, loadStore } from '@portfolio/commerce/data';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { findRoot, listedItems, loadCatalog, loadProducts, loadStore } from '@portfolio/commerce/data';
 import { readOperator } from '@portfolio/commerce/operator';
 import { assertLiveAllowed, previewGate } from '@portfolio/commerce/preview';
 import { resolveCheckout } from '@portfolio/commerce/checkout';
@@ -53,6 +55,17 @@ export const abs = (path = '') => absoluteUrl(origin, url(path));
 
 export const catalog = loadCatalog(slug);
 
+// Fadenabend: the catalog lists raster PNGs (video renderer, Open Graph). Our
+// own illustrations also exist as SVG next to the PNG (tools/illustrations.mjs);
+// the site shows the SVG (sharper, a fraction of the size).
+const publicDir = join(findRoot(), store.path ?? `stores/${slug}`, 'public');
+/** @param {{src: string, kind: string}} im */
+function vectorTwin(im) {
+  if (im.kind !== 'illustration' || !/\.png$/i.test(im.src)) return im.src;
+  const svg = im.src.replace(/\.png$/i, '.svg');
+  return existsSync(join(publicDir, svg)) ? svg : im.src;
+}
+
 /** Catalog items prepared for rendering (listed only, catalog order = "featured"). */
 export const items = listedItems(catalog).map((item, index) => ({
   ...item,
@@ -61,7 +74,7 @@ export const items = listedItems(catalog).map((item, index) => ({
     ...v,
     price: v.price === null || v.price === undefined ? item.price.amount : Number(v.price?.amount ?? v.price),
   })),
-  images: item.images ?? [],
+  images: (item.images ?? []).map((im) => ({ ...im, web: vectorTwin(im) })),
   tags: item.tags ?? [],
 }));
 
@@ -114,13 +127,75 @@ export const termsVersion = computeTermsVersion({ store, operator, hosting, prev
 /** Last-updated date shown on legal pages: the build date (YYYY-MM-DD). */
 export const buildDate = new Date().toISOString().slice(0, 10);
 
+// ---------------------------------------------------------------- Fadenabend
+// Collections = catalog tags. Each has its own page under shop/<slug>/.
+export const collections = [
+  {
+    slug: 'punch-needle',
+    tag: 'Punch Needle',
+    title: 'Punch Needle',
+    lead: 'Mit der Punch-Nadel stichst du durch den gespannten Stoff, und auf der anderen Seite entstehen kleine Schlaufen. Eine einzige Bewegung, immer wieder.',
+    image: 'images/illustrations/punch-needle-set-untersetzer.svg',
+    tone: 'accent',
+  },
+  {
+    slug: 'sticken',
+    tag: 'Sticken',
+    title: 'Sticken',
+    lead: 'Klassisch mit Nadel und Stickgarn, auf vorgedruckten Linien. Du lernst ein paar Grundstiche und kannst damit feine Details sticken.',
+    image: 'images/illustrations/stickset-3-motive.svg',
+    tone: 'secondary',
+  },
+  {
+    slug: 'leseabend',
+    tag: 'Leseabend',
+    title: 'Leseabend',
+    lead: 'Für Abende mit Buch statt Bildschirm: eine Hülle für dein Taschenbuch, ein Halter zum Lesen mit einer Hand und Kleines zum Markieren.',
+    image: 'images/illustrations/daumen-seitenhalter.svg',
+    tone: 'notice',
+  },
+].map((c) => ({ ...c, href: url(`shop/${c.slug}/`), items: items.filter((i) => i.tags.includes(c.tag)) }));
+
+/** @param {any} item */
+export const collectionOf = (item) => collections.find((c) => item.tags.includes(c.tag)) ?? null;
+
 /** Main navigation. */
 export const nav = [
   { href: url('shop/'), label: t.nav_shop, key: 'shop' },
+  ...collections.map((c) => ({ href: c.href, label: c.title, key: `shop/${c.slug}` })),
   { href: url('about/'), label: t.nav_about, key: 'about' },
   { href: url('faq/'), label: t.nav_faq, key: 'faq' },
-  { href: url('contact/'), label: t.nav_contact, key: 'contact' },
 ];
+
+// Prices include shipping (store decision, coordinator brief): the store says
+// "Versand inklusive" everywhere and never shows a VAT note (the operator is not
+// VAT-registered). A shipping fee in data/stores.json would contradict that.
+export const SHIPPING_INCLUDED = true;
+const fee = store.policies?.shipping_fee;
+if (SHIPPING_INCLUDED && fee && Number(fee.amount) > 0) {
+  throw new Error(`fadenabend: prices include shipping, but policies.shipping_fee is ${fee.amount} ${fee.currency}. Fix data/stores.json or the store copy.`);
+}
+
+/** Skill level from specs["Niveau"]: 1 (Einsteiger) to 3. */
+export function level(item) {
+  const label = item.specs?.Niveau ?? null;
+  if (!label) return null;
+  const n = /fortgeschritten|anspruchsvoll/i.test(label) ? 3 : /mittel/i.test(label) ? 2 : 1;
+  return { label, n };
+}
+/** Safety note from specs["Sicherheit"] (shown in its own box, not in the table). */
+export const safetyNote = (item) => item.specs?.Sicherheit ?? null;
+/** Specs for the "Auf einen Blick" table (without the safety note). */
+export const glanceSpecs = (item) => Object.entries(item.specs ?? {}).filter(([k, v]) => v && k !== 'Sicherheit');
+/** Delivery line of an item: measured days if known, else the stated estimate. */
+export function deliveryText(item) {
+  if (item.shipping?.estimate_days) return fill(t.product_delivery, { days: item.shipping.estimate_days });
+  if (item.shipping?.basis) return fill(t.product_delivery_estimate, { estimate: item.shipping.basis });
+  return describeDelivery();
+}
+/** Main items (orderable on their own) and add-ons. */
+export const mainItems = items.filter((i) => !i.addon_only);
+export const addonItems = items.filter((i) => i.addon_only);
 
 /** Payment-provider display name (only when checkout is enabled). */
 export const paymentProvider = checkout.enabled ? checkout.label : null;

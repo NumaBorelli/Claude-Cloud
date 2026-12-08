@@ -4,6 +4,7 @@ import { safeJson } from '@portfolio/commerce/html';
 import { importCharges, shipsFromAbroad } from '@portfolio/commerce/import-charges';
 import { toMinor } from '@portfolio/commerce/format';
 import { checkout, fill, items, lang, preview, productPath, store, t, termsVersion, url } from '../lib/site.js';
+import Icon from '../components/Icon.astro';
 
 // Catalog snapshot for re-pricing the stored cart (prices come from here, not from localStorage).
 const catalogData = Object.fromEntries(
@@ -13,7 +14,7 @@ const catalogData = Object.fromEntries(
       title: item.title,
       price: item.price.amount,
       currency: item.price.currency,
-      image: item.images[0]?.src ?? null,
+      image: item.images[0]?.web ?? item.images[0]?.src ?? null,
       url: productPath(item),
       addon_only: item.addon_only === true,
       variants: Object.fromEntries(item.variants.map((v: any) => [v.id, { label: v.label, price: v.price }])),
@@ -25,7 +26,7 @@ const importNotice = fill(t.import_notice, {
   threshold: charges.threshold_chf,
   rate: lang === 'de' ? String(charges.vat_rate_pct).replace('.', ',') : charges.vat_rate_pct,
   carrier: lang === 'de' && charges.carrier_example.carrier === 'Swiss Post' ? 'Post' : charges.carrier_example.carrier,
-  fee: charges.carrier_example.base_fee_chf,
+  fee: Number(charges.carrier_example.base_fee_chf).toFixed(2),
   percent: charges.carrier_example.percent,
 });
 const termsNote = fill(t.terms_applied, { version: termsVersion });
@@ -54,9 +55,14 @@ const cartConfig = {
     <div class="cart-layout">
       <div>
         <ul class="cart-lines" data-cart-lines></ul>
-        <div data-cart-empty>
-          <p class="muted">{t.cart_empty}</p>
-          <a class="btn btn-secondary" href={url('shop/')}>{t.cart_continue}</a>
+        <div class="cart-empty" data-cart-empty>
+          <span class="empty-mark" aria-hidden="true"><Icon name="hoop" size={40} /></span>
+          <p class="empty-title">{t.cart_empty}</p>
+          <p class="muted">{t.cart_empty_hint}</p>
+          <a class="btn btn-primary" href={url('shop/')}>
+            {t.home_cta}
+            <Icon name="arrow" size={18} />
+          </a>
         </div>
       </div>
 
@@ -69,7 +75,7 @@ const cartConfig = {
         </dl>
         <p class="notice small import-notice" role="status" data-addon-notice hidden></p>
         <p class="notice small import-notice" data-import-notice hidden>
-          {importNotice} <a href={url('shipping/')}>{t.shipping_link}</a>
+          {importNotice} <a href={url('shipping/')}>{t.import_more}</a>
         </p>
         {
           checkout.enabled ? (
@@ -86,8 +92,7 @@ const cartConfig = {
             </div>
           ) : (
             <div class="notice checkout-disabled" data-checkout-disabled>
-              <p><strong>{t.checkout_disabled_title}</strong></p>
-              <p class="small">{t.checkout_disabled_body}</p>
+              <p><strong>{t.checkout_disabled_title}</strong> {t.checkout_disabled_body}</p>
             </div>
           )
         }
@@ -112,6 +117,30 @@ const cartConfig = {
     background: var(--color-surface);
     align-self: start;
   }
+  .cart-empty {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-2);
+    padding: var(--space-6);
+    border: 1.5px dashed var(--color-border-strong);
+    border-radius: var(--radius-lg);
+  }
+  .cart-empty p {
+    margin: 0;
+  }
+  .cart-empty .btn {
+    margin-top: var(--space-4);
+  }
+  .empty-mark {
+    color: var(--color-accent);
+    margin-bottom: var(--space-2);
+  }
+  .empty-title {
+    font-family: var(--font-display);
+    font-weight: var(--weight-display);
+    font-size: var(--text-xl);
+    letter-spacing: var(--tracking-display);
+  }
   .summary dl {
     margin: 0 0 var(--space-5);
   }
@@ -126,11 +155,27 @@ const cartConfig = {
     font-variant-numeric: tabular-nums;
     text-align: right;
   }
+  .summary [data-cart-subtotal] {
+    font-family: var(--font-display);
+    font-weight: var(--weight-display);
+  }
   .summary-total {
-    border-top: var(--border-width) solid var(--color-border);
+    position: relative;
     margin-top: var(--space-2);
     padding-top: var(--space-3) !important;
-    font-weight: var(--weight-semibold);
+    font-weight: var(--weight-bold);
+    font-size: var(--text-lg);
+  }
+  .summary-total::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--stitch-width);
+    background: var(--pattern-stitch-x);
+  }
+  .summary-total dd {
+    font-family: var(--font-display);
+    font-weight: var(--weight-display);
   }
   .import-notice {
     margin-bottom: var(--space-4);

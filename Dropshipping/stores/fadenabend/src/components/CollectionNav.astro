@@ -1,0 +1,74 @@
+---
+// Collection switcher (links, not a filter): Alle Sets, Punch Needle, Sticken, Leseabend.
+import { collections, t, url } from '../lib/site.js';
+
+interface Props {
+  active: string;
+}
+const { active } = Astro.props;
+const links = [{ key: 'all', href: url('shop/'), label: t.shop_filter_all, count: null }, ...collections.map((c) => ({ key: c.slug, href: c.href, label: c.title, count: c.items.length }))];
+---
+
+<nav class="collection-nav" aria-label={t.collection_label}>
+  <ul>
+    {
+      links.map((l) => (
+        <li>
+          <a href={l.href} aria-current={l.key === active ? 'page' : undefined}>
+            {l.label}
+            {l.count !== null && <span class="count">{l.count}</span>}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .collection-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .collection-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.5rem;
+    padding: var(--space-1) var(--space-4);
+    border: 1.5px solid var(--color-border-strong);
+    border-radius: var(--radius-pill);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+    text-decoration: none;
+    transition:
+      background var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out);
+  }
+  .collection-nav a:hover {
+    border-color: var(--color-text);
+  }
+  .collection-nav a[aria-current='page'] {
+    border-color: var(--color-accent);
+    border-style: dashed;
+    background: var(--color-accent-soft);
+    color: var(--color-accent-ink);
+  }
+  .count {
+    min-width: 1.4rem;
+    padding: 0 0.35rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-3);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    text-align: center;
+  }
+  [aria-current='page'] .count {
+    background: var(--color-surface);
+    color: var(--color-accent-ink);
+  }
+</style>

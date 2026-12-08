@@ -5,7 +5,7 @@
 import { assetPath, t } from '../lib/site.js';
 
 interface Props {
-  item: { id: string; title: string; images: { src: string; alt: string; kind: string; width?: number; height?: number }[] };
+  item: { id: string; title: string; images: { src: string; web?: string; alt: string; kind: string; width?: number; height?: number }[] };
   index?: number;
   eager?: boolean;
   sizes?: string;
@@ -30,7 +30,7 @@ const initials = item.title
   image ? (
     <figure class="media">
       <img
-        src={assetPath(image.src)}
+        src={assetPath(image.web ?? image.src)}
         alt={image.alt}
         width={image.width ?? 800}
         height={image.height ?? 1000}
@@ -59,8 +59,9 @@ const initials = item.title
     margin: 0;
     aspect-ratio: var(--image-ratio);
     overflow: hidden;
-    border-radius: var(--radius-md);
-    background: var(--color-surface-2);
+    border-radius: var(--radius-image);
+    border: var(--border-width) solid var(--color-border);
+    background: var(--color-surface-3);
   }
   .media img {
     width: 100%;
@@ -91,8 +92,8 @@ const initials = item.title
     bottom: var(--space-2);
     padding: 0.1rem var(--space-2);
     border-radius: var(--radius-pill);
-    background: color-mix(in srgb, var(--color-surface) 85%, transparent);
-    color: var(--color-text-muted);
+    background: color-mix(in srgb, #FFFBF5 88%, transparent);
+    color: #67584E;
     font-size: var(--text-xs);
   }
 </style>

@@ -1,11 +1,35 @@
 ---
+// Product page (Fadenabend): illustration, buy box with level, final price
+// ("Versand inklusive", never a VAT note), delivery estimate, safety note and
+// set contents; below: the copy, "Auf einen Blick", FAQ and more from the
+// same collection. JSON-LD without ratings (core productJsonLd).
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ProductImage from '../../components/ProductImage.astro';
+import ProductCard from '../../components/ProductCard.astro';
 import Price from '../../components/Price.astro';
+import Level from '../../components/Level.astro';
+import Icon from '../../components/Icon.astro';
 import { renderMarkdown } from '@portfolio/commerce/markdown';
 import { productJsonLd } from '@portfolio/commerce/seo';
-import { abs, assetPath, bundleParts, describeDelivery, facts, fill, items, origin, preview, productPath, store, t, url, vatRegistered } from '../../lib/site.js';
+import {
+  abs,
+  assetPath,
+  bundleParts,
+  collectionOf,
+  deliveryText,
+  facts,
+  fill,
+  glanceSpecs,
+  items,
+  origin,
+  preview,
+  productPath,
+  safetyNote,
+  store,
+  t,
+  url,
+} from '../../lib/site.js';
 
 export function getStaticPaths() {
   return items.map((item) => ({ params: { id: item.id }, props: { item } }));
@@ -13,7 +37,7 @@ export function getStaticPaths() {
 
 const { item } = Astro.props;
 const path = productPath(item);
-const productImages = item.images.filter((i: any) => i.kind === 'product');
+const collection = collectionOf(item);
 const jsonLd = productJsonLd(item, {
   storeName: store.name,
   url: origin ? abs(`products/${item.id}/`) : null,
@@ -27,30 +51,41 @@ const cartItem = {
   title: item.title,
   price: item.price.amount,
   currency: item.price.currency,
-  image: item.images[0]?.src ?? null,
+  image: item.images[0]?.web ?? item.images[0]?.src ?? null,
   url: path,
   addon_only: item.addon_only === true,
 };
 const parts = bundleParts(item);
 const shipsFrom = item.shipping?.ships_from ?? facts.shipsFrom;
-const delivery = item.shipping?.estimate_days ? fill(t.product_delivery, { days: item.shipping.estimate_days }) : describeDelivery();
-const specs = Object.entries(item.specs ?? {}).filter(([, v]) => v);
+const delivery = deliveryText(item);
+const specs = glanceSpecs(item);
+const safety = safetyNote(item);
+const shareImage = item.images[0] ? assetPath(item.images[0].src) : undefined;
+const more = (collection?.items ?? []).filter((i) => i.id !== item.id);
+const others = items.filter((i) => i.id !== item.id && !more.includes(i) && !i.addon_only).slice(0, Math.max(0, 3 - more.length));
+const related = [...more, ...others].slice(0, 3);
+const trail = [
+  { href: url(''), label: t.nav_home },
+  { href: url('shop/'), label: t.nav_shop },
+  ...(collection ? [{ href: collection.href, label: collection.title }] : []),
+  { label: item.title },
+];
 ---
 
 <Base
   title={item.title}
   description={item.summary || item.subtitle}
-  image={productImages[0] ? assetPath(productImages[0].src) : null}
+  image={shareImage}
   type="product"
   jsonLd={jsonLd}
-  active="shop"
+  active={collection ? `shop/${collection.slug}` : 'shop'}
 >
   <div class="container">
-    <Breadcrumbs trail={[{ href: url(''), label: t.nav_home }, { href: url('shop/'), label: t.nav_shop }, { label: item.title }]} />
+    <Breadcrumbs trail={trail} />
 
     <div class="product">
       <div class="gallery">
-        <ProductImage item={item} eager sizes="(min-width: 64rem) 50vw, 100vw" showNote />
+        <ProductImage item={item} eager sizes="(min-width: 64rem) 34rem, 100vw" showNote />
         {
           item.images.length > 1 && (
             <ul class="thumbs">
@@ -65,16 +100,27 @@ const specs = Object.entries(item.specs ?? {}).filter(([, v]) => v);
       </div>
 
       <div class="buy">
+        {collection && <p class="eyebrow"><a href={collection.href}>{collection.title}</a></p>}
         <h1>{item.title}</h1>
         {item.subtitle && <p class="subtitle">{item.subtitle}</p>}
-        <p class="buy-price" data-product-price>
-          <Price item={item} showCompare />
-        </p>
-        <p class="small muted">
-          {vatRegistered ? t.price_note_vat : t.price_note} (<a href={url('shipping/')}>{t.shipping_link}</a>)
-        </p>
+        <Level item={item} />
 
-        {item.addon_only && <p class="notice small" data-addon-only>{t.product_addon_only}</p>}
+        <div class="price-row">
+          <p class="buy-price" data-product-price>
+            <Price item={item} showCompare />
+          </p>
+          <p class="price-note small">
+            {t.price_note} · <a href={url('shipping/')}>{t.shipping_link}</a>
+          </p>
+        </div>
+
+        {
+          item.addon_only && (
+            <p class="notice small addon-note" data-addon-only>
+              {t.product_addon_only}
+            </p>
+          )
+        }
 
         <form class="buy-form" data-add-to-cart data-item={JSON.stringify(cartItem)}>
           {
@@ -96,41 +142,45 @@ const specs = Object.entries(item.specs ?? {}).filter(([, v]) => v);
               <label for="qty">{t.cart_qty}</label>
               <input class="input" id="qty" name="qty" type="number" inputmode="numeric" min="1" max="99" value="1" />
             </div>
-            <button class="btn btn-primary" type="submit" disabled>{t.add_to_cart}</button>
+            <button class="btn btn-primary" type="submit" disabled>
+              <Icon name="bag" size={20} />
+              {t.add_to_cart}
+            </button>
           </div>
           <noscript><p class="small muted">{t.cart_requires_js}</p></noscript>
         </form>
 
-        <div class="ship-note small">
-          {shipsFrom && <p>{fill(t.product_ships_from, { from: shipsFrom })}</p>}
-          <p>{delivery}</p>
-        </div>
+        <ul class="facts small">
+          <li>
+            <Icon name="truck" size={20} />
+            <span>
+              {shipsFrom && <>{fill(t.product_ships_from, { from: shipsFrom })} </>}
+              {delivery}
+            </span>
+          </li>
+          {
+            safety && (
+              <li class="safety" data-safety>
+                <Icon name="alert" size={20} />
+                <span>
+                  <strong>{t.product_safety}: </strong>
+                  {safety}
+                </span>
+              </li>
+            )
+          }
+        </ul>
 
         {
           parts.length > 0 && (
-            <section aria-labelledby="bundle-title" data-bundle>
-              <h2 id="bundle-title" class="h-small">
-                {t.bundle_contents}
-              </h2>
-              <ul class="benefits">
+            <section class="bundle" aria-labelledby="bundle-title" data-bundle>
+              <h2 id="bundle-title">{t.bundle_contents}</h2>
+              <ul>
                 {parts.map((p) => (
                   <li>
-                    {p.qty} × {p.href ? <a href={p.href}>{p.name}</a> : p.name}
+                    <span class="qty-tag">{p.qty} ×</span>
+                    <span>{p.href ? <a href={p.href}>{p.name}</a> : p.name}</span>
                   </li>
-                ))}
-              </ul>
-            </section>
-          )
-        }
-        {
-          item.benefits?.length > 0 && (
-            <section aria-labelledby="benefits-title">
-              <h2 id="benefits-title" class="h-small">
-                {t.product_benefits}
-              </h2>
-              <ul class="benefits">
-                {item.benefits.map((b: string) => (
-                  <li>{b}</li>
                 ))}
               </ul>
             </section>
@@ -142,43 +192,65 @@ const specs = Object.entries(item.specs ?? {}).filter(([, v]) => v);
     <div class="details">
       {
         item.description_md && (
-          <section aria-labelledby="details-title" class="prose">
-            <h2 id="details-title">{t.product_details}</h2>
+          <section aria-labelledby="details-title" class="prose details-copy">
+            <h2 id="details-title" class="section-title">
+              {t.product_details}
+            </h2>
             <Fragment set:html={renderMarkdown(item.description_md, { minHeading: 3 })} />
           </section>
         )
       }
-      {
-        specs.length > 0 && (
-          <section aria-labelledby="specs-title">
-            <h2 id="specs-title">{t.product_specs}</h2>
-            <table class="table">
-              <tbody>
-                {specs.map(([k, v]) => (
-                  <tr>
-                    <th scope="row">{k}</th>
-                    <td>{v}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </section>
-        )
-      }
-      {
-        item.faq?.length > 0 && (
-          <section aria-labelledby="faq-title">
-            <h2 id="faq-title">{t.product_faq}</h2>
-            {item.faq.map((f: any) => (
-              <details class="disclosure">
-                <summary>{f.q}</summary>
-                <div class="disclosure-body" set:html={renderMarkdown(f.a)} />
-              </details>
-            ))}
-          </section>
-        )
-      }
+      <div class="details-side">
+        {
+          specs.length > 0 && (
+            <section aria-labelledby="specs-title" class="glance">
+              <h2 id="specs-title">{t.product_specs}</h2>
+              <table class="table">
+                <tbody>
+                  {specs.map(([k, v]) => (
+                    <tr>
+                      <th scope="row">{k}</th>
+                      <td>{v}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          )
+        }
+        {
+          item.faq?.length > 0 && (
+            <section aria-labelledby="faq-title" class="product-faq">
+              <h2 id="faq-title">{t.product_faq}</h2>
+              {item.faq.map((f: any) => (
+                <details class="disclosure">
+                  <summary>{f.q}</summary>
+                  <div class="disclosure-body" set:html={renderMarkdown(f.a)} />
+                </details>
+              ))}
+            </section>
+          )
+        }
+      </div>
     </div>
+
+    {
+      related.length > 0 && (
+        <section class="section related" aria-labelledby="related-title">
+          <div class="section-head">
+            <h2 id="related-title" class="section-title">
+              {collection && more.length === related.length ? fill(t.product_more, { collection: collection.title }) : t.product_more_mixed}
+            </h2>
+            <a href={url('shop/')}>{t.nav_shop}</a>
+          </div>
+          <ul class="grid-products grid-related">
+            {related.map((r) => (
+              <ProductCard item={r} />
+            ))}
+          </ul>
+        </section>
+      )
+    }
   </div>
 </Base>
 
@@ -188,6 +260,9 @@ const specs = Object.entries(item.specs ?? {}).filter(([, v]) => v);
     gap: var(--space-6);
     padding-top: var(--space-5);
   }
+  .gallery :global(.media) {
+    box-shadow: var(--shadow-sm);
+  }
   .thumbs {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -196,17 +271,41 @@ const specs = Object.entries(item.specs ?? {}).filter(([, v]) => v);
     margin: var(--space-3) 0 0;
     padding: 0;
   }
+  .buy .eyebrow a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .buy .eyebrow a:hover {
+    text-decoration: underline;
+  }
   .buy h1 {
-    font-size: var(--text-2xl);
-    margin-bottom: var(--space-2);
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-3);
   }
   .subtitle {
     color: var(--color-text-muted);
     font-size: var(--text-lg);
+    line-height: var(--leading-snug);
+    margin-bottom: var(--space-4);
+  }
+  .price-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-4);
+    margin-top: var(--space-5);
   }
   .buy-price {
-    font-size: var(--text-xl);
-    margin: var(--space-5) 0 var(--space-1);
+    margin: 0;
+    font-size: var(--text-2xl);
+    line-height: 1;
+  }
+  .price-note {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+  .addon-note {
+    margin: var(--space-5) 0 0;
   }
   .buy-form {
     margin-block: var(--space-5);
@@ -220,47 +319,137 @@ const specs = Object.entries(item.specs ?? {}).filter(([, v]) => v);
   }
   .buy-row .btn {
     flex: 1;
+    min-height: 3rem;
+    font-size: var(--text-lg);
   }
   .qty-field {
     width: 5.5rem;
     margin: 0;
   }
-  .ship-note p {
-    margin-bottom: var(--space-2);
+  .qty-field .input {
+    min-height: 3rem;
+    text-align: center;
+  }
+  .facts {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .facts li {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
     color: var(--color-text-muted);
   }
-  .h-small {
-    font-family: var(--font-body);
-    font-size: var(--text-base);
-    font-weight: var(--weight-semibold);
-    margin-top: var(--space-5);
+  .facts :global(.icon) {
+    flex: none;
+    margin-top: 0.1rem;
+    color: var(--color-secondary-ink);
   }
-  .benefits {
-    padding-left: var(--space-5);
+  .facts .safety {
+    padding: var(--space-3) var(--space-4);
+    border: 1.5px dashed var(--color-accent);
+    border-radius: var(--radius-md);
+    background: var(--color-accent-soft);
+    color: var(--color-text);
+  }
+  .facts .safety :global(.icon) {
+    color: var(--color-accent-ink);
+  }
+  .bundle {
+    margin-top: var(--space-6);
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-2);
+  }
+  .bundle h2 {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-3);
+  }
+  .bundle ul {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .bundle li {
+    display: flex;
+    gap: var(--space-3);
+  }
+  .qty-tag {
+    flex: none;
+    min-width: 2rem;
+    font-family: var(--font-display);
+    font-weight: var(--weight-display);
+    color: var(--color-secondary-ink);
   }
   .details {
     display: grid;
     gap: var(--space-7);
-    padding-top: var(--space-7);
+    padding-top: var(--space-section);
   }
-  .details h2 {
+  .details-copy > h2 {
+    font-size: var(--text-2xl);
+    margin-top: 0;
+  }
+  .details-copy :global(h3) {
+    font-family: var(--font-display);
+    font-weight: var(--weight-display);
+    font-size: var(--text-lg);
+    letter-spacing: var(--tracking-display);
+    margin-top: var(--space-6);
+  }
+  .details-copy :global(h3:first-of-type) {
+    margin-top: 0;
+  }
+  .details-copy :global(ul) {
+    padding-left: var(--space-5);
+  }
+  .details-copy :global(li::marker) {
+    color: var(--color-accent);
+  }
+  .details-side {
+    display: grid;
+    gap: var(--space-7);
+    align-content: start;
+  }
+  .details-side h2 {
     font-size: var(--text-xl);
+  }
+  .glance {
+    padding: var(--space-5);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+  .glance .table tr:last-child th,
+  .glance .table tr:last-child td {
+    border-bottom: 0;
+  }
+  .related {
+    padding-bottom: 0;
+  }
+  @media (min-width: 40rem) {
+    .grid-related {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
   @media (min-width: 64rem) {
     .product {
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: var(--space-8);
       align-items: start;
     }
     .buy {
       position: sticky;
-      top: calc(var(--header-height) + var(--space-5));
+      top: calc(var(--header-height) + var(--space-6));
     }
     .details {
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    }
-    .details > :first-child {
-      grid-row: span 2;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-8);
     }
   }
 </style>

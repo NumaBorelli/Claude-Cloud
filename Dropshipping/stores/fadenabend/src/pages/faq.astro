@@ -1,64 +1,71 @@
 ---
-// General FAQ built from the store policies (no invented facts). Product-
-// specific questions live on each product page (catalog item faq[]).
+// FAQ in "Du": craft questions (honest, no time promises) plus the shop
+// questions, built from the store policies (no invented facts). Product
+// questions live on each product page (catalog item faq[]).
 import Base from '../layouts/Base.astro';
-import { checkout, facts, lang, policies, store, t, url } from '../lib/site.js';
+import { importCharges } from '@portfolio/commerce/import-charges';
+import { checkout, facts, lang, policies, t, url } from '../lib/site.js';
 import { legalTitle } from '@portfolio/commerce/legal';
 
-const de = lang === 'de';
 const pending = t.trust_policy_pending;
-const entries = [
+const charges = importCharges(policies);
+
+const groups = [
   {
-    q: de ? 'Wohin liefern Sie?' : 'Where do you deliver?',
-    a: de ? `Wir liefern nach: ${facts.shipsTo}.` : `We deliver to: ${facts.shipsTo}.`,
+    title: 'Zu den Sets',
+    entries: [
+      { q: 'Brauche ich Vorkenntnisse?', a: 'Nein. Die Einsteiger-Sets beginnen beim Einspannen des Stoffs, und die Anleitung zeigt dir jeden Schritt, als PDF und als Video.' },
+      {
+        q: 'Punch Needle oder Sticken: Was passt zu mir?',
+        a: 'Beim Punchen wiederholst du eine einzige Bewegung und füllst Flächen mit kleinen Schlaufen. Beim Sticken lernst du ein paar Grundstiche und stickst feine Linien. Beides geht ohne Vorkenntnisse.',
+      },
+      {
+        q: 'Wie lange dauert ein Projekt?',
+        a: 'Das sagen wir dir erst, wenn wir jedes Set selbst gemacht und die Zeit gemessen haben. Bis dahin versprechen wir keine Zeit.',
+      },
+      { q: 'Was brauche ich zusätzlich?', a: 'Für die Stick- und Punch-Sets eine Schere. Was sonst noch fehlt, steht bei jedem Set unter «Was du zusätzlich brauchst».' },
+      {
+        q: 'Ab welchem Alter sind die Sets?',
+        a: 'Ab 14 Jahren. Die Nadeln sind spitz, und die Sets enthalten Kleinteile. Sie sind für Erwachsene und Jugendliche gedacht, nicht für Kinder.',
+      },
+      {
+        q: 'Warum zeigt ihr Illustrationen statt Fotos?',
+        a: 'Weil wir die Sets noch nicht selbst in der Hand hatten. Die Illustrationen zeigen, was in einem Set sein soll. Fotos kommen, sobald wir die Muster haben.',
+      },
+    ],
   },
   {
-    q: de ? 'Wie lange dauert die Lieferung?' : 'How long does delivery take?',
-    a: facts.deliveryDays
-      ? de
-        ? `Voraussichtlich ${policies.processing_days ? `${policies.processing_days} Werktage Bearbeitung plus ` : ''}${facts.deliveryDays} Werktage Versand. Das ist eine Schätzung, keine Garantie.`
-        : `An estimated ${policies.processing_days ? `${policies.processing_days} business days of processing plus ` : ''}${facts.deliveryDays} business days in transit. This is an estimate, not a guarantee.`
-      : pending,
-  },
-  {
-    q: de ? 'Fallen Zollgebühren oder Einfuhrsteuern an?' : 'Will I pay customs duties or import VAT?',
-    a:
-      policies.duties === 'included'
-        ? de
-          ? 'Nein. Allfällige Einfuhrabgaben übernehmen wir.'
-          : 'No. We cover any import charges.'
-        : policies.duties === 'customer'
-          ? de
-            ? 'Möglicherweise. Bei Sendungen aus dem Ausland können Einfuhrabgaben und Gebühren des Zustellers anfallen, die Sie bei der Zustellung bezahlen. Details auf der Versandseite.'
-            : 'Possibly. Parcels from abroad can be charged import VAT, duties and carrier fees, which you pay on delivery. See the shipping page.'
-          : pending,
-  },
-  {
-    q: de ? 'Kann ich zurückgeben?' : 'Can I return an item?',
-    a:
-      facts.returnsDays !== null && facts.returnsDays !== undefined
-        ? facts.returnsDays > 0
-          ? de
-            ? `Ja, innerhalb von ${facts.returnsDays} Tagen nach Erhalt. Bedingungen auf der Seite «${legalTitle('returns', lang)}».`
-            : `Yes, within ${facts.returnsDays} days of delivery. Conditions are on the ${legalTitle('returns', lang)} page.`
-          : de
-            ? 'Wir bieten keine freiwillige Rückgabe an; die gesetzliche Gewährleistung gilt.'
-            : 'We do not offer voluntary returns; the statutory warranty applies.'
-        : pending,
-  },
-  {
-    q: de ? 'Wie kann ich bezahlen?' : 'How can I pay?',
-    a: checkout.enabled
-      ? de
-        ? `Über ${checkout.label}. Sie bezahlen auf der sicheren Seite des Anbieters.`
-        : `With ${checkout.label}. You pay on the provider's secure page.`
-      : de
-        ? 'Dieser Shop nimmt noch keine Bestellungen an.'
-        : 'This store does not accept orders yet.',
-  },
-  {
-    q: de ? 'Wie erreiche ich Sie?' : 'How can I contact you?',
-    a: de ? 'Über das Kontaktformular oder per E-Mail; die Adresse steht im Impressum.' : 'Through the contact form or by email; the address is in the Impressum.',
+    title: 'Zu Bestellung und Versand',
+    entries: [
+      { q: 'Was kostet der Versand?', a: 'Nichts extra: Der Versand ist im Preis inbegriffen. Der Preis beim Set ist der Preis, den du bezahlst.' },
+      {
+        q: 'Wie lange dauert die Lieferung?',
+        a: facts.deliveryDays
+          ? `Voraussichtlich ${policies.processing_days ? `${policies.processing_days} Werktage Bearbeitung plus ` : ''}${facts.deliveryDays} Werktage Versand. Das ist eine Schätzung, keine Garantie.`
+          : 'Voraussichtlich 2–3 Wochen, weil die Sets aus China kommen. Die genaue Lieferzeit bestätigen wir vor dem Verkaufsstart mit einer Testbestellung.',
+      },
+      {
+        q: 'Kommen Zoll oder Einfuhrsteuer dazu?',
+        a:
+          policies.duties === 'included'
+            ? 'Nein. Allfällige Einfuhrabgaben übernehmen wir.'
+            : `Bis CHF ${charges.threshold_chf} pro Bestellung (inklusive Versand) in der Regel nicht. Darüber können Schweizer Einfuhrsteuer und eine Gebühr des Transporteurs anfallen, die du bei der Zustellung bezahlst. Der Korb zeigt dir einen Hinweis, sobald du über dieser Grenze liegst.`,
+      },
+      {
+        q: 'Kann ich etwas zurückgeben?',
+        a:
+          facts.returnsDays !== null && facts.returnsDays !== undefined
+            ? facts.returnsDays > 0
+              ? `Ja, innerhalb von ${facts.returnsDays} Tagen nach Erhalt. Die Bedingungen stehen auf der Seite «${legalTitle('returns', lang)}».`
+              : 'Eine freiwillige Rückgabe bieten wir nicht an; die gesetzliche Gewährleistung gilt.'
+            : pending,
+      },
+      {
+        q: 'Wie kann ich bezahlen?',
+        a: checkout.enabled ? `Über ${checkout.label}. Du bezahlst auf der sicheren Seite des Anbieters.` : 'Bestellen geht noch nicht. Fadenabend ist im Aufbau; die Zahlungsarten stehen hier, sobald es so weit ist.',
+      },
+      { q: 'Wie erreiche ich euch?', a: 'Über das Kontaktformular oder per E-Mail. Unsere Adresse steht im Impressum.' },
+    ],
   },
 ];
 ---
@@ -67,16 +74,24 @@ const entries = [
   <div class="container">
     <header class="page-header">
       <h1>{t.faq_title}</h1>
+      <p class="lead">Kurz und ehrlich. Was hier fehlt, beantworten wir dir gern direkt: <a href={url('contact/')}>Schreib uns</a>.</p>
     </header>
-    <div class="prose">
+    <div class="faq-groups">
       {
-        entries.map((e) => (
-          <details class="disclosure">
-            <summary>{e.q}</summary>
-            <div class="disclosure-body">
-              <p>{e.a}</p>
-            </div>
-          </details>
+        groups.map((g, gi) => (
+          <section aria-labelledby={`faq-g${gi}`}>
+            <h2 id={`faq-g${gi}`} class="section-title">
+              {g.title}
+            </h2>
+            {g.entries.map((e) => (
+              <details class="disclosure">
+                <summary>{e.q}</summary>
+                <div class="disclosure-body">
+                  <p>{e.a}</p>
+                </div>
+              </details>
+            ))}
+          </section>
         ))
       }
       <p class="small muted faq-links">
@@ -88,7 +103,12 @@ const entries = [
 </Base>
 
 <style>
+  .faq-groups {
+    display: grid;
+    gap: var(--space-7);
+    max-width: var(--width-prose);
+  }
   .faq-links {
-    margin-top: var(--space-6);
+    margin: 0;
   }
 </style>

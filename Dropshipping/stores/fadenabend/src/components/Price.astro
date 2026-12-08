@@ -1,6 +1,8 @@
 ---
 // Final price per PBV: the amount the buyer pays for the item, in the store
-// currency. No struck-through reference prices unless compare_at is real.
+// currency, shipping included (Fadenabend). No struck-through reference prices
+// unless compare_at is real (the catalog has none).
+// Set in the display face: Atkinson's slashed zero reads oddly in prices.
 import { money, priceRange, t } from '../lib/site.js';
 
 interface Props {
@@ -21,6 +23,11 @@ const compare = showCompare && item.compare_at ? item.compare_at.amount : null;
 <style>
   .price {
     font-variant-numeric: tabular-nums;
+  }
+  .amount {
+    font-family: var(--font-display);
+    font-weight: var(--weight-display);
+    letter-spacing: 0.005em;
   }
   .from {
     color: var(--color-text-muted);

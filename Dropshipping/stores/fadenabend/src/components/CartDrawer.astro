@@ -16,13 +16,18 @@ import Icon from './Icon.astro';
     </div>
     <div class="drawer-body">
       <ul class="cart-lines" data-cart-lines></ul>
-      <p class="muted" data-cart-empty>{t.cart_empty}</p>
+      <div class="drawer-empty" data-cart-empty>
+        <p class="drawer-empty-title">{t.cart_empty}</p>
+        <p class="muted">{t.cart_empty_hint}</p>
+        <a class="btn btn-secondary" href={url('shop/')}>{t.home_cta}</a>
+      </div>
     </div>
     <div class="drawer-foot" data-cart-foot hidden>
       <p class="drawer-subtotal">
         <span>{t.cart_subtotal}</span>
         <strong data-cart-subtotal></strong>
       </p>
+      <p class="drawer-note small muted">{t.price_note}</p>
       <a class="btn btn-primary btn-block" href={url('cart/')}>{t.cart_view}</a>
       <button type="button" class="btn btn-secondary btn-block" data-cart-close>{t.cart_continue}</button>
     </div>
@@ -92,5 +97,24 @@ import Icon from './Icon.astro';
     display: flex;
     justify-content: space-between;
     margin: 0;
+    font-size: var(--text-lg);
+  }
+  .drawer-subtotal strong {
+    font-family: var(--font-display);
+    font-weight: var(--weight-display);
+  }
+  .drawer-note {
+    margin: calc(var(--space-2) * -1) 0 var(--space-2);
+  }
+  .drawer-empty p {
+    margin-bottom: var(--space-2);
+  }
+  .drawer-empty .btn {
+    margin-top: var(--space-3);
+  }
+  .drawer-empty-title {
+    font-family: var(--font-display);
+    font-weight: var(--weight-display);
+    font-size: var(--text-xl);
   }
 </style>

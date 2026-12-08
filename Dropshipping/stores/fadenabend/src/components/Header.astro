@@ -1,6 +1,7 @@
 ---
 import { nav, store, t, url } from '../lib/site.js';
 import Icon from './Icon.astro';
+import Logo from './Logo.astro';
 
 interface Props {
   active?: string | null;
@@ -10,8 +11,8 @@ const { active = null } = Astro.props;
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href={url('')}>
-      <span class="brand-name">{store.name}</span>
+    <a class="brand" href={url('')} aria-label={`${store.name}, ${t.nav_home}`}>
+      <Logo />
     </a>
     <nav class="site-nav" aria-label={t.nav_label}>
       <ul>
@@ -45,9 +46,17 @@ const { active = null } = Astro.props;
     position: sticky;
     top: 0;
     z-index: var(--z-header);
-    background: color-mix(in srgb, var(--color-bg) 92%, transparent);
-    backdrop-filter: saturate(1.4) blur(10px);
-    border-bottom: var(--border-width) solid var(--color-border);
+    background: color-mix(in srgb, var(--color-bg) 94%, transparent);
+    backdrop-filter: saturate(1.3) blur(10px);
+  }
+  /* bottom edge: a running stitch instead of a hairline */
+  .site-header::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--stitch-width);
+    background: var(--pattern-stitch-x);
+    opacity: 0.55;
   }
   .header-inner {
     display: flex;
@@ -58,20 +67,22 @@ const { active = null } = Astro.props;
   }
   .brand {
     margin-right: auto;
+    padding-block: var(--space-3);
     color: var(--color-text);
     text-decoration: none;
-    font-family: var(--font-display);
-    font-size: var(--text-xl);
-    line-height: 1;
-    padding-block: var(--space-3);
+    border-radius: var(--radius-sm);
+  }
+  .brand :global(svg) {
+    height: 1.6rem;
   }
   .site-nav {
     order: 3;
-    width: 100%;
+    width: calc(100% + 2 * var(--gutter));
     overflow-x: auto;
     scrollbar-width: none;
     margin-inline: calc(var(--gutter) * -1);
     padding-inline: var(--gutter);
+    mask-image: linear-gradient(90deg, transparent 0, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent 100%);
   }
   .site-nav::-webkit-scrollbar {
     display: none;
@@ -85,50 +96,73 @@ const { active = null } = Astro.props;
     white-space: nowrap;
   }
   .site-nav a {
-    color: var(--color-text-muted);
-    text-decoration: none;
-    font-size: var(--text-sm);
-    padding-block: var(--space-2);
+    position: relative;
     display: inline-block;
-    border-bottom: 2px solid transparent;
+    padding-block: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+  }
+  .site-nav a::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0.15rem;
+    height: var(--stitch-width);
+    background: var(--pattern-stitch-x);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration-base) var(--ease-out);
   }
   .site-nav a:hover,
   .site-nav a[aria-current='page'] {
     color: var(--color-text);
-    border-bottom-color: var(--color-accent);
+  }
+  .site-nav a:hover::after,
+  .site-nav a[aria-current='page']::after {
+    transform: scaleX(1);
   }
   .header-actions {
     display: flex;
     align-items: center;
     gap: var(--space-1);
+    margin-right: calc(var(--space-2) * -1);
   }
   .cart-button {
     position: relative;
   }
   .cart-badge {
     position: absolute;
-    top: 0.2rem;
-    right: 0.15rem;
-    min-width: 1.15rem;
-    height: 1.15rem;
+    top: 0.15rem;
+    right: 0.05rem;
+    min-width: 1.2rem;
+    height: 1.2rem;
     padding: 0 0.3rem;
     border-radius: var(--radius-pill);
     background: var(--color-accent);
     color: var(--color-accent-contrast);
     font-size: 0.6875rem;
-    font-weight: var(--weight-semibold);
-    line-height: 1.15rem;
+    font-weight: var(--weight-bold);
+    line-height: 1.2rem;
     text-align: center;
   }
-  @media (min-width: 48rem) {
+  @media (min-width: 60rem) {
+    .header-inner {
+      min-height: calc(var(--header-height) + var(--space-3));
+    }
+    .brand :global(svg) {
+      height: 1.85rem;
+    }
     .site-nav {
       order: 0;
       width: auto;
       margin: 0 var(--space-4) 0 0;
       padding: 0;
       overflow: visible;
+      mask-image: none;
     }
     .site-nav ul {
+      gap: var(--space-5);
       padding: 0;
     }
   }

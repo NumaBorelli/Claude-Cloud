@@ -1,5 +1,7 @@
 /* Base styles: reset, typography, layout primitives and shared UI pieces.
- * Uses only the custom properties from tokens.css. */
+ * Uses only the custom properties from tokens.css.
+ * Fadenabend: display face for headings, the running stitch as the recurring
+ * device (.stitch-rule, .section-title), calmer buttons. */
 
 *,
 *::before,
@@ -42,7 +44,8 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  font-weight: var(--weight-regular);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-display);
   line-height: var(--leading-tight);
   margin: 0 0 var(--space-4);
   text-wrap: balance;
@@ -50,6 +53,9 @@ h4 {
 
 h1 {
   font-size: var(--text-3xl);
+}
+p {
+  text-wrap: pretty;
 }
 h2 {
   font-size: var(--text-2xl);
@@ -103,6 +109,14 @@ textarea {
 .section {
   padding-block: var(--space-section);
 }
+/* stacked sections share one gap; the footer brings its own top margin */
+.section + .section {
+  padding-top: 0;
+}
+main > .section:last-child,
+main > .container > .section:last-child {
+  padding-bottom: 0;
+}
 
 .prose {
   max-width: var(--width-prose);
@@ -141,7 +155,10 @@ textarea {
 }
 
 .page-header {
-  padding-block: var(--space-7) var(--space-5);
+  padding-block: var(--space-7) var(--space-6);
+}
+.page-header h1 {
+  margin-bottom: var(--space-3);
 }
 .page-header p {
   color: var(--color-text-muted);
@@ -150,10 +167,59 @@ textarea {
 
 .eyebrow {
   font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
   letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
-  color: var(--color-text-muted);
+  color: var(--color-secondary-ink);
   margin-bottom: var(--space-2);
+}
+
+/* ---- Running stitch (brand device) ---- */
+.stitch-rule {
+  height: var(--stitch-width);
+  border: 0;
+  margin: var(--space-6) 0;
+  background: var(--pattern-stitch-x);
+}
+.section-title {
+  position: relative;
+  display: inline-block;
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+.section-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  /* exactly seven stitches, so the line ends on a full dash */
+  width: calc(7 * var(--stitch-dash) + 6 * var(--stitch-gap));
+  height: var(--stitch-width);
+  background: var(--pattern-stitch-x);
+}
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+}
+.section-head > a {
+  font-weight: var(--weight-bold);
+}
+.lead {
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+  max-width: var(--width-prose);
+}
+
+/* Full-width colour band */
+.band {
+  background: var(--color-surface-2);
+  padding-block: var(--space-section);
+}
+.band-linen {
+  background: var(--color-surface-3);
 }
 
 .muted {
@@ -185,7 +251,7 @@ textarea {
   padding: var(--space-2) var(--space-5);
   border: var(--border-width) solid transparent;
   border-radius: var(--radius-pill);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-bold);
   text-decoration: none;
   cursor: pointer;
   transition:
@@ -207,6 +273,12 @@ textarea {
   background: transparent;
   color: var(--color-text);
   border-color: var(--color-border-strong);
+}
+.btn .icon {
+  transition: transform var(--duration-base) var(--ease-out);
+}
+.btn:hover .icon {
+  transform: translateX(2px);
 }
 .btn-secondary:hover {
   border-color: var(--color-text);
@@ -270,6 +342,7 @@ textarea {
 /* ---- Notices ---- */
 .notice {
   padding: var(--space-4) var(--space-5);
+  text-wrap: pretty;
   border: var(--border-width) solid var(--color-notice-border);
   border-radius: var(--radius-md);
   background: var(--color-notice-bg);
@@ -369,7 +442,7 @@ textarea {
   height: 5rem;
   border-radius: var(--radius-sm);
   object-fit: cover;
-  background: var(--color-surface-2);
+  background: var(--color-surface-3);
 }
 .line-thumb-fallback {
   display: grid;
@@ -404,6 +477,8 @@ textarea {
 }
 .line-price {
   margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }

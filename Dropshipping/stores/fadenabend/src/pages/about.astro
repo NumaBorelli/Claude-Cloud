@@ -1,49 +1,93 @@
 ---
-// About page. Fork: replace the copy with the brand's real story. Keep it
-// factual: no invented founders, customer counts, awards or reviews.
+// About Fadenabend. Factual only: no invented founders, customer counts,
+// awards or reviews (BRAND.md, "Voice").
 import Base from '../layouts/Base.astro';
 import TrustSection from '../components/TrustSection.astro';
-import { demo, lang, store, t, url } from '../lib/site.js';
-
-const copy = {
-  en: {
-    lead: `${store.name} is an online shop for ${store.markets.join(', ')}.`,
-    how: 'How it works',
-    howBody:
-      'We select products and work with suppliers who ship them directly to you. That keeps our range focused, but it also means delivery takes longer than from a local warehouse, and an order may arrive in several parcels. We state delivery times as estimates on every product page and on the shipping page.',
-    honest: 'What we promise',
-    honestBody:
-      'Clear final prices in Swiss francs, real contact details in the Impressum, and policies you can read before you buy. No fake discounts, no invented reviews, no countdown timers.',
-    demoNote: 'This is the demo of the reference template. The products and texts are samples.',
-  },
-  de: {
-    lead: `${store.name} ist ein Onlineshop für ${store.markets.join(', ')}.`,
-    how: 'So funktioniert es',
-    howBody:
-      'Wir wählen Produkte aus und arbeiten mit Lieferanten, die direkt an Sie versenden. So bleibt unser Sortiment fokussiert; die Lieferung dauert aber länger als aus einem lokalen Lager, und eine Bestellung kann in mehreren Paketen ankommen. Lieferzeiten geben wir auf jeder Produktseite und auf der Versandseite als Schätzung an.',
-    honest: 'Was wir versprechen',
-    honestBody:
-      'Klare Endpreise in Schweizer Franken, echte Kontaktangaben im Impressum und Bedingungen, die Sie vor dem Kauf lesen können. Keine Scheinrabatte, keine erfundenen Bewertungen, keine Countdown-Timer.',
-    demoNote: 'Dies ist die Demo der Referenzvorlage. Produkte und Texte sind Beispiele.',
-  },
-}[lang === 'de' ? 'de' : 'en'];
+import { assetPath, demo, store, t, url } from '../lib/site.js';
 ---
 
-<Base title={t.about_title} active="about">
+<Base title={t.about_title} description={`${t.footer_about} ${store.tagline}`} active="about">
   <div class="container">
-    <header class="page-header">
-      <h1>{t.about_title}</h1>
-      <p>{copy.lead}</p>
+    <header class="page-header about-head">
+      <div>
+        <p class="eyebrow">{t.about_title}</p>
+        <h1>{store.tagline}</h1>
+        <p class="lead">
+          Fadenabend verkauft Sets zum Punchen, Sticken und Lesen, für Erwachsene, die abends etwas mit den Händen machen wollen statt weiterzuscrollen.
+        </p>
+      </div>
+      <img src={assetPath('images/illustrations/stickset-3-motive.svg')} alt="" width="800" height="1000" />
     </header>
+
     <div class="prose">
-      {demo && <p class="notice">{copy.demoNote}</p>}
-      <h2>{copy.how}</h2>
-      <p>{copy.howBody} <a href={url('shipping/')}>{t.shipping_link}</a></p>
-      <h2>{copy.honest}</h2>
-      <p>{copy.honestBody}</p>
+      {demo && <p class="notice">Dies ist die Demo der Referenzvorlage. Produkte und Texte sind Beispiele.</p>}
+
+      <h2>Wer hinter Fadenabend steht</h2>
+      <p>{t.footer_about} Name und Adresse findest du im <a href={url('impressum/')}>Impressum</a>.</p>
+
+      <h2>Was in einem Stick- oder Punch-Set steckt</h2>
+      <p>
+        Alles Material für ein Projekt: Rahmen, Stoff mit vorgedrucktem Motiv, Garn und Nadel. Dazu eine Anleitung auf Deutsch, Schritt für Schritt, als PDF und als
+        Video. Eine Schere legst du selbst dazu.
+      </p>
+
+      <h2>Wie wir arbeiten</h2>
+      <p>
+        Unsere Sets kommen von Lieferanten in China und werden direkt zu dir geschickt. Darum dauert die Lieferung länger als aus einem Lager in der Schweiz:
+        voraussichtlich 2–3 Wochen. Bevor wir ein Set verkaufen, bestellen wir es selbst, prüfen Nadel, Stoff und Garn und machen das Projekt einmal durch. Erst dann
+        schreiben wir eine Lieferzeit oder eine Dauer hin. Mehr dazu auf der Seite <a href={url('shipping/')}>Versand</a>.
+      </p>
+
+      <h2>Was wir dir versprechen</h2>
+      <ul>
+        <li>Endpreise in Franken, Versand inklusive.</li>
+        <li>Bei jedem Set steht, was drin ist, für wen es passt und was du noch brauchst.</li>
+        <li>Keine erfundenen Bewertungen, keine Scheinrabatte, keine Countdowns.</li>
+        <li>Echte Kontaktangaben im Impressum und Antworten von einem Menschen.</li>
+      </ul>
     </div>
+
     <div class="section">
-      <TrustSection />
+      <TrustSection showHeading />
     </div>
   </div>
 </Base>
+
+<style>
+  .about-head {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+  }
+  .about-head h1 {
+    font-size: var(--text-hero);
+  }
+  .about-head img {
+    width: min(100%, 15rem);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    transform: rotate(-2deg);
+  }
+  .prose h2 {
+    font-size: var(--text-2xl);
+    margin-top: var(--space-7);
+  }
+  .prose h2:first-child {
+    margin-top: 0;
+  }
+  .prose ul {
+    padding-left: var(--space-5);
+  }
+  .prose li::marker {
+    color: var(--color-accent);
+  }
+  @media (min-width: 48rem) {
+    .about-head {
+      grid-template-columns: minmax(0, 1fr) 16rem;
+      gap: var(--space-8);
+    }
+    .about-head img {
+      width: 100%;
+    }
+  }
+</style>

@@ -1,13 +1,32 @@
 ---
 // Inline SVG icons (decorative; give the parent an accessible name).
+// Fadenabend: thin round line icons, the same weight as the logo thread.
+type Name =
+  | 'search'
+  | 'bag'
+  | 'close'
+  | 'minus'
+  | 'plus'
+  | 'truck'
+  | 'return'
+  | 'lock'
+  | 'mail'
+  | 'arrow'
+  | 'needle'
+  | 'hoop'
+  | 'box'
+  | 'customs'
+  | 'book'
+  | 'scissors'
+  | 'alert';
 interface Props {
-  name: 'search' | 'bag' | 'close' | 'minus' | 'plus' | 'truck' | 'return' | 'lock' | 'mail' | 'arrow';
+  name: Name;
   size?: number;
 }
 const { name, size = 22 } = Astro.props;
-const paths: Record<string, string> = {
+const paths: Record<Name, string> = {
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>',
-  bag: '<path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+  bag: '<path d="M4.5 9.5h15l-1.6 10a1.5 1.5 0 0 1-1.5 1.3H7.6a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M8.5 9.5 11 4M15.5 9.5 13 4"/><path d="M9 14.5h6" stroke-dasharray="2 2"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
   minus: '<path d="M6 12h12"/>',
   plus: '<path d="M12 6v12M6 12h12"/>',
@@ -16,6 +35,13 @@ const paths: Record<string, string> = {
   lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  needle: '<path d="M19.5 4.5 7 17"/><path d="M17 4.2a2 2 0 0 1 2.8 2.8"/><path d="M7 17l-2.5 2.5"/><path d="M14 9.5c2 1.5 3 3.8 1.5 5.8s-5.3 2-7.8 4.2" stroke-dasharray="2.2 2.2"/>',
+  hoop: '<circle cx="12" cy="13" r="8"/><circle cx="12" cy="13" r="5.5" stroke-dasharray="2 2"/><path d="M10 5V3h4v2"/>',
+  box: '<path d="M3.5 8 12 4l8.5 4v8.5L12 20.5l-8.5-4z"/><path d="M3.5 8 12 12l8.5-4M12 12v8.5"/>',
+  customs: '<path d="M4 20h16"/><path d="M6 20V10l6-4 6 4v10"/><path d="M10 20v-5h4v5"/><path d="M9.5 11h5"/>',
+  book: '<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/>',
+  scissors: '<circle cx="6.5" cy="17" r="2.5"/><circle cx="17.5" cy="17" r="2.5"/><path d="M8.3 15.3 18 4.5M15.7 15.3 6 4.5"/>',
+  alert: '<path d="M12 3.5 21.5 20h-19z"/><path d="M12 9.5v5"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/>',
 };
 ---
 
@@ -26,7 +52,7 @@ const paths: Record<string, string> = {
   viewBox="0 0 24 24"
   fill="none"
   stroke="currentColor"
-  stroke-width="1.6"
+  stroke-width="1.7"
   stroke-linecap="round"
   stroke-linejoin="round"
   aria-hidden="true"

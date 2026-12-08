@@ -5,10 +5,19 @@ import { t, url } from '../lib/site.js';
 
 <Base title={t.not_found_title} noUrl>
   <div class="container not-found">
+    <svg class="tangle" viewBox="0 0 240 120" width="240" height="120" aria-hidden="true" focusable="false">
+      <path
+        d="M8 96C40 96 52 70 74 70c26 0 6 40 34 40 30 0 2-74 36-74 26 0 30 40 8 40-26 0-18-62 14-62 30 0 26 50 58 50"
+        fill="none"
+        stroke-width="4"
+        stroke-linecap="round"
+        stroke-dasharray="12 9"></path>
+      <circle cx="8" cy="96" r="5"></circle>
+    </svg>
     <p class="eyebrow">404</p>
     <h1>{t.not_found_title}</h1>
     <p class="muted">{t.not_found_body}</p>
-    <p>
+    <p class="actions">
       <a class="btn btn-primary" href={url('')}>{t.back_home}</a>
       <a class="btn btn-secondary" href={url('shop/')}>{t.nav_shop}</a>
     </p>
@@ -17,13 +26,30 @@ import { t, url } from '../lib/site.js';
 
 <style>
   .not-found {
+    display: grid;
+    justify-items: center;
     padding-block: var(--space-8);
     text-align: center;
   }
-  .not-found p:last-child {
+  .not-found h1 {
+    max-width: 16ch;
+  }
+  .tangle {
+    width: min(15rem, 70vw);
+    height: auto;
+    margin-bottom: var(--space-5);
+  }
+  .tangle path {
+    stroke: var(--color-stitch);
+  }
+  .tangle circle {
+    fill: var(--color-stitch);
+  }
+  .actions {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
     justify-content: center;
+    margin-top: var(--space-4);
   }
 </style>

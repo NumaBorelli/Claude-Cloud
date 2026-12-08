@@ -1,5 +1,318 @@
 {
   "updated": "2026-12-08",
   "store": "fadenabend",
-  "items": []
+  "items": [
+    {
+      "id": "punch-needle-starter-kit",
+      "research_id": "punch-needle-starter-kit",
+      "status": "listed",
+      "title": "Punch-Needle-Starterset",
+      "subtitle": "Blumenmotiv auf vorgedrucktem Stoff, mit Rahmen, Punch-Nadel und Garn",
+      "price": { "amount": 27.9, "currency": "CHF" },
+      "compare_at": null,
+      "summary": "Dein erstes Punch-Needle-Bild: Der Stoff ist vorgedruckt, Rahmen, Nadel und Garn liegen bei, und die Anleitung führt dich auf Deutsch Schritt für Schritt durch.",
+      "description_md": "# Was ist im Set\n- 1 Punch-Nadel mit Griff\n- 1 Stück Stoff mit vorgedrucktem Blumenmotiv, ca. 20–25 cm\n- 1 Rahmen, in den du den Stoff einspannst\n- Garn in mehreren Farben, passend zum Motiv\n- Anleitung auf Deutsch, Schritt für Schritt (PDF und Video)\n\n# Was du zusätzlich brauchst\nEine Schere. Mehr nicht.\n\n# So geht Punch Needle\nDu spannst den Stoff in den Rahmen, stichst die Nadel von der Rückseite durch und ziehst sie knapp zurück. Auf der anderen Seite bleibt eine kleine Schlaufe stehen. Stich neben Stich füllst du das Motiv, Fläche für Fläche, Farbe für Farbe.\n\n# Ehrlich gesagt\n- Wir haben dieses Set noch nicht selbst bemustert. Vor dem Verkaufsstart bestellen wir ein Muster, prüfen Nadel, Stoff und Garnmenge und passen diese Seite an.\n- Wie lange du für das Bild brauchst, schreiben wir erst hin, wenn wir es selbst gemacht und die Zeit gemessen haben.\n- Das Bild oben ist eine Illustration, kein Produktfoto. Farben und Motiv des Sets können davon abweichen.",
+      "benefits": [],
+      "specs": {
+        "Niveau": "Einsteiger",
+        "Vorkenntnisse": "keine nötig",
+        "Technik": "Punch Needle (Schlaufentechnik)",
+        "Motiv": "Blumen, auf den Stoff vorgedruckt",
+        "Stoffgrösse": "ca. 20–25 cm (genaues Mass folgt mit dem Muster)",
+        "Anleitung": "Deutsch, als PDF und Video",
+        "Alter": "ab 14 Jahren",
+        "Sicherheit": "Enthält eine spitze Nadel und Kleinteile. Für Erwachsene und Jugendliche ab 14 Jahren. Kein Spielzeug, nicht für Kinder."
+      },
+      "variants": [],
+      "images": [
+        {
+          "src": "images/illustrations/punch-needle-starterset.png",
+          "alt": "Illustration, kein Produktfoto: ein Rahmen mit halb gepunchtem Blumenmotiv, daneben Punch-Nadel, drei Garnknäuel und eine Anleitung.",
+          "kind": "illustration",
+          "credit": "Fadenabend",
+          "license": "Eigene Illustration (Fadenabend)",
+          "source": "stores/fadenabend/tools/illustrations.mjs",
+          "width": 1080,
+          "height": 1350
+        }
+      ],
+      "shipping": {
+        "estimate_days": null,
+        "ships_from": "China",
+        "basis": "voraussichtlich 2–3 Wochen, wird vor dem Verkaufsstart bestätigt"
+      },
+      "faq": [
+        {
+          "q": "Brauche ich Vorkenntnisse?",
+          "a": "Nein. Das Set ist für den Anfang gedacht, und die Anleitung beginnt beim Einspannen des Stoffs."
+        },
+        {
+          "q": "Wie lange dauert das Bild?",
+          "a": "Das messen wir, sobald wir das Muster selbst gemacht haben. Bis dahin versprechen wir dir keine Zeit."
+        },
+        {
+          "q": "Ist das Set für Kinder geeignet?",
+          "a": "Nein. Die Punch-Nadel ist spitz, und das Set enthält Kleinteile. Es ist für Erwachsene und Jugendliche ab 14 Jahren gedacht."
+        }
+      ],
+      "tags": ["Punch Needle"]
+    },
+    {
+      "id": "punch-needle-starter-plus-coaster-bundle",
+      "research_id": "punch-needle-starter-plus-coaster-bundle",
+      "status": "listed",
+      "title": "Punch-Needle-Set mit Untersetzern",
+      "subtitle": "Das Starterset und ein zweites Projekt: Untersetzer zum Punchen",
+      "price": { "amount": 39.9, "currency": "CHF" },
+      "compare_at": null,
+      "summary": "Erst das Blumenbild, dann die Untersetzer: zwei Projekte mit derselben Punch-Nadel, für alle, die nach dem ersten Bild weitermachen wollen.",
+      "description_md": "# Was ist im Set\n**Starterset**\n- 1 Punch-Nadel mit Griff\n- 1 Stück Stoff mit vorgedrucktem Blumenmotiv, ca. 20–25 cm\n- 1 Rahmen\n- Garn in mehreren Farben\n\n**Untersetzer**\n- Stoff mit vorgedruckten Untersetzern zum Punchen (die Anzahl bestätigen wir mit dem Muster)\n- Garn für die Untersetzer\n\n**Für beide Projekte**\n- Anleitung auf Deutsch, Schritt für Schritt (PDF und Video)\n\n# Was du zusätzlich brauchst\nEine Schere. Ob du für die Rückseite der Untersetzer noch etwas brauchst, prüfen wir mit dem Muster und schreiben es dann hier hin. Kleber legen wir keinen bei.\n\n# Ehrlich gesagt\n- Wir haben dieses Set noch nicht selbst bemustert. Vor dem Verkaufsstart prüfen wir Nadel, Stoffe und Garnmenge an einem Muster und passen diese Seite an.\n- Ob beide Teile in einem Paket ankommen, klären wir mit der Testbestellung.\n- Eine Zeitangabe gibt es erst, wenn wir beide Projekte selbst gemacht haben.\n- Das Bild oben ist eine Illustration, kein Produktfoto.",
+      "benefits": [],
+      "specs": {
+        "Niveau": "Einsteiger",
+        "Vorkenntnisse": "keine nötig",
+        "Technik": "Punch Needle (Schlaufentechnik)",
+        "Projekte": "2: ein Blumenbild und Untersetzer",
+        "Anleitung": "Deutsch, als PDF und Video",
+        "Alter": "ab 14 Jahren",
+        "Sicherheit": "Enthält eine spitze Nadel und Kleinteile. Für Erwachsene und Jugendliche ab 14 Jahren. Kein Spielzeug, nicht für Kinder."
+      },
+      "variants": [],
+      "images": [
+        {
+          "src": "images/illustrations/punch-needle-set-untersetzer.png",
+          "alt": "Illustration, kein Produktfoto: ein Rahmen mit gepunchtem Blumenmotiv, zwei runde gepunchte Untersetzer, ein Stück Stoff mit vier vorgedruckten Kreisen, Garnknäuel und eine Punch-Nadel.",
+          "kind": "illustration",
+          "credit": "Fadenabend",
+          "license": "Eigene Illustration (Fadenabend)",
+          "source": "stores/fadenabend/tools/illustrations.mjs",
+          "width": 1080,
+          "height": 1350
+        }
+      ],
+      "shipping": {
+        "estimate_days": null,
+        "ships_from": "China",
+        "basis": "voraussichtlich 2–3 Wochen, wird vor dem Verkaufsstart bestätigt"
+      },
+      "faq": [
+        {
+          "q": "Womit fange ich an?",
+          "a": "Mit dem Blumenbild. Dort lernst du die Technik; bei den Untersetzern setzt du sie dann frei um."
+        },
+        {
+          "q": "Gibt es die Untersetzer auch einzeln?",
+          "a": "Nein, nur in diesem Set zusammen mit dem Starterset."
+        }
+      ],
+      "tags": ["Punch Needle"],
+      "bundle": {
+        "items": [
+          { "research_id": "punch-needle-starter-kit", "qty": 1 },
+          { "research_id": "punch-needle-coaster-kit", "qty": 1, "label": "Untersetzer zum Punchen (Stoff und Garn)" }
+        ]
+      }
+    },
+    {
+      "id": "embroidery-beginner-kit-floral",
+      "research_id": "embroidery-beginner-kit-floral",
+      "status": "listed",
+      "title": "Stickset für den Anfang",
+      "subtitle": "Ein Blumenmotiv, vorgedruckt, mit Bambusrahmen und Stickgarn",
+      "price": { "amount": 19.9, "currency": "CHF" },
+      "compare_at": null,
+      "summary": "Klassisch sticken lernen an einem Motiv: Die Linien sind vorgedruckt, Rahmen, Garn und Nadeln liegen bei.",
+      "description_md": "# Was ist im Set\n- 1 Stickrahmen aus Bambus, ca. 15–20 cm\n- 1 Stück Baumwollstoff mit vorgedrucktem Blumenmotiv\n- Stickgarn in den Farben des Motivs\n- Sticknadeln\n- Anleitung auf Deutsch mit den Stichen, die du für dieses Motiv brauchst (PDF und Video)\n\n# Was du zusätzlich brauchst\nEine kleine Schere.\n\n# Ehrlich gesagt\n- Wir haben dieses Set noch nicht selbst bemustert. Vor dem Verkaufsstart prüfen wir Rahmen, Stoff und Garn an einem Muster und passen diese Seite an.\n- Die Anleitung schreiben wir selbst, auf Deutsch.\n- Eine Zeitangabe gibt es erst, wenn wir das Motiv selbst gestickt haben.\n- Das Bild oben ist eine Illustration, kein Produktfoto.",
+      "benefits": [],
+      "specs": {
+        "Niveau": "Einsteiger",
+        "Vorkenntnisse": "keine nötig",
+        "Technik": "Sticken mit Nadel und Stickgarn",
+        "Rahmen": "Bambus, ca. 15–20 cm",
+        "Stoff": "Baumwolle, Motiv vorgedruckt",
+        "Anleitung": "Deutsch, als PDF und Video",
+        "Alter": "ab 14 Jahren",
+        "Sicherheit": "Enthält spitze Nadeln und Kleinteile. Für Erwachsene und Jugendliche ab 14 Jahren. Kein Spielzeug, nicht für Kinder."
+      },
+      "variants": [],
+      "images": [
+        {
+          "src": "images/illustrations/stickset-anfang.png",
+          "alt": "Illustration, kein Produktfoto: ein Bambusrahmen mit gesticktem Blumenmotiv, daneben fünf Stränge Stickgarn, ein Nadelkärtchen und eine Anleitung.",
+          "kind": "illustration",
+          "credit": "Fadenabend",
+          "license": "Eigene Illustration (Fadenabend)",
+          "source": "stores/fadenabend/tools/illustrations.mjs",
+          "width": 1080,
+          "height": 1350
+        }
+      ],
+      "shipping": {
+        "estimate_days": null,
+        "ships_from": "China",
+        "basis": "voraussichtlich 2–3 Wochen, wird vor dem Verkaufsstart bestätigt"
+      },
+      "faq": [
+        {
+          "q": "Brauche ich Vorkenntnisse?",
+          "a": "Nein. Die Anleitung zeigt dir jeden Stich, den das Motiv braucht."
+        },
+        {
+          "q": "Punch Needle oder Sticken: Was ist einfacher?",
+          "a": "Beim Punchen wiederholst du eine einzige Bewegung. Beim Sticken lernst du mehrere Stiche, dafür werden Linien und Details feiner. Beides geht ohne Vorkenntnisse."
+        }
+      ],
+      "tags": ["Sticken"]
+    },
+    {
+      "id": "embroidery-starter-set-3-designs",
+      "research_id": "embroidery-starter-set-3-designs",
+      "status": "listed",
+      "title": "Stickset mit drei Motiven",
+      "subtitle": "Drei Blumenmotive, die aufeinander aufbauen, je mit Rahmen, Stoff und Garn",
+      "price": { "amount": 44.9, "currency": "CHF" },
+      "compare_at": null,
+      "summary": "Drei Motive in der Reihenfolge, in der du sie stickst: Beim ersten lernst du die Grundstiche, beim dritten kombinierst du sie.",
+      "description_md": "# Was ist im Set\n- 3 Stickrahmen\n- 3 Stück Baumwollstoff mit je einem vorgedruckten Blumenmotiv\n- Stickgarn für alle drei Motive\n- Sticknadeln\n- Anleitung auf Deutsch für alle drei Motive, in der Reihenfolge, in der du sie stickst (PDF und Video)\n\n# Was du zusätzlich brauchst\nEine kleine Schere.\n\n# Ehrlich gesagt\n- Wir haben dieses Set noch nicht selbst bemustert. Rahmengrössen und Garnmengen bestätigen wir mit dem Muster und passen diese Seite an.\n- Ob die drei Motive in einem Paket ankommen, klären wir mit der Testbestellung.\n- Eine Zeitangabe gibt es erst, wenn wir alle drei Motive selbst gestickt haben.\n- Das Bild oben ist eine Illustration, kein Produktfoto.",
+      "benefits": [],
+      "specs": {
+        "Niveau": "Einsteiger bis mittel",
+        "Vorkenntnisse": "keine nötig",
+        "Technik": "Sticken mit Nadel und Stickgarn",
+        "Projekte": "3 Blumenmotive, aufsteigend anspruchsvoll",
+        "Rahmen": "3 Stück (Grössen folgen mit dem Muster)",
+        "Anleitung": "Deutsch, als PDF und Video",
+        "Alter": "ab 14 Jahren",
+        "Sicherheit": "Enthält spitze Nadeln und Kleinteile. Für Erwachsene und Jugendliche ab 14 Jahren. Kein Spielzeug, nicht für Kinder."
+      },
+      "variants": [],
+      "images": [
+        {
+          "src": "images/illustrations/stickset-3-motive.png",
+          "alt": "Illustration, kein Produktfoto: drei Stickrahmen, einer fertig bestickt, einer halb, einer noch mit vorgedruckten Linien, dazu vier Stränge Stickgarn und ein Nadelkärtchen.",
+          "kind": "illustration",
+          "credit": "Fadenabend",
+          "license": "Eigene Illustration (Fadenabend)",
+          "source": "stores/fadenabend/tools/illustrations.mjs",
+          "width": 1080,
+          "height": 1350
+        }
+      ],
+      "shipping": {
+        "estimate_days": null,
+        "ships_from": "China",
+        "basis": "voraussichtlich 2–3 Wochen, wird vor dem Verkaufsstart bestätigt"
+      },
+      "faq": [
+        {
+          "q": "Muss ich die Motive der Reihe nach sticken?",
+          "a": "Nein, aber es hilft: Die Anleitung führt jeden neuen Stich beim ersten Motiv ein, das ihn braucht."
+        },
+        {
+          "q": "Ist das Set für Kinder geeignet?",
+          "a": "Nein. Die Nadeln sind spitz, und das Set enthält Kleinteile. Es ist für Erwachsene und Jugendliche ab 14 Jahren gedacht."
+        }
+      ],
+      "tags": ["Sticken"]
+    },
+    {
+      "id": "cozy-reading-set-bundle",
+      "research_id": "cozy-reading-set-bundle",
+      "status": "listed",
+      "title": "Leseabend-Set",
+      "subtitle": "Gepolsterte Buchhülle, Daumen-Seitenhalter, Markier-Set und zwei Magnet-Lesezeichen",
+      "price": { "amount": 44.9, "currency": "CHF" },
+      "compare_at": null,
+      "summary": "Für einen Abend mit Buch: eine Hülle, die dein Taschenbuch in der Tasche schützt, ein Halter zum Lesen mit einer Hand und Kleines zum Markieren.",
+      "description_md": "# Was ist im Set\n- 1 gepolsterte, gesteppte Buchhülle für Taschenbücher, mit Reissverschluss oder Druckknopf\n- 1 Daumen-Seitenhalter aus Holz\n- 1 Mini-Markier-Set: transparente Haftnotizen, Register-Streifen und Textmarker\n- 2 Magnet-Lesezeichen aus flexibler Magnetfolie\n\n# Was du zusätzlich brauchst\nEin Buch. Das ist nicht dabei, auch wenn auf der Illustration eines aus der Hülle schaut.\n\n# Ehrlich gesagt\n- Wir haben dieses Set noch nicht selbst bemustert. Das genaue Innenmass der Hülle, die Farben und den Verschluss bestätigen wir mit dem Muster und schreiben sie dann hier hin.\n- Ob alles in einem Paket ankommt, klären wir mit der Testbestellung.\n- Das Bild oben ist eine Illustration, kein Produktfoto.",
+      "benefits": [],
+      "specs": {
+        "Buchhülle": "gesteppt und gepolstert, für Taschenbücher (Innenmass folgt mit dem Muster)",
+        "Seitenhalter": "Holz",
+        "Lesezeichen": "2 Stück, flexible Magnetfolie",
+        "Buch": "nicht im Set",
+        "Sicherheit": "Enthält Kleinteile und Lesezeichen aus Magnetfolie. Kein Spielzeug, nicht für Kinder."
+      },
+      "variants": [],
+      "images": [
+        {
+          "src": "images/illustrations/leseset.png",
+          "alt": "Illustration, kein Produktfoto: eine gesteppte grüne Buchhülle, aus der ein Buch schaut (das Buch ist nicht im Set), daneben ein Daumen-Seitenhalter aus Holz, zwei Lesezeichen, Haftnotizen, Register-Streifen und zwei Textmarker.",
+          "kind": "illustration",
+          "credit": "Fadenabend",
+          "license": "Eigene Illustration (Fadenabend)",
+          "source": "stores/fadenabend/tools/illustrations.mjs",
+          "width": 1080,
+          "height": 1350
+        }
+      ],
+      "shipping": {
+        "estimate_days": null,
+        "ships_from": "China",
+        "basis": "voraussichtlich 2–3 Wochen, wird vor dem Verkaufsstart bestätigt"
+      },
+      "faq": [
+        {
+          "q": "Passt mein Buch in die Hülle?",
+          "a": "Die Hülle ist für Taschenbücher gedacht. Das genaue Innenmass messen wir am Muster und schreiben es hier hin, bevor du bestellen kannst."
+        },
+        {
+          "q": "Sind die Lesezeichen starke Magnete?",
+          "a": "Nein. Es sind Streifen aus flexibler Magnetfolie, wie bei Kühlschrankmagneten, keine kleinen Einzelmagnete."
+        }
+      ],
+      "tags": ["Leseabend"],
+      "bundle": {
+        "items": [
+          { "research_id": "padded-book-sleeve", "qty": 1, "label": "Gepolsterte Buchhülle für Taschenbücher" },
+          { "research_id": "thumb-page-holder", "qty": 1 },
+          { "research_id": "annotation-kit", "qty": 1, "label": "Mini-Markier-Set (Haftnotizen, Register-Streifen, Textmarker)" },
+          { "research_id": "magnetic-bookmarks", "qty": 2, "label": "Magnet-Lesezeichen aus flexibler Magnetfolie" }
+        ]
+      }
+    },
+    {
+      "id": "thumb-page-holder",
+      "research_id": "thumb-page-holder",
+      "status": "listed",
+      "title": "Daumen-Seitenhalter aus Holz",
+      "subtitle": "Hält dein Buch mit einer Hand offen. Nur zusammen mit einem Set erhältlich.",
+      "price": { "amount": 9.9, "currency": "CHF" },
+      "compare_at": null,
+      "summary": "Ein Ring für den Daumen, zwei Flügel für die Seiten: So bleibt das Buch offen, und die andere Hand ist frei.",
+      "description_md": "# So funktioniert er\nDu steckst den Daumen durch das Loch und legst die beiden Flügel auf die Seiten links und rechts. Das Buch bleibt offen, und du hältst es mit einer Hand.\n\n# Warum nur zusammen mit einem Set?\nDer Halter allein lohnt den Versand nicht. Darum gibt es ihn nur als Ergänzung zu einem Set. Im Leseabend-Set ist er schon dabei.\n\n# Ehrlich gesagt\n- Wir haben den Halter noch nicht selbst bemustert. Holzart, Mass und wie sauber er geschliffen ist, prüfen wir am Muster.\n- Das Bild oben ist eine Illustration, kein Produktfoto.",
+      "benefits": [],
+      "specs": {
+        "Material": "Holz (Holzart folgt mit dem Muster)",
+        "Erhältlich": "nur zusammen mit einem Set",
+        "Sicherheit": "Kein Spielzeug."
+      },
+      "variants": [],
+      "images": [
+        {
+          "src": "images/illustrations/daumen-seitenhalter.png",
+          "alt": "Illustration, kein Produktfoto: ein aufgeschlagenes Buch, in der Mitte ein Daumen-Seitenhalter aus Holz, der beide Seiten offen hält.",
+          "kind": "illustration",
+          "credit": "Fadenabend",
+          "license": "Eigene Illustration (Fadenabend)",
+          "source": "stores/fadenabend/tools/illustrations.mjs",
+          "width": 1080,
+          "height": 1350
+        }
+      ],
+      "shipping": {
+        "estimate_days": null,
+        "ships_from": "China",
+        "basis": "voraussichtlich 2–3 Wochen, wird vor dem Verkaufsstart bestätigt"
+      },
+      "faq": [
+        {
+          "q": "Kann ich den Halter allein bestellen?",
+          "a": "Nein. Du kannst ihn in den Korb legen, bestellen geht aber nur zusammen mit einem Set."
+        }
+      ],
+      "tags": ["Leseabend"],
+      "addon_only": true
+    }
+  ]
 }

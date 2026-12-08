@@ -1,16 +1,32 @@
 ---
-// Honest trust section: real policies only. A payment badge appears only once
-// a checkout provider is enabled; unknown facts say so instead of guessing.
-import { checkout, facts, fill, paymentProvider, t, url } from '../lib/site.js';
+// Honest facts: real policies only. Unknown facts say so instead of guessing.
+// A payment badge appears only once a checkout provider is enabled.
+import { importCharges, shipsFromAbroad } from '@portfolio/commerce/import-charges';
+import { checkout, facts, fill, paymentProvider, policies, t, url } from '../lib/site.js';
 import Icon from './Icon.astro';
+
+interface Props {
+  showHeading?: boolean;
+  intro?: string | null;
+}
+const { showHeading = false, intro = null } = Astro.props;
+const charges = importCharges(policies);
+const importApplies = policies.duties !== 'included' && shipsFromAbroad(policies);
 
 const rows = [
   {
-    icon: 'truck',
+    icon: 'box',
     title: t.trust_shipping,
-    body: facts.deliveryDays ? fill(t.trust_shipping_body, { to: facts.shipsTo, days: facts.deliveryDays }) : t.trust_policy_pending,
+    body: facts.deliveryDays ? fill(t.trust_shipping_body, { to: facts.shipsTo, days: facts.deliveryDays }) : t.trust_shipping_estimate,
     href: url('shipping/'),
   },
+  importApplies && {
+    icon: 'customs',
+    title: fill(t.trust_import, { threshold: charges.threshold_chf }),
+    body: fill(t.trust_import_body, { threshold: charges.threshold_chf }),
+    href: url('shipping/'),
+  },
+  { icon: 'needle', title: t.trust_age, body: t.trust_age_body, href: url('faq/') },
   {
     icon: 'return',
     title: t.trust_returns,
@@ -24,11 +40,12 @@ const rows = [
     href: url('terms/'),
   },
   { icon: 'mail', title: t.trust_contact, body: t.trust_contact_body, href: url('contact/') },
-] as const;
+].filter(Boolean) as { icon: any; title: string; body: string; href: string }[];
 ---
 
 <section class="trust" aria-labelledby="trust-title">
-  <h2 id="trust-title" class="visually-hidden">{t.home_trust}</h2>
+  <h2 id="trust-title" class:list={[showHeading ? 'section-title' : 'visually-hidden', 'trust-heading']}>{t.home_trust}</h2>
+  {intro && <p class="trust-intro">{intro}</p>}
   <ul>
     {
       rows.map((r) => (
@@ -49,34 +66,45 @@ const rows = [
 </section>
 
 <style>
+  .trust-heading {
+    font-size: var(--text-2xl);
+  }
+  .trust .trust-intro {
+    max-width: var(--width-prose);
+    margin: calc(var(--space-2) * -1) 0 var(--space-6);
+    color: var(--color-text-muted);
+    font-size: var(--text-base);
+  }
   .trust ul {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-    gap: var(--space-5);
-    list-style: none;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: var(--space-6) var(--space-6);
     margin: 0;
     padding: 0;
+    list-style: none;
   }
   .trust li {
     display: flex;
-    gap: var(--space-3);
+    gap: var(--space-4);
     align-items: flex-start;
   }
   .trust-icon {
     flex: none;
     display: grid;
     place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: var(--radius-pill);
-    background: var(--color-accent-soft);
-    color: var(--color-accent);
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1.5px dashed var(--color-accent);
+    border-radius: var(--radius-round);
+    background: var(--color-surface);
+    color: var(--color-accent-ink);
   }
   .trust h3 {
+    margin: 0 0 var(--space-1);
     font-family: var(--font-body);
     font-size: var(--text-base);
-    font-weight: var(--weight-semibold);
-    margin: 0 0 var(--space-1);
+    font-weight: var(--weight-bold);
+    letter-spacing: 0;
   }
   .trust h3 a {
     color: inherit;

@@ -1,18 +1,14 @@
 ---
 import { legalTitle } from '@portfolio/commerce/legal';
-import { fill, lang, paymentProvider, store, t, url } from '../lib/site.js';
+import { collections, fill, lang, paymentProvider, store, t, url } from '../lib/site.js';
+import Logo from './Logo.astro';
 
 const year = new Date().getFullYear();
 const legal = (page: string) => legalTitle(page, lang);
 const columns = [
   {
     title: t.footer_shop,
-    links: [
-      { href: url('shop/'), label: t.nav_shop },
-      { href: url('search/'), label: t.nav_search },
-      { href: url('cart/'), label: t.cart },
-      { href: url('about/'), label: t.nav_about },
-    ],
+    links: [{ href: url('shop/'), label: t.nav_shop }, ...collections.map((c) => ({ href: c.href, label: c.title }))],
   },
   {
     title: t.footer_help,
@@ -21,6 +17,7 @@ const columns = [
       { href: url('returns/'), label: legal('returns') },
       { href: url('faq/'), label: t.nav_faq },
       { href: url('contact/'), label: t.nav_contact },
+      { href: url('about/'), label: t.nav_about },
     ],
   },
   {
@@ -37,8 +34,9 @@ const columns = [
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <p class="footer-name">{store.name}</p>
-      {store.tagline && <p class="muted small">{store.tagline}</p>}
+      <a class="footer-logo" href={url('')} aria-label={`${store.name}, ${t.nav_home}`}><Logo /></a>
+      {store.tagline && <p class="footer-tagline">{store.tagline}</p>}
+      <p class="small muted footer-about">{t.footer_about}</p>
     </div>
     {
       columns.map((col) => (
@@ -66,10 +64,17 @@ const columns = [
 
 <style>
   .site-footer {
+    position: relative;
     margin-top: var(--space-section);
-    border-top: var(--border-width) solid var(--color-border);
-    background: var(--color-surface-2);
+    background: var(--color-surface-3);
     font-size: var(--text-sm);
+  }
+  .site-footer::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--stitch-width);
+    background: var(--pattern-stitch-x);
   }
   .footer-grid {
     display: grid;
@@ -79,28 +84,42 @@ const columns = [
   }
   .footer-brand {
     grid-column: 1 / -1;
+    max-width: 22rem;
   }
-  .footer-name {
+  .footer-logo {
+    display: inline-block;
+    color: var(--color-text);
+    border-radius: var(--radius-sm);
+  }
+  .footer-logo :global(svg) {
+    height: 1.6rem;
+  }
+  .footer-tagline {
+    margin: var(--space-4) 0 var(--space-2);
     font-family: var(--font-display);
-    font-size: var(--text-xl);
-    margin-bottom: var(--space-2);
+    font-weight: var(--weight-display);
+    font-size: var(--text-lg);
+    letter-spacing: var(--tracking-display);
+  }
+  .footer-about {
+    margin: 0;
   }
   .footer-title {
-    font-weight: var(--weight-semibold);
     margin-bottom: var(--space-3);
+    font-weight: var(--weight-bold);
   }
   .site-footer ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
     display: grid;
     gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
-  .site-footer a {
+  .site-footer nav a {
     color: var(--color-text-muted);
     text-decoration: none;
   }
-  .site-footer a:hover {
+  .site-footer nav a:hover {
     color: var(--color-text);
     text-decoration: underline;
   }
@@ -110,14 +129,14 @@ const columns = [
     justify-content: space-between;
     gap: var(--space-2);
     padding-block: var(--space-5);
-    border-top: var(--border-width) solid var(--color-border);
+    background: linear-gradient(var(--color-border), var(--color-border)) top center / calc(100% - 2 * var(--gutter)) var(--border-width) no-repeat;
   }
   .footer-bottom p {
     margin: 0;
   }
   @media (min-width: 48rem) {
     .footer-grid {
-      grid-template-columns: 2fr repeat(3, 1fr);
+      grid-template-columns: 1.6fr repeat(3, 1fr);
     }
     .footer-brand {
       grid-column: auto;

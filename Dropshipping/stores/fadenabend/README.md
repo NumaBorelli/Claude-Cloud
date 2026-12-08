@@ -1,17 +1,32 @@
 # Fadenabend (stores/fadenabend)
 
-A complete, accessible, mobile-first Astro store built on `@portfolio/commerce`.
-It renders DEMO data only: `store.fixture.json` (store entry) and
-`data/catalog/_template.json` (catalog). It is never deployed; CI builds it as a smoke test.
+Store for the niche `adult-slow-craft-kits`: punch-needle and embroidery kits for
+adults plus the "Leseabend" reading collection. Forked from `stores/_template`,
+built on `@portfolio/commerce`. Brand kit: `brands/adult-slow-craft-kits/`
+(BRAND.md is the source for voice, colours, type and the running-stitch device).
+Catalog: `data/catalog/fadenabend.json`. Store entry and policies: `data/stores.json`.
 
-## Fork it
+## What this fork changes
+
+| Area | Change |
+|---|---|
+| Tokens and fonts | `src/styles/tokens.css` = the brand tokens (Leinen light, Abend dark); Bricolage Grotesque 800 and Atkinson Hyperlegible Next, self-hosted in `public/fonts/` with their OFL licences |
+| Logo and favicon | `src/components/Logo.astro` (inline wordmark, follows the colour scheme); `public/favicon.svg` = hoop mark |
+| Copy | German in "Du" (`src/lib/i18n.js`, page copy in the pages). Legal pages stay in "Sie" (core) |
+| Prices | "Versand inklusive" everywhere, never a VAT note. `site.js` fails the build if `policies.shipping_fee` is above 0 |
+| Collections | Catalog tags "Punch Needle", "Sticken", "Leseabend" = `collections` in `site.js`; pages `shop/<slug>/`; `shop/` groups all items by collection |
+| Product page | skill level from `specs.Niveau` (hoops), "Auf einen Blick" from `specs`, safety box from `specs.Sicherheit`, delivery line from `shipping.basis` while no measured `estimate_days` exists |
+| Images | own illustrations (`kind: "illustration"`). The catalog lists 1080x1350 PNGs (video renderer, Open Graph); the site shows the SVG next to each PNG (`vectorTwin` in `site.js`) |
+
+## Illustrations
 
 ```sh
-npm run new-store -- <slug> "<Name>" [--niche <niche-id>] [--lang de|en]
+node stores/fadenabend/tools/illustrations.mjs   # draws public/images/illustrations/*.svg
+node stores/fadenabend/tools/export-png.mjs      # 1080x1350 PNG next to each SVG (headless Chrome)
 ```
 
-This copies the template to `stores/<slug>`, registers the store in `data/stores.json`
-(status `building`) and creates `data/catalog/<slug>.json`.
+They show what a set is planned to contain. Replace them with real photos of the
+sampled kits (`kind: "product"`) once samples exist; keep the alt texts honest.
 
 ## Where things are
 
@@ -56,4 +71,4 @@ A store goes live only with `checkout.status: "tested"` (a real end-to-end test 
 `OPERATOR_JSON` (secret; without it the legal pages show placeholders and the store stays in preview),
 `FORCE_PREVIEW=1`.
 
-Local development: `npm run dev:template` from the project root (Node >= 22.23.4, as required by Astro 7.4).
+Local development: `npm run dev --workspace stores/fadenabend` from the project root (Node >= 22.23.4, as required by Astro 7.4).
