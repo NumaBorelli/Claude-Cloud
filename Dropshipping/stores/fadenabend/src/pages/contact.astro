@@ -22,7 +22,7 @@ const usable = Boolean(endpoint || email);
       {!usable && <p class="notice">{t.contact_unavailable}</p>}
       <form
         class="contact-form"
-        method={endpoint ? 'post' : 'get'}
+        method="post"
         action={endpoint ?? undefined}
         data-mailto={!endpoint && email ? email : undefined}
         data-subject={`${store.name}: ${t.contact_title}`}
@@ -51,7 +51,7 @@ const usable = Boolean(endpoint || email);
               <input id="c-website" name="_gotcha" tabindex="-1" autocomplete="off" />
             </div>
           )}
-          <button class="btn btn-primary" type="submit">{endpoint ? t.contact_send : t.contact_send_mail}</button>
+          <button class="btn btn-primary" type="submit" disabled={!endpoint} data-needs-js={!endpoint ? '' : undefined}>{endpoint ? t.contact_send : t.contact_send_mail}</button>
           {!endpoint && email && <p class="small muted">{t.contact_mail_note}</p>}
         </fieldset>
         <p class="small muted">

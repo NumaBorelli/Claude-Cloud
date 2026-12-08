@@ -4,6 +4,9 @@
 
 const form = /** @type {HTMLFormElement|null} */ (document.querySelector('form[data-mailto]'));
 if (form) {
+  // Without JavaScript the mail button stays disabled, so the form never puts personal data
+  // into a URL (security review S10). The direct email link below the form still works.
+  form.querySelector('[data-needs-js]')?.removeAttribute('disabled');
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!form.reportValidity()) return;

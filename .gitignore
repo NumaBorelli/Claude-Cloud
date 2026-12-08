@@ -1,0 +1,8 @@
+# Repository root. Project files live in Dropshipping/ (its own .gitignore covers builds and caches).
+# Secrets must never be committed (security review S4).
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/

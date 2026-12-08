@@ -10,6 +10,8 @@
 //   - writes a minimal noindex root index.html and 404.html
 //   - output: _site/<slug>/, _site/dashboard/, _site/index.html, _site/build.json
 //   Env: SITE_ORIGIN, BASE_PREFIX (e.g. https://numaborelli.github.io, /Claude-Cloud)
+//   - staging stores and the dashboard are built WITHOUT OPERATOR_JSON (legal pages show
+//     placeholders); set STAGING_WITH_OPERATOR=1 to include it in staging stores
 //
 // Target "cloudflare": one store at the root of its own Cloudflare Pages project
 //   node scripts/build-all.mjs --target cloudflare --store <slug>
@@ -167,7 +169,11 @@ checkLiveStores();
 
 rmSync(SITE_DIR, { recursive: true, force: true });
 mkdirSync(SITE_DIR, { recursive: true });
-const pagesEnv = { SITE_ORIGIN: origin, BASE_PREFIX: prefix, HOSTING_PROVIDER: 'github-pages' };
+// GitHub Pages hosts staging only. Its stores never get the operator identity (name, address,
+// email) unless STAGING_WITH_OPERATOR=1, so personal data is not public before a store sells
+// (security review S6). The live gate above still reads OPERATOR_JSON from this process.
+const stagingOperator = process.env.STAGING_WITH_OPERATOR === '1' ? {} : { OPERATOR_JSON: '' };
+const pagesEnv = { SITE_ORIGIN: origin, BASE_PREFIX: prefix, HOSTING_PROVIDER: 'github-pages', ...stagingOperator };
 /** @type {{slug: string, name: string, status: string, path: string, demo?: boolean}[]} */
 const built = [];
 
@@ -202,7 +208,7 @@ if (skipDashboard) {
 } else if (!readJson(join(dashDir, 'package.json')).scripts?.build) {
   log.warn('skip  dashboard (apps/dashboard/package.json has no "build" script)');
 } else {
-  const dist = await buildProject(dashDir, pagesEnv, 'dashboard');
+  const dist = await buildProject(dashDir, { ...pagesEnv, OPERATOR_JSON: '' }, 'dashboard');
   cpSync(dist, join(SITE_DIR, 'dashboard'), { recursive: true });
   dashboard = true;
 }

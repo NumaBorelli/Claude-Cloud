@@ -1,0 +1,13 @@
+# Keeps the SHA-pinned actions and the npm lockfile current (security review S5).
+# Dependabot opens pull requests only; nothing is merged automatically.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /Dropshipping
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5

@@ -41,10 +41,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
           cache: npm
@@ -52,6 +52,10 @@ jobs:
       - run: npm ci
       - run: npm run validate
       - run: npm test
+      - name: Mask the operator fields in logs (a JSON secret is only masked as a whole)
+        env:
+          OPERATOR_JSON: ${{ secrets.OPERATOR_JSON }}
+        run: node -e "try{const o=JSON.parse(process.env.OPERATOR_JSON||'{}');for(const v of Object.values(o))if(typeof v==='string'&&v.trim().length>2)console.log('::add-mask::'+v.trim())}catch{}"
       - name: Build all sites into _site/
         run: node scripts/build-all.mjs
         env:
@@ -59,7 +63,7 @@ jobs:
       - name: Check internal links
         run: node scripts/check-links.mjs
       - name: Upload the Pages artifact
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: Dropshipping/_site
           retention-days: 3
@@ -82,7 +86,7 @@ jobs:
     steps:
       - name: Check that GitHub Pages is enabled
         id: pages
-        uses: actions/configure-pages@v6
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
       - name: Explain the missing Pages setup
         if: failure() && steps.pages.outcome == 'failure'
         run: |
@@ -90,8 +94,7 @@ jobs:
           exit 1
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v5
-
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
   cloudflare-plan:
     name: Plan Cloudflare Pages deploys
     needs: build
@@ -102,12 +105,16 @@ jobs:
       enabled: ${{ steps.plan.outputs.enabled }}
       stores: ${{ steps.plan.outputs.stores }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
+      - name: Mask the operator fields in logs (a JSON secret is only masked as a whole)
+        env:
+          OPERATOR_JSON: ${{ secrets.OPERATOR_JSON }}
+        run: node -e "try{const o=JSON.parse(process.env.OPERATOR_JSON||'{}');for(const v of Object.values(o))if(typeof v==='string'&&v.trim().length>2)console.log('::add-mask::'+v.trim())}catch{}"
       - name: List the stores to deploy
         id: plan
         env:
@@ -141,15 +148,19 @@ jobs:
       group: cloudflare-${{ matrix.store.slug }}
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
           cache: npm
           cache-dependency-path: Dropshipping/package-lock.json
       - run: npm ci
+      - name: Mask the operator fields in logs (a JSON secret is only masked as a whole)
+        env:
+          OPERATOR_JSON: ${{ secrets.OPERATOR_JSON }}
+        run: node -e "try{const o=JSON.parse(process.env.OPERATOR_JSON||'{}');for(const v of Object.values(o))if(typeof v==='string'&&v.trim().length>2)console.log('::add-mask::'+v.trim())}catch{}"
       - name: Build the store for its own origin (base /)
         id: build
         env:
@@ -161,8 +172,9 @@ jobs:
           DIST: ${{ steps.build.outputs.dir }}
         run: cp -r "$DIST" "$RUNNER_TEMP/cf-site"
       - name: Deploy with Wrangler (Direct Upload)
-        uses: cloudflare/wrangler-action@v4
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4.172.0' # pinned (security review S5); bump deliberately
           command: pages deploy ${{ runner.temp }}/cf-site --project-name=${{ matrix.store.project }} --branch=main --commit-dirty=true

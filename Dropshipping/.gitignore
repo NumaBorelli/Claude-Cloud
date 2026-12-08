@@ -13,3 +13,7 @@ Thumbs.db
 __pycache__/
 products/map-art/out/
 products/map-art/cache/
+# Cloudflare wrangler: local secrets and local state (security review S4)
+.dev.vars
+.dev.vars.*
+.wrangler/
