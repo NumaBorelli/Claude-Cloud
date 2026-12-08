@@ -653,7 +653,9 @@ async function main() {
   const content = readJson(contentFile), catalog = readJson(catalogFile);
   let concepts = content.concepts || [];
   if (o.concept) concepts = concepts.filter((c) => c.id === o.concept);
-  else if (o['all-scripted']) concepts = concepts.filter((c) => c.status === 'scripted');
+  // Only video platforms are rendered; Pinterest pins and other static formats are planned in the
+  // same file but are not videos (their gates would fail).
+  else if (o['all-scripted']) concepts = concepts.filter((c) => c.status === 'scripted' && (c.platform || 'tiktok') === 'tiktok');
   else { console.error('error: pass --concept <id> or --all-scripted'); process.exit(2); }
   if (!concepts.length) { console.error('error: no matching concepts (ids: ' + (content.concepts || []).map((c) => `${c.id}[${c.status}]`).join(', ') + ')'); process.exit(2); }
 

@@ -69,8 +69,11 @@ jobs:
           for s in $stores; do
             case "$s" in *[!a-z0-9_-]*) echo "skip $s: invalid slug"; continue;; esac
             [ -f "data/content/$s.json" ] && [ -f "data/catalog/$s.json" ] || { echo "skip $s: content or catalog file missing"; continue; }
-            if [ -n "$CONCEPT" ]; then set -- --concept "$CONCEPT"; else
-              node -e "const c=require('./data/content/'+process.argv[1]+'.json').concepts||[];process.exit(c.some(x=>x.status==='scripted')?0:3)" "$s" || { echo "skip $s: no scripted concepts"; continue; }
+            if [ -n "$CONCEPT" ]; then
+              node -e "const c=require('./data/content/'+process.argv[1]+'.json').concepts||[];process.exit(c.some(x=>x.id===process.argv[2])?0:3)" "$s" "$CONCEPT" || { echo "skip $s: concept $CONCEPT is not in this store"; continue; }
+              set -- --concept "$CONCEPT"
+            else
+              node -e "const c=require('./data/content/'+process.argv[1]+'.json').concepts||[];process.exit(c.some(x=>x.status==='scripted'&&(x.platform||'tiktok')==='tiktok')?0:3)" "$s" || { echo "skip $s: no scripted concepts"; continue; }
               set -- --all-scripted
             fi
             rendered=$((rendered+1))
