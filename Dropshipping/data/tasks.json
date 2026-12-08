@@ -194,6 +194,19 @@
       ]
     },
     {
+      "id": "kit-instructions",
+      "title": "Produce the German instructions (PDF and short video) for each Fadenabend kit before it is sold",
+      "area": "store",
+      "status": "open",
+      "requires_human": true,
+      "requires_authorization": false,
+      "why": "Every Fadenabend set promises German instructions as a PDF and a video (QA-05). Until they exist, the store says they will follow before launch. They can only be written and filmed once the sample kits have arrived and been checked.",
+      "how": "After sample-orders: an agent drafts each PDF (steps, materials, safety notes in DE/FR/IT where PrSV requires them) from the real kit contents. The owner films the short video with a phone (hands only, no personal data). Then link both from the product page and remove the \"folgt vor dem Verkaufsstart\" qualifier in data/catalog/fadenabend.json.",
+      "blocks": [
+        "Fadenabend leaving preview mode"
+      ]
+    },
+    {
       "id": "trademark-check",
       "title": "Run the trademark search for the store names and every place name in Niton poster titles",
       "area": "legal",
