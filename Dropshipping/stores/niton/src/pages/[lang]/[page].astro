@@ -1,0 +1,13 @@
+---
+// Legal pages in the store's additional languages, e.g. /de/impressum/.
+import { LEGAL_PAGES } from '@portfolio/commerce/legal';
+import LegalPage from '../../components/LegalPage.astro';
+import { altLangs } from '../../lib/site.js';
+
+export function getStaticPaths() {
+  return altLangs.flatMap((lang) => LEGAL_PAGES.map((page) => ({ params: { lang, page }, props: { lang, page } })));
+}
+const { lang, page } = Astro.props;
+---
+
+<LegalPage page={page} pageLang={lang} />

@@ -1,0 +1,83 @@
+---
+// Provider-agnostic contact form:
+//  - stores.json contact.form_endpoint set  -> native POST to that provider
+//  - otherwise                               -> mailto: fallback (operator email)
+//  - no operator email (preview without OPERATOR_JSON) -> honest notice, form disabled
+import Base from '../layouts/Base.astro';
+import { fill, operator, store, t, url } from '../lib/site.js';
+
+const endpoint = store.contact?.form_endpoint ?? null;
+const email = operator?.email ?? null;
+const usable = Boolean(endpoint || email);
+---
+
+<Base title={t.contact_title} active="contact">
+  <div class="container">
+    <header class="page-header">
+      <h1>{t.contact_title}</h1>
+      <p>{t.contact_intro}</p>
+    </header>
+
+    <div class="contact-layout">
+      {!usable && <p class="notice">{t.contact_unavailable}</p>}
+      <form
+        class="contact-form"
+        method={endpoint ? 'post' : 'get'}
+        action={endpoint ?? undefined}
+        data-mailto={!endpoint && email ? email : undefined}
+        data-subject={`${store.name}: ${t.contact_title}`}
+      >
+        <fieldset disabled={!usable}>
+          <legend class="visually-hidden">{t.contact_title}</legend>
+          <div class="field">
+            <label for="c-name">{t.contact_name}</label>
+            <input class="input" id="c-name" name="name" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="c-email">{t.contact_email}</label>
+            <input class="input" id="c-email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="c-order">{t.contact_order}</label>
+            <input class="input" id="c-order" name="order" />
+          </div>
+          <div class="field">
+            <label for="c-message">{t.contact_message}</label>
+            <textarea class="textarea" id="c-message" name="message" required></textarea>
+          </div>
+          {endpoint && (
+            <div class="visually-hidden" aria-hidden="true">
+              <label for="c-website">Website</label>
+              <input id="c-website" name="_gotcha" tabindex="-1" autocomplete="off" />
+            </div>
+          )}
+          <button class="btn btn-primary" type="submit">{endpoint ? t.contact_send : t.contact_send_mail}</button>
+          {!endpoint && email && <p class="small muted">{t.contact_mail_note}</p>}
+        </fieldset>
+        <p class="small muted">
+          <a href={url('privacy/')}>{t.contact_privacy}</a>
+        </p>
+      </form>
+      {email && (
+        <p class="small">
+          {fill(t.contact_direct, { email: '' }).replace(/\s*\.?$/, '')} <a href={`mailto:${email}`}>{email}</a>.
+        </p>
+      )}
+    </div>
+  </div>
+</Base>
+
+<script>
+  import '../scripts/contact.js';
+</script>
+
+<style>
+  .contact-layout {
+    max-width: var(--width-prose);
+  }
+  fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+</style>

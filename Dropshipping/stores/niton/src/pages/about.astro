@@ -1,0 +1,49 @@
+---
+// About page. Fork: replace the copy with the brand's real story. Keep it
+// factual: no invented founders, customer counts, awards or reviews.
+import Base from '../layouts/Base.astro';
+import TrustSection from '../components/TrustSection.astro';
+import { demo, lang, store, t, url } from '../lib/site.js';
+
+const copy = {
+  en: {
+    lead: `${store.name} is an online shop for ${store.markets.join(', ')}.`,
+    how: 'How it works',
+    howBody:
+      'We select products and work with suppliers who ship them directly to you. That keeps our range focused, but it also means delivery takes longer than from a local warehouse, and an order may arrive in several parcels. We state delivery times as estimates on every product page and on the shipping page.',
+    honest: 'What we promise',
+    honestBody:
+      'Clear final prices in Swiss francs, real contact details in the Impressum, and policies you can read before you buy. No fake discounts, no invented reviews, no countdown timers.',
+    demoNote: 'This is the demo of the reference template. The products and texts are samples.',
+  },
+  de: {
+    lead: `${store.name} ist ein Onlineshop für ${store.markets.join(', ')}.`,
+    how: 'So funktioniert es',
+    howBody:
+      'Wir wählen Produkte aus und arbeiten mit Lieferanten, die direkt an Sie versenden. So bleibt unser Sortiment fokussiert; die Lieferung dauert aber länger als aus einem lokalen Lager, und eine Bestellung kann in mehreren Paketen ankommen. Lieferzeiten geben wir auf jeder Produktseite und auf der Versandseite als Schätzung an.',
+    honest: 'Was wir versprechen',
+    honestBody:
+      'Klare Endpreise in Schweizer Franken, echte Kontaktangaben im Impressum und Bedingungen, die Sie vor dem Kauf lesen können. Keine Scheinrabatte, keine erfundenen Bewertungen, keine Countdown-Timer.',
+    demoNote: 'Dies ist die Demo der Referenzvorlage. Produkte und Texte sind Beispiele.',
+  },
+}[lang === 'de' ? 'de' : 'en'];
+---
+
+<Base title={t.about_title} active="about">
+  <div class="container">
+    <header class="page-header">
+      <h1>{t.about_title}</h1>
+      <p>{copy.lead}</p>
+    </header>
+    <div class="prose">
+      {demo && <p class="notice">{copy.demoNote}</p>}
+      <h2>{copy.how}</h2>
+      <p>{copy.howBody} <a href={url('shipping/')}>{t.shipping_link}</a></p>
+      <h2>{copy.honest}</h2>
+      <p>{copy.honestBody}</p>
+    </div>
+    <div class="section">
+      <TrustSection />
+    </div>
+  </div>
+</Base>

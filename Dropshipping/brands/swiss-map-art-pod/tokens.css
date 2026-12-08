@@ -1,0 +1,158 @@
+/*
+ * NITON design tokens (brand kit of the swiss-map-art-pod store).
+ * Generated together with tokens.json; keep both in sync.
+ * Contrast: every text pair meets WCAG 2.2 AA (4.5:1), and borders and focus rings meet 3:1,
+ * in light and dark mode. The checked pairs are listed in tokens.json → contrast.results.
+ *
+ * Variable names: the semantic names from the brief (--color-muted, …) plus the names that
+ * stores/_template uses (--color-text-muted, --color-surface-2, …), so this file can replace
+ * the template's tokens.css in a fork. Font URLs are relative to this file; in a store, copy
+ * fonts/web/*.woff2 to public/fonts/ and adjust the url() paths (with the base path).
+ * Fonts: Barlow and DM Mono, SIL Open Font License 1.1 (fonts/OFL-*.txt). Self-hosted, never a CDN.
+ */
+
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/web/barlow-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/web/barlow-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/web/barlow-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'DM Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/web/dm-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'DM Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/web/dm-mono-latin-500-normal.woff2') format('woff2'); }
+
+:root {
+  color-scheme: light;
+
+  /* Colour: light ("Firn" paper, "Tusche" ink, "Seetiefe" accent, "Fixpunkt" signal) */
+  --color-bg: #F4F5F2;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #E8ECEA;
+  --color-text: #131B23;
+  --color-muted: #4F5B66;
+  --color-border: #D3D9DB;
+  --color-border-strong: #7A868E;
+  --color-accent: #1C4B6E;
+  --color-accent-hover: #143A57;
+  --color-accent-contrast: #FFFFFF;
+  --color-accent-soft: #E1EBF2;
+  --color-link: #1C4B6E;
+  --color-focus: #C8502A;
+  --color-signal: #C8502A;
+  --color-success: #1E6B3A;
+  --color-danger: #A12B2B;
+  --color-notice-bg: #FBF1DA;
+  --color-notice-text: #4A3500;
+  --color-notice-border: #E2C46A;
+  --color-placeholder-bg: #FFE8A3;
+  --color-text-muted: var(--color-muted);
+  --color-overlay: rgb(19 27 35 / 0.5);
+  /* Template image fallback (hue set per product as --fallback-hue) */
+  --fallback-saturation: 18%;
+  --fallback-light: 90%;
+  --fallback-ink-light: 30%;
+
+  /* Typography */
+  --font-display: 'Barlow', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --font-body: 'Barlow', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: clamp(1.375rem, 1.2rem + 0.7vw, 1.625rem);
+  --text-2xl: clamp(1.75rem, 1.4rem + 1.4vw, 2.375rem);
+  --text-3xl: clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem);
+  --text-hero: clamp(2.5rem, 1.6rem + 4vw, 4.75rem);
+  --leading-tight: 1.08;
+  --leading-snug: 1.3;
+  --leading-body: 1.6;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --tracking-display: -0.01em;
+  --tracking-caps: 0.14em;
+  --tracking-mono: 0.04em;
+
+  /* Spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6rem;
+  --space-section: clamp(3.5rem, 2rem + 5vw, 7rem);
+
+  /* Layout */
+  --width-page: 76rem;
+  --width-prose: 40rem;
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --header-height: 4rem;
+  --card-min: 14rem;
+  --image-ratio: 3 / 4;
+
+  /* Shape and depth: near-square corners, flat surfaces, one "paper" shadow for posters */
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --shadow-sm: 0 1px 2px rgb(19 27 35 / 0.06);
+  --shadow-md: 0 2px 8px rgb(19 27 35 / 0.08);
+  --shadow-lg: 0 16px 40px rgb(19 27 35 / 0.16);
+  --shadow-poster: 0 1px 1px rgb(19 27 35 / 0.06), 0 6px 18px rgb(19 27 35 / 0.10);
+
+  /* Motion: calm, linear-feeling, no bounce. --duration-draw is for contour line drawing. */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 400ms;
+  --duration-draw: 1600ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-draw: cubic-bezier(0.45, 0, 0.2, 1);
+
+  /* Layers */
+  --z-header: 20;
+  --z-drawer: 50;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    /* "Nachtkarte" */
+    --color-bg: #0F151B;
+    --color-surface: #18212A;
+    --color-surface-2: #202B35;
+    --color-text: #E8EDF0;
+    --color-muted: #9DA9B3;
+    --color-border: #2C3843;
+    --color-border-strong: #64717B;
+    --color-accent: #8DC4E6;
+    --color-accent-hover: #A9D3EE;
+    --color-accent-contrast: #0B1B28;
+    --color-accent-soft: #1B2E3D;
+    --color-link: #8DC4E6;
+    --color-focus: #E8875A;
+    --color-signal: #E8875A;
+    --color-success: #7FD39A;
+    --color-danger: #FF9C9C;
+    --color-notice-bg: #3A2F10;
+    --color-notice-text: #FBE3A6;
+    --color-notice-border: #6B5414;
+    --color-placeholder-bg: #5A4A12;
+    --color-overlay: rgb(0 0 0 / 0.6);
+    --fallback-saturation: 14%;
+    --fallback-light: 22%;
+    --fallback-ink-light: 78%;
+    --shadow-md: 0 2px 8px rgb(0 0 0 / 0.4);
+    --shadow-lg: 0 16px 40px rgb(0 0 0 / 0.55);
+    --shadow-poster: 0 1px 1px rgb(0 0 0 / 0.3), 0 6px 18px rgb(0 0 0 / 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+    --duration-draw: 0ms;
+  }
+}

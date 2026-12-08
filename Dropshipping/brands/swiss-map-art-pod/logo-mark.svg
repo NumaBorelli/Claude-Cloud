@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="niton-mark-title">
+  <title id="niton-mark-title">Niton</title>
+  <!-- Compact mark and favicon: the O of the wordmark on an ink tile.
+       Ring = the peak's outline, rounded triangle = one contour line, dot = the fixed point. -->
+  <rect width="64" height="64" rx="3" fill="#131B23"/>
+  <g fill="none" stroke="#F4F5F2" stroke-linejoin="round">
+    <circle cx="32" cy="32" r="20" stroke-width="5"/>
+    <path d="M24.12 28.31Q29.48 13.59 39.53 25.59Q49.58 37.59 34.17 40.31Q18.76 43.02 24.12 28.31Z" stroke-width="3"/>
+  </g>
+  <circle cx="32.9" cy="30.4" r="2.8" fill="#E8875A"/>
+</svg>

@@ -1,0 +1,139 @@
+{
+  "updated": "2026-12-08",
+  "brand": "Niton",
+  "niche": "swiss-map-art-pod",
+  "_doc": {
+    "purpose": "Colourways, line weights, typography and layout for the map-art generator (products/map-art/). Paths are relative to brands/swiss-map-art-pod/.",
+    "colour_space": "sRGB hex. Gelato prints in CMYK, so saturated blues and dark full-bleed fields will shift and can band. Proof one test print per palette before listing (owner task; costs money).",
+    "paper": "paper.ink_coverage says whether the background is printed. 'none' = the background is the bare paper (#FFFFFF in files); screen_preview is only for on-screen renders.",
+    "ramps": "depth_ramp runs shallow to deep. elevation_ramp runs low to high. Interpolate in a perceptual space (OKLab) if more steps are needed.",
+    "layout_units": "Layout and type sizes are fractions of the poster's SHORT side S (S = 300 mm for 30x40, 400 mm for 40x50, 500 mm for 50x70). Line weights are absolute millimetres per size, because line weight must survive print, not scale with it.",
+    "unverified": "Gelato's bleed, safe zone, DPI and minimum line weight were not available to us. The values below are conservative starting points; follow Gelato's file spec where it differs."
+  },
+  "sizes": {
+    "50x70": { "role": "lead product", "short_side_mm": 500, "long_side_mm": 700, "ratio": "5:7" },
+    "30x40": { "role": "entry size", "short_side_mm": 300, "long_side_mm": 400, "ratio": "3:4" },
+    "40x50": { "role": "optional only. Recommendation: sell every line (peaks, lakes, relief) in 30x40 and 50x70 so that standard frames always fit", "short_side_mm": 400, "long_side_mm": 500, "ratio": "4:5" }
+  },
+  "lines": {
+    "contour_minor_mm": { "30x40": 0.12, "40x50": 0.13, "50x70": 0.15 },
+    "contour_index_mm": { "30x40": 0.30, "40x50": 0.33, "50x70": 0.40 },
+    "index_every": 5,
+    "shoreline_mm": { "30x40": 0.40, "40x50": 0.45, "50x70": 0.50 },
+    "depth_contour_mm": { "30x40": 0.10, "40x50": 0.11, "50x70": 0.12 },
+    "neatline_mm": { "30x40": 0.25, "40x50": 0.30, "50x70": 0.35 },
+    "min_gap_between_lines_mm": 0.6,
+    "rule": "Choose the contour interval per motif so that minor lines keep at least min_gap_between_lines_mm on the steepest faces. Thin out (or skip minor lines) where they would merge; never let them become a black mass. Prefer round intervals (10, 20, 25, 50 m) and state the interval on the poster.",
+    "caps_and_joins": "round"
+  },
+  "layout": {
+    "orientation": "portrait, north up (always; no rotation for a nicer crop)",
+    "margin": 0.08,
+    "map_field": "Full width inside the margins, top-aligned. Height = long side minus 2 x margin minus title_block. Crop the data to the field; no vignettes, no fake 3D, no drop shadows.",
+    "title_block": 0.17,
+    "alignment": "left-aligned editorial block: title, then the data line, then the secondary line. Credit line right-aligned on the baseline of the last line.",
+    "neatline": "optional thin frame around the map field in the palette's ink (default on for peaks and relief, off for lakes)",
+    "fixpunkt": "optional: one dot in the palette's accent marks the summit (peaks) or the deepest point (lakes). Diameter 1.2 mm (30x40) to 1.8 mm (50x70). Never more than one accent mark per poster."
+  },
+  "typography": {
+    "title": {
+      "font_file": "fonts/Barlow-SemiBold.ttf",
+      "case": "upper",
+      "size": 0.042,
+      "tracking_em": 0.28,
+      "examples": ["EIGER", "THUNERSEE", "BERNER OBERLAND"],
+      "trademark_rule": "The place name may appear only if it has passed the Swissreg check for classes 16/20/27 (task T4). Otherwise set title_mode to 'coordinates' and show no name. Never a peak or lake name as a brand or line name."
+    },
+    "data_line": {
+      "font_file": "fonts/DMMono-Regular.ttf",
+      "size": 0.011,
+      "tracking_em": 0.06,
+      "format_peak": "{elevation} m ü. M. · {lat}° N {lon}° E",
+      "format_lake": "{surface_elevation} m ü. M. · max. {max_depth} m tief",
+      "format_relief": "{area_km2} km² · {min_elevation}–{max_elevation} m ü. M.",
+      "number_rules": "All numbers are computed from the data, never typed in. Elevation as a whole number without a thousands separator (3967 m). Coordinates in decimal degrees with 4 decimals; DM Mono has no prime glyphs, so do not use 46°34′. Thousands from 10000 upward use the Swiss apostrophe (10'000)."
+    },
+    "secondary_line": {
+      "font_file": "fonts/Barlow-Regular.ttf",
+      "size": 0.011,
+      "tracking_em": 0.02,
+      "format": "{region} · Höhenkurven alle {interval} m",
+      "note": "Swiss Standard German: ss instead of ß; 'm ü. M.' for heights."
+    },
+    "credit": {
+      "font_file": "fonts/DMMono-Light.ttf",
+      "size": 0.0075,
+      "min_size_pt": 6,
+      "tracking_em": 0.04,
+      "text_swisstopo": "Höhendaten © swisstopo",
+      "text_swisstopo_lake": "Seegrund und Höhendaten © swisstopo",
+      "text_copernicus": "Teilweise erstellt mit Copernicus WorldDEM-30 © DLR e.V. 2010-2014 und © Airbus Defence and Space GmbH 2014-2018, bereitgestellt unter COPERNICUS durch die Europäische Union und ESA",
+      "brand": "Niton",
+      "rule": "The swisstopo credit is mandatory on every poster (an analogue representation under the OGD terms) and also appears on the product page. Add the Copernicus credit whenever GLO-30 data fills a border area. Brand on the poster face: the word 'Niton' at credit size only, never a logo. Never the swisstopo logo, never 'offizielle Karte'."
+    }
+  },
+  "palettes": [
+    {
+      "id": "firn",
+      "name_de": "Firn",
+      "label_de": "Firn: hell",
+      "mood": "Alpine morning light. Ink lines on white paper; the default style and the brand's signature.",
+      "default": true,
+      "paper": { "color": "#FFFFFF", "ink_coverage": "none", "screen_preview": "#F7F7F3" },
+      "ink": "#1A2430",
+      "contour_minor": "#7C8892",
+      "contour_index": "#1A2430",
+      "elevation_ramp": null,
+      "shoreline": "#1A2430",
+      "water": "#DCE7EE",
+      "depth_ramp": ["#E3ECF2", "#C8DAE6", "#A8C3D6", "#86A9C3", "#6290AF", "#43749A", "#2C5A80", "#1B4264", "#132F48"],
+      "depth_contour": { "color": "#FFFFFF", "opacity": 0.55 },
+      "relief": { "highlight": "#FFFFFF", "shadow": "#2E4A62", "shadow_opacity": 0.55, "light_azimuth_deg": 315, "light_altitude_deg": 40, "note": "Classic north-west light; blue-grey shadows, untinted light slopes." },
+      "text": { "title": "#1A2430", "secondary": "#56616B", "credit": "#5E6A74" },
+      "accent": "#C8502A",
+      "print_risk": "low"
+    },
+    {
+      "id": "nachtblau",
+      "name_de": "Nachtblau",
+      "label_de": "Nachtblau: dunkel",
+      "mood": "The mountain after sunset. Chalk lines on a deep night blue; strong on light walls.",
+      "default": false,
+      "paper": { "color": "#14212D", "ink_coverage": "full", "screen_preview": "#14212D" },
+      "ink": "#ECE7DB",
+      "contour_minor": "#7F93A6",
+      "contour_index": "#ECE7DB",
+      "elevation_ramp": null,
+      "shoreline": "#ECE7DB",
+      "water": "#1C3040",
+      "depth_ramp": ["#9CB9CF", "#80A2BC", "#678CA9", "#517794", "#3F6480", "#30526C", "#244359", "#1B3648", "#152B3A"],
+      "depth_contour": { "color": "#14212D", "opacity": 0.6 },
+      "relief": { "highlight": "#9FB6C9", "shadow": "#08121B", "shadow_opacity": 0.7, "light_azimuth_deg": 315, "light_altitude_deg": 40, "note": "Moonlit: pale blue light slopes on the night-blue paper." },
+      "text": { "title": "#ECE7DB", "secondary": "#A9B6C2", "credit": "#93A3B2" },
+      "accent": "#E8875A",
+      "print_risk": "high: a full-bleed dark field can band and shows scuffs on matte paper; thin light lines on dark lose weight in print (consider +0.03 mm). Test print required."
+    },
+    {
+      "id": "alpengluehen",
+      "name_de": "Alpenglühen",
+      "label_de": "Alpenglühen: warm",
+      "mood": "The last light on the summits. Contours shift from violet valleys to glowing peaks.",
+      "default": false,
+      "paper": { "color": "#FAF4EE", "ink_coverage": "tint", "screen_preview": "#FAF4EE" },
+      "ink": "#3A2D45",
+      "contour_minor": null,
+      "contour_index": null,
+      "elevation_ramp": ["#4B3F63", "#65466E", "#824E71", "#A0566C", "#B95F5F", "#CB6A4C", "#D6793C"],
+      "elevation_ramp_min_contrast": "every step is at least 2.8:1 against the paper, so summit lines still print visibly",
+      "elevation_ramp_rule": "Colour each contour by its elevation, low to high, across the motif's own elevation range. Index lines use the same colour at index weight.",
+      "shoreline": "#3A2D45",
+      "water": "#E7DDE6",
+      "depth_ramp": ["#EFE3E8", "#DDCBD8", "#C6B0C6", "#AC95B3", "#90799D", "#755F86", "#5B486E", "#433456", "#2E2440"],
+      "depth_contour": { "color": "#FAF4EE", "opacity": 0.55 },
+      "relief": { "highlight": "#F6C9A0", "shadow": "#4B3F63", "shadow_opacity": 0.6, "light_azimuth_deg": 300, "light_altitude_deg": 25, "note": "Low evening light: warm highlights, violet shadows (in the tradition of Swiss-style relief shading)." },
+      "text": { "title": "#3A2D45", "secondary": "#6E5E78", "credit": "#6E5E78" },
+      "accent": "#C8502A",
+      "print_risk": "medium: the light paper tint must print evenly; check the tint and the brightest ramp steps on a test print."
+    }
+  ]
+}

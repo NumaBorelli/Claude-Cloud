@@ -1,0 +1,104 @@
+---
+// Page shell: <head> (SEO, robots, JSON-LD, analytics), preview banner,
+// header, main, footer, cart drawer. Every page uses this layout.
+import '../styles/tokens.css';
+import '../styles/global.css';
+import { buildSeo } from '@portfolio/commerce/seo';
+import { safeJson } from '@portfolio/commerce/html';
+import { analytics, base, lang, locale, origin, preview, slug, store, t, url } from '../lib/site.js';
+import { clientStrings } from '../lib/i18n.js';
+import PreviewBanner from '../components/PreviewBanner.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CartDrawer from '../components/CartDrawer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string | null;
+  type?: 'website' | 'product' | 'article';
+  jsonLd?: object | object[] | null;
+  active?: string | null;
+  pageLang?: string;
+  /** true for pages without a stable URL (404): no canonical, no og:url */
+  noUrl?: boolean;
+}
+
+const {
+  title,
+  description = store.tagline,
+  image = null,
+  type = 'website',
+  jsonLd = null,
+  active = null,
+  pageLang = lang,
+  noUrl = false,
+} = Astro.props;
+
+const seo = buildSeo({
+  siteName: store.name,
+  title,
+  description,
+  path: Astro.url.pathname,
+  origin: noUrl ? '' : origin,
+  image,
+  type,
+  preview,
+  locale: locale.replace('-', '_'),
+});
+---
+
+<!doctype html>
+<html
+  lang={pageLang}
+  data-store={slug}
+  data-locale={locale}
+  data-currency={store.currency}
+  data-base={base}
+  data-preview={preview ? 'true' : 'false'}
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{seo.title}</title>
+    {seo.description && <meta name="description" content={seo.description} />}
+    <meta name="robots" content={seo.robots} />
+    {seo.canonical && !preview && <link rel="canonical" href={seo.canonical} />}
+    {seo.og.map((m) => <meta property={m.property} content={m.content} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={safeJson(jsonLd)} />}
+    <script is:inline type="application/json" id="ui-strings" set:html={safeJson(clientStrings(lang))} />
+    {analytics.map((s) => <script is:inline src={s.src} {...s.attrs} />)}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.skip}</a>
+    <PreviewBanner />
+    <Header active={active} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <CartDrawer />
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: var(--space-4);
+    top: -10rem;
+    z-index: calc(var(--z-drawer) + 1);
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-accent);
+    color: var(--color-accent-contrast);
+    border-radius: var(--radius-sm);
+  }
+  .skip-link:focus {
+    top: var(--space-2);
+  }
+  main:focus {
+    outline: none;
+  }
+</style>
