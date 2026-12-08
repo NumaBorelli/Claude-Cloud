@@ -55,7 +55,7 @@ Re-run results:
 | LCP, Niton contour and relief product pages | 2.8–3.3 s | 1.4–1.5 s |
 | `audit-html.mjs`, both stores | | no Blocker, Major or Minor findings |
 
-Still open: short default meta descriptions on the 404 and legal pages (Nit).
+The 404 and legal pages got proper meta descriptions in a follow-up (7d04b69). `audit-html.mjs` now reports no description findings.
 
 In Git Bash, set `MSYS_NO_PATHCONV=1` before running the tools with `--base /…/`. Otherwise Git Bash rewrites the base into a Windows path, and every asset is reported as missing.
 
