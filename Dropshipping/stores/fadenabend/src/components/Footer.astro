@@ -1,0 +1,126 @@
+---
+import { legalTitle } from '@portfolio/commerce/legal';
+import { fill, lang, paymentProvider, store, t, url } from '../lib/site.js';
+
+const year = new Date().getFullYear();
+const legal = (page: string) => legalTitle(page, lang);
+const columns = [
+  {
+    title: t.footer_shop,
+    links: [
+      { href: url('shop/'), label: t.nav_shop },
+      { href: url('search/'), label: t.nav_search },
+      { href: url('cart/'), label: t.cart },
+      { href: url('about/'), label: t.nav_about },
+    ],
+  },
+  {
+    title: t.footer_help,
+    links: [
+      { href: url('shipping/'), label: legal('shipping') },
+      { href: url('returns/'), label: legal('returns') },
+      { href: url('faq/'), label: t.nav_faq },
+      { href: url('contact/'), label: t.nav_contact },
+    ],
+  },
+  {
+    title: t.footer_legal,
+    links: [
+      { href: url('impressum/'), label: legal('impressum') },
+      { href: url('privacy/'), label: legal('privacy') },
+      { href: url('terms/'), label: legal('terms') },
+    ],
+  },
+];
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <p class="footer-name">{store.name}</p>
+      {store.tagline && <p class="muted small">{store.tagline}</p>}
+    </div>
+    {
+      columns.map((col) => (
+        <nav aria-label={col.title}>
+          <p class="footer-title">{col.title}</p>
+          <ul>
+            {col.links.map((l) => (
+              <li>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))
+    }
+  </div>
+  <div class="container footer-bottom small muted">
+    <p>© {year} {store.name}</p>
+    <p>
+      {fill(t.footer_prices, { currency: store.currency })}
+      {paymentProvider && <span> · {paymentProvider}</span>}
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-section);
+    border-top: var(--border-width) solid var(--color-border);
+    background: var(--color-surface-2);
+    font-size: var(--text-sm);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--space-5);
+    padding-block: var(--space-7) var(--space-6);
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+  .footer-name {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-2);
+  }
+  .footer-title {
+    font-weight: var(--weight-semibold);
+    margin-bottom: var(--space-3);
+  }
+  .site-footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .site-footer a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+  .site-footer a:hover {
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding-block: var(--space-5);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+  .footer-bottom p {
+    margin: 0;
+  }
+  @media (min-width: 48rem) {
+    .footer-grid {
+      grid-template-columns: 2fr repeat(3, 1fr);
+    }
+    .footer-brand {
+      grid-column: auto;
+    }
+  }
+</style>

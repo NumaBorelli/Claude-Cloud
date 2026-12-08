@@ -1,0 +1,70 @@
+---
+import { priceRange, productPath } from '../lib/site.js';
+import ProductImage from './ProductImage.astro';
+import Price from './Price.astro';
+
+interface Props {
+  item: any;
+  eager?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+const { item, eager = false, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+const { min } = priceRange(item);
+---
+
+<li
+  class="card"
+  data-product
+  data-rank={item.rank}
+  data-price={min}
+  data-title={item.title.toLowerCase()}
+  data-tags={JSON.stringify(item.tags)}
+>
+  <a class="card-link" href={productPath(item)}>
+    <ProductImage item={item} eager={eager} />
+    <div class="card-body">
+      <Heading class="card-title">{item.title}</Heading>
+      {item.subtitle && <p class="card-subtitle">{item.subtitle}</p>}
+      <p class="card-price"><Price item={item} /></p>
+    </div>
+  </a>
+</li>
+
+<style>
+  .card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+  .card-link :global(.media) {
+    transition: transform var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
+  }
+  .card-link:hover :global(.media) {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .card-body {
+    padding-top: var(--space-3);
+  }
+  .card-title {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-snug);
+    margin: 0 0 var(--space-1);
+  }
+  .card-link:hover .card-title {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .card-subtitle {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    margin: 0 0 var(--space-1);
+  }
+  .card-price {
+    margin: 0;
+    font-size: var(--text-sm);
+  }
+</style>

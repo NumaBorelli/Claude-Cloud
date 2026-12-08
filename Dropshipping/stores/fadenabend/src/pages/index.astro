@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import TrustSection from '../components/TrustSection.astro';
+import Icon from '../components/Icon.astro';
+import { items, store, t, url } from '../lib/site.js';
+
+const featured = items.slice(0, 8);
+---
+
+<Base description={store.tagline}>
+  <section class="hero">
+    <div class="container hero-inner">
+      <p class="eyebrow">{store.name}</p>
+      <h1>{store.tagline || store.name}</h1>
+      <a class="btn btn-primary" href={url('shop/')}>
+        {t.home_cta}
+        <Icon name="arrow" size={18} />
+      </a>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="featured-title">
+    <div class="section-head">
+      <h2 id="featured-title">{t.home_featured}</h2>
+      {items.length > featured.length && <a href={url('shop/')}>{t.home_cta}</a>}
+    </div>
+    {
+      featured.length ? (
+        <ul class="grid-products">
+          {featured.map((item, i) => (
+            <ProductCard item={item} eager={i < 2} />
+          ))}
+        </ul>
+      ) : (
+        <p class="muted">{t.shop_empty}</p>
+      )
+    }
+  </section>
+
+  <div class="container">
+    <TrustSection />
+  </div>
+</Base>
+
+<style>
+  .hero {
+    background:
+      radial-gradient(80% 120% at 85% 0%, var(--color-accent-soft) 0%, transparent 60%),
+      var(--color-surface-2);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+  .hero-inner {
+    padding-block: clamp(4rem, 3rem + 6vw, 8rem);
+  }
+  .hero h1 {
+    font-size: var(--text-hero);
+    max-width: 18ch;
+    margin-bottom: var(--space-6);
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+  }
+  .section-head h2 {
+    margin: 0;
+  }
+</style>

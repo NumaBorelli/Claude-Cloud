@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { items, store, t, tags } from '../../lib/site.js';
+---
+
+<Base title={t.shop_title} description={`${t.shop_intro} · ${store.name}`} active="shop">
+  <div class="container">
+    <header class="page-header">
+      <h1>{t.shop_title}</h1>
+      <p data-shop-count>{t.shop_count(items.length)}</p>
+    </header>
+
+    {
+      items.length > 0 && (
+        <form class="shop-controls" data-shop-controls hidden>
+          {tags.length > 0 && (
+            <div class="field">
+              <label for="shop-tag">{t.shop_filter}</label>
+              <select class="select" id="shop-tag" name="tag">
+                <option value="">{t.shop_filter_all}</option>
+                {tags.map((tag) => (
+                  <option value={tag}>{tag}</option>
+                ))}
+              </select>
+            </div>
+          )}
+          {tags.length === 0 && <input type="hidden" name="tag" value="" />}
+          <div class="field">
+            <label for="shop-sort">{t.shop_sort}</label>
+            <select class="select" id="shop-sort" name="sort">
+              <option value="featured">{t.shop_sort_featured}</option>
+              <option value="price-asc">{t.shop_sort_price_asc}</option>
+              <option value="price-desc">{t.shop_sort_price_desc}</option>
+              <option value="name">{t.shop_sort_name}</option>
+            </select>
+          </div>
+        </form>
+      )
+    }
+
+    {
+      items.length ? (
+        <>
+          <ul class="grid-products" data-product-grid>
+            {items.map((item, i) => (
+              <ProductCard item={item} eager={i < 2} headingLevel="h2" />
+            ))}
+          </ul>
+          <p class="muted" data-shop-none hidden>
+            {t.shop_none_match}
+          </p>
+        </>
+      ) : (
+        <p class="muted">{t.shop_empty}</p>
+      )
+    }
+  </div>
+</Base>
+
+<script>
+  import '../../scripts/shop-filter.js';
+</script>
+
+<style>
+  .shop-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-4);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+  .shop-controls .field {
+    margin: 0;
+    min-width: min(100%, 13rem);
+  }
+</style>

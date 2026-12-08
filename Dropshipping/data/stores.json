@@ -1,4 +1,50 @@
 {
   "updated": "2026-12-08",
-  "stores": []
+  "stores": [
+    {
+      "slug": "fadenabend",
+      "name": "Fadenabend",
+      "niche": "adult-slow-craft-kits",
+      "status": "building",
+      "tagline": "Faden statt Feed.",
+      "markets": [
+        "CH"
+      ],
+      "currency": "CHF",
+      "languages": [
+        "de"
+      ],
+      "path": "stores/fadenabend",
+      "url": null,
+      "checkout": {
+        "provider": "none",
+        "status": "awaiting-configuration"
+      },
+      "analytics": {
+        "provider": "none"
+      },
+      "contact": {
+        "form_endpoint": null,
+        "form_provider": null,
+        "form_privacy_url": null
+      },
+      "policies": {
+        "ships_to": [
+          "CH"
+        ],
+        "ships_from": null,
+        "processing_days": null,
+        "delivery_days": null,
+        "shipping_fee": null,
+        "free_shipping_from": null,
+        "duties": null,
+        "returns_window_days": null,
+        "return_shipping_paid_by": null,
+        "refund_days": null,
+        "return_to": null
+      },
+      "created": "2026-12-08",
+      "notes": "Launch store #2 (D8), not before ~March 2027. Includes the Leseabend reading collection. Brand kit: brands/adult-slow-craft-kits/."
+    }
+  ]
 }

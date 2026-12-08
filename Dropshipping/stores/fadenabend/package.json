@@ -1,0 +1,16 @@
+{
+  "name": "@portfolio/store-fadenabend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Fadenabend: store built on @portfolio/commerce (forked from stores/_template).",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@portfolio/commerce": "*",
+    "astro": "^7.4.14"
+  }
+}

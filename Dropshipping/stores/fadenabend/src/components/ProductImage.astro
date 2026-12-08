@@ -1,0 +1,98 @@
+---
+// Product image with an elegant fallback when the item has no image yet.
+// Images are local files under public/ (no hotlinking). Non-product images
+// (illustrations) are labelled as such, honestly.
+import { assetPath, t } from '../lib/site.js';
+
+interface Props {
+  item: { id: string; title: string; images: { src: string; alt: string; kind: string; width?: number; height?: number }[] };
+  index?: number;
+  eager?: boolean;
+  sizes?: string;
+  showNote?: boolean;
+}
+const { item, index = 0, eager = false, sizes = '(min-width: 48rem) 25vw, 50vw', showNote = false } = Astro.props;
+const image = item.images[index] ?? null;
+
+// Stable hue per product for the fallback.
+let hash = 0;
+for (const ch of item.id) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+const hue = hash % 360;
+const initials = item.title
+  .split(/\s+/)
+  .filter((w) => /^[\p{L}\p{N}]/u.test(w))
+  .slice(0, 2)
+  .map((w) => w[0].toUpperCase())
+  .join('');
+---
+
+{
+  image ? (
+    <figure class="media">
+      <img
+        src={assetPath(image.src)}
+        alt={image.alt}
+        width={image.width ?? 800}
+        height={image.height ?? 1000}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        fetchpriority={eager ? 'high' : undefined}
+        sizes={sizes}
+      />
+      {showNote && image.kind === 'illustration' && <figcaption class="media-note">{t.illustration_note}</figcaption>}
+    </figure>
+  ) : (
+    <div class="media media-fallback" role="img" aria-label={`${item.title}: ${t.image_pending}`} style={`--fallback-hue: ${hue}`}>
+      <span class="monogram" aria-hidden="true">
+        {initials}
+      </span>
+      <span class="media-note" aria-hidden="true">
+        {t.image_pending}
+      </span>
+    </div>
+  )
+}
+
+<style>
+  .media {
+    position: relative;
+    margin: 0;
+    aspect-ratio: var(--image-ratio);
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--color-surface-2);
+  }
+  .media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .media-fallback {
+    display: grid;
+    place-items: center;
+    --tint: hsl(var(--fallback-hue) var(--fallback-saturation) var(--fallback-light));
+    --ink: hsl(var(--fallback-hue) var(--fallback-saturation) var(--fallback-ink-light));
+    background:
+      radial-gradient(120% 80% at 20% 10%, color-mix(in srgb, var(--tint) 60%, var(--color-surface)) 0%, transparent 60%),
+      repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--ink) 7%, transparent) 14px 15px),
+      var(--tint);
+    color: var(--ink);
+  }
+  .monogram {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    letter-spacing: 0.04em;
+    line-height: 1;
+    opacity: 0.85;
+  }
+  .media-note {
+    position: absolute;
+    left: var(--space-2);
+    bottom: var(--space-2);
+    padding: 0.1rem var(--space-2);
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--color-surface) 85%, transparent);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+  }
+</style>
