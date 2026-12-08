@@ -25,7 +25,9 @@ export function normalize(text) {
  * @property {string} subtitle
  * @property {string} summary
  * @property {string[]} tags
- * @property {number|null} price
+ * @property {number|null} price      the item price (catalog `price`)
+ * @property {number|null} price_from lowest variant price when the variants differ in price, else null:
+ *                                    show "ab <price_from>" / "from <price_from>" (formatSearchPrice)
  * @property {string} currency
  * @property {string} url       absolute path of the product page
  * @property {string|null} image  absolute path of the first image, or null
@@ -49,6 +51,7 @@ export function buildSearchIndex(items, opts) {
       summary: item.summary ?? '',
       tags,
       price: item.price?.amount ?? null,
+      price_from: priceFrom(item),
       currency: item.price?.currency ?? 'CHF',
       url: opts.itemUrl(item),
       image: image ? opts.imageUrl(image.src) : null,
@@ -58,6 +61,42 @@ export function buildSearchIndex(items, opts) {
       ),
     };
   });
+}
+
+/**
+ * Lowest price over the variants when they differ in price (QA-10), else null.
+ * A variant price of null means the item price (catalog schema).
+ * @param {any} item
+ * @returns {number|null}
+ */
+export function priceFrom(item) {
+  const base = Number(item?.price?.amount);
+  const prices = (item?.variants ?? [])
+    .map((/** @type {any} */ v) => (v?.price === null || v?.price === undefined ? base : Number(v.price?.amount ?? v.price)))
+    .filter((/** @type {number} */ p) => Number.isFinite(p));
+  if (prices.length < 2) return null;
+  const min = Math.min(...prices);
+  return min === Math.max(...prices) ? null : min;
+}
+
+/**
+ * Price text of a search hit: "ab CHF 34.90" when the variants differ in
+ * price, else the item price. Stores pass their own formatter and their own
+ * word for "from" (i18n `price_from`: 'ab' / 'from'), the same pair the
+ * product cards and the product page use. Without that word the lowest price
+ * is never shown bare (it would read as the price of every variant): the item
+ * price is shown instead.
+ * @param {Pick<SearchEntry, 'price'|'currency'> & {price_from?: number|null}} entry
+ * @param {(amount: number, currency: string) => string} format
+ * @param {string|null} [fromWord]
+ * @returns {string}  '' when the entry has no price
+ */
+export function formatSearchPrice(entry, format, fromWord) {
+  const from = entry.price_from;
+  if (fromWord && from !== null && from !== undefined && Number.isFinite(Number(from))) {
+    return `${fromWord} ${format(Number(from), entry.currency)}`;
+  }
+  return entry.price === null || entry.price === undefined ? '' : format(entry.price, entry.currency);
 }
 
 /**

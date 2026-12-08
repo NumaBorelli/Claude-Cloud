@@ -146,6 +146,10 @@
                   "illustration"
                 ]
               },
+              "depicts_product": {
+                "type": "boolean",
+                "description": "true only for an exact digital view of the item sold (e.g. the flat render of the actual print file), never for mockups or illustrations of a kit. Such images may appear in Product JSON-LD like kind \"product\" images."
+              },
               "credit": {
                 "type": "string"
               },

@@ -32,6 +32,14 @@ test('addon_only and bundle are optional and validate', () => {
   assert.ok(validate(catalog([item({ bundle: null })])), JSON.stringify(validate.errors));
 });
 
+test('QA-20: images may carry an optional boolean depicts_product', () => {
+  const img = { src: 'images/posters/x.webp', alt: 'Poster', kind: 'illustration' };
+  assert.ok(validate(catalog([item({ images: [img] })])), JSON.stringify(validate.errors));
+  assert.ok(validate(catalog([item({ images: [{ ...img, depicts_product: true }, { ...img, depicts_product: false }] })])), JSON.stringify(validate.errors));
+  assert.equal(validate(catalog([item({ images: [{ ...img, depicts_product: 'yes' }] })])), false);
+  assert.equal(validate(catalog([item({ images: [{ ...img, depicts_product: 1 }] })])), false);
+});
+
 test('malformed addon_only and bundle are rejected', () => {
   assert.equal(validate(catalog([item({ addon_only: 'yes' })])), false);
   assert.equal(validate(catalog([item({ bundle: { items: [] } })])), false);

@@ -7,7 +7,8 @@
 //     Cloudflare Pages, never on GitHub Pages)
 //   - builds apps/dashboard if apps/dashboard/package.json exists
 //   - --with-template also builds stores/_template (CI smoke test)
-//   - writes a minimal noindex root index.html and 404.html
+//   - writes a minimal noindex root index.html and a bilingual (de, en) 404.html
+//     (scripts/lib/root-pages.mjs)
 //   - output: _site/<slug>/, _site/dashboard/, _site/index.html, _site/build.json
 //   Env: SITE_ORIGIN, BASE_PREFIX (e.g. https://numaborelli.github.io, /Claude-Cloud)
 //   - staging stores and the dashboard are built WITHOUT OPERATOR_JSON (legal pages show
@@ -32,8 +33,8 @@ import { readOperator } from '../packages/commerce/src/operator.js';
 import { previewGate } from '../packages/commerce/src/preview.js';
 import { legalPlaceholders } from '../packages/commerce/src/legal-status.js';
 import { normalizeOrigin, normalizePrefix } from '../packages/commerce/src/paths.js';
-import { escapeHtml } from '../packages/commerce/src/html.js';
 import { checkBuiltStore } from './lib/site-checks.mjs';
+import { root404, rootIndex } from './lib/root-pages.mjs';
 import { BUILD_STATUSES, DATA, ROOT, SITE_DIR, gh, loadDotEnv, log, readJson, runNpm, writeJson } from './lib/common.mjs';
 
 loadDotEnv();
@@ -229,49 +230,3 @@ writeJson(join(SITE_DIR, 'build.json'), {
 
 log.step('done');
 log.ok(`_site/ assembled: ${built.length} store(s)${dashboard ? ' + dashboard' : ''}`);
-
-// ---------------------------------------------------------------- root HTML
-/** @param {{built: any[], liveStores: any[], dashboard: boolean, prefix: string}} p */
-function rootIndex({ built, liveStores, dashboard, prefix }) {
-  const rows = [
-    ...built.map((s) => `<li><a href="${escapeHtml(s.path)}">${escapeHtml(s.name)}</a> <small>(${escapeHtml(s.demo ? 'demo' : s.status)})</small></li>`),
-    ...liveStores.map((s) => `<li><a href="${escapeHtml(s.url)}">${escapeHtml(s.name)}</a> <small>(live)</small></li>`),
-  ];
-  return page(
-    'Portfolio',
-    `<h1>Portfolio</h1>
-<p>Staging area. Stores listed here are previews and do not accept orders.</p>
-${rows.length ? `<ul>${rows.join('')}</ul>` : '<p>No stores yet.</p>'}
-${dashboard ? `<p><a href="${escapeHtml(prefix)}/dashboard/">Dashboard</a></p>` : ''}`,
-  );
-}
-
-/** @param {{built: any[], prefix: string}} p */
-function root404({ built, prefix }) {
-  const slugs = JSON.stringify(built.map((s) => s.slug));
-  return page(
-    'Page not found',
-    `<h1>Page not found</h1>
-<p id="msg">This page does not exist.</p>
-<p><a id="home" href="${escapeHtml(prefix)}/">Overview</a></p>
-<script>(function(){var p=${JSON.stringify(prefix)},s=${slugs};var rest=location.pathname.indexOf(p+'/')===0?location.pathname.slice(p.length+1):'';var slug=rest.split('/')[0];if(s.indexOf(slug)>=0){var a=document.getElementById('home');a.href=p+'/'+slug+'/';a.textContent='Go to the store home page';}})();</script>`,
-  );
-}
-
-/** @param {string} title @param {string} body */
-function page(title, body) {
-  return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>${escapeHtml(title)}</title>
-<style>body{font:16px/1.6 system-ui,sans-serif;max-width:40rem;margin:3rem auto;padding:0 1rem;color:#1d1b18;background:#faf8f5}a{color:#1f5a50}small{color:#5c5750}</style>
-</head>
-<body>
-${body}
-</body>
-</html>
-`;
-}

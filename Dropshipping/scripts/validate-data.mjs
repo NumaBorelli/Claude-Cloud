@@ -252,7 +252,8 @@ for (const file of listJson('catalog')) {
       } else if (statSync(path).size > 1024 * 1024) {
         warn(where, `${label}: image ${img.src} is larger than 1 MB; compress it (aim for < 200 KB)`);
       }
-      if (img.kind === 'product' && !img.source) warn(where, `${label}: product image ${img.src} has no "source" (where it came from / permission)`);
+      // Images that go into Product JSON-LD (kind "product", or depicts_product: an exact render of the item sold) need a source.
+      if ((img.kind === 'product' || img.depicts_product === true) && !img.source) warn(where, `${label}: product image ${img.src} has no "source" (where it came from / permission)`);
     }
   }
 }

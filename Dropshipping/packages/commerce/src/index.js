@@ -9,7 +9,7 @@ export { previewGate, isPreview, assertLiveAllowed, checkoutReady, missingPolici
 export { computeStoreBase, withBase, absoluteUrl, normalizePrefix, normalizeOrigin, SLUG_PATTERN } from './paths.js';
 export { escapeHtml, html, raw, toHtml, safeJson } from './html.js';
 export { renderMarkdown, markdownToText } from './markdown.js';
-export { buildSeo, productJsonLd, truncate } from './seo.js';
+export { buildSeo, depictsProduct, productJsonLd, truncate } from './seo.js';
 export { analyticsScripts, validateAnalytics, ANALYTICS_PROVIDERS } from './analytics.js';
-export { normalize, buildSearchIndex, searchIndex } from './search.js';
+export { normalize, buildSearchIndex, searchIndex, priceFrom, formatSearchPrice } from './search.js';
 export * as cartMath from './cart-math.js';

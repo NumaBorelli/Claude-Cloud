@@ -60,9 +60,21 @@ export function buildSeo(input) {
 }
 
 /**
- * JSON-LD Product for a catalog item. Only images of kind "product" are
- * included (illustrations do not show the item). No ratings, no reviews,
- * no availability claim (stock levels are unknown in dropshipping).
+ * Whether a catalog image shows the item sold, so it may go into Product
+ * JSON-LD: kind "product" (a photo of the actual item), or `depicts_product:
+ * true` (an exact digital view of the item, such as the flat render of the
+ * actual print file; never a mockup or an illustration of a kit). QA-20.
+ * @param {any} image  catalog image
+ */
+export function depictsProduct(image) {
+  return Boolean(image?.src) && (image.kind === 'product' || image.depicts_product === true);
+}
+
+/**
+ * JSON-LD Product for a catalog item. Only images that show the item sold are
+ * included (depictsProduct); illustrations, mockups and lifestyle pictures are
+ * not. No ratings, no reviews, no availability claim (stock levels are unknown
+ * in dropshipping).
  * @param {any} item       catalog item
  * @param {{storeName: string, url: string|null, currency: string, origin: string, imageUrl: (src: string) => string, preview: boolean}} ctx
  */
@@ -78,7 +90,7 @@ export function productJsonLd(item, ctx) {
   const description = item.summary || item.subtitle;
   if (description) data.description = truncate(description, 500);
   const images = (item.images ?? [])
-    .filter((/** @type {any} */ i) => i.kind === 'product' && i.src)
+    .filter(depictsProduct)
     .map((/** @type {any} */ i) => absoluteUrl(ctx.origin, ctx.imageUrl(i.src)));
   if (images.length) data.image = images;
   if (ctx.url) data.url = ctx.url;

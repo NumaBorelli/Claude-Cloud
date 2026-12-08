@@ -196,10 +196,30 @@ export function shippingMinor(subtotalMinorValue, policies) {
 }
 
 /**
- * Re-price lines against the current catalog: updates title/price/image,
- * drops lines whose item or variant is no longer listed.
+ * @typedef {object} CatalogVariant
+ * @property {string|null} [label]
+ * @property {number|null} [price]   null/undefined = the item price
+ * @property {string|null} [image]   own image of the variant (e.g. a colourway); falls back to the item image
+ */
+/**
+ * @typedef {object} CatalogEntry
+ * @property {string} title
+ * @property {number} price
+ * @property {string} currency
+ * @property {string|null} [image]   omit the key when the source has no image data: the stored image is kept
+ * @property {string|null} [url]     omitted or null: the stored URL is kept
+ * @property {boolean} [addon_only]
+ * @property {Record<string, CatalogVariant>} [variants]
+ */
+
+/**
+ * Re-price lines against the current catalog: updates title, price, currency,
+ * variant label, image, URL and the add-on flag, and drops lines whose item or
+ * variant is no longer listed. `changed` is true when anything a customer can
+ * see differs from the stored line (QA-17: a stale label or image counts too),
+ * so the caller knows to write the lines back.
  * @param {CartLine[]} lines
- * @param {Record<string, {title:string, price:number, currency:string, image?:string|null, url?:string|null, variants?: Record<string, {label:string, price:number}>}>} catalog  keyed by item id
+ * @param {Record<string, CatalogEntry>|null|undefined} catalog  keyed by item id
  * @returns {{ lines: CartLine[], changed: boolean }}
  */
 export function reconcileLines(lines, catalog) {
@@ -216,6 +236,7 @@ export function reconcileLines(lines, catalog) {
     }
     let price = item.price;
     let variantLabel = null;
+    let variantImage = null;
     if (l.variant) {
       const v = item.variants && Object.hasOwn(item.variants, l.variant) ? item.variants[l.variant] : null;
       if (!v) {
@@ -223,19 +244,34 @@ export function reconcileLines(lines, catalog) {
         continue;
       }
       price = v.price ?? item.price;
-      variantLabel = v.label;
+      variantLabel = v.label ?? null;
+      variantImage = v.image ?? null;
     }
+    // A variant's own image (Niton colourways) wins over the item image. A
+    // catalog without image data (the drawer's price list, checkout-catalog.json)
+    // has no `image` key, and the stored image stays.
+    const image = variantImage ?? (Object.hasOwn(item, 'image') ? item.image ?? null : l.image ?? null);
     const next = {
       ...l,
       title: item.title,
       price,
       currency: item.currency,
       variant_label: variantLabel,
-      image: item.image ?? null,
+      image,
       url: item.url ?? l.url ?? null,
       addon_only: item.addon_only === true,
     };
-    if (next.price !== l.price || next.title !== l.title || next.currency !== l.currency || next.addon_only !== (l.addon_only === true)) changed = true;
+    if (
+      next.price !== l.price ||
+      next.title !== l.title ||
+      next.currency !== l.currency ||
+      next.variant_label !== (l.variant_label ?? null) ||
+      next.image !== (l.image ?? null) ||
+      next.url !== (l.url ?? null) ||
+      next.addon_only !== (l.addon_only === true)
+    ) {
+      changed = true;
+    }
     out.push(next);
   }
   return { lines: out, changed };

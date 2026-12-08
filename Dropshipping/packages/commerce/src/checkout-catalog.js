@@ -3,7 +3,7 @@
 // never taken from the browser. Isomorphic, pure; also used by
 // workers/checkout tests.
 
-import { toMinor } from './format.js';
+import { fromMinor, toMinor } from './format.js';
 
 export const MAX_QTY_PER_LINE = 10;
 
@@ -22,6 +22,48 @@ export const CHECKOUT_CATALOG_MODES = Object.freeze(['live', 'test', 'disabled']
 export function checkoutCatalogMode(resolved) {
   if (!resolved?.enabled || resolved.provider !== 'stripe-checkout') return 'disabled';
   return resolved.testMode ? 'test' : 'live';
+}
+
+/**
+ * Read a fetched checkout-catalog.json back into the catalog shape that
+ * reconcileLines() takes (major units), so the cart drawer can re-price stored
+ * lines against the same price list the checkout Worker charges from (QA-03).
+ * The file has no images or URLs, so those keys are left out and
+ * reconcileLines keeps the stored ones.
+ * Returns null when the data is not a usable price list (wrong store, HTML
+ * error page, truncated JSON): the caller then treats prices as unconfirmed.
+ * Entries without a valid price are skipped.
+ * @param {unknown} data       parsed JSON
+ * @param {{store?: string}} [opts]  expected store slug
+ * @returns {Record<string, import('./cart-math.js').CatalogEntry>|null}
+ */
+export function cartPriceList(data, opts = {}) {
+  const isObject = (/** @type {unknown} */ v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+  const isMinor = (/** @type {unknown} */ v) => Number.isSafeInteger(v) && /** @type {number} */ (v) >= 0;
+  if (!isObject(data)) return null;
+  const d = /** @type {any} */ (data);
+  if (opts.store && d.store !== opts.store) return null;
+  if (typeof d.currency !== 'string' || !d.currency || !isObject(d.items)) return null;
+  // Object.fromEntries defines own properties, so an id such as "__proto__"
+  // cannot change the prototype (security review S9).
+  return Object.fromEntries(
+    Object.entries(d.items)
+      .filter(([, item]) => isObject(item) && typeof item.title === 'string' && isMinor(item.price_minor))
+      .map(([id, item]) => [
+        id,
+        {
+          title: item.title,
+          price: fromMinor(item.price_minor),
+          currency: d.currency,
+          addon_only: item.addon_only === true,
+          variants: Object.fromEntries(
+            Object.entries(isObject(item.variants) ? item.variants : {})
+              .filter(([, v]) => isObject(v) && isMinor(v.price_minor))
+              .map(([vid, v]) => [vid, { label: typeof v.label === 'string' ? v.label : null, price: fromMinor(v.price_minor) }]),
+          ),
+        },
+      ]),
+  );
 }
 
 /**

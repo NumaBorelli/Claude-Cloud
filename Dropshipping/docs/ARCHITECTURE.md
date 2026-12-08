@@ -123,11 +123,12 @@ Every score is 1–5 where 5 is best. For `competition`, 5 means low competition
     "summary": "", "description_md": "", "benefits": [""], "specs": { "Material": "" },
     "variants": [{ "id": "", "label": "", "price": null }],
     "images": [{ "src": "", "alt": "", "kind": "product|lifestyle|illustration",
+                 "depicts_product": false,
                  "credit": "", "license": "", "source": "" }],
     "shipping": { "estimate_days": "", "ships_from": "", "basis": "" },
     "faq": [{ "q": "", "a": "" }], "tags": [""] }] }
 ```
-`compare_at` stays `null` unless the item really sold at that price for a meaningful period. Fake reference prices are illegal under the Swiss Price Indication Ordinance (PBV). An image of `kind: "product"` must show the actual item sold, normally a supplier image used with permission. Until such images exist, use `illustration` or `lifestyle` and say so honestly.
+`compare_at` stays `null` unless the item really sold at that price for a meaningful period. Fake reference prices are illegal under the Swiss Price Indication Ordinance (PBV). An image of `kind: "product"` must show the actual item sold, normally a supplier image used with permission. Until such images exist, use `illustration` or `lifestyle` and say so honestly. The optional `depicts_product: true` marks an image that is an exact digital view of the item sold, for example the flat render of the actual print file of a print-on-demand poster. It is never used for mockups or kit illustrations. Product JSON-LD includes only images with `kind: "product"` or `depicts_product: true`.
 
 ### `data/content/<slug>.json`
 ```json

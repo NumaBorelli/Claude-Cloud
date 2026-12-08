@@ -3,6 +3,8 @@
 // All DOM is built with textContent/attributes (no innerHTML with data).
 
 import { createCart } from '@portfolio/commerce/cart';
+import { countLines, lineKey, reconcileLines, subtotal } from '@portfolio/commerce/cart-math';
+import { cartPriceList } from '@portfolio/commerce/checkout-catalog';
 import { formatPrice } from '@portfolio/commerce/format';
 import { trackEvent } from '@portfolio/commerce/analytics';
 
@@ -70,12 +72,50 @@ const svg = (d) => {
   return s;
 };
 
+const LINE_CONTROLS = ['data-qty-dec', 'data-qty-inc', 'data-remove'];
+
+/** Which line control has the focus, so a re-render can put it back. @param {HTMLElement} list */
+function focusedControl(list) {
+  const el = document.activeElement;
+  if (!(el instanceof HTMLElement) || !list.contains(el)) return null;
+  const line = el.closest('[data-key]');
+  if (!line) return null;
+  return {
+    key: line.getAttribute('data-key') || '',
+    index: [...list.children].indexOf(line),
+    attr: LINE_CONTROLS.find((a) => el.hasAttribute(a)) ?? null,
+  };
+}
+
+/**
+ * Put the focus back on the same control of the same line; if that line is
+ * gone (removed), on the same control of the line now in its place; if the
+ * list is empty, on `fallback`.
+ * @param {HTMLElement} list
+ * @param {{key: string, index: number, attr: string|null}|null} f
+ * @param {HTMLElement|null} [fallback]
+ */
+function restoreFocus(list, f, fallback) {
+  if (!f) return;
+  const esc = (/** @type {string} */ s) => (window.CSS?.escape ? window.CSS.escape(s) : s.replace(/["\\]/g, '\\$&'));
+  const line = list.querySelector(`[data-key="${esc(f.key)}"]`) ?? list.children[Math.min(f.index, list.children.length - 1)] ?? null;
+  const target = line ? (f.attr ? line.querySelector(`[${f.attr}]`) : line.querySelector('a, button')) : null;
+  /** @type {HTMLElement|null} */ (target ?? fallback ?? null)?.focus();
+}
+
 /**
  * Render cart lines into a <ul>. Used by the drawer and the cart page.
+ * Keyboard users keep their place: a control that had the focus before the
+ * re-render (e.g. "+") has it again afterwards.
  * @param {HTMLElement} list
  * @param {import('@portfolio/commerce/cart-math').CartLine[]} lines
+ * @param {{showPrice?: (line: import('@portfolio/commerce/cart-math').CartLine) => boolean, focusFallback?: HTMLElement|null}} [options]
+ *   showPrice: false for a line whose stored price is not confirmed yet (the
+ *   price cell stays empty instead of showing a possibly stale amount)
+ *   focusFallback: gets the focus when the focused line was the last one removed
  */
-export function renderLines(list, lines) {
+export function renderLines(list, lines, { showPrice = () => true, focusFallback = null } = {}) {
+  const focus = focusedControl(list);
   list.replaceChildren(
     ...lines.map((line) => {
       const thumb = line.image
@@ -100,10 +140,11 @@ export function renderLines(list, lines) {
             ]),
           ]),
         ]),
-        h('p', { class: 'line-price' }, [money(line.price * line.qty, line.currency)]),
+        h('p', { class: 'line-price' }, showPrice(line) ? [money(line.price * line.qty, line.currency)] : []),
       ]);
     }),
   );
+  restoreFocus(list, focus, focusFallback);
 }
 
 /** Delegate qty/remove clicks inside a container. @param {HTMLElement} container */
@@ -126,9 +167,57 @@ export function bindLineControls(container) {
   });
 }
 
+// ---------------------------------------------------------------- prices
+// Stored lines keep the price they had when they were added. Before the drawer
+// shows a price, the lines are re-priced once per page view with reconcileLines
+// (the same logic as the cart page) against <base>checkout-catalog.json: the
+// price list the checkout Worker charges from, built for every store, 1-2 KB,
+// with variant prices. Until it has loaded, or when it cannot load (offline,
+// error), the drawer keeps every stored line but leaves the price and the
+// subtotal empty for lines it cannot confirm (QA-03). Lines added on this page
+// count as confirmed: their price comes from this page's own build.
+// The drawer does not write the re-priced lines back; the cart page does that
+// (and tells the customer when it removes a line).
+const onCartPage = Boolean(document.querySelector('[data-cart-page]'));
+/** @type {Record<string, import('@portfolio/commerce/cart-math').CatalogEntry>|null} */
+let priceList = null;
+/** @type {'idle'|'loading'|'ready'|'failed'} */
+let priceStatus = 'idle';
+/** Unit prices of the lines added on this page, by line key. @type {Map<string, number>} */
+const addedHere = new Map();
+
+function loadPrices() {
+  if (priceStatus === 'loading' || priceStatus === 'ready') return;
+  priceStatus = 'loading';
+  fetch(`${base}checkout-catalog.json`, { credentials: 'same-origin' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      priceList = cartPriceList(data, { store: slug });
+      priceStatus = priceList ? 'ready' : 'failed';
+    })
+    .catch(() => {
+      priceStatus = 'failed';
+    })
+    .finally(refresh);
+}
+
+/** @param {import('@portfolio/commerce/cart-math').CartLine} line */
+const priceConfirmed = (line) => priceList !== null || addedHere.get(line.key) === line.price;
+
+/**
+ * The lines as the badge and the drawer show them: re-priced once the price
+ * list is there (lines whose item or variant is gone are left out), else as stored.
+ */
+function cartView() {
+  const stored = cart.items();
+  if (!priceList) return { lines: stored, removed: 0 };
+  const { lines } = reconcileLines(stored, priceList);
+  return { lines, removed: stored.length - lines.length };
+}
+
 // ---------------------------------------------------------------- header badge
 function updateBadges() {
-  const n = cart.count();
+  const n = countLines(cartView().lines);
   for (const el of document.querySelectorAll('[data-cart-count]')) {
     el.textContent = String(n);
     el.toggleAttribute('hidden', n === 0);
@@ -141,18 +230,41 @@ function updateBadges() {
 
 // ---------------------------------------------------------------- drawer
 const drawer = /** @type {HTMLDialogElement|null} */ (document.getElementById('cart-drawer'));
-const drawerList = drawer?.querySelector('[data-cart-lines]');
+const drawerList = /** @type {HTMLElement|null} */ (drawer?.querySelector('[data-cart-lines]') ?? null);
 const drawerEmpty = drawer?.querySelector('[data-cart-empty]');
 const drawerFoot = drawer?.querySelector('[data-cart-foot]');
 const drawerSubtotal = drawer?.querySelector('[data-cart-subtotal]');
+// The row around the subtotal ("Zwischensumme ..."), hidden while unconfirmed.
+const drawerSubtotalRow = drawerSubtotal?.parentElement ?? null;
+// Says so when lines were left out because their item or variant is gone.
+const drawerNotice = drawerList ? h('p', { class: 'notice small', role: 'status', hidden: '' }) : null;
+if (drawerList && drawerNotice) drawerList.before(drawerNotice);
+// Gets the focus when the last line is removed, so it stays inside the dialog.
+const drawerClose = /** @type {HTMLElement|null} */ (drawer?.querySelector('[data-cart-close]') ?? null);
 
 function renderDrawer() {
   if (!drawer || !drawerList) return;
-  const lines = cart.items();
-  renderLines(/** @type {HTMLElement} */ (drawerList), lines);
+  const { lines, removed } = cartView();
+  const confirmed = lines.every(priceConfirmed);
+  // Lines this page cannot vouch for (e.g. added in another tab): fetch the price list.
+  if (!confirmed && priceStatus === 'idle') loadPrices();
+  renderLines(drawerList, lines, { showPrice: priceConfirmed, focusFallback: drawerClose });
+  if (!confirmed && priceStatus === 'loading') drawerList.setAttribute('aria-busy', 'true');
+  else drawerList.removeAttribute('aria-busy');
   drawerEmpty?.toggleAttribute('hidden', lines.length > 0);
   drawerFoot?.toggleAttribute('hidden', lines.length === 0);
-  if (drawerSubtotal) drawerSubtotal.textContent = money(cart.subtotal());
+  // No total unless every price in it is confirmed.
+  drawerSubtotalRow?.toggleAttribute('hidden', !confirmed);
+  if (drawerSubtotal) drawerSubtotal.textContent = confirmed ? money(subtotal(lines)) : '';
+  if (drawerNotice) {
+    drawerNotice.textContent = removed ? strings.cart_removed_items || '' : '';
+    drawerNotice.toggleAttribute('hidden', !removed);
+  }
+}
+
+function refresh() {
+  updateBadges();
+  if (drawer?.open) renderDrawer();
 }
 
 export function openDrawer() {
@@ -160,6 +272,8 @@ export function openDrawer() {
     window.location.href = `${base}cart/`;
     return;
   }
+  // Retry a failed price list when the customer opens the drawer again.
+  if (priceStatus === 'failed' && !cart.items().every(priceConfirmed)) loadPrices();
   renderDrawer();
   if (!drawer.open) drawer.showModal();
 }
@@ -173,7 +287,6 @@ if (drawer) {
 }
 
 // Header cart button opens the drawer (except on the cart page itself).
-const onCartPage = Boolean(document.querySelector('[data-cart-page]'));
 for (const a of document.querySelectorAll('[data-cart-open]')) {
   a.addEventListener('click', (e) => {
     if (onCartPage) return;
@@ -203,6 +316,8 @@ for (const form of /** @type {NodeListOf<HTMLFormElement>} */ (document.querySel
     const qtyInput = /** @type {HTMLInputElement|null} */ (form.querySelector('[name="qty"]'));
     const qty = Math.max(1, Number(qtyInput?.value || 1));
     const v = selected();
+    // The price comes from this page's build: the drawer may show it right away.
+    addedHere.set(lineKey(item.id, v.variant), v.price);
     cart.add({ ...item, ...v }, qty);
     trackEvent('add-to-cart');
     announce(strings.cart_added);
@@ -210,8 +325,8 @@ for (const form of /** @type {NodeListOf<HTMLFormElement>} */ (document.querySel
   });
 }
 
-cart.onChange(() => {
-  updateBadges();
-  if (drawer?.open) renderDrawer();
-});
+cart.onChange(refresh);
 updateBadges();
+// Re-price stored lines once per page view (not on the cart page, which
+// re-prices against its own embedded catalog and writes the result back).
+if (!onCartPage && cart.items().length) loadPrices();
