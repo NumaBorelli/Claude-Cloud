@@ -6,7 +6,7 @@ This file is authoritative. If you need to deviate, say so in your final report;
 
 1. **CHF 0.** No paid service, trial, API credit, domain, plugin or ad spend. Free tiers only after checking that they need no card and never auto-upgrade.
 2. **The repository is public** (`github.com/NumaBorelli/Claude-Cloud`). Never commit secrets, tokens, personal names, addresses, emails or phone numbers. Operator identity is injected at build time from a GitHub secret (`OPERATOR_JSON`) and is never stored in the repo.
-3. **The owner is a minor.** Nothing in the system creates accounts, accepts terms, signs up for anything, buys anything, contacts suppliers or customers, or makes any commitment. Such steps are written to `data/tasks.json` with `requires_adult: true`.
+3. **Commitments are made only by the authorized adult account holder.** Nothing in the system creates accounts, accepts terms, signs up for anything, buys anything, contacts suppliers or customers, or makes any commitment. Such steps are written to `data/tasks.json` with `requires_adult: true`.
 4. **No fabrication.** No invented reviews, testimonials, customer counts, sales, "was" prices, scarcity timers, stock levels, delivery promises or research numbers. Every market claim in `data/` or `research/` carries a source URL and access date. Estimates are labelled as estimates.
 5. **Preview mode by default.** A store is `preview` until a real operator identity, a configured checkout and legal pages exist. Preview stores show a visible "Preview: not accepting orders yet" banner, emit `<meta name="robots" content="noindex">`, and disable checkout. The build fails if a store is marked `live` without these.
 

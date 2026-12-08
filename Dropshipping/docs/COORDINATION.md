@@ -36,7 +36,7 @@ The waves are dynamic: the coordinator adds, merges or drops workstreams as resu
 |---|---|---|
 | 1 | Market and product research | `research/market/`, `data/niches.json`, `data/products.json` |
 | 1 | Supplier platforms | `research/suppliers/`, `data/suppliers.json` |
-| 1 | Legal, compliance and payments (CH/EU, minor owner) | `research/legal/` |
+| 1 | Legal, compliance and payments (CH/EU, adult account holder) | `research/legal/` |
 | 1 | Infrastructure, analytics and automation free tiers | `research/infrastructure/` |
 | 1 | Marketing intelligence and free creative toolchain | `research/marketing/` |
 | 1 | Platform: commerce core, store template, schemas, build, CI | `packages/`, `stores/_template/`, `schemas/`, `scripts/`, `.github/` |

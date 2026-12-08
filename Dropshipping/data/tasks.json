@@ -19,7 +19,7 @@
       "status": "open",
       "requires_human": true,
       "requires_adult": true,
-      "why": "Swiss law (UWG Art. 3 para. 1 lit. s) requires online sellers to show a clear identity and address. The owner is a minor, so a parent or guardian must decide who the legal operator is.",
+      "why": "Swiss law (UWG Art. 3 para. 1 lit. s) requires online sellers to show a clear identity and address. The authorized adult account holder must decide who the legal operator is.",
       "how": "To be documented by the legal research (see research/legal/).",
       "blocks": ["any store leaving preview mode"]
     },
@@ -52,7 +52,7 @@
       "status": "open",
       "requires_human": true,
       "requires_adult": false,
-      "why": "Posting content needs an account owned by the owner or guardian, within TikTok's age rules. Content is prepared automatically.",
+      "why": "Posting content needs an account owned by the account holder, within TikTok's age rules. Content is prepared automatically.",
       "how": "To be documented by the marketing research (see research/marketing/).",
       "blocks": ["publishing marketing content"]
     }

@@ -26,4 +26,4 @@ The status values below follow the brief's distinction. The coordinator updates 
 | Stores | not started | wave 2, after niche selection |
 | Checkout / payments | needs manual approval | needs an adult account holder; see `data/tasks.json` |
 | Supplier accounts and orders | needs manual approval | needs an adult account holder |
-| TikTok posting | needs manual approval | the account belongs to the owner or guardian; content is prepared automatically |
+| TikTok posting | needs manual approval | the account belongs to the account holder; content is prepared automatically |
