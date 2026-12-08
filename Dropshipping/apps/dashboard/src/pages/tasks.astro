@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Badge from '../components/Badge.astro';
+import Icon from '../components/Icon.astro';
+import Empty from '../components/Empty.astro';
+import StatTile from '../components/StatTile.astro';
+import { fmtInt, humanize, plural } from '../lib/format.js';
+import { mdLite } from '../lib/text.js';
+import { loadTasks, isOpenTask, ORDER, toneFor, isSafeSlug } from '../lib/data.js';
+
+const tasks = loadTasks();
+const open = tasks.items.filter(isOpenTask);
+const done = tasks.items.filter((t) => !isOpenTask(t));
+const auth = open.filter((t) => t.requires_authorization);
+const human = open.filter((t) => t.requires_human);
+const blocked = open.filter((t) => t.status === 'blocked');
+
+const statusRank = (s) => {
+  const i = ORDER.taskStatus.indexOf(s);
+  return i === -1 ? ORDER.taskStatus.length : i;
+};
+const byPriority = (a, b) =>
+  Number(b.requires_authorization) - Number(a.requires_authorization) ||
+  statusRank(a.status) - statusRank(b.status) ||
+  a.title.localeCompare(b.title);
+
+const areas = [...ORDER.taskAreas, ...[...new Set(open.map((t) => t.area))].filter((a) => !ORDER.taskAreas.includes(a)).sort()];
+const groups = areas
+  .map((area) => ({ area, items: open.filter((t) => t.area === area).sort(byPriority) }))
+  .filter((g) => g.items.length > 0);
+const anchor = (t) => (isSafeSlug(t.id) ? `task-${t.id}` : undefined);
+const areaId = (a) => `area-${String(a).toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+---
+<Base title="Tasks" active="tasks">
+  <PageHead
+    title="Tasks"
+    lede="Pending actions, grouped by area. Steps marked “Needs your authorization” involve money, contracts, accounts or legal commitments: the system prepares them but never carries them out."
+    meta={[tasks.updated && `Updated ${tasks.updated}`]}
+  />
+
+  {tasks.source.state === 'invalid' && <p class="callout bad small">data/tasks.json is not valid JSON: {tasks.source.error}</p>}
+
+  {tasks.items.length === 0 ? (
+    <Empty title="No tasks recorded"><p>Pending actions, including steps that need a human or your authorization, are listed in data/tasks.json.</p></Empty>
+  ) : (
+    <>
+      <div class="kpis">
+        <StatTile label="Open" value={fmtInt(open.length)} sub={`${fmtInt(done.length)} done`} />
+        <StatTile label="Needs your authorization" value={fmtInt(auth.length)} accent={auth.length > 0} />
+        <StatTile label="Needs a human" value={fmtInt(human.length)} />
+        <StatTile label="Blocked" value={fmtInt(blocked.length)} />
+      </div>
+
+      {auth.length > 0 && (
+        <div class="callout" role="note">
+          <Icon name="auth" />
+          <div>
+            <h2>Needs your authorization ({auth.length})</h2>
+            <p class="small muted">Only the owner can approve these. Each one says why it is needed and how to do it.</p>
+            <ul>{auth.sort(byPriority).map((t) => <li><a href={anchor(t) ? `#${anchor(t)}` : undefined}>{t.title}</a> <span class="muted small">· {humanize(t.area)}</span></li>)}</ul>
+          </div>
+        </div>
+      )}
+
+      {groups.length === 0 && <p class="callout good">Every task is done.</p>}
+
+      {groups.map((g) => (
+        <section aria-labelledby={areaId(g.area)}>
+          <div class="section-head">
+            <h2 id={areaId(g.area)}>{humanize(g.area)}</h2>
+            <p>{plural(g.items.length, 'open task')}</p>
+          </div>
+          <div class="task-list">
+            {g.items.map((t) => (
+              <article class={`task${t.requires_authorization ? ' auth' : ''}`} id={anchor(t)} aria-labelledby={anchor(t) ? `${anchor(t)}-h` : undefined}>
+                <header>
+                  <h3 id={anchor(t) ? `${anchor(t)}-h` : undefined}>{t.title}</h3>
+                  <div class="badges">
+                    {t.requires_authorization && <Badge tone="auth" label="Needs your authorization" raw />}
+                    {t.requires_human && <Badge tone="human" label="Needs a human" raw />}
+                    <Badge tone={toneFor('task', t.status)} label={t.status} />
+                  </div>
+                </header>
+                <dl class="kv">
+                  {t.why && <><dt>Why</dt><dd>{t.why}</dd></>}
+                  <dt>How</dt>
+                  <dd class="how">{t.how ? <Fragment set:html={mdLite(t.how)} /> : <span class="muted">Not documented yet.</span>}</dd>
+                  {t.blocks.length > 0 && <><dt>Blocks</dt><dd><ul class="chips">{t.blocks.map((b) => <li>{b}</li>)}</ul></dd></>}
+                  <dt>ID</dt><dd><code>{t.id}</code></dd>
+                </dl>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      {done.length > 0 && (
+        <section aria-labelledby="done-h">
+          <details>
+            <summary><h2 id="done-h" style="display:inline;font-size:0.9375rem">Done ({done.length})</h2></summary>
+            <ul class="small">{done.map((t) => <li>{t.title} <span class="muted">· {humanize(t.area)}</span></li>)}</ul>
+          </details>
+        </section>
+      )}
+    </>
+  )}
+</Base>

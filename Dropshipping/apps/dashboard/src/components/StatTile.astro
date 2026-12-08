@@ -1,0 +1,15 @@
+---
+// Stat tile: label, value (proportional figures), optional sub-line.
+// When value is empty the tile states why there is no number. Never a placeholder number.
+interface Props { label: string; value?: string; sub?: string; empty?: string; tag?: string; href?: string; accent?: boolean }
+const { label, value = '', sub = '', empty = 'No data yet', tag = '', href = '', accent = false } = Astro.props;
+---
+<div class={accent ? "tile accent" : "tile"}>
+  <div class="tile-label">
+    {href ? <a href={href}>{label}</a> : <span>{label}</span>}
+    {tag && <span class="tag">{tag}</span>}
+  </div>
+  {value !== '' ? <div class="tile-value">{value}</div> : <p class="tile-empty">{empty}</p>}
+  {sub && <div class="tile-sub">{sub}</div>}
+  <slot />
+</div>

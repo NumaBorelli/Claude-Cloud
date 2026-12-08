@@ -1,0 +1,6 @@
+---
+// Empty state: says what is missing and where it will come from.
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<div class="empty"><strong>{title}</strong><slot /></div>

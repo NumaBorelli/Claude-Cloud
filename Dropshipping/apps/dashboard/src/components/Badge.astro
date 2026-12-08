@@ -1,0 +1,9 @@
+---
+// Status badge: icon + label + tint. Meaning never rides on color alone.
+import Icon from './Icon.astro';
+import { humanize } from '../lib/format.js';
+interface Props { tone?: 'good' | 'warn' | 'bad' | 'neutral' | 'auth' | 'human'; label: string; raw?: boolean }
+const { tone = 'neutral', label, raw = false } = Astro.props;
+const text = raw ? label : humanize(label);
+---
+<span class={`badge ${tone}`}><Icon name={tone} />{text}</span>

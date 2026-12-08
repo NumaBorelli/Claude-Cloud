@@ -1,0 +1,97 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Badge from '../../components/Badge.astro';
+import Empty from '../../components/Empty.astro';
+import BarList from '../../components/BarList.astro';
+import { url } from '../../lib/env.js';
+import { fmtInt, humanize, joinList } from '../../lib/format.js';
+import { safeHttpUrl, shortUrl } from '../../lib/text.js';
+import { loadStores, loadCatalog, loadContent, loadHealth, countBy, ORDER, toneFor, nicheName } from '../../lib/data.js';
+import { stageRows } from '../../lib/charts.js';
+
+const stores = loadStores();
+const content = loadContent();
+const health = loadHealth();
+const rows = stores.items.map((s) => {
+  const cat = s.hasPage ? loadCatalog(s.slug).items : [];
+  const concepts = content.items.filter((c) => c.store === s.slug);
+  const r = health.results.find((x) => x.target === s.slug);
+  const healthState = r ? (r.ok && r.checks.every((c) => c.ok) ? 'ok' : 'fail') : '';
+  const demo = s.hasPage && loadCatalog(s.slug).demo;
+  return { s, demo, catTotal: cat.length, catListed: cat.filter((c) => c.status === 'listed').length, concepts: concepts.length, healthState };
+});
+const statusRows = stageRows(countBy(stores.items, 'status'), ORDER.storeStages, ORDER.storeOff);
+---
+<Base title="Stores" active="stores">
+  <PageHead
+    title="Stores"
+    lede="The store registry from data/stores.json. A store stays in preview (no orders) until operator identity, a tested checkout and legal pages exist."
+    meta={[stores.updated && `Registry updated ${stores.updated}`, `${fmtInt(stores.items.length)} stores`]}
+  />
+
+  {stores.source.state === 'invalid' && (
+    <div class="callout bad" role="alert"><div><h2>data/stores.json could not be read</h2><p class="small">It is not valid JSON. {stores.source.error}</p></div></div>
+  )}
+
+  {stores.items.length === 0 ? (
+    <Empty title="No stores registered yet">
+      <p>Stores are added to data/stores.json by the coordinator once a niche is selected. Each store then gets its own page here with its catalog, content and health checks.</p>
+    </Empty>
+  ) : (
+    <>
+      <div class="grid-2">
+        <div class="card">
+          <BarList caption="Stores by status: planned → building → preview → live" rows={statusRows} unit="stores" />
+        </div>
+      </div>
+      <div class="table-wrap" role="region" tabindex="0" aria-labelledby="stores-cap">
+        <table data-sortable>
+          <caption id="stores-cap">All stores <span class="muted">· select a column header to sort</span></caption>
+          <thead>
+            <tr>
+              <th scope="col">Store</th>
+              <th scope="col">Status</th>
+              <th scope="col">Niche</th>
+              <th scope="col">Markets</th>
+              <th scope="col">Checkout</th>
+              <th scope="col">Analytics</th>
+              <th scope="col" class="num">Catalog</th>
+              <th scope="col" class="num">Concepts</th>
+              <th scope="col">Health</th>
+              <th scope="col">URL</th>
+              <th scope="col">Created</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(({ s, demo, catTotal, catListed, concepts, healthState }) => {
+              const href = safeHttpUrl(s.url);
+              return (
+                <tr>
+                  <th scope="row" data-sort={s.name}>
+                    {s.hasPage ? <a href={url(`stores/${s.slug}/`)}>{s.name}</a> : s.name}
+                    <span class="sub id">{s.slug}</span>
+                  </th>
+                  <td data-sort={s.status}><Badge tone={toneFor('store', s.status)} label={s.status} /></td>
+                  <td>{s.niche ? <a href={url(`research/#niche-${s.niche}`)}>{nicheName(s.niche)}</a> : <span class="muted">—</span>}</td>
+                  <td>{joinList(s.markets) || <span class="muted">—</span>}</td>
+                  <td>{humanize(s.checkout.provider)}{s.checkout.status && <span class="sub">{humanize(s.checkout.status)}</span>}</td>
+                  <td>{s.analytics.provider === 'none' ? <span class="muted">None</span> : humanize(s.analytics.provider)}</td>
+                  <td class="num" data-sort={catListed}>{fmtInt(catListed)} <span class="muted">/ {fmtInt(catTotal)} listed</span>{demo && <span class="sub"><span class="tag">demo</span></span>}</td>
+                  <td class="num">{fmtInt(concepts)}</td>
+                  <td data-sort={healthState}>
+                    {healthState === 'ok' && <Badge tone="good" label="OK" raw />}
+                    {healthState === 'fail' && <Badge tone="bad" label="Failing" raw />}
+                    {!healthState && <span class="muted">Not checked</span>}
+                  </td>
+                  <td>{href ? <a href={href} rel="noopener noreferrer">{shortUrl(href, 36)}</a> : <span class="muted">Not deployed</span>}</td>
+                  <td class="nowrap">{s.created || <span class="muted">—</span>}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )}
+</Base>

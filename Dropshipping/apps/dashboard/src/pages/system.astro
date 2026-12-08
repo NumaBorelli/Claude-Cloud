@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Badge from '../components/Badge.astro';
+import Empty from '../components/Empty.astro';
+import { ENV, dataDirLabel } from '../lib/env.js';
+import { fmtDate, fmtInt, ageBeforeBuild, hoursBeforeBuild } from '../lib/format.js';
+import { safeHttpUrl, shortUrl } from '../lib/text.js';
+import { loadHealth, dataSources } from '../lib/data.js';
+import { loadDoc } from '../lib/docs.js';
+
+const health = loadHealth();
+const sources = dataSources();
+const status = await loadDoc('STATUS.md');
+const decisions = await loadDoc('DECISIONS.md');
+const healthAge = hoursBeforeBuild(health.checked_at);
+const stale = health.hasData && healthAge !== null && healthAge > 36;
+const stateTone = { ok: 'good', missing: 'neutral', empty: 'warn', invalid: 'bad', unreadable: 'bad', skipped: 'neutral' };
+const stateLabel = { ok: 'Loaded', missing: 'Not created yet', empty: 'Empty file', invalid: 'Invalid JSON', unreadable: 'Unreadable', skipped: 'Skipped' };
+---
+<Base title="System" active="system">
+  <PageHead
+    title="System"
+    lede="Health checks, build information, data sources, the component status matrix and the decision log."
+    meta={[`Built ${fmtDate(ENV.buildTime)}`]}
+  />
+
+  <section aria-labelledby="health">
+    <div class="section-head">
+      <h2 id="health">Health check</h2>
+      <p>{health.checked_at ? `Checked ${fmtDate(health.checked_at)} (${ageBeforeBuild(health.checked_at)})` : 'data/metrics/health.json'}</p>
+    </div>
+    {health.source.state === 'invalid' && <p class="callout bad small">data/metrics/health.json is not valid JSON: {health.source.error}</p>}
+    {!health.hasData ? (
+      <Empty title="No health check has run yet"><p>The scheduled monitor workflow checks every deployed store and this dashboard, then writes data/metrics/health.json.</p></Empty>
+    ) : (
+      <>
+        <div class="badges" style="margin-bottom:10px">
+          {health.failing.length === 0
+            ? <Badge tone="good" label={`All ${health.results.length} targets OK`} raw />
+            : <Badge tone="bad" label={`${health.failing.length} of ${health.results.length} targets failing`} raw />}
+          {stale && <Badge tone="warn" label="Stale: older than 36 hours" raw />}
+        </div>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="hc-cap">
+          <table data-sortable>
+            <caption id="hc-cap" class="sr-only">Health check results per target</caption>
+            <thead><tr><th scope="col">Target</th><th scope="col">Result</th><th scope="col" class="num">HTTP</th><th scope="col" class="num">Time</th><th scope="col" data-nosort>Checks</th><th scope="col">URL</th></tr></thead>
+            <tbody>
+              {health.results.map((r) => {
+                const ok = r.ok && r.checks.every((c) => c.ok);
+                const link = safeHttpUrl(r.url);
+                return (
+                  <tr>
+                    <th scope="row">{r.target}</th>
+                    <td data-sort={ok ? 1 : 0}><Badge tone={ok ? 'good' : 'bad'} label={ok ? 'OK' : 'Failing'} raw /></td>
+                    <td class="num">{r.status ?? '—'}</td>
+                    <td class="num" data-sort={r.ms ?? ''}>{r.ms !== null ? `${fmtInt(r.ms)} ms` : '—'}</td>
+                    <td>
+                      {r.checks.length === 0 ? <span class="muted">—</span> : <div class="badges">{r.checks.map((c) => <Badge tone={c.ok ? 'good' : 'bad'} label={c.name} raw />)}</div>}
+                      {r.checks.filter((c) => !c.ok && c.detail).map((c) => <span class="sub">{c.name}: {c.detail}</span>)}
+                      {r.error && <span class="sub">{r.error}</span>}
+                    </td>
+                    <td>{link ? <a href={link} rel="noopener noreferrer">{shortUrl(link, 44)}</a> : <span class="muted">{r.url || '—'}</span>}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </>
+    )}
+  </section>
+
+  <div class="grid-2">
+    <section class="card" aria-labelledby="build">
+      <header><h2 id="build">Build</h2></header>
+      <dl class="kv">
+        <dt>Built at</dt><dd>{fmtDate(ENV.buildTime)} <span class="muted small">({ENV.buildTime})</span></dd>
+        <dt>Commit</dt><dd>{ENV.commit ? <code>{ENV.commit}</code> : <span class="muted">Local build</span>}</dd>
+        <dt>Base path</dt><dd><code>{ENV.base}</code></dd>
+        <dt>Site origin</dt><dd>{ENV.siteOrigin ? <code>{ENV.siteOrigin}</code> : <span class="muted">Not set (local)</span>}</dd>
+        <dt>Data folder</dt><dd>{dataDirLabel()}</dd>
+        <dt>Source</dt><dd><a href={ENV.repoUrl} rel="noopener noreferrer">{shortUrl(ENV.repoUrl, 48)}</a></dd>
+      </dl>
+      <p class="card-foot">The dashboard is static: figures are as of the build. A new deploy refreshes them.</p>
+    </section>
+
+    <section class="card" aria-labelledby="sources">
+      <header><h2 id="sources">Data sources</h2></header>
+      <div class="table-wrap" role="region" tabindex="0" aria-labelledby="src-cap" style="box-shadow:none">
+        <table>
+          <caption id="src-cap" class="sr-only">Data files read by this build</caption>
+          <thead><tr><th scope="col">File</th><th scope="col">State</th><th scope="col" class="num">Records</th><th scope="col">Updated</th></tr></thead>
+          <tbody>
+            {sources.map((s) => (
+              <tr>
+                <th scope="row" class="nowrap"><code>{s.file}</code></th>
+                <td><Badge tone={stateTone[s.state] || 'neutral'} label={stateLabel[s.state] || s.state} raw />{s.error && <span class="sub">{s.error}</span>}</td>
+                <td class="num">{s.state === 'ok' ? fmtInt(s.records) : '—'}</td>
+                <td class="nowrap">{fmtDate(s.updated) || <span class="muted">—</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <section aria-labelledby="status-h">
+    <div class="section-head"><h2 id="status-h">{status?.title || 'Status matrix'}</h2><p>docs/STATUS.md</p></div>
+    {status ? <div class="card prose"><Fragment set:html={status.html} /></div> : <Empty title="docs/STATUS.md not found"><p>The coordinator maintains the status matrix in docs/STATUS.md.</p></Empty>}
+  </section>
+
+  <section aria-labelledby="decisions-h">
+    <div class="section-head"><h2 id="decisions-h">{decisions?.title || 'Decision log'}</h2><p>docs/DECISIONS.md</p></div>
+    {decisions ? <div class="card prose"><Fragment set:html={decisions.html} /></div> : <Empty title="docs/DECISIONS.md not found"><p>The coordinator records decisions in docs/DECISIONS.md.</p></Empty>}
+  </section>
+</Base>

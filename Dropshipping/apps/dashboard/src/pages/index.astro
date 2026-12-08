@@ -1,0 +1,207 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import StatTile from '../components/StatTile.astro';
+import BarList from '../components/BarList.astro';
+import Badge from '../components/Badge.astro';
+import Icon from '../components/Icon.astro';
+import Empty from '../components/Empty.astro';
+import { url } from '../lib/env.js';
+import { fmtCompact, fmtMoney, fmtDate, ageBeforeBuild, hoursBeforeBuild, fmtInt, plural, humanize } from '../lib/format.js';
+import {
+  loadStores, loadProducts, loadNiches, loadTasks, loadHealth, loadContent, loadAnalytics, loadCatalog,
+  countBy, ORDER, isOpenTask, toneFor, nicheName,
+} from '../lib/data.js';
+import { stageRows } from '../lib/charts.js';
+
+const stores = loadStores();
+const products = loadProducts();
+const niches = loadNiches();
+const tasks = loadTasks();
+const health = loadHealth();
+const content = loadContent();
+const analytics = loadAnalytics();
+
+// KPI tiles: measured analytics only.
+const anyAnalyticsProvider = stores.items.some((s) => s.analytics.provider && s.analytics.provider !== 'none');
+const noData = anyAnalyticsProvider
+  ? 'No data yet: no analytics export received'
+  : 'No data yet: analytics not configured';
+const t = analytics.totals;
+const period = analytics.period.from || analytics.period.to ? `${analytics.period.from || '…'} to ${analytics.period.to || '…'}` : '';
+const kpiSub = t ? [period && `Period ${period}`, analytics.provider && `Source: ${analytics.provider}`].filter(Boolean).join(' · ') : '';
+
+// Charts
+const storeRows = stageRows(countBy(stores.items, 'status'), ORDER.storeStages, ORDER.storeOff);
+const productRows = stageRows(countBy(products.items, 'status'), ORDER.productStages, ORDER.productOff);
+const contentRows = stageRows(countBy(content.items, 'status'), ORDER.contentStages, ORDER.contentOff);
+
+// Niches
+const nicheCounts = countBy(niches.items, 'status', ORDER.nicheStatus);
+const nicheBreakdown = [...nicheCounts.entries()].filter(([, n]) => n > 0).map(([s, n]) => `${fmtInt(n)} ${s}`);
+
+// Tasks
+const taskRank = (x) => (x.requires_authorization ? 0 : 2) + (x.status === 'blocked' ? 0 : 1);
+const open = tasks.items.filter(isOpenTask).sort((a, b) => taskRank(a) - taskRank(b));
+const authOpen = open.filter((x) => x.requires_authorization);
+const humanOpen = open.filter((x) => x.requires_human);
+const blocked = open.filter((x) => x.status === 'blocked');
+
+// Health
+const healthOk = health.hasData && health.failing.length === 0;
+const healthAge = hoursBeforeBuild(health.checked_at);
+const healthStale = health.hasData && healthAge !== null && healthAge > 36;
+
+// Stores table
+const storeRowsTable = stores.items.map((s) => {
+  const catalog = s.hasPage ? loadCatalog(s.slug) : { items: [], demo: false };
+  const cat = catalog.items;
+  const r = health.results.find((x) => x.target === s.slug);
+  const h = r ? { ok: r.ok && r.checks.every((c) => c.ok) } : null;
+  return { s, listed: cat.filter((c) => c.status === 'listed').length, total: cat.length, h, demo: catalog.demo };
+});
+
+const updatedDates = [stores.updated && `Stores ${stores.updated}`, products.updated && `Products ${products.updated}`, tasks.updated && `Tasks ${tasks.updated}`];
+---
+<Base title="Overview" active="overview">
+  <PageHead title="Portfolio overview" lede="Every store, product, task and check at a glance. All figures come from the data files; nothing here is estimated unless labelled." meta={updatedDates} />
+
+  {authOpen.length > 0 && (
+    <div class="callout" role="note">
+      <Icon name="auth" />
+      <div>
+        <h2>{authOpen.length === 1 ? '1 step needs your authorization' : `${authOpen.length} steps need your authorization`}</h2>
+        <p class="muted small">These involve money, contracts, accounts or legal commitments. Nothing is done on your behalf.</p>
+        <ul>
+          {authOpen.slice(0, 5).map((x) => <li><a href={url(`tasks/#task-${x.id}`)}>{x.title}</a></li>)}
+        </ul>
+        {authOpen.length > 5 && <p class="small"><a href={url('tasks/')}>See all {authOpen.length}</a></p>}
+      </div>
+    </div>
+  )}
+
+  <section aria-labelledby="kpi-h">
+    <div class="section-head">
+      <h2 id="kpi-h">Business metrics</h2>
+      <p>{t ? kpiSub || 'Measured data from data/metrics/analytics.json' : 'Measured data only. Tiles stay empty until a real analytics export exists.'}</p>
+    </div>
+    <div class="kpis">
+      <StatTile label="Visitors" value={t ? fmtCompact(t.visitors) : ''} empty={noData} />
+      <StatTile label="Orders" value={t ? fmtCompact(t.orders) : ''} empty={noData} />
+      <StatTile label="Revenue" value={t && t.revenue ? fmtMoney(t.revenue, { compact: true }) : ''} empty={noData} />
+      <StatTile label="Estimated profit" tag="estimate" value={t && t.est_profit ? fmtMoney(t.est_profit, { compact: true }) : ''} empty={noData} sub={t && t.profit_basis ? `Basis: ${t.profit_basis}` : ''} />
+    </div>
+  </section>
+
+  <section aria-labelledby="glance-h">
+    <div class="section-head"><h2 id="glance-h">Portfolio</h2></div>
+    <div class="grid">
+      <article class="card" aria-labelledby="c-stores">
+        <header><h3 id="c-stores">Stores by status</h3><a href={url('stores/')}>Stores</a></header>
+        <BarList caption={`${plural(stores.items.length, 'store')} in the registry`} rows={storeRows} unit="stores" empty="No stores registered yet. They appear once data/stores.json lists them." />
+      </article>
+
+      <article class="card" aria-labelledby="c-pipe">
+        <header><h3 id="c-pipe">Product pipeline</h3><a href={url('research/#products')}>Products</a></header>
+        <BarList caption={`${plural(products.items.length, 'product')} by current status: candidate → shortlisted → selected → listed`} rows={productRows} unit="products" empty="No products researched yet. They appear once data/products.json has entries." />
+      </article>
+
+      <article class="card" aria-labelledby="c-niches">
+        <header><h3 id="c-niches">Niches</h3><a href={url('research/')}>Research</a></header>
+        {niches.items.length === 0 ? (
+          <p class="empty">No niches researched yet. They appear once data/niches.json has entries.</p>
+        ) : (
+          <>
+            <div class="tile-value">{fmtInt(niches.items.length)}</div>
+            <p class="tile-sub">{nicheBreakdown.join(' · ')}</p>
+            <ul class="chips" aria-label="Selected niches">
+              {niches.items.filter((n) => n.status === 'selected').map((n) => <li>{n.name}</li>)}
+            </ul>
+          </>
+        )}
+      </article>
+
+      <article class="card" aria-labelledby="c-tasks">
+        <header><h3 id="c-tasks">Open tasks</h3><a href={url('tasks/')}>Tasks</a></header>
+        {tasks.items.length === 0 ? (
+          <p class="empty">No tasks recorded. Pending actions appear once data/tasks.json lists them.</p>
+        ) : (
+          <>
+            <div class="tile-value">{fmtInt(open.length)}</div>
+            <div class="badges" style="margin:6px 0 10px">
+              <Badge tone="auth" label={`${authOpen.length} need your authorization`} raw />
+              <Badge tone="human" label={`${humanOpen.length} need a human`} raw />
+              {blocked.length > 0 && <Badge tone="bad" label={`${blocked.length} blocked`} raw />}
+            </div>
+            {open.length > 0 ? (
+              <ul class="small">
+                {open.slice(0, 6).map((x) => (
+                  <li>
+                    <a href={url(`tasks/#task-${x.id}`)}>{x.title}</a>
+                    {x.requires_authorization && <span class="muted"> · needs your authorization</span>}
+                  </li>
+                ))}
+              </ul>
+            ) : <p class="muted small">All tasks are done.</p>}
+          </>
+        )}
+      </article>
+
+      <article class="card" aria-labelledby="c-health">
+        <header><h3 id="c-health">Latest health check</h3><a href={url('system/#health')}>Details</a></header>
+        {!health.hasData ? (
+          <p class="empty">No health check has run yet. Results appear in data/metrics/health.json after the monitor workflow runs.</p>
+        ) : (
+          <>
+            <div class="badges">
+              {healthOk
+                ? <Badge tone="good" label={`All ${health.results.length} targets OK`} raw />
+                : <Badge tone="bad" label={`${health.failing.length} of ${health.results.length} targets failing`} raw />}
+              {healthStale && <Badge tone="warn" label="Stale" raw />}
+            </div>
+            <p class="card-foot">Checked {fmtDate(health.checked_at) || 'at an unknown time'}{health.checked_at && ` (${ageBeforeBuild(health.checked_at)})`}</p>
+            {health.failing.length > 0 && (
+              <ul class="small">
+                {health.failing.map((r) => <li>{r.target}: {r.status ? `HTTP ${r.status}` : 'no response'}{r.checks.filter((c) => !c.ok).map((c) => `, ${c.name} failed`).join('')}</li>)}
+              </ul>
+            )}
+          </>
+        )}
+      </article>
+
+      <article class="card" aria-labelledby="c-content">
+        <header><h3 id="c-content">Marketing content</h3><a href={url('marketing/')}>Marketing</a></header>
+        <BarList caption={`${plural(content.items.length, 'concept')} by status: idea → posted`} rows={contentRows} unit="concepts" empty="No marketing concepts yet. They appear once data/content/<store>.json files exist." />
+      </article>
+    </div>
+  </section>
+
+  {storeRowsTable.length > 0 && (
+    <section aria-labelledby="stores-h">
+      <div class="section-head"><h2 id="stores-h">Stores</h2></div>
+      <div class="table-wrap" role="region" tabindex="0" aria-labelledby="stores-cap">
+        <table data-sortable>
+          <caption id="stores-cap" class="sr-only">Stores at a glance</caption>
+          <thead>
+            <tr>
+              <th scope="col">Store</th><th scope="col">Status</th><th scope="col">Niche</th>
+              <th scope="col" class="num">Listed items</th><th scope="col">Checkout</th><th scope="col">Health</th>
+            </tr>
+          </thead>
+          <tbody>
+            {storeRowsTable.map(({ s, listed, total, h, demo }) => (
+              <tr>
+                <th scope="row" data-sort={s.name}>{s.hasPage ? <a href={url(`stores/${s.slug}/`)}>{s.name}</a> : s.name}<span class="sub">{s.tagline}</span></th>
+                <td data-sort={s.status}><Badge tone={toneFor('store', s.status)} label={s.status} /></td>
+                <td>{s.niche ? nicheName(s.niche) : <span class="muted">—</span>}</td>
+                <td class="num" data-sort={listed}>{fmtInt(listed)} <span class="muted">/ {fmtInt(total)}</span>{demo && <span class="sub"><span class="tag">demo</span></span>}</td>
+                <td>{humanize(s.checkout.provider)}{s.checkout.status && <span class="sub">{humanize(s.checkout.status)}</span>}</td>
+                <td data-sort={h ? (h.ok ? 1 : 0) : ''}>{h ? <Badge tone={h.ok ? 'good' : 'bad'} label={h.ok ? 'OK' : 'Failing'} raw /> : <span class="muted">Not checked</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+</Base>

@@ -1,0 +1,42 @@
+---
+// Horizontal bar list rendered as a real table (it is its own table view):
+// name | bar | count. Bars grow from one baseline, 14px thick, 4px rounded data-end.
+// Ordered stages take the validated ordinal ramp (cls o4-n / o5-n); off-path states are gray.
+import { fmtInt } from '../lib/format.js';
+interface Row { label: string; value: number; cls?: string; sep?: boolean }
+interface Props { caption: string; rows: Row[]; unit?: string; empty?: string; total?: number }
+const { caption, rows, unit = 'items', empty = 'Nothing to show yet.', total } = Astro.props;
+const sum = typeof total === 'number' ? total : rows.reduce((a, r) => a + (r.value || 0), 0);
+const max = Math.max(0, ...rows.map((r) => r.value || 0));
+const pct = (v: number) => (max > 0 ? (v / max) * 100 : 0);
+const share = (v: number) => (sum > 0 ? Math.round((v / sum) * 100) : 0);
+---
+{sum === 0 ? (
+  <p class="empty">{empty}</p>
+) : (
+  <table class="barlist">
+    <caption>{caption}</caption>
+    <thead class="sr-only">
+      <tr><th scope="col">Status</th><th scope="col">Bar</th><th scope="col">Count</th></tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr class={r.sep ? 'sep' : undefined}>
+          <th scope="row">{r.label}</th>
+          <td class="track" aria-hidden="true">
+            <div class="bar-track">
+              {r.value > 0 && (
+                <span
+                  class={`bar ${r.cls ?? ''}`}
+                  style={`width:${pct(r.value).toFixed(2)}%`}
+                  data-tip={`${r.label}\n${fmtInt(r.value)} ${unit} · ${share(r.value)}% of ${fmtInt(sum)}`}
+                ></span>
+              )}
+            </div>
+          </td>
+          <td class="num">{fmtInt(r.value)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+)}

@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Badge from '../components/Badge.astro';
+import Empty from '../components/Empty.astro';
+import Evidence from '../components/Evidence.astro';
+import { fmtInt, humanize, joinList, plural } from '../lib/format.js';
+import { safeHttpUrl, shortUrl } from '../lib/text.js';
+import { loadSuppliers, loadProducts, countBy, ORDER, toneFor } from '../lib/data.js';
+
+const suppliers = loadSuppliers();
+const products = loadProducts();
+const verdicts = countBy(suppliers.items, 'verdict', ORDER.verdicts);
+const types = [...new Set(suppliers.items.map((s) => s.type).filter(Boolean))].sort();
+const offersFor = (id) => products.items.reduce((n, p) => n + p.supplier_offers.filter((o) => o.supplier === id).length, 0);
+const yesNo = (v, yes = 'Yes', no = 'No') => (v === true ? yes : v === false ? no : 'Unknown');
+const triSort = (v) => (v === true ? 1 : v === false ? 0 : '');
+---
+<Base title="Suppliers" active="suppliers">
+  <PageHead
+    title="Suppliers"
+    lede="Supplier platforms and their terms. A verdict is a research judgement, not a commitment: opening an account or ordering needs your authorization."
+    meta={[suppliers.updated && `Updated ${suppliers.updated}`, `${fmtInt(suppliers.items.length)} suppliers`]}
+  />
+
+  {suppliers.source.state === 'invalid' && <p class="callout bad small">data/suppliers.json is not valid JSON: {suppliers.source.error}</p>}
+
+  {suppliers.items.length === 0 ? (
+    <Empty title="No suppliers evaluated yet"><p>The supplier research writes platforms, terms, Swiss shipping and API availability to data/suppliers.json.</p></Empty>
+  ) : (
+    <>
+      <div class="badges" aria-label="Verdict counts">
+        {[...verdicts.entries()].map(([v, n]) => <Badge tone={toneFor('verdict', v)} label={`${fmtInt(n)} ${v}`} raw />)}
+      </div>
+      <div class="filters" data-filter-for="supplier-table" data-noun="suppliers" hidden>
+        <label>Verdict
+          <select data-filter="verdict"><option value="">All</option>{[...verdicts.keys()].map((v) => <option value={v}>{humanize(v)}</option>)}</select>
+        </label>
+        {types.length > 1 && (
+          <label>Type
+            <select data-filter="type"><option value="">All</option>{types.map((t) => <option value={t}>{humanize(t)}</option>)}</select>
+          </label>
+        )}
+        <label>Ships to CH
+          <select data-filter="ch"><option value="">Any</option><option value="yes">Yes</option><option value="no">No</option><option value="unknown">Unknown</option></select>
+        </label>
+        <label>Search<input type="search" data-filter="q" placeholder="Name, cost model, risk…" /></label>
+        <button type="button" class="button" data-filter-reset>Reset</button>
+        <p class="filter-count" aria-live="polite" data-filter-count></p>
+      </div>
+      <div class="table-wrap" role="region" tabindex="0" aria-labelledby="sup-cap">
+        <table id="supplier-table" data-sortable>
+          <caption id="sup-cap" class="sr-only">Suppliers with verdict, cost model, shipping to Switzerland, API availability, risks and evidence</caption>
+          <thead>
+            <tr>
+              <th scope="col">Supplier</th><th scope="col">Verdict</th><th scope="col">Cost model</th>
+              <th scope="col">Free / card</th><th scope="col">Shipping to CH</th><th scope="col">API</th>
+              <th scope="col">Account needed for</th><th scope="col" class="num">Offers</th>
+              <th scope="col" data-nosort>Risks, notes and evidence</th>
+            </tr>
+          </thead>
+          <tbody>
+            {suppliers.items.map((s) => {
+              const link = safeHttpUrl(s.url);
+              const ch = s.ships_to_ch === true ? 'yes' : s.ships_to_ch === false ? 'no' : 'unknown';
+              return (
+                <tr data-verdict={s.verdict} data-type={s.type} data-ch={ch} data-q={`${s.name} ${s.id} ${s.type} ${s.cost_model} ${s.risks.join(' ')} ${s.reliability_notes}`.toLowerCase()}>
+                  <th scope="row" class="cell-mid" data-sort={s.name}>
+                    {link ? <a href={link} rel="noopener noreferrer">{s.name}</a> : s.name}
+                    <span class="sub">{humanize(s.type) || 'Type not set'}</span>
+                    {link && <span class="sub">{shortUrl(link, 32)}</span>}
+                  </th>
+                  <td data-sort={s.verdict}><Badge tone={toneFor('verdict', s.verdict)} label={s.verdict} /></td>
+                  <td class="cell-mid">{s.cost_model || <span class="muted">—</span>}</td>
+                  <td class="cell-ref" data-sort={triSort(s.free_to_use)}>
+                    {yesNo(s.free_to_use, 'Free to use', 'Not free')}
+                    <span class="sub">{s.card_required === true ? 'Card required' : s.card_required === false ? 'No card needed' : 'Card: unknown'}</span>
+                    {s.min_age !== null && <span class="sub">Minimum age {s.min_age}</span>}
+                  </td>
+                  <td class="cell-ref" data-sort={triSort(s.ships_to_ch)}>
+                    {s.ships_to_ch === true ? <Badge tone="good" label="Ships to CH" raw /> : s.ships_to_ch === false ? <Badge tone="bad" label="No CH shipping" raw /> : <span class="muted">Unknown</span>}
+                    {s.typical_days_to_ch && <span class="sub">{s.typical_days_to_ch} days</span>}
+                    {s.tracking && <span class="sub">Tracking: {s.tracking}</span>}
+                    {s.returns && <span class="sub">Returns: {s.returns}</span>}
+                  </td>
+                  <td class="cell-ref" data-sort={triSort(s.api.available)}>
+                    {s.api.available === true ? (s.api.free === true ? 'Available, free' : s.api.free === false ? 'Available, paid' : 'Available') : s.api.available === false ? 'None' : <span class="muted">Unknown</span>}
+                    {s.api.notes && <span class="sub">{s.api.notes}</span>}
+                  </td>
+                  <td>{joinList(s.account_needed_for) || <span class="muted">—</span>}</td>
+                  <td class="num">{fmtInt(offersFor(s.id))}</td>
+                  <td class="cell-mid">
+                    {s.risks.length === 0 && !s.reliability_notes ? <span class="muted small">No risks recorded</span> : (
+                      <details>
+                        <summary>{s.risks.length ? plural(s.risks.length, 'risk') : 'Notes'}</summary>
+                        {s.risks.length > 0 && <ul class="list">{s.risks.map((r) => <li>{r}</li>)}</ul>}
+                        {s.reliability_notes && <p class="small" style="margin-top:6px"><strong>Reliability:</strong> {s.reliability_notes}</p>}
+                      </details>
+                    )}
+                    <div><Evidence items={s.evidence} empty="No sources" /></div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )}
+</Base>

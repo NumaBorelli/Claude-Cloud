@@ -1,0 +1,254 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Badge from '../components/Badge.astro';
+import Empty from '../components/Empty.astro';
+import ScoreBars from '../components/ScoreBars.astro';
+import Evidence from '../components/Evidence.astro';
+import BarList from '../components/BarList.astro';
+import { url } from '../lib/env.js';
+import { fmtInt, fmtMoney, fmtPct, fmtNumber, humanize, joinList, plural } from '../lib/format.js';
+import { safeHttpUrl, shortUrl, preview } from '../lib/text.js';
+import { loadNiches, loadProducts, loadStores, countBy, ORDER, toneFor, nicheName, nicheShortName, storeName, supplierName, SCORE_KEYS, isSafeSlug } from '../lib/data.js';
+import { stageRows } from '../lib/charts.js';
+
+const niches = loadNiches();
+const products = loadProducts();
+const stores = loadStores();
+
+const anchor = (prefix, id) => (isSafeSlug(id) ? `${prefix}-${id}` : undefined);
+const scoreSum = (s) => {
+  const vals = Object.values(s).filter((v) => typeof v === 'number');
+  return vals.length ? vals.reduce((a, b) => a + b, 0) : '';
+};
+const uniq = (values) => [...new Set(values.filter(Boolean))].sort();
+const nicheStatuses = uniq(niches.items.map((n) => n.status));
+const productStatuses = [...ORDER.productStages, ...ORDER.productOff].filter((s) => products.items.some((p) => p.status === s))
+  .concat(uniq(products.items.map((p) => p.status)).filter((s) => ![...ORDER.productStages, ...ORDER.productOff].includes(s)));
+const productNiches = uniq(products.items.map((p) => p.niche));
+const productStores = uniq(products.items.map((p) => p.store));
+const knownNiches = new Set(niches.items.map((n) => n.id));
+const rejectedNiches = niches.items.filter((n) => n.status === 'rejected');
+const rejectedProducts = products.items.filter((p) => p.status === 'rejected');
+const pipeline = stageRows(countBy(products.items, 'status'), ORDER.productStages, ORDER.productOff);
+const offerCost = (o) => {
+  if (o.price === null) return '';
+  const ship = o.shipping_cost !== null ? ` + ${fmtNumber(o.shipping_cost)} shipping` : '';
+  return `${o.currency || ''} ${fmtNumber(o.price)}${ship}`.trim();
+};
+---
+<Base title="Research" active="research">
+  <PageHead
+    title="Research"
+    lede="Niche and product research with scores, evidence and risks. Every market claim links to its source; margins are estimates and are labelled as such."
+    meta={[niches.updated && `Niches updated ${niches.updated}`, products.updated && `Products updated ${products.updated}`]}
+  />
+
+  <div class="score-key card">
+    <p style="margin:0 0 6px"><strong>Scores</strong> run 1–5, where 5 is best. The seven columns, left to right:</p>
+    <ol>{SCORE_KEYS.map(([, label], i) => <li>{i + 1}. {label}</li>)}</ol>
+    <p style="margin:8px 0 0">
+      <label class="toggle"><input type="checkbox" id="show-nums" /> Show scores as numbers</label>
+      <span class="muted"> · hover or focus a score cluster for details</span>
+    </p>
+  </div>
+
+  <section aria-labelledby="niches" id="niches-section">
+    <div class="section-head">
+      <h2 id="niches">Niches</h2>
+      <p>{plural(niches.items.length, 'niche')} · data/niches.json</p>
+    </div>
+    {niches.source.state === 'invalid' && <p class="callout bad small">data/niches.json is not valid JSON: {niches.source.error}</p>}
+    {niches.items.length === 0 ? (
+      <Empty title="No niches researched yet"><p>The market research writes candidate niches with scores and sources to data/niches.json.</p></Empty>
+    ) : (
+      <>
+        <div class="filters" data-filter-for="niche-table" data-noun="niches" hidden>
+          <label>Status
+            <select data-filter="status"><option value="">All</option>{nicheStatuses.map((s) => <option value={s}>{humanize(s)}</option>)}</select>
+          </label>
+          <label>Search<input type="search" data-filter="q" placeholder="Name, market, risk…" /></label>
+          <button type="button" class="button" data-filter-reset>Reset</button>
+          <p class="filter-count" aria-live="polite" data-filter-count></p>
+        </div>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="niche-cap">
+          <table id="niche-table" data-sortable>
+            <caption id="niche-cap" class="sr-only">Niches with scores, status, evidence and risks</caption>
+            <thead>
+              <tr>
+                <th scope="col">Niche</th><th scope="col">Status</th><th scope="col">Markets</th>
+                <th scope="col">Scores</th><th scope="col" class="num">Total</th>
+                <th scope="col" data-nosort>Evidence</th><th scope="col" data-nosort>Risks and notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {niches.items.map((n) => (
+                <tr id={anchor('niche', n.id)} data-status={n.status} data-q={`${n.name} ${n.id} ${n.summary} ${n.audience} ${n.target_markets.join(' ')} ${n.risks.join(' ')}`.toLowerCase()}>
+                  <th scope="row" class="cell-wide" data-sort={n.name}>
+                    {n.name}<span class="sub">{n.summary}</span>
+                    <span class="sub id">{n.id}</span>
+                  </th>
+                  <td class="cell-status" data-sort={n.status}>
+                    <Badge tone={toneFor('niche', n.status)} label={n.status} />
+                    {n.status === 'rejected' && n.decision_notes && <span class="sub">{preview(n.decision_notes, 110)}</span>}
+                  </td>
+                  <td>{joinList(n.target_markets) || <span class="muted">—</span>}</td>
+                  <td data-sort={scoreSum(n.scores)}><ScoreBars scores={n.scores} name={n.name} /></td>
+                  <td class="num" data-sort={n.score_total ?? ''}><strong>{n.score_total ?? '—'}</strong></td>
+                  <td class="cell-mid"><Evidence items={n.evidence} /></td>
+                  <td class="cell-mid">
+                    {n.risks.length === 0 && !n.decision_notes && !n.audience ? <span class="muted small">None recorded</span> : (
+                      <details>
+                        <summary>{n.risks.length ? `${plural(n.risks.length, 'risk')} and notes` : 'Notes'}</summary>
+                        {n.audience && <p class="small" style="margin-bottom:6px"><strong>Audience:</strong> {n.audience}</p>}
+                        {n.risks.length > 0 && <ul class="list">{n.risks.map((r) => <li>{r}</li>)}</ul>}
+                        {n.decision_notes && <p class="small" style="margin-top:6px"><strong>Decision notes:</strong> {n.decision_notes}</p>}
+                      </details>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    )}
+  </section>
+
+  <section aria-labelledby="products" id="products-section">
+    <div class="section-head">
+      <h2 id="products">Products</h2>
+      <p>{plural(products.items.length, 'product')} · data/products.json</p>
+    </div>
+    {products.source.state === 'invalid' && <p class="callout bad small">data/products.json is not valid JSON: {products.source.error}</p>}
+    {products.items.length === 0 ? (
+      <Empty title="No products researched yet"><p>Product candidates with cost estimates, supplier offers and sources appear here once data/products.json has entries.</p></Empty>
+    ) : (
+      <>
+        <div class="grid-2" style="margin-bottom:16px">
+          <div class="card"><BarList caption="Products by current status" rows={pipeline} unit="products" /></div>
+        </div>
+        <div class="filters" data-filter-for="product-table" data-noun="products" hidden>
+          <label>Niche
+            <select data-filter="niche"><option value="">All</option>{productNiches.map((n) => <option value={n}>{nicheShortName(n)}</option>)}</select>
+          </label>
+          <label>Status
+            <select data-filter="status"><option value="">All</option>{productStatuses.map((s) => <option value={s}>{humanize(s)}</option>)}</select>
+          </label>
+          <label>Store
+            <select data-filter="store"><option value="">All</option><option value="none">Not assigned</option>{productStores.map((s) => <option value={s}>{storeName(s)}</option>)}</select>
+          </label>
+          <label>Search<input type="search" data-filter="q" placeholder="Name, risk, supplier…" /></label>
+          <button type="button" class="button" data-filter-reset>Reset</button>
+          <p class="filter-count" aria-live="polite" data-filter-count></p>
+        </div>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="product-cap">
+          <table id="product-table" data-sortable>
+            <caption id="product-cap" class="sr-only">Products with status, price, estimated margin, supplier offers, scores, risks and evidence</caption>
+            <thead>
+              <tr>
+                <th scope="col">Product</th><th scope="col">Niche</th><th scope="col">Store</th><th scope="col">Status</th>
+                <th scope="col" class="num">Target price</th><th scope="col" class="num">Est. margin</th>
+                <th scope="col" class="num">Offers</th><th scope="col">Scores</th>
+                <th scope="col" data-nosort>Risks and evidence</th>
+              </tr>
+            </thead>
+            <tbody>
+              {products.items.map((p) => (
+                <tr
+                  id={anchor('product', p.id)}
+                  data-niche={p.niche}
+                  data-status={p.status}
+                  data-store={p.store || 'none'}
+                  data-q={`${p.name} ${p.id} ${p.summary} ${p.why} ${p.risks.join(' ')} ${p.supplier_offers.map((o) => o.supplier).join(' ')} ${p.rejection_reason}`.toLowerCase()}
+                >
+                  <th scope="row" class="cell-wide" data-sort={p.name}>
+                    {p.name}<span class="sub">{p.summary}</span>
+                    {p.why && <details class="sub"><summary>Why this product</summary><p class="small">{p.why}</p></details>}
+                    <span class="sub id">{p.id}</span>
+                  </th>
+                  <td class="cell-ref">{p.niche ? (knownNiches.has(p.niche) ? <a href={url(`research/#niche-${p.niche}`)}>{nicheShortName(p.niche)}</a> : <span class="id">{p.niche}</span>) : <span class="muted">—</span>}</td>
+                  <td class="cell-ref">{p.store ? (stores.items.some((s) => s.slug === p.store && s.hasPage) ? <a href={url(`stores/${p.store}/`)}>{storeName(p.store)}</a> : p.store) : <span class="muted">Not assigned</span>}</td>
+                  <td class="cell-status" data-sort={p.status}>
+                    <Badge tone={toneFor('product', p.status)} label={p.status} />
+                    {p.status === 'rejected' && <span class="sub"><strong>Reason:</strong> {p.rejection_reason ? preview(p.rejection_reason, 110) : 'not recorded'}</span>}
+                  </td>
+                  <td class="num" data-sort={p.target_price ? p.target_price.amount : ''}>{fmtMoney(p.target_price) || <span class="muted">—</span>}</td>
+                  <td class="num" data-sort={p.est_gross_margin_pct ?? ''}>
+                    {p.est_gross_margin_pct !== null ? <>{fmtPct(p.est_gross_margin_pct)} <span class="tag">est.</span></> : <span class="muted">—</span>}
+                    {(p.est_unit_cost.product !== null || p.est_unit_cost.shipping !== null || p.est_unit_cost.basis) && (
+                      <details class="cost">
+                        <summary>Basis</summary>
+                        {(p.est_unit_cost.product !== null || p.est_unit_cost.shipping !== null) && (
+                          <p class="small">Unit cost {p.est_unit_cost.currency} {p.est_unit_cost.product !== null ? fmtNumber(p.est_unit_cost.product) : '?'}{p.est_unit_cost.shipping !== null && ` + ${fmtNumber(p.est_unit_cost.shipping)} shipping`} (estimate)</p>
+                        )}
+                        {p.est_unit_cost.basis && <p class="small muted">{p.est_unit_cost.basis}</p>}
+                      </details>
+                    )}
+                  </td>
+                  <td class="num" data-sort={p.supplier_offers.length}>
+                    {p.supplier_offers.length === 0 ? <span class="muted">0</span> : (
+                      <details>
+                        <summary>{fmtInt(p.supplier_offers.length)}</summary>
+                        <ul class="list" style="text-align:left;white-space:normal;min-width:220px">
+                          {p.supplier_offers.map((o) => {
+                            const link = safeHttpUrl(o.url);
+                            return (
+                              <li>
+                                <strong>{supplierName(o.supplier) || 'Unknown supplier'}</strong>
+                                {offerCost(o) && <> · {offerCost(o)}</>}
+                                {o.shipping_days && <> · {o.shipping_days} days</>}
+                                {o.rating !== null && <> · rating {o.rating}</>}
+                                {o.orders !== null && <> · {typeof o.orders === 'number' ? fmtInt(o.orders) : o.orders} orders</>}
+                                {o.ships_to.length > 0 && <> · ships to {o.ships_to.join(', ')}</>}
+                                {o.checked && <span class="muted"> · checked {o.checked}</span>}
+                                {link && <> · <a href={link} rel="noopener noreferrer">{shortUrl(link, 32)}</a></>}
+                                {o.notes && <span class="sub">{o.notes}</span>}
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </details>
+                    )}
+                  </td>
+                  <td data-sort={scoreSum(p.scores)}><ScoreBars scores={p.scores} name={p.name} /></td>
+                  <td class="cell-mid">
+                    {p.risks.length === 0 ? <span class="muted small">No risks recorded</span> : (
+                      <details><summary>{plural(p.risks.length, 'risk')}</summary><ul class="list">{p.risks.map((r) => <li>{r}</li>)}</ul></details>
+                    )}
+                    <div><Evidence items={p.evidence} empty="No sources" /></div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    )}
+  </section>
+
+  <section aria-labelledby="rejected">
+    <div class="section-head">
+      <h2 id="rejected">Rejected, and why</h2>
+      <p>Kept on record so the same idea is not re-researched without new evidence.</p>
+    </div>
+    {rejectedNiches.length === 0 && rejectedProducts.length === 0 ? (
+      <p class="empty">Nothing has been rejected yet.</p>
+    ) : (
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-bottom:8px">Niches ({fmtInt(rejectedNiches.length)})</h3>
+          {rejectedNiches.length === 0 ? <p class="muted small">None</p> : (
+            <ul class="small">{rejectedNiches.map((n) => <li><strong>{n.name}</strong>: {n.decision_notes || <span class="muted">no reason recorded</span>}</li>)}</ul>
+          )}
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:8px">Products ({fmtInt(rejectedProducts.length)})</h3>
+          {rejectedProducts.length === 0 ? <p class="muted small">None</p> : (
+            <ul class="small">{rejectedProducts.map((p) => <li><strong>{p.name}</strong>: {p.rejection_reason || <span class="muted">no reason recorded</span>}</li>)}</ul>
+          )}
+        </div>
+      </div>
+    )}
+  </section>
+</Base>

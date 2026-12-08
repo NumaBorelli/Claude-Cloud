@@ -1,0 +1,224 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Badge from '../../components/Badge.astro';
+import Empty from '../../components/Empty.astro';
+import StatTile from '../../components/StatTile.astro';
+import { url } from '../../lib/env.js';
+import { fmtInt, fmtMoney, fmtCompact, fmtDate, ageBeforeBuild, humanize, joinList, plural } from '../../lib/format.js';
+import { safeHttpUrl, shortUrl, linkTarget } from '../../lib/text.js';
+import { loadStores, loadCatalog, loadContent, loadHealth, loadAnalytics, loadProducts, toneFor, nicheName } from '../../lib/data.js';
+
+export function getStaticPaths() {
+  return loadStores()
+    .items.filter((s) => s.hasPage)
+    .map((s) => ({ params: { slug: s.slug } }));
+}
+
+const { slug } = Astro.params;
+const store = loadStores().items.find((s) => s.slug === slug && s.hasPage);
+const catalog = loadCatalog(slug);
+const concepts = loadContent().items.filter((c) => c.store === slug);
+const health = loadHealth();
+const results = health.results.filter((r) => r.target === slug);
+const analytics = loadAnalytics();
+const metrics = analytics.stores.find((m) => m.store === slug) || null;
+const researchIds = new Set(loadProducts().items.map((p) => p.id));
+const href = safeHttpUrl(store.url);
+const preview = store.status !== 'live';
+const noData = store.analytics.provider === 'none' ? 'No data yet: analytics not configured' : 'No data yet: no analytics export received';
+const imageKinds = (imgs) => {
+  const counts = {};
+  for (const i of imgs) counts[i.kind || 'unlabelled'] = (counts[i.kind || 'unlabelled'] || 0) + 1;
+  return Object.entries(counts).map(([k, n]) => `${n} ${k}`).join(', ');
+};
+---
+<Base title={store.name} active="stores">
+  <p class="small back"><a href={url('stores/')}>← All stores</a></p>
+  <PageHead
+    title={store.name}
+    lede={store.tagline}
+    meta={[`Slug ${store.slug}`, store.created && `Created ${store.created}`, catalog.updated && `Catalog updated ${catalog.updated}`]}
+  />
+
+  <div class="badges">
+    <Badge tone={toneFor('store', store.status)} label={store.status} />
+    {preview && <Badge tone="warn" label="Preview: not accepting orders" raw />}
+  </div>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="s-profile">
+      <header><h2 id="s-profile">Profile</h2></header>
+      <dl class="kv">
+        <dt>Status</dt><dd>{humanize(store.status)}</dd>
+        <dt>Niche</dt><dd>{store.niche ? <a href={url(`research/#niche-${store.niche}`)}>{nicheName(store.niche)}</a> : <span class="muted">Not set</span>}</dd>
+        <dt>Markets</dt><dd>{joinList(store.markets) || <span class="muted">Not set</span>}</dd>
+        <dt>Languages</dt><dd>{joinList(store.languages) || <span class="muted">Not set</span>}</dd>
+        <dt>Currency</dt><dd>{store.currency || <span class="muted">Not set</span>}</dd>
+        <dt>URL</dt><dd>{href ? <a href={href} rel="noopener noreferrer">{shortUrl(href, 60)}</a> : <span class="muted">Not deployed yet</span>}</dd>
+        <dt>Source</dt><dd>{store.path ? (() => { const t = linkTarget(store.path); return t ? <a href={t.href} rel="noopener noreferrer"><code>{store.path}</code></a> : <code>{store.path}</code>; })() : <span class="muted">Not set</span>}</dd>
+        {store.notes && <><dt>Notes</dt><dd>{store.notes}</dd></>}
+      </dl>
+    </section>
+
+    <section class="card" aria-labelledby="s-config">
+      <header><h2 id="s-config">Checkout and analytics</h2></header>
+      <dl class="kv">
+        <dt>Checkout</dt>
+        <dd>
+          {store.checkout.provider === 'none'
+            ? <Badge tone="warn" label="No provider configured" raw />
+            : <span>{humanize(store.checkout.provider)}</span>}
+          {store.checkout.status && <span class="sub muted small">{humanize(store.checkout.status)}</span>}
+          {store.checkout.test_mode && <span class="sub"><Badge tone="warn" label="Test mode" raw /></span>}
+          {store.checkout.notes && <span class="sub muted small">{store.checkout.notes}</span>}
+        </dd>
+        {store.contact_form && <><dt>Contact form</dt><dd>{humanize(store.contact_form)}</dd></>}
+        <dt>Analytics</dt>
+        <dd>
+          {store.analytics.provider === 'none'
+            ? <span class="muted">None configured</span>
+            : <span>{humanize(store.analytics.provider)}</span>}
+          {store.analytics.status && <span class="sub muted small">{humanize(store.analytics.status)}</span>}
+        </dd>
+      </dl>
+      <p class="card-foot">Orders are disabled while the store is in preview. Checkout providers need the owner's authorization (see <a href={url('tasks/')}>Tasks</a>).</p>
+    </section>
+  </div>
+
+  {store.policies && (
+    <section class="card" aria-labelledby="s-policies">
+      <header><h2 id="s-policies">Shipping and returns policy</h2><span class="muted small">from data/stores.json</span></header>
+      <dl class="kv">
+        {store.policies.ships_to.length > 0 && <><dt>Ships to</dt><dd>{joinList(store.policies.ships_to)}</dd></>}
+        {store.policies.ships_from && <><dt>Ships from</dt><dd>{store.policies.ships_from}</dd></>}
+        {store.policies.processing_days && <><dt>Processing</dt><dd>{store.policies.processing_days} days</dd></>}
+        {store.policies.delivery_days && <><dt>Delivery</dt><dd>{store.policies.delivery_days} days</dd></>}
+        {store.policies.shipping_fee && <><dt>Shipping fee</dt><dd>{fmtMoney(store.policies.shipping_fee)}</dd></>}
+        {store.policies.free_shipping_from && <><dt>Free shipping from</dt><dd>{fmtMoney(store.policies.free_shipping_from)}</dd></>}
+        {store.policies.duties && <><dt>Duties</dt><dd>{humanize(store.policies.duties)}</dd></>}
+        {store.policies.returns_window_days !== null && <><dt>Returns window</dt><dd>{store.policies.returns_window_days} days</dd></>}
+        {store.policies.return_shipping_paid_by && <><dt>Return shipping</dt><dd>Paid by {store.policies.return_shipping_paid_by}</dd></>}
+        {store.policies.refund_days !== null && <><dt>Refund within</dt><dd>{store.policies.refund_days} days</dd></>}
+      </dl>
+    </section>
+  )}
+
+  <section aria-labelledby="s-metrics">
+    <div class="section-head"><h2 id="s-metrics">Metrics</h2><p>Measured data only.</p></div>
+    <div class="kpis">
+      <StatTile label="Visitors" value={metrics ? fmtCompact(metrics.visitors) : ''} empty={noData} />
+      <StatTile label="Orders" value={metrics ? fmtCompact(metrics.orders) : ''} empty={noData} />
+      <StatTile label="Revenue" value={metrics && metrics.revenue ? fmtMoney(metrics.revenue, { compact: true }) : ''} empty={noData} />
+      <StatTile label="Estimated profit" tag="estimate" value={metrics && metrics.est_profit ? fmtMoney(metrics.est_profit, { compact: true }) : ''} empty={noData} />
+    </div>
+  </section>
+
+  <section aria-labelledby="s-catalog">
+    <div class="section-head">
+      <h2 id="s-catalog">Catalog</h2>
+      <p>data/catalog/{store.slug}.json · {plural(catalog.items.length, 'item')}</p>
+    </div>
+    {catalog.demo && (
+      <div class="callout" role="note" style="margin-bottom:10px"><div><h3>Demo catalog</h3><p class="small muted" style="margin:0">This catalog is marked as demo content: placeholder listings for layout, not products on sale.</p></div></div>
+    )}
+    {catalog.source.state === 'invalid' && <p class="callout bad small">The catalog file is not valid JSON: {catalog.source.error}</p>}
+    {catalog.items.length === 0 ? (
+      <Empty title="No catalog items yet"><p>The store agent writes listings to data/catalog/{store.slug}.json.</p></Empty>
+    ) : (
+      <div class="table-wrap" role="region" tabindex="0" aria-labelledby="cat-cap">
+        <table data-sortable>
+          <caption id="cat-cap" class="sr-only">Catalog items of {store.name}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Item</th><th scope="col">Status</th><th scope="col" class="num">Price</th>
+              <th scope="col" class="num">Variants</th><th scope="col">Images</th><th scope="col">Shipping estimate</th><th scope="col">Research</th>
+            </tr>
+          </thead>
+          <tbody>
+            {catalog.items.map((c) => (
+              <tr>
+                <th scope="row" class="cell-wide" data-sort={c.title}>{c.title}<span class="sub">{c.subtitle}</span><span class="sub id">{c.id}</span></th>
+                <td data-sort={c.status}><Badge tone={toneFor('catalog', c.status)} label={c.status} /></td>
+                <td class="num" data-sort={c.price ? c.price.amount : ''}>
+                  {fmtMoney(c.price) || <span class="muted">Not set</span>}
+                  {c.compare_at && <span class="sub">Compare-at {fmtMoney(c.compare_at)} (must be a real former price)</span>}
+                </td>
+                <td class="num">{fmtInt(c.variants.length)}</td>
+                <td>{c.images.length ? imageKinds(c.images) : <span class="muted">None</span>}</td>
+                <td>{c.shipping.estimate_days ? `${c.shipping.estimate_days} days` : <span class="muted">—</span>}{c.shipping.ships_from && <span class="sub">from {c.shipping.ships_from}</span>}</td>
+                <td>{c.research_id ? (researchIds.has(c.research_id) ? <a href={url(`research/#product-${c.research_id}`)}>{c.research_id}</a> : <span class="id">{c.research_id}</span>) : <span class="muted">—</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+  </section>
+
+  <section aria-labelledby="s-content">
+    <div class="section-head">
+      <h2 id="s-content">Content concepts</h2>
+      <p><a href={url('marketing/')}>All marketing</a></p>
+    </div>
+    {concepts.length === 0 ? (
+      <Empty title="No content concepts yet"><p>The creative agent writes concepts to data/content/{store.slug}.json.</p></Empty>
+    ) : (
+      <div class="table-wrap" role="region" tabindex="0" aria-labelledby="con-cap">
+        <table data-sortable>
+          <caption id="con-cap" class="sr-only">Content concepts of {store.name}</caption>
+          <thead><tr><th scope="col">Hook</th><th scope="col">Platform</th><th scope="col">Status</th><th scope="col">Item</th><th scope="col">Posted</th></tr></thead>
+          <tbody>
+            {concepts.map((c) => (
+              <tr>
+                <th scope="row" class="cell-wide" data-sort={c.hook || c.id}>{c.hook || <span class="muted">No hook yet</span>}<span class="sub id">{c.id}</span></th>
+                <td>{humanize(c.platform)}{c.format && <span class="sub">{c.format}</span>}</td>
+                <td data-sort={c.status}><Badge tone={toneFor('content', c.status)} label={c.status} /></td>
+                <td>{c.catalog_item ? <span class="id">{c.catalog_item}</span> : <span class="muted">—</span>}</td>
+                <td>{c.posted ? fmtDate(c.posted) : <span class="muted">Not posted</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+  </section>
+
+  <section aria-labelledby="s-health">
+    <div class="section-head">
+      <h2 id="s-health">Health checks</h2>
+      <p>{health.checked_at ? `Checked ${fmtDate(health.checked_at)} (${ageBeforeBuild(health.checked_at)})` : 'No check has run yet.'}</p>
+    </div>
+    {results.length === 0 ? (
+      <Empty title="No health results for this store"><p>The monitor workflow writes data/metrics/health.json once the store is deployed.</p></Empty>
+    ) : (
+      <div class="table-wrap" role="region" tabindex="0" aria-labelledby="hc-cap">
+        <table>
+          <caption id="hc-cap" class="sr-only">Health check results for {store.name}</caption>
+          <thead><tr><th scope="col">URL</th><th scope="col">Result</th><th scope="col" class="num">HTTP</th><th scope="col" class="num">Time</th><th scope="col">Checks</th></tr></thead>
+          <tbody>
+            {results.map((r) => {
+              const ok = r.ok && r.checks.every((c) => c.ok);
+              const link = safeHttpUrl(r.url);
+              return (
+                <tr>
+                  <th scope="row">{link ? <a href={link} rel="noopener noreferrer">{shortUrl(link, 50)}</a> : r.url || r.target}</th>
+                  <td><Badge tone={ok ? 'good' : 'bad'} label={ok ? 'OK' : 'Failing'} raw /></td>
+                  <td class="num">{r.status ?? '—'}</td>
+                  <td class="num">{r.ms !== null ? `${fmtInt(r.ms)} ms` : '—'}</td>
+                  <td>
+                    {r.checks.length === 0 ? <span class="muted">—</span> : (
+                      <div class="badges">{r.checks.map((c) => <Badge tone={c.ok ? 'good' : 'bad'} label={c.name} raw />)}</div>
+                    )}
+                    {r.checks.filter((c) => !c.ok && c.detail).map((c) => <span class="sub">{c.name}: {c.detail}</span>)}
+                    {r.error && <span class="sub">{r.error}</span>}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    )}
+  </section>
+</Base>

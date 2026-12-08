@@ -1,0 +1,12 @@
+{
+  "name": "@portfolio/dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Static management dashboard for the dropshipping portfolio (reads data/ and docs/ at build time).",
+  "scripts": {
+    "build": "astro build",
+    "dev": "astro dev",
+    "preview": "astro preview"
+  }
+}

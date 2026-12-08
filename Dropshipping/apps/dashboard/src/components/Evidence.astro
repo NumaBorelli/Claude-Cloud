@@ -1,0 +1,33 @@
+---
+// Evidence list: claim, source link (http(s) or repo path), access date.
+import { linkTarget, shortUrl } from '../lib/text.js';
+import { plural } from '../lib/format.js';
+interface Item { claim: string; source: string; accessed: string }
+interface Props { items: Item[]; empty?: string }
+const { items = [], empty = 'None' } = Astro.props;
+---
+{items.length === 0 ? (
+  <span class="muted small">{empty}</span>
+) : (
+  <details>
+    <summary>{plural(items.length, 'source')}</summary>
+    <ol class="list">
+      {items.map((e) => {
+        const target = linkTarget(e.source);
+        return (
+          <li>
+            {e.claim && <span>{e.claim} </span>}
+            {target ? (
+              <a href={target.href} rel="noopener noreferrer">{shortUrl(e.source)}</a>
+            ) : e.source ? (
+              <span class="muted">{e.source}</span>
+            ) : (
+              <span class="muted">(no source given)</span>
+            )}
+            {e.accessed && <span class="muted"> · accessed {e.accessed}</span>}
+          </li>
+        );
+      })}
+    </ol>
+  </details>
+)}

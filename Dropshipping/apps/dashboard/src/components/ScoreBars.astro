@@ -1,0 +1,28 @@
+---
+// Compact score bars: seven 1-5 scores as mini columns in one hue.
+// Accessible name lists every score; the tooltip shows them on hover and keyboard focus;
+// a page-level "Show scores as numbers" toggle prints the digits under the columns.
+import { SCORE_KEYS } from '../lib/data.js';
+interface Props { scores: Record<string, number | null>; name: string }
+const { scores, name } = Astro.props;
+const entries = SCORE_KEYS.map(([key, label]) => {
+  const v = scores?.[key];
+  const value = typeof v === 'number' && Number.isFinite(v) ? Math.max(0, Math.min(5, v)) : null;
+  return { key, label, value };
+});
+const scored = entries.filter((e) => e.value !== null);
+const text = entries.map((e) => `${e.label}: ${e.value === null ? 'not scored' : `${e.value}/5`}`);
+const aria = `Scores for ${name}. ${text.join('; ')}.`;
+---
+{scored.length === 0 ? (
+  <span class="muted small">Not scored</span>
+) : (
+  <span class="scores" tabindex="0" role="img" aria-label={aria} data-tip={`${name}\n${text.join('\n')}`}>
+    <span class="score-cols" aria-hidden="true">
+      {entries.map((e) => (e.value === null ? <span class="none"></span> : <span style={`height:${(e.value / 5) * 100}%`}></span>))}
+    </span>
+    <span class="score-nums" aria-hidden="true">
+      {entries.map((e) => <span>{e.value === null ? '–' : e.value}</span>)}
+    </span>
+  </span>
+)}

@@ -1,0 +1,80 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { ENV, url } from '../lib/env.js';
+import { fmtDate } from '../lib/format.js';
+import { loadTasks, isOpenTask } from '../lib/data.js';
+
+interface Props { title: string; active: string; description?: string }
+const { title, active, description = 'Management dashboard for the store portfolio.' } = Astro.props;
+
+const authOpen = loadTasks().items.filter((t) => isOpenTask(t) && t.requires_authorization).length;
+const nav = [
+  { key: 'overview', label: 'Overview', href: url(''), icon: 'overview' },
+  { key: 'stores', label: 'Stores', href: url('stores/'), icon: 'stores' },
+  { key: 'research', label: 'Research', href: url('research/'), icon: 'research' },
+  { key: 'suppliers', label: 'Suppliers', href: url('suppliers/'), icon: 'suppliers' },
+  { key: 'marketing', label: 'Marketing', href: url('marketing/'), icon: 'marketing' },
+  { key: 'tasks', label: 'Tasks', href: url('tasks/'), icon: 'tasks', count: authOpen },
+  { key: 'system', label: 'System', href: url('system/'), icon: 'system' },
+];
+const favicon =
+  "data:image/svg+xml," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1b64be"/><path d="M8 22V14M14 22V10M20 22v-6M26 22V8" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+  );
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content={description} />
+    <link rel="icon" href={favicon} />
+    <title>{`${title} · Portfolio console`}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app">
+      <header class="sidebar">
+        <a class="brand" href={url('')}>
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect width="32" height="32" rx="7" fill="var(--link)"></rect>
+            <path d="M8 22V14M14 22V10M20 22v-6M26 22V8" stroke="var(--surface)" stroke-width="3" stroke-linecap="round"></path>
+          </svg>
+          <span class="brand-name">Portfolio console<span class="brand-sub">Store portfolio management</span></span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          <ul>
+            {nav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={item.key === active ? 'page' : undefined}>
+                  <Icon name={item.icon} />
+                  <span>{item.label}</span>
+                  {item.count ? (
+                    <span class="count">
+                      {item.count}
+                      <span class="sr-only"> need your authorization</span>
+                    </span>
+                  ) : null}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <p class="sidebar-foot">
+          Built {fmtDate(ENV.buildTime)}{ENV.commit && <><br />Commit <span class="mono">{ENV.commit}</span></>}
+        </p>
+      </header>
+      <main id="main" tabindex="-1">
+        <slot />
+      </main>
+    </div>
+    <script>
+      import '../scripts/ui.js';
+    </script>
+  </body>
+</html>

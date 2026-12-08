@@ -1,0 +1,163 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Badge from '../components/Badge.astro';
+import Empty from '../components/Empty.astro';
+import BarList from '../components/BarList.astro';
+import { url } from '../lib/env.js';
+import { fmtInt, fmtNumber, fmtDate, humanize, plural } from '../lib/format.js';
+import { safeHttpUrl, shortUrl, isRepoPath, linkTarget } from '../lib/text.js';
+import { loadContent, loadStores, countBy, ORDER, toneFor, storeName } from '../lib/data.js';
+import { stageRows } from '../lib/charts.js';
+
+const content = loadContent();
+const stores = loadStores();
+const items = content.items;
+const statusRows = stageRows(countBy(items, 'status'), ORDER.contentStages, ORDER.contentOff);
+const allStatuses = [...ORDER.contentStages, ...ORDER.contentOff];
+const extraStatuses = [...new Set(items.map((c) => c.status))].filter((s) => !allStatuses.includes(s)).sort();
+const matrixCols = [...allStatuses, ...extraStatuses];
+const storeSlugs = [...new Set(items.map((c) => c.store))].sort();
+const platforms = [...new Set(items.map((c) => c.platform))].sort();
+const hasPage = (slug) => stores.items.some((s) => s.slug === slug && s.hasPage);
+const invalidSources = content.sources.filter((s) => s.state === 'invalid');
+
+const duration = (script) => {
+  const ends = script.map((b) => (b.t ?? 0) + (b.dur ?? 0)).filter((v) => v > 0);
+  return ends.length ? Math.max(...ends) : null;
+};
+const beatTime = (b) => (b.t === null ? '' : b.dur === null ? `${fmtNumber(b.t, 1)} s` : `${fmtNumber(b.t, 1)}–${fmtNumber(b.t + b.dur, 1)} s`);
+const assetView = (a) => {
+  if (!a) return null;
+  const http = safeHttpUrl(a.ref);
+  if (http) return { href: http, text: a.label || shortUrl(http, 30) };
+  if (isRepoPath(a.ref) && !a.ref.startsWith('marketing/out/')) {
+    const t = linkTarget(a.ref);
+    return { href: t.href, text: a.label || a.ref };
+  }
+  return { href: '', text: a.ref, local: a.ref.startsWith('marketing/out/') };
+};
+const metricText = (m) =>
+  m
+    ? m.values.map(([k, v]) => `${humanize(k)}: ${Number.isInteger(v) ? fmtInt(v) : fmtNumber(v, 2)}`).join(' · ') +
+      (m.captured_at ? ` (captured ${fmtDate(m.captured_at)})` : '')
+    : '';
+---
+<Base title="Marketing" active="marketing">
+  <PageHead
+    title="Marketing"
+    lede="Content concepts per store: hooks, scripts, captions and rendered assets. Posting needs an account owned by the account holder; content is only prepared here."
+    meta={[`${fmtInt(items.length)} concepts`, `${fmtInt(content.sources.length)} content files`]}
+  />
+
+  {invalidSources.length > 0 && (
+    <div class="callout bad" role="alert"><div><h2>Some content files could not be read</h2><ul class="small">{invalidSources.map((s) => <li><code>{s.file}</code>: {s.error}</li>)}</ul></div></div>
+  )}
+
+  {items.length === 0 ? (
+    <Empty title="No marketing concepts yet"><p>The creative agent writes concepts, scripts and the posting queue to data/content/&lt;store&gt;.json. They appear here, grouped by store and status.</p></Empty>
+  ) : (
+    <>
+      <div class="grid-2">
+        <div class="card"><h2 style="margin-bottom:10px">Concepts by status</h2><BarList caption={`${plural(items.length, 'concept')}: idea → posted`} rows={statusRows} unit="concepts" /></div>
+        <div class="card">
+          <h2 style="margin-bottom:10px">Per store and status</h2>
+          <div class="table-wrap" role="region" tabindex="0" aria-labelledby="mx-cap" style="box-shadow:none">
+            <table class="matrix">
+              <caption id="mx-cap" class="sr-only">Number of concepts per store and status</caption>
+              <thead><tr><th scope="col">Store</th>{matrixCols.map((c) => <th scope="col" class="num">{humanize(c)}</th>)}<th scope="col" class="num">Total</th></tr></thead>
+              <tbody>
+                {storeSlugs.map((slug) => {
+                  const mine = items.filter((c) => c.store === slug);
+                  return (
+                    <tr>
+                      <th scope="row">{hasPage(slug) ? <a href={url(`stores/${slug}/`)}>{storeName(slug)}</a> : storeName(slug)}</th>
+                      {matrixCols.map((col) => { const n = mine.filter((c) => c.status === col).length; return <td class={`num${n === 0 ? ' zero' : ''}`}>{n}</td>; })}
+                      <td class="num"><strong>{mine.length}</strong></td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <section aria-labelledby="concepts-h">
+        <div class="section-head"><h2 id="concepts-h">Concepts</h2></div>
+        <div class="filters" data-filter-for="concept-table" data-noun="concepts" hidden>
+          <label>Store<select data-filter="store"><option value="">All</option>{storeSlugs.map((s) => <option value={s}>{storeName(s)}</option>)}</select></label>
+          <label>Status<select data-filter="status"><option value="">All</option>{matrixCols.filter((s) => items.some((c) => c.status === s)).map((s) => <option value={s}>{humanize(s)}</option>)}</select></label>
+          {platforms.length > 1 && <label>Platform<select data-filter="platform"><option value="">All</option>{platforms.map((p) => <option value={p}>{humanize(p)}</option>)}</select></label>}
+          <label>Search<input type="search" data-filter="q" placeholder="Hook, caption, hashtag…" /></label>
+          <button type="button" class="button" data-filter-reset>Reset</button>
+          <p class="filter-count" aria-live="polite" data-filter-count></p>
+        </div>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="concept-cap">
+          <table id="concept-table" data-sortable>
+            <caption id="concept-cap" class="sr-only">Content concepts with store, platform, status, script, caption and asset</caption>
+            <thead>
+              <tr>
+                <th scope="col">Concept</th><th scope="col">Store</th><th scope="col">Platform</th><th scope="col">Status</th>
+                <th scope="col" data-nosort>Script</th><th scope="col" data-nosort>Caption</th><th scope="col" data-nosort>Asset</th><th scope="col">Posted</th>
+              </tr>
+            </thead>
+            <tbody>
+              {items.map((c) => {
+                const total = duration(c.script);
+                const asset = assetView(c.asset);
+                const cta = safeHttpUrl(c.cta_url);
+                return (
+                  <tr data-store={c.store} data-status={c.status} data-platform={c.platform} data-q={`${c.hook} ${c.angle} ${c.caption} ${c.hashtags.join(' ')} ${c.id} ${c.catalog_item}`.toLowerCase()}>
+                    <th scope="row" class="cell-wide" data-sort={c.hook || c.id}>
+                      {c.hook || <span class="muted">No hook yet</span>}
+                      {c.angle && <span class="sub">Angle: {c.angle}</span>}
+                      <span class="sub id">{c.id}{c.catalog_item && ` · item ${c.catalog_item}`}{c.variant_of && ` · variant of ${c.variant_of}`}</span>
+                    </th>
+                    <td>{storeName(c.store)}</td>
+                    <td>{humanize(c.platform)}{c.format && <span class="sub">{c.format}</span>}{c.lang && <span class="sub">Language: {c.lang.toUpperCase()}</span>}</td>
+                    <td data-sort={c.status}><Badge tone={toneFor('content', c.status)} label={c.status} /></td>
+                    <td class="cell-mid">
+                      {c.script.length === 0 ? <span class="muted small">No script yet</span> : (
+                        <details>
+                          <summary>{plural(c.script.length, 'beat')}{total !== null && ` · ${fmtNumber(total, 1)} s`}</summary>
+                          <ol class="script">
+                            {c.script.map((b) => (
+                              <li><span class="t">{beatTime(b)}</span><span>{b.text || <span class="muted">(no on-screen text)</span>}{b.visual && <span class="visual">Visual: {b.visual}</span>}</span></li>
+                            ))}
+                          </ol>
+                          {c.sound_note && <p class="small muted" style="margin-top:6px">Sound: {c.sound_note}</p>}
+                        </details>
+                      )}
+                    </td>
+                    <td class="cell-mid">
+                      {!c.caption && c.hashtags.length === 0 ? <span class="muted small">None yet</span> : (
+                        <details>
+                          <summary>Caption</summary>
+                          {c.caption && <p class="small">{c.caption}</p>}
+                          {c.hashtags.length > 0 && <p class="small muted">{c.hashtags.map((h) => (h.startsWith('#') ? h : `#${h}`)).join(' ')}</p>}
+                          {cta && <p class="small">Link: <a href={cta} rel="noopener noreferrer">{shortUrl(cta, 40)}</a></p>}
+                        </details>
+                      )}
+                    </td>
+                    <td>
+                      {!asset ? <span class="muted small">Not rendered</span> : asset.href ? (
+                        <a href={asset.href} rel="noopener noreferrer">{asset.text}</a>
+                      ) : (
+                        <><code>{asset.text}</code>{asset.local && <span class="sub">Local render (not published)</span>}</>
+                      )}
+                    </td>
+                    <td data-sort={c.posted || ''}>
+                      {c.posted ? fmtDate(c.posted) : <span class="muted">Not posted</span>}
+                      {c.metrics && metricText(c.metrics) && <span class="sub">{metricText(c.metrics)}</span>}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </>
+  )}
+</Base>

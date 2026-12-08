@@ -1,0 +1,15 @@
+---
+// Page title, one-line purpose and data freshness.
+interface Props { title: string; lede?: string; meta?: string[] }
+const { title, lede = '', meta = [] } = Astro.props;
+const items = meta.filter(Boolean);
+---
+<div class="page-head">
+  <div>
+    <h1>{title}</h1>
+    {lede && <p>{lede}</p>}
+  </div>
+  {items.length > 0 && (
+    <p class="page-meta">{items.map((m) => <span>{m}</span>)}</p>
+  )}
+</div>
