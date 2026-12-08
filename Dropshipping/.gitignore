@@ -1,0 +1,11 @@
+node_modules/
+_site/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+marketing/out/
+*.log
+.DS_Store
+Thumbs.db

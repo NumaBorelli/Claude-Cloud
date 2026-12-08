@@ -1,0 +1,31 @@
+# Decision log
+
+Newest entries go at the bottom. Each entry gives the decision, the evidence behind it, the alternatives considered and when to revisit it.
+
+## D1: GitHub Pages and GitHub Actions for hosting and automation (2026-12-08)
+
+- **Decision:** Deploy every store and the dashboard as static sites to GitHub Pages through GitHub Actions. Run scheduled jobs (health checks, data refresh) as Actions cron workflows.
+- **Evidence:** The repository is public (checked against the GitHub API: HTTP 200 without authentication). For public repositories, Pages and standard Actions runners cost nothing and need no card. Neither depends on the owner's computer being on.
+- **Alternatives:** Cloudflare Pages/Workers/D1 has a generous free tier and gives each store its own `*.pages.dev` subdomain, but needs an account that a parent or guardian must create. It remains the upgrade path once that account exists. Vercel's Hobby plan is restricted to non-commercial use (to be verified by the infra research), so it is unsuitable for stores.
+- **Revisit:** when a Cloudflare account exists, or if Pages' soft limits (1 GB site, 100 GB/month bandwidth) come into view.
+- **Caveats:** Scheduled workflows in public repositories are disabled after 60 days without repository activity. The monitor commits keep the repository active. Everything in the repository is public, including research data.
+
+## D2: Astro static sites, one project per store (2026-12-08)
+
+- **Decision:** Each store is its own Astro project under `stores/<slug>/`, so it can have a fully independent design. All stores share `@portfolio/commerce` for logic, data and legal pages, and share the root `node_modules`.
+- **Why:** Static output is fast and free to host, and Astro produces near-zero JavaScript by default, which suits Lighthouse and mobile. Separate projects keep brands independent while sharing the code that matters for correctness.
+
+## D3: Git-versioned JSON as the portfolio database (2026-12-08)
+
+- **Decision:** All research, catalog, content, task and metrics data lives as JSON in `data/`, validated against JSON Schemas in CI.
+- **Why:** It needs no server and costs nothing. Every change is reviewable and reversible through git history. The static dashboard can read it at build time, and Actions can update it.
+- **Revisit:** if write frequency or concurrency (for example, many analytics events) outgrows git. Cloudflare D1 is the planned next step.
+
+## D4: Preview mode until legal and payment prerequisites exist (2026-12-08)
+
+- **Decision:** Stores deploy publicly in preview mode, with a visible banner, `noindex` and checkout disabled, until three things exist: a real operator identity (from `OPERATOR_JSON`, provided by the parent or guardian), a configured and tested checkout provider, and complete legal pages.
+- **Why:** The owner is a minor. Payment providers and supplier accounts need an adult account holder. Swiss law (UWG Art. 3 para. 1 lit. s) requires online sellers to state a clear identity and contact address. Presenting a store as able to take orders when it cannot would be dishonest.
+
+## D5: Claude reasoning only through the existing subscription (2026-12-08)
+
+- **Decision:** No Anthropic API key or other billed model. Recurring reasoning tasks run through Claude Code under the subscription, either as a scheduled cloud task or as the Claude Code GitHub Action with a subscription OAuth token. Both need the owner's one-time setup and count against subscription limits. Everything predictable is plain scripts.

@@ -1,0 +1,60 @@
+{
+  "updated": "2026-12-08",
+  "tasks": [
+    {
+      "id": "enable-github-pages",
+      "title": "Enable GitHub Pages with source 'GitHub Actions'",
+      "area": "infra",
+      "status": "open",
+      "requires_human": true,
+      "requires_adult": false,
+      "why": "The deploy workflow can only publish once Pages is enabled; the GitHub CLI is not logged in here, so the setting cannot be changed automatically.",
+      "how": "github.com/NumaBorelli/Claude-Cloud, then Settings > Pages > Build and deployment > Source: GitHub Actions.",
+      "blocks": ["deployment of all stores and the dashboard"]
+    },
+    {
+      "id": "operator-identity",
+      "title": "Provide the legal operator identity (name, postal address, contact email) as the repo secret OPERATOR_JSON",
+      "area": "legal",
+      "status": "open",
+      "requires_human": true,
+      "requires_adult": true,
+      "why": "Swiss law (UWG Art. 3 para. 1 lit. s) requires online sellers to show a clear identity and address. The owner is a minor, so a parent or guardian must decide who the legal operator is.",
+      "how": "To be documented by the legal research (see research/legal/).",
+      "blocks": ["any store leaving preview mode"]
+    },
+    {
+      "id": "payment-provider-account",
+      "title": "Open a payment provider account (an adult account holder is required)",
+      "area": "payments",
+      "status": "open",
+      "requires_human": true,
+      "requires_adult": true,
+      "why": "Every mainstream payment provider requires an adult account holder. The provider is chosen in research/legal/.",
+      "how": "To be documented by the payments research.",
+      "blocks": ["checkout", "any store leaving preview mode"]
+    },
+    {
+      "id": "supplier-account",
+      "title": "Open a supplier / dropshipping platform account (adult account holder)",
+      "area": "supplier",
+      "status": "open",
+      "requires_human": true,
+      "requires_adult": true,
+      "why": "Ordering from suppliers creates financial obligations and needs an account that accepts the platform's terms.",
+      "how": "To be documented by the supplier research (see research/suppliers/).",
+      "blocks": ["order fulfilment", "official supplier product images"]
+    },
+    {
+      "id": "tiktok-accounts",
+      "title": "Create TikTok accounts for the stores (or decide not to)",
+      "area": "marketing",
+      "status": "open",
+      "requires_human": true,
+      "requires_adult": false,
+      "why": "Posting content needs an account owned by the owner or guardian, within TikTok's age rules. Content is prepared automatically.",
+      "how": "To be documented by the marketing research (see research/marketing/).",
+      "blocks": ["publishing marketing content"]
+    }
+  ]
+}
