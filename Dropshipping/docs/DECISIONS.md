@@ -6,7 +6,7 @@ Newest entries go at the bottom. Each entry gives the decision, the evidence beh
 
 - **Decision:** Deploy every store and the dashboard as static sites to GitHub Pages through GitHub Actions. Run scheduled jobs (health checks, data refresh) as Actions cron workflows.
 - **Evidence:** The repository is public (checked against the GitHub API: HTTP 200 without authentication). For public repositories, Pages and standard Actions runners cost nothing and need no card. Neither depends on the owner's computer being on.
-- **Alternatives:** Cloudflare Pages/Workers/D1 has a generous free tier and gives each store its own `*.pages.dev` subdomain, but needs an account that the authorized adult account holder must create. It remains the upgrade path once that account exists. Vercel's Hobby plan is restricted to non-commercial use (to be verified by the infra research), so it is unsuitable for stores.
+- **Alternatives:** Cloudflare Pages/Workers/D1 has a generous free tier and gives each store its own `*.pages.dev` subdomain, but needs an account that the owner creates. It remains the upgrade path once that account exists. Vercel's Hobby plan is restricted to non-commercial use (to be verified by the infra research), so it is unsuitable for stores.
 - **Revisit:** when a Cloudflare account exists, or if Pages' soft limits (1 GB site, 100 GB/month bandwidth) come into view.
 - **Caveats:** Scheduled workflows in public repositories are disabled after 60 days without repository activity. The monitor commits keep the repository active. Everything in the repository is public, including research data.
 
@@ -23,8 +23,8 @@ Newest entries go at the bottom. Each entry gives the decision, the evidence beh
 
 ## D4: Preview mode until legal and payment prerequisites exist (2026-12-08)
 
-- **Decision:** Stores deploy publicly in preview mode, with a visible banner, `noindex` and checkout disabled, until three things exist: a real operator identity (from `OPERATOR_JSON`, provided by the authorized adult account holder), a configured and tested checkout provider, and complete legal pages.
-- **Why:** Payment providers and supplier accounts need an adult account holder. Swiss law (UWG Art. 3 para. 1 lit. s) requires online sellers to state a clear identity and contact address. Presenting a store as able to take orders when it cannot would be dishonest.
+- **Decision:** Stores deploy publicly in preview mode, with a visible banner, `noindex` and checkout disabled, until three things exist: a real operator identity (from `OPERATOR_JSON`, provided by the owner), a configured and tested checkout provider, and complete legal pages.
+- **Why:** Payment and supplier accounts must be opened by the owner personally, and opening them creates contractual obligations, which need the owner's explicit authorization. Swiss law (UWG Art. 3 para. 1 lit. s) requires online sellers to state a clear identity and contact address. Presenting a store as able to take orders when it cannot would be dishonest.
 
 ## D5: Claude reasoning only through the existing subscription (2026-12-08)
 

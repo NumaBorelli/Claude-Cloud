@@ -10,4 +10,4 @@ This is a multi-store e-commerce system built and operated by a coordinated team
 | Why things are the way they are | [docs/DECISIONS.md](docs/DECISIONS.md) |
 | Steps that need a human | [data/tasks.json](data/tasks.json) |
 
-All stores run in **preview mode** (not accepting orders) until an adult account holder has set up payments and supplier accounts and provided the legal operator identity. See `data/tasks.json` for those steps.
+All stores run in **preview mode** (not accepting orders) until the owner has set up payment and supplier accounts and provided the legal operator identity. See `data/tasks.json` for those steps.

@@ -11,7 +11,7 @@
 1. **Edit only the files you own** (listed in your brief and in `docs/ARCHITECTURE.md`). If you need a change elsewhere, write it under "Requests for other agents" in your final report.
 2. **Do not commit, push, branch or rewrite git history.** The coordinator integrates and commits.
 3. **Do not run `npm install` or add dependencies** unless your brief explicitly allows it. Shared installs happen only from the root and only by the platform agent or the coordinator.
-4. **No accounts, sign-ups, purchases, orders, messages to suppliers or customers, or acceptance of terms.** Write such steps into your report as tasks that need a human or an adult.
+4. **No accounts, sign-ups, purchases, orders, messages to suppliers or customers, or acceptance of terms.** Write such steps into your report as tasks that need the owner's authorization.
 5. **Sources or it didn't happen.** Every market, supplier or legal claim gets a URL and an access date. Unknown means `null` plus a note, never a guess dressed up as a fact.
 6. **The repo is public.** No secrets or personal data in any file.
 7. **Read before you build on something.** Check `research/` and `data/` for sibling outputs that affect your work.
@@ -25,7 +25,7 @@
 ## Not done / limitations
 ## Decisions made (and why)
 ## Requests for other agents / the coordinator
-## Tasks needing a human or an adult
+## Tasks needing the owner
 ```
 
 ## Workstreams and waves
@@ -36,7 +36,7 @@ The waves are dynamic: the coordinator adds, merges or drops workstreams as resu
 |---|---|---|
 | 1 | Market and product research | `research/market/`, `data/niches.json`, `data/products.json` |
 | 1 | Supplier platforms | `research/suppliers/`, `data/suppliers.json` |
-| 1 | Legal, compliance and payments (CH/EU, adult account holder) | `research/legal/` |
+| 1 | Legal, compliance and payments (CH/EU) | `research/legal/` |
 | 1 | Infrastructure, analytics and automation free tiers | `research/infrastructure/` |
 | 1 | Marketing intelligence and free creative toolchain | `research/marketing/` |
 | 1 | Platform: commerce core, store template, schemas, build, CI | `packages/`, `stores/_template/`, `schemas/`, `scripts/`, `.github/` |

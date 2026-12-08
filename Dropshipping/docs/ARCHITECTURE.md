@@ -6,7 +6,7 @@ This file is authoritative. If you need to deviate, say so in your final report;
 
 1. **CHF 0.** No paid service, trial, API credit, domain, plugin or ad spend. Free tiers only after checking that they need no card and never auto-upgrade.
 2. **The repository is public** (`github.com/NumaBorelli/Claude-Cloud`). Never commit secrets, tokens, personal names, addresses, emails or phone numbers. Operator identity is injected at build time from a GitHub secret (`OPERATOR_JSON`) and is never stored in the repo.
-3. **Commitments are made only by the authorized adult account holder.** Nothing in the system creates accounts, accepts terms, signs up for anything, buys anything, contacts suppliers or customers, or makes any commitment. Such steps are written to `data/tasks.json` with `requires_adult: true`.
+3. **Commitments need the owner's explicit authorization.** No agent creates accounts, accepts terms, signs up for anything, buys anything, contacts suppliers or customers, or makes any commitment on its own. Such steps are written to `data/tasks.json` with `requires_authorization: true`, and the owner either does them or approves them.
 4. **No fabrication.** No invented reviews, testimonials, customer counts, sales, "was" prices, scarcity timers, stock levels, delivery promises or research numbers. Every market claim in `data/` or `research/` carries a source URL and access date. Estimates are labelled as estimates.
 5. **Preview mode by default.** A store is `preview` until a real operator identity, a configured checkout and legal pages exist. Preview stores show a visible "Preview: not accepting orders yet" banner, emit `<meta name="robots" content="noindex">`, and disable checkout. The build fails if a store is marked `live` without these.
 
@@ -19,7 +19,7 @@ This file is authoritative. If you need to deviate, say so in your final report;
 | `data/products.json` | product research database (candidates, scores, evidence, supplier offers) | market-research, then supplier agent |
 | `data/suppliers.json` | supplier platforms and their terms | supplier-research |
 | `data/stores.json` | store registry | coordinator |
-| `data/tasks.json` | pending actions, including steps that need a human or an adult | coordinator |
+| `data/tasks.json` | pending actions, including steps that need the owner | coordinator |
 | `data/catalog/<slug>.json` | the live catalog of one store (listings, prices, copy, images) | that store's agent |
 | `data/content/<slug>.json` | marketing concepts, scripts and the posting queue of one store | creative |
 | `data/metrics/*.json` | measured data only (health checks, analytics exports) | automation scripts |
@@ -142,7 +142,7 @@ Every score is 1–5 where 5 is best. For `competition`, 5 means low competition
 { "updated": "2026-12-08",
   "tasks": [{
     "id": "kebab-case", "title": "", "area": "infra|legal|payments|supplier|marketing|store|research",
-    "status": "open|in-progress|blocked|done", "requires_human": true, "requires_adult": false,
+    "status": "open|in-progress|blocked|done", "requires_human": true, "requires_authorization": false,
     "why": "", "how": "", "blocks": [""] }] }
 ```
 

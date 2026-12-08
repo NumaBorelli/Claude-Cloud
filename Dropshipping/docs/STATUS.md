@@ -8,7 +8,7 @@ The status values below follow the brief's distinction. The coordinator updates 
 | tested | Its behavior was verified locally (build, run, automated or manual check). |
 | deployed | It is live on GitHub Pages and verified at its URL. |
 | awaiting configuration | The code is ready but needs a setting, account or secret. |
-| needs manual approval | It needs a human (or an adult) to act. |
+| needs manual approval | It needs the owner to act or approve. |
 | blocked (free tier) | It cannot be done at CHF 0; an alternative or limitation is documented. |
 
 ## Components
@@ -24,6 +24,6 @@ The status values below follow the brief's distinction. The coordinator updates 
 | Commerce core, store template, build, CI | in progress | wave 1 |
 | Dashboard | in progress | wave 1 |
 | Stores | not started | wave 2, after niche selection |
-| Checkout / payments | needs manual approval | needs an adult account holder; see `data/tasks.json` |
-| Supplier accounts and orders | needs manual approval | needs an adult account holder |
+| Checkout / payments | needs manual approval | the owner opens the account; see `data/tasks.json` |
+| Supplier accounts and orders | needs manual approval | the owner opens the account |
 | TikTok posting | needs manual approval | the account belongs to the account holder; content is prepared automatically |
