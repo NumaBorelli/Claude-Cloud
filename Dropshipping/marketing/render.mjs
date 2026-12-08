@@ -146,7 +146,7 @@ function loadBrand(slug, storeInfo, brandOpt, notes) {
   for (const id of [slug, storeInfo?.niche, storeInfo?.niche_id, storeInfo?.brand, storeInfo?.brand_id].filter(Boolean)) cands.push(path.join(ROOT, 'brands', id));
   const dir = cands.find(isDir) || null;
   const brand = { dir, name: storeInfo?.name || storeInfo?.title || slug, accent: '#f2b705', bg: '#14213d', text: '#ffffff',
-    fontHead: DEFAULT_FONT_HEAD, fontBody: DEFAULT_FONT_BODY, logo: null, fontLicense: 'SIL OFL 1.1 (Anton, Lato; see marketing/fonts)', fromBrandKit: false };
+    fontHead: DEFAULT_FONT_HEAD, fontBody: DEFAULT_FONT_BODY, logo: null, logoMark: null, hookBox: null, hookText: null, captionBox: null, captionText: null, cardBg: null, cardText: null, cardAccent: null, fontLicense: 'SIL OFL 1.1 (Anton, Lato; see marketing/fonts)', fromBrandKit: false };
   if (!dir) { notes.push('No brands/<id>/ directory found; using the neutral default look.'); return brand; }
   brand.fromBrandKit = true;
   const tf = path.join(dir, 'tokens.json');
@@ -157,20 +157,29 @@ function loadBrand(slug, storeInfo, brandOpt, notes) {
       brand.bg = findColor(t, /^(background|bg|surface|dark|secondary|ink)$/i) || brand.bg;
       brand.text = findColor(t, /^(text|foreground|fg|on-?background|on-?dark|light)$/i) || readableOn(brand.bg);
       brand.name = t.name || t.brand || t.title || brand.name;
+      const vt = t.video || {};
+      for (const [k, key] of [['hookBox', 'hookBox'], ['hookText', 'hookText'], ['captionBox', 'captionBox'], ['captionText', 'captionText'], ['cardBg', 'endCardBackground'], ['cardText', 'endCardText'], ['cardAccent', 'endCardAccent']]) if (hexOk(vt[key])) brand[k] = normHex(vt[key]);
+      brand.tokenVideo = vt;
     } catch (e) { notes.push(`brands/${path.basename(dir)}/tokens.json unreadable (${e.message}); default colours used.`); }
   } else notes.push('Brand kit has no tokens.json; default colours used.');
   const fd = path.join(dir, 'fonts');
   if (isDir(fd)) {
-    const fonts = fs.readdirSync(fd).filter((f) => /\.(ttf|otf)$/i.test(f)).map((f) => path.join(fd, f));
-    if (fonts.length) {
-      const head = fonts.find((f) => /(display|head|black|bold)/i.test(path.basename(f))) || fonts[0];
-      const body = fonts.find((f) => /(regular|text|body|medium)/i.test(path.basename(f))) || head;
+    const fonts = fs.readdirSync(fd).filter((f) => /.(ttf|otf)$/i.test(f)).sort().map((f) => path.join(fd, f));
+    const tv = brand.tokenVideo || {};
+    const fromTok = (v) => { if (!v) return null; const p = path.resolve(dir, v); if (exists(p)) return p; notes.push(`tokens.json video font "${v}" not found; falling back to filename guessing.`); return null; };
+    const tokHead = fromTok(tv.fontHeadFile), tokBody = fromTok(tv.fontBodyFile);
+    if (fonts.length || tokHead || tokBody) {
+      const head = tokHead || fonts.find((f) => /(display|head|black|extrabold|bold)/i.test(path.basename(f))) || fonts[0] || DEFAULT_FONT_HEAD;
+      const body = tokBody || fonts.find((f) => /(regular|text|body|medium)/i.test(path.basename(f))) || fonts.find((f) => f !== head) || head;
       brand.fontHead = head; brand.fontBody = body;
       brand.fontLicense = `see ${rel(fd)} (licence files next to the fonts)`;
       for (const f of [head, body]) if (/\[.*\]/.test(path.basename(f))) notes.push(`${path.basename(f)} is a variable font; ffmpeg uses its default instance.`);
     } else notes.push('brands/<id>/fonts has no .ttf/.otf (woff2 is not supported by ffmpeg); bundled fonts used.');
   } else notes.push('Brand kit has no fonts/ directory; bundled OFL fonts used.');
-  for (const n of ['logo.png', 'logo-square.png', 'logo-mark.png']) if (exists(path.join(dir, n))) { brand.logo = path.join(dir, n); break; }
+  const tv2 = brand.tokenVideo || {};
+  const pick = (names) => names.map((n) => path.join(dir, n)).find(exists) || null;
+  brand.logo = pick([tv2.logoFile, 'logo.png'].filter(Boolean));
+  brand.logoMark = pick([tv2.logoMarkFile, 'logo-mark.png'].filter(Boolean));
   if (!brand.logo && exists(path.join(dir, 'logo.svg'))) notes.push('logo.svg found but ffmpeg cannot rasterise SVG here; end card uses the wordmark text. Provide logo.png to show the logo.');
   return brand;
 }
@@ -310,7 +319,7 @@ function textFilters(layout, files, fontFile, textColor, boxColor, boxAlpha, sta
   f.push(`drawbox=x=${layout.box.x}:y=${layout.box.y}:w=${layout.box.w}:h=${layout.box.h}:color=${col(boxColor)}@${boxAlpha}:t=fill`);
   layout.lines.forEach((line, i) => {
     const y = Math.round(layout.textTop + i * layout.step);
-    f.push(`drawtext=fontfile=${fontFile}:textfile=${files[i]}:fontsize=${Math.round(layout.size)}:fontcolor=${col(textColor)}:` +
+    f.push(`drawtext=expansion=none:fontfile=${fontFile}:textfile=${files[i]}:fontsize=${Math.round(layout.size)}:fontcolor=${col(textColor)}:` +
       `x=${Math.round(layout.cx)}-text_w/2:y=${y}:shadowcolor=black@0.35:shadowx=2:shadowy=2:alpha='min(1\\,t/${startAlphaRamp})'`);
   });
   return f.join(',');
@@ -476,7 +485,7 @@ async function renderConcept(ctx, concept) {
       let tail = '[bg]null[out]';
       if (b.layout) {
         const files = b.layout.lines.map((line, k) => { const fn = `t${b.i}_${k}.txt`; fs.writeFileSync(path.join(work, fn), line); return fn; });
-        const boxCol = b.isHook ? brand.accent : '#000000', txtCol = b.isHook ? readableOn(brand.accent) : '#ffffff';
+        const hb = brand.hookBox || brand.accent, boxCol = b.isHook ? hb : (brand.captionBox || '#000000'), txtCol = b.isHook ? (brand.hookText || readableOn(hb)) : (brand.captionText || '#ffffff');
         tail = `[bg]${textFilters(b.layout, files, b.isHook ? 'head.ttf' : 'body.ttf', txtCol, boxCol, b.isHook ? 0.92 : 0.58, b.isHook ? 0.2 : 0.3)}[out]`;
       }
       ffmpeg([...args, '-filter_complex', `${chain};${tail}`, '-map', '[out]', '-r', String(FPS), '-an', '-c:v', 'libx264', '-preset', 'fast', '-crf', '16', '-pix_fmt', 'yuv420p', seg], work);
@@ -485,19 +494,27 @@ async function renderConcept(ctx, concept) {
     // end card
     {
       const hostLabel = url ? new URL(url).host : '';
-      const cardLines = [{ t: brand.name, size: 120, y: 760, font: 'head.ttf', color: brand.text }, { t: cardText, size: 64, y: 980, font: 'body.ttf', color: brand.accent }];
-      if (hostLabel) cardLines.push({ t: hostLabel, size: 44, y: 1090, font: 'body.ttf', color: brand.text });
-      const fm = fmHead; const bad = cardLines.find((c) => (c.font === 'head.ttf' ? fmHead : fmBody).measure(c.t, c.size) > SAFE.x1 - SAFE.x0);
-      if (bad) { bad.size = Math.floor(bad.size * ((SAFE.x1 - SAFE.x0) / (fm.measure(bad.t, bad.size)))) - 2; }
+      const cBg = brand.cardBg || brand.bg, cText = brand.cardText || brand.text, cAcc = brand.cardAccent || brand.accent;
+      // Logo policy: mark + name text, or wordmark alone, or name text alone (never wordmark + name text).
+      const logoFile = brand.logoMark || brand.logo;
+      const showName = !!brand.logoMark || !brand.logo;
+      const logoW = brand.logoMark ? 300 : 700;
+      const nameY = brand.logoMark ? 800 : 760, ctaY = brand.logoMark ? 1000 : (brand.logo ? 1000 : 980);
+      const cardLines = [];
+      if (showName) cardLines.push({ t: brand.name, size: 120, y: nameY, font: 'head.ttf', color: cText });
+      cardLines.push({ t: cardText, size: 64, y: ctaY, font: 'body.ttf', color: cAcc });
+      if (hostLabel) cardLines.push({ t: hostLabel, size: 44, y: ctaY + 110, font: 'body.ttf', color: cText });
+      for (const c of cardLines) { const m = c.font === 'head.ttf' ? fmHead : fmBody; const w = m.measure(c.t, c.size); if (w > SAFE.x1 - SAFE.x0) c.size = Math.floor(c.size * (SAFE.x1 - SAFE.x0) / w) - 2; }
       const parts = [];
       cardLines.forEach((c, k) => { const fn = `card${k}.txt`; fs.writeFileSync(path.join(work, fn), c.t);
-        parts.push(`drawtext=fontfile=${c.font}:textfile=${fn}:fontsize=${c.size}:fontcolor=${col(c.color)}:x=${Math.round((SAFE.x0 + SAFE.x1) / 2)}-text_w/2:y=${c.y}:alpha='min(1\\,t/0.3)'`); });
+        parts.push(`drawtext=expansion=none:fontfile=${c.font}:textfile=${fn}:fontsize=${c.size}:fontcolor=${col(c.color)}:x=${Math.round((SAFE.x0 + SAFE.x1) / 2)}-text_w/2:y=${c.y}:alpha='min(1\,t/0.3)'`); });
       let cmd;
-      if (brand.logo) {
-        cmd = ['-f', 'lavfi', '-t', CARD_DUR.toFixed(3), '-i', `color=c=${col(brand.bg)}:s=${W}x${H}:r=${FPS}`, '-loop', '1', '-t', CARD_DUR.toFixed(3), '-i', brand.logo,
-          '-filter_complex', `[1:v]scale=320:-1[lg];[0:v][lg]overlay=(W-w)/2:430[c];[c]${parts.join(',')},format=yuv420p[out]`];
+      if (logoFile) {
+        const ly = showName ? 430 : 700;
+        cmd = ['-f', 'lavfi', '-t', CARD_DUR.toFixed(3), '-i', `color=c=${col(cBg)}:s=${W}x${H}:r=${FPS}`, '-loop', '1', '-t', CARD_DUR.toFixed(3), '-i', logoFile,
+          '-filter_complex', `[1:v]scale=${logoW}:-1[lg];[0:v][lg]overlay=(W-w)/2:${ly}:format=auto[c];[c]${parts.join(',')},format=yuv420p[out]`];
       } else {
-        cmd = ['-f', 'lavfi', '-t', CARD_DUR.toFixed(3), '-i', `color=c=${col(brand.bg)}:s=${W}x${H}:r=${FPS}`, '-filter_complex', `[0:v]${parts.join(',')},format=yuv420p[out]`];
+        cmd = ['-f', 'lavfi', '-t', CARD_DUR.toFixed(3), '-i', `color=c=${col(cBg)}:s=${W}x${H}:r=${FPS}`, '-filter_complex', `[0:v]${parts.join(',')},format=yuv420p[out]`];
       }
       ffmpeg([...cmd, '-map', '[out]', '-r', String(FPS), '-an', '-c:v', 'libx264', '-preset', 'fast', '-crf', '16', '-pix_fmt', 'yuv420p', 'card.mp4'], work);
       segs.push({ file: 'card.mp4', len: CARD_DUR });
