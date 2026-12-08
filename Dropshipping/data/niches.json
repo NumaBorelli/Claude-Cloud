@@ -1,0 +1,732 @@
+{
+  "updated": "2026-12-08",
+  "niches": [
+    {
+      "id": "adult-slow-craft-kits",
+      "name": "Beginner craft kits for adults (punch needle, embroidery, needlepoint)",
+      "status": "selected",
+      "summary": "Complete beginner kits and a few accessories for screen-free 'slow' crafts, aimed at women 20-45 in German-speaking Switzerland. Light, unbreakable, no sizing, and the making process is naturally filmable.",
+      "target_markets": [
+        "CH"
+      ],
+      "audience": "Women 20-45, German-speaking Switzerland, looking for a calming screen-free hobby or a gift; beginners who want everything in one box.",
+      "scores": {
+        "demand": 4,
+        "competition": 3,
+        "margin": 3,
+        "organic_marketing": 5,
+        "shipping_feasibility": 5,
+        "risk": 3,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "Etsy spring/summer 2026 report: searches for beginner needlepoint kits +175% (last 3 months vs prior year); 'Soft Stitch Era' trend; crochet clothing still rising.",
+          "source": "https://community.etsy.com/forum/etsy-success-300/topic/etsy-insights-explore-the-trends-shaping-spring-and-summer-2026-165859/",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Etsy fall/winter 2026 trend edit (data as of 14 Sep 2026): 'Craftmas' DIY activities +8,500%, beginner sewing patterns +125%, hand-woven items +230% YoY.",
+          "source": "https://community.etsy.com/forum/etsy-success-300/topic/etsy-insights-etsy-trend-edit-fallwinter-26-190171/",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Germany: Freizeit-Monitor 2026 says 10% do handicrafts (knitting, sewing) at least weekly, up from 3% in 2015; knitting/crochet yarn sales about EUR 400m in 2025, +7% (Initiative Handarbeit). Article dated 27 Nov 2026.",
+          "source": "https://www.infranken.de/ratgeber/verbraucher/stricken-handarbeit-trend-2026-2027-art-6411960",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "US signal (via search summary, article not fetched in full): Axios 28 Nov 2026 on Gen Z 'grandma core' hobbies this holiday season; Faire holiday data cited elsewhere: crafts and hobbies wholesale orders +58%, puzzles +40%.",
+          "source": "https://www.axios.com/2026/11/28/holiday-season-grandma-core-arts-crafts-hobbies-gen-z",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "US signal (via search summary): YPulse Jan 2026 reports beginner needlepoint kits selling out within days in New York shops.",
+          "source": "https://www.ypulse.com/newsfeed/2026/01/20/needlepoint-is-the-latest-granny-hobby-gen-z-cant-put-down/",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Swiss price band for branded beginner kits is CHF 15.70-27.95 (Galaxus: Folia punch needle CHF 16.50, Creativ Company embroidery CHF 15.70; Brack: DMC Mindful Making CHF 16.45; Manor: DMC punch needle CHF 27.95). No needlepoint canvas kits found at Manor or Galaxus.",
+          "source": "https://www.galaxus.ch/en/s2/product/folia-punch-needle-set-needlework-sets-12933417",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "AliExpress kits: embroidery CHF 3.86-19.89, punch needle CHF 5.49-12.69 with low sold counts (1-36) per kit listing; accessories (stitch markers, floss boxes) hyper-saturated with 4,000-10,000+ sold.",
+          "source": "https://www.aliexpress.com/w/wholesale-punch-needle-kit.html",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "CJdropshipping's own 'trending products 2026' list pushes pet products (interactive toys, grooming, travel), padel gear, yoga mats/home fitness, modular storage organizers and custom art prints to dropshippers; it does not list craft kits, book accessories, journaling or seed starting (saturation signal, vendor marketing).",
+          "source": "https://www.cjdropshipping.com/blogs/selling-strategies/trending-products-to-sell-online",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "TikTok ad reach in Switzerland late 2026: 2.70 million users 18+, 36.5% of adults, 67.2% female (DataReportal).",
+          "source": "https://datareportal.com/reports/digital-2027-switzerland",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "IP: many marketplace kits copy patterns from independent designers. Only generic, geometric, botanical or public-domain motifs; commission or generate original patterns for the own-brand line.",
+        "Quality variance (thread counts, canvas printing, missing parts): order samples of every kit before listing.",
+        "Needles: adult-only positioning (14+ labelling), never marketed to children (children's kits are excluded).",
+        "Demand evidence is strongest in the US; DACH evidence is knitting/yarn-heavy, needlepoint-specific DACH demand is unproven (verify with Google Trends CH).",
+        "Etsy and Amazon.de already sell such kits; differentiation must come from curation, German instructions and content, not from the product itself.",
+        "Red list (legal research A10): safety warnings in German, French and Italian (PrSV Art. 8) on our own insert; no glue or chemical mixtures in kits (#8); magnetic needle minders count as magnets attractive to children (#4) and were moved to candidate.",
+        "Wellness wording only ('Feierabend-Hobby', 'zur Ruhe kommen'); no therapeutic or health claims such as anxiety or stress relief as an effect (red list #11, MepV)."
+      ],
+      "decision_notes": "Selected. Best fit of all candidates for a zero-budget organic TikTok store: the audience skew matches (TikTok CH is 67% female), the content format (process, before/after, 'first stitch to finished piece') is native to the platform, the goods are light and unbreakable and need no sizing, and the category is absent from the big dropshipping 'trending' lists. Main weakness is IP hygiene and kit quality, both controllable through sampling and original patterns.",
+      "score_total": 27,
+      "rejection_reason": null
+    },
+    {
+      "id": "reading-and-journaling-accessories",
+      "name": "BookTok reading and journaling accessories",
+      "status": "selected",
+      "summary": "Accessories around reading and paper rituals: padded book sleeves, thumb page holders, annotation kits, magnetic bookmarks, leather travel journals and (later) an own German reading journal. Bundles lift a low single-item price.",
+      "target_markets": [
+        "CH"
+      ],
+      "audience": "Readers 16-39 in German-speaking Switzerland who follow BookTok, and gift buyers for them.",
+      "scores": {
+        "demand": 4,
+        "competition": 2,
+        "margin": 3,
+        "organic_marketing": 4,
+        "shipping_feasibility": 5,
+        "risk": 4,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "TikTok: in 2025 more than 50 million BookTok-recommended books were sold across DE, UK, ES, IT, AT and CH (over EUR 800m); Germany alone 28 million books / EUR 482m, more than double 2023. BookTok bestseller list extended to Switzerland in 2024. Press release 19 Mar 2026 (platform's own figures).",
+          "source": "https://newsroom.tiktok.com/booktok-50-millionen?lang=de-DE",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Etsy SS26 'Dear Diary' trend: traveler journal searches doubled, journal charm searches +395%.",
+          "source": "https://community.etsy.com/forum/etsy-success-300/topic/etsy-insights-explore-the-trends-shaping-spring-and-summer-2026-165859/",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Pinterest Predicts 2026 'Pen Pals': cute stamps +105%, penpal ideas +90%, snail mail gifts +110% (search growth).",
+          "source": "https://newsroom.pinterest.com/news/pinterest-predicts-nonconformity-self-preservation-and-escapism-drive-21-trends-for-2026/",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Swiss bookstores already run booklover accessory ranges: Orell Fuessli book sleeves Fr. 19.90, handmade thumb page holder Fr. 16.90, reading journals Fr. 16.90; Ex Libris magnetic bookmarks CHF 3.90.",
+          "source": "https://www.orellfuessli.ch/shop/home/artikeldetails/A1070899492",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "AliExpress saturation: wooden page holder CHF 1.30 with 9,000+ sold (checked), magnetic bookmarks up to 20,000+ sold; padded fabric sleeves are the exception (max ~137 sold per listing).",
+          "source": "https://fr.aliexpress.com/w/wholesale-thumb-book-page-holder.html",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "CJdropshipping's own 'trending products 2026' list pushes pet products (interactive toys, grooming, travel), padel gear, yoga mats/home fitness, modular storage organizers and custom art prints to dropshippers; it does not list craft kits, book accessories, journaling or seed starting (saturation signal, vendor marketing).",
+          "source": "https://www.cjdropshipping.com/blogs/selling-strategies/trending-products-to-sell-online",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "TikTok ad reach in Switzerland late 2026: 2.70 million users 18+, 36.5% of adults, 67.2% female (DataReportal).",
+          "source": "https://datareportal.com/reports/digital-2027-switzerland",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Low unit prices (CHF 10-25): shipping and payment fees eat margin unless items are bundled.",
+        "Etsy handmade sellers dominate book sleeves; mass-produced sleeves look generic. Curation and photography must carry the brand.",
+        "Fandom, book-title and author-name designs are IP: excluded.",
+        "Book lights would be the natural upsell but contain batteries: excluded (red list #2).",
+        "Red list A10 #4 and #8: magnetic bookmarks only as flexible sheet magnets (no small neodymium magnets), no scented pens or highlighters, no child-oriented motifs.",
+        "Bundles plus add-ons can push a cart above CHF 62: the checkout needs the import-charge notice (legal research A9)."
+      ],
+      "decision_notes": "Selected. The strongest DACH-specific demand evidence of all candidates (BookTok sales in Germany and the CH bestseller list), a female 16-39 audience that matches TikTok CH, and almost no regulatory risk. Weakness: low ticket size, so the store must sell bundles (e.g. sleeve + page holder + tabs) to clear shipping costs.",
+      "score_total": 26,
+      "rejection_reason": null
+    },
+    {
+      "id": "dog-enrichment-and-walks",
+      "name": "Dog enrichment and walk accessories",
+      "status": "candidate",
+      "summary": "Non-electrical enrichment (snuffle mats, lick mats, puzzle feeders) and walk/hike accessories (treat pouches, travel bowls, poop-bag holders) for Swiss dog owners.",
+      "target_markets": [
+        "CH"
+      ],
+      "audience": "Dog owners in German-speaking Switzerland, many of them hikers; gift buyers for dog owners.",
+      "scores": {
+        "demand": 4,
+        "competition": 1,
+        "margin": 3,
+        "organic_marketing": 5,
+        "shipping_feasibility": 3,
+        "risk": 3,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "About 515,000 dogs and 1.51 million cats lived in Swiss households in 2025 (vhn estimates via Statista; methodology not shown).",
+          "source": "https://de.statista.com/statistik/daten/studie/283734/umfrage/hunde-in-der-schweiz",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Dog enrichment content is spreading on TikTok and Instagram (trade press, qualitative).",
+          "source": "https://www.petage.com/trends-products-pet-enrichment-products/",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Etsy FW26: pet-gifting-related searches doubled year on year.",
+          "source": "https://community.etsy.com/forum/etsy-success-300/topic/etsy-insights-etsy-trend-edit-fallwinter-26-190171/",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "CH retail snuffle mats: AniOne S CHF 16.95 (Fressnapf), Trixie Junior CHF 18.50 and Kerbl CHF 17.90-31.50 (Galaxus), Hunter Billund CHF 38.90 (Brack), per search-result snapshots.",
+          "source": "https://www.galaxus.ch/de/s15/product/trixie-junior-schnueffelteppich-hundespielzeug-13762277",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "AliExpress snuffle mats shown in CHF 0.95-16.49, top listings 3,000-4,000+ sold (indicative public listing).",
+          "source": "https://www.aliexpress.com/w/wholesale-snuffle-mat.html",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "zooplus.ch private label undercuts everything: kooa lick mat CHF 3.50 and a TIAKI snuffle mat CHF 7.90 (page fetched); travel bowls CHF 2.90-4.50, slow feeders CHF 5.50-8.90, treat pouch CHF 5.90, poop-bag dispenser CHF 2.50 (sub-agent, zooplus.ch pages).",
+          "source": "https://www.zooplus.ch/shop/hunde/fressnapf/leckmatten/2172095",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "CJdropshipping's own 'trending products 2026' list pushes pet products (interactive toys, grooming, travel), padel gear, yoga mats/home fitness, modular storage organizers and custom art prints to dropshippers; it does not list craft kits, book accessories, journaling or seed starting (saturation signal, vendor marketing).",
+          "source": "https://www.cjdropshipping.com/blogs/selling-strategies/trending-products-to-sell-online",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Pet products are on every dropshipping 'trending' list: many sellers with identical AliExpress items.",
+        "Strong branded competition at fair prices in CH pet chains (Fressnapf, Qualipet, Zooplus, Galaxus with Trixie/Kerbl).",
+        "Pet safety: swallowed parts or chewed fabric; claims such as 'reduces anxiety' must not be made.",
+        "Red list A10 #7 (food contact) names bottles; whether it covers pet bowls, lick mats and dog water bottles is unclear (question for the legal agent).",
+        "Bulky items (mats, beds) raise shipping cost."
+      ],
+      "decision_notes": "Runner-up (candidate), not selected. Organic potential is the best of all niches (a dog using the product is instant content), but zooplus.ch private label sells the same silicone and felt items at CHF 2.50-12 with free delivery from CHF 49, so a 2-3 week dropshipped item at CHF 15-40 looks overpriced to anyone who checks. Even bundles would cost about 2.4x the zooplus private-label equivalent. Revisit only with a differentiated product (own design, a local maker, or a hiking-specific angle that zooplus does not cover).",
+      "score_total": 23,
+      "rejection_reason": null
+    },
+    {
+      "id": "swiss-map-art-pod",
+      "name": "Swiss mountain and lake map art (print on demand via Gelato's Swiss production hub)",
+      "status": "selected",
+      "summary": "Original wall art generated from free swisstopo elevation and lake-depth data (contour posters of Swiss peaks, lake bathymetry prints, hiking-region maps), printed on demand by a Swiss production hub, plus Swiss-German dialect typography prints and cards as add-ons.",
+      "target_markets": [
+        "CH"
+      ],
+      "audience": "Swiss residents 25-55 furnishing a flat or looking for a gift tied to 'their' mountain, lake or hike; hikers; Swiss abroad as a later audience.",
+      "scores": {
+        "demand": 3,
+        "competition": 3,
+        "margin": 4,
+        "organic_marketing": 3,
+        "shipping_feasibility": 5,
+        "risk": 4,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "swisstopo free geodata may be used, distributed, processed and used commercially; a source reference such as '© swisstopo' is mandatory.",
+          "source": "https://www.swisstopo.admin.ch/ogd-conditions",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Switzerland is one of Gelato's production-hub countries; over 85% of Gelato orders are produced in the destination country (supplier research).",
+          "source": "https://support.gelato.com/en/articles/8996076-where-do-you-print-locally",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Etsy SS26 'Everyday Exhibits': wall art decor searches +110%, gallery print searches +80%.",
+          "source": "https://community.etsy.com/forum/etsy-success-300/topic/etsy-insights-explore-the-trends-shaping-spring-and-summer-2026-165859/",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Swiss online Home & Living grew 8% in 2025 and is 15% of the CHF 15.8bn Swiss online market.",
+          "source": "https://nielseniq.com/global/de/news-center/2026/schweizer-online-konsum-wachst-im-jahr-2025-erneut-um-6-prozent-das-wachstum-der-einkaufe-im-ausland-flacht-ab/",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Competition exists: Etsy shows many Alps/Switzerland topographic prints, e.g. Switzerland elevation map CHF 41.92 and topographic giclée poster CHF 32.61 (free shipping), framed 3D Eiger map CHF 150.70 (search-result snapshot).",
+          "source": "https://www.etsy.com/ch/market/switzerland_3d_map",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Low-price anchor: IKEA Switzerland sells BILD 30x40 posters from CHF 4.95 (single) and CHF 14.95 (2-pack).",
+          "source": "https://www.ikea.com/ch/en/p/bild-poster-three-cities-70521624/",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Swiss import tax amounts up to CHF 5 are not collected; at 8.1% VAT this corresponds to an assessment base of CHF 62, which includes all transport costs to the Swiss destination (BAZG).",
+          "source": "https://www.bazg.admin.ch/de/postversand-interneteinkauf-kurierverkehr-einfuhr-firmen",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Gelato's Swiss product range and CH base prices could not be read (403 to our fetcher); costs here use Printful list prices as a proxy and must be verified in the account.",
+        "Topographic prints are common on Etsy; the edge is Swiss motifs, short domestic delivery (if Gelato confirms CH production), German copy and data-driven variety, not novelty.",
+        "No 'Swiss made', 'printed in Switzerland' or Swiss-cross claims in store name, titles or ads (coordinator rule; MSchG Art. 47, UWG Art. 3; legal research A8). Production location per order is Gelato's choice, so a location claim could also become untrue.",
+        "Framed and large items above CHF 62 avoid import charges only when produced in Switzerland; otherwise the checkout must show the import-charge notice (legal research A9).",
+        "Swiss cross and cantonal coats of arms: use restricted (Swissness / coat-of-arms protection law); leave them out of designs.",
+        "Organic TikTok reach for wall art is less certain than for gadgets; Pinterest is likely the stronger free channel.",
+        "Made-to-order goods are usually not returnable except for defects; this must be stated clearly."
+      ],
+      "decision_notes": "Selected (third priority). Evaluated on equal terms with the dropship niches, as the coordinator asked. It scores lower on demand evidence but fixes the structural weakness of the others: produced at Gelato's Swiss hub (Gelato says over 85% of orders are produced in the destination country), so most orders carry no import VAT, clearance fee or 2-3 week China transit, and every design is original (no image-rights problem). Designs and animated content can be generated programmatically from open data. It also needs no product samples to start marketing (designs and renders exist before any order), which matters at CHF 0. Demand evidence is the thinnest of the three selected niches, so this store must prove itself with Pinterest and TikTok tests before more effort goes in.",
+      "score_total": 26,
+      "rejection_reason": null
+    },
+    {
+      "id": "home-pilates-accessories",
+      "name": "Home Pilates and mat-workout accessories",
+      "status": "rejected",
+      "summary": "Pilates rings, mini balls, sliders, fabric bands, ankle weights and similar light accessories for home mat workouts.",
+      "target_markets": [
+        "CH"
+      ],
+      "audience": "Women 20-45 doing Pilates or mat workouts at home.",
+      "scores": {
+        "demand": 4,
+        "competition": 1,
+        "margin": 1,
+        "organic_marketing": 4,
+        "shipping_feasibility": 3,
+        "risk": 3,
+        "longevity": 3
+      },
+      "evidence": [
+        {
+          "claim": "Reformer Pilates bookings in DACH +240% in 2024 vs 2023 (Eversports Pilates Report 2025, cited by Virtuagym; via search summary).",
+          "source": "https://business.virtuagym.com/de/blog/reformer-vs-matten-pilates/",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "BASPO 'Sport Schweiz 2026': strength training and yoga gained most over six years (SRF, 18 Aug 2026).",
+          "source": "https://www.srf.ch/news/schweiz/studie-sport-schweiz-2026-so-sportlich-ist-die-schweizer-bevoelkerung",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Decathlon CH own-brand anchors: Pilates ring CHF 21.90, mini ball CHF 6.90, textile band CHF 5.90, grip socks CHF 8.40, 2x0.5 kg weights CHF 12.90 (search-result snapshots).",
+          "source": "https://www.decathlon.ch/de/p/pilates-ring/_/R-p-9224",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "CJdropshipping's own 'trending products 2026' list pushes pet products (interactive toys, grooming, travel), padel gear, yoga mats/home fitness, modular storage organizers and custom art prints to dropshippers; it does not list craft kits, book accessories, journaling or seed starting (saturation signal, vendor marketing).",
+          "source": "https://www.cjdropshipping.com/blogs/selling-strategies/trending-products-to-sell-online",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Decathlon and other sports chains sell own-brand equivalents cheaply in Switzerland.",
+        "Health and body claims are tempting and not allowed (red list A10 #11, MepV: 'for back pain' turns a product into a medical device).",
+        "PVC balls (phthalates under REACH) and latex bands (allergy labelling) need material checks.",
+        "Grip socks and apparel bring sizing returns."
+      ],
+      "decision_notes": "Rejected: real demand, but Decathlon CH sells own-brand equivalents at CHF 5.90-21.90 with fast delivery and in-store returns, so a 2.5-3x dropshipping markup is impossible on single items. Only core sliders and a Pilates bar kit lack a Decathlon own-brand anchor; they are kept as candidate products in products.json.",
+      "rejection_reason": "Decathlon own-brand prices (CHF 5.90-21.90) leave no room for a dropshipping markup; several items are bulky, heavy or sizing-dependent.",
+      "score_total": 19
+    },
+    {
+      "id": "balcony-and-seed-starting",
+      "name": "Balcony gardening and seed starting",
+      "status": "candidate",
+      "summary": "Tools for growing vegetables and herbs on a balcony: soil blockers, seed-starting trays, railing planters, self-watering inserts.",
+      "target_markets": [
+        "CH"
+      ],
+      "audience": "Renters with balconies in Swiss cities.",
+      "scores": {
+        "demand": 3,
+        "competition": 2,
+        "margin": 2,
+        "organic_marketing": 3,
+        "shipping_feasibility": 3,
+        "risk": 4,
+        "longevity": 2
+      },
+      "evidence": [
+        {
+          "claim": "Swiss garden-centre sector report names urban gardening and balcony culture as a top trend (Valindex, Oct 2026; no official market size published).",
+          "source": "https://valindex.ch/en/industry/garden-centers-nurseries/",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Local retail is very cheap: LANDI cellulose pots CHF 1.50-2.20 per 20, Hornbach seedling trays from CHF 3.75.",
+          "source": "https://www.landi.ch/shop/anzucht_101301/anzucht-pots-8-cm_75437",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "AliExpress soil blockers cost CHF 16.86-34.82 with very low sold counts (3-57), so no cheap supply and little proven demand in this channel.",
+          "source": "https://www.aliexpress.com/w/wholesale-soil-blocker.html",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Strongly seasonal (February-June), so the store would be idle half the year.",
+        "Seeds, soil and plants are excluded (phytosanitary rules, not verified here).",
+        "Swiss DIY and garden chains (LANDI, Jumbo, Hornbach, OBI) are cheap and close."
+      ],
+      "decision_notes": "Candidate only. Launch timing would be perfect (Q1-Q2), but local competition is cheap, the season is short and supply of differentiated tools is expensive. Revisit as a seasonal collection inside another store rather than a store of its own.",
+      "score_total": 19,
+      "rejection_reason": null
+    },
+    {
+      "id": "indoor-plant-care-accessories",
+      "name": "Indoor plant care accessories",
+      "status": "watch",
+      "summary": "Non-electrical accessories for houseplants: moss poles, plant stands, labels, self-watering spikes, acrylic propagation stands.",
+      "target_markets": [
+        "CH"
+      ],
+      "audience": "Urban plant owners 20-40.",
+      "scores": {
+        "demand": 2,
+        "competition": 2,
+        "margin": 3,
+        "organic_marketing": 3,
+        "shipping_feasibility": 3,
+        "risk": 4,
+        "longevity": 3
+      },
+      "evidence": [
+        {
+          "claim": "No current DACH demand data found in this research; the houseplant boom is generally described as matured since 2021 (no source retrieved). Scored on structural grounds; evidence is thin.",
+          "source": "https://valindex.ch/en/industry/garden-centers-nurseries/",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Thin demand evidence",
+        "Glass and ceramic items are fragile",
+        "IKEA and garden centres cover the basics cheaply"
+      ],
+      "decision_notes": "Watch. Evidence too thin to score demand above 2; not pursued.",
+      "score_total": 20,
+      "rejection_reason": null
+    },
+    {
+      "id": "swiss-hiking-day-accessories",
+      "name": "Hiking day-trip accessories (Switzerland)",
+      "status": "rejected",
+      "summary": "Small hiking accessories: sit pads, phone lanyards, dry bags, collapsible cups, trekking-pole accessories.",
+      "target_markets": [
+        "CH"
+      ],
+      "audience": "Swiss day hikers.",
+      "scores": {
+        "demand": 4,
+        "competition": 1,
+        "margin": 2,
+        "organic_marketing": 3,
+        "shipping_feasibility": 4,
+        "risk": 4,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "57% of Swiss residents (15+) count hiking among their activities; 199 million hiking hours in 2020 (BASPO Sport Schweiz 2020 supplementary analysis).",
+          "source": "https://www.nau.ch/news/schweiz/schweizerinnen-und-schweizer-wanderten-2020-199-millionen-stunden-66111006",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Decathlon Switzerland sells a foldable trekking sit pad for CHF 7.40, drinking bottles from CHF 3.90 and a 2-litre hydration bladder for CHF 17.90.",
+          "source": "https://www.decathlon.ch/de/p/sitzkissen-trek-faltbar/_/R-p-189397",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Decathlon, Transa, Ochsner Sport and SportXX set very low prices",
+        "Products are not distinctive enough for organic content"
+      ],
+      "decision_notes": "Rejected: huge demand, but Swiss sports retail sells the same accessories at CHF 4-18, leaving no margin for a China dropshipper and no reason to buy from an unknown store.",
+      "rejection_reason": "Price competition from Swiss sports chains (Decathlon own brand) makes a 2.5-3x markup impossible.",
+      "score_total": 22
+    },
+    {
+      "id": "padel-accessories",
+      "name": "Padel accessories",
+      "status": "rejected",
+      "summary": "Overgrips, racket frame protectors, ball holders, covers and bags for the fast-growing racket sport.",
+      "target_markets": [
+        "CH",
+        "DE"
+      ],
+      "audience": "Padel players 25-50.",
+      "scores": {
+        "demand": 4,
+        "competition": 1,
+        "margin": 2,
+        "organic_marketing": 3,
+        "shipping_feasibility": 5,
+        "risk": 3,
+        "longevity": 3
+      },
+      "evidence": [
+        {
+          "claim": "Padel: more than 58,000 courts and 19.4 million players worldwide (Playtomic/PwC Global Padel Report, via search summary).",
+          "source": "https://www.padeladdict.com/en/padel-is-experiencing-unstoppable-growth-more-than-58000-courts-worldwide-and-19-4-million-players/",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Exploding Topics lists padel balls at +2,125% (5-year) and 28.6K searches/month (mostly non-CH data).",
+          "source": "https://explodingtopics.com/blog/trending-products",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Decathlon CH sells Kuikma padel overgrips at CHF 4.50-5.90 and a racket frame protector tape at CHF 5.90.",
+          "source": "https://www.decathlon.ch/de/mehr-als-140-sportarten/padel/griffbander-und-overgrips",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "CJdropshipping's own 'trending products 2026' list pushes pet products (interactive toys, grooming, travel), padel gear, yoga mats/home fitness, modular storage organizers and custom art prints to dropshippers; it does not list craft kits, book accessories, journaling or seed starting (saturation signal, vendor marketing).",
+          "source": "https://www.cjdropshipping.com/blogs/selling-strategies/trending-products-to-sell-online",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Consumables at CHF 5 cannot carry shipping from China",
+        "Rackets are branded and quality-critical",
+        "Swiss player numbers not found"
+      ],
+      "decision_notes": "Rejected: growth is real but accessories are cheap commodities already stocked by Decathlon; the high-value item (rackets) is brand-driven.",
+      "rejection_reason": "Commodity accessories at CHF 5-6 in Swiss sports chains; Swiss demand size unverified; on dropshipping trend lists.",
+      "score_total": 21
+    },
+    {
+      "id": "travel-packing-organizers",
+      "name": "Travel packing organizers",
+      "status": "rejected",
+      "summary": "Packing cubes, compression cubes, tech and toiletry organizers.",
+      "target_markets": [
+        "CH"
+      ],
+      "audience": "Travellers 25-45.",
+      "scores": {
+        "demand": 3,
+        "competition": 1,
+        "margin": 2,
+        "organic_marketing": 3,
+        "shipping_feasibility": 4,
+        "risk": 4,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "Galaxus lists a large packing-organiser category including branded Thule compression cube sets at about CHF 26.90-30.50 and Eagle Creek sets at CHF 44.50-51 (search-result snapshot).",
+          "source": "https://www.galaxus.ch/en/s2/producttype/packing-organisers-3214",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Branded sets at low prices",
+        "Generic product, weak differentiation"
+      ],
+      "decision_notes": "Rejected: a branded Thule set costs about CHF 27-30 on Galaxus, so an unbranded import cannot be priced attractively.",
+      "rejection_reason": "Saturated, with branded products at prices an unbranded dropshipped set cannot beat.",
+      "score_total": 21
+    },
+    {
+      "id": "renter-friendly-home-organization",
+      "name": "Renter-friendly home organization (no-drill shelves, magnetic and adhesive storage)",
+      "status": "rejected",
+      "summary": "No-drill and magnetic storage for rented flats.",
+      "target_markets": [
+        "CH"
+      ],
+      "audience": "Renters 20-40.",
+      "scores": {
+        "demand": 4,
+        "competition": 1,
+        "margin": 2,
+        "organic_marketing": 4,
+        "shipping_feasibility": 3,
+        "risk": 3,
+        "longevity": 3
+      },
+      "evidence": [
+        {
+          "claim": "Exploding Topics (16 Nov 2026, mostly US search data): magnetic shelf +983% (9.9K/mo), shoe bag +580%; renter-friendly wallpaper +871% (12.4K/mo).",
+          "source": "https://explodingtopics.com/product-topics",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Galaxus already stocks tesa no-drill organiser systems and magnetic shelves (Forster Home CHF 169-179).",
+          "source": "https://www.galaxus.ch/en/page/no-drilling-required-tesa-organiser-for-your-kitchen-34150",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "CJdropshipping's own 'trending products 2026' list pushes pet products (interactive toys, grooming, travel), padel gear, yoga mats/home fitness, modular storage organizers and custom art prints to dropshippers; it does not list craft kits, book accessories, journaling or seed starting (saturation signal, vendor marketing).",
+          "source": "https://www.cjdropshipping.com/blogs/selling-strategies/trending-products-to-sell-online",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Adhesive failure leads to falling objects (liability)",
+        "Bulky or heavy items",
+        "IKEA and Temu dominate low prices"
+      ],
+      "decision_notes": "Rejected: demand signals are mostly US; Swiss renters are served by IKEA, Galaxus (tesa) and Temu, and failure-prone adhesive mounts carry liability risk.",
+      "rejection_reason": "Saturated (IKEA/tesa/Temu), on dropshipping trend lists, and adhesive-load failures create product-liability risk.",
+      "score_total": 20
+    },
+    {
+      "id": "journaling-and-snail-mail",
+      "name": "Journaling and letter-writing stationery",
+      "status": "candidate",
+      "summary": "Traveler's notebooks, journal charms, washi tape sets, letter-writing sets and stamps.",
+      "target_markets": [
+        "CH"
+      ],
+      "audience": "Women 16-35 who journal or write letters.",
+      "scores": {
+        "demand": 3,
+        "competition": 2,
+        "margin": 3,
+        "organic_marketing": 4,
+        "shipping_feasibility": 5,
+        "risk": 4,
+        "longevity": 3
+      },
+      "evidence": [
+        {
+          "claim": "Etsy SS26: traveler journal searches doubled, journal charm searches +395%.",
+          "source": "https://community.etsy.com/forum/etsy-success-300/topic/etsy-insights-explore-the-trends-shaping-spring-and-summer-2026-165859/",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Pinterest Predicts 2026 'Pen Pals': cute stamps +105%, snail mail gifts +110%.",
+          "source": "https://newsroom.pinterest.com/news/pinterest-predicts-nonconformity-self-preservation-and-escapism-drive-21-trends-for-2026/",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Very low unit prices",
+        "Temu and Etsy dominate stickers and washi",
+        "Wax-seal kits need an open flame or a glue gun (excluded)"
+      ],
+      "decision_notes": "Shortlisted only as a product line inside the reading-and-journaling store, not as a store of its own: single items are too cheap to ship from China profitably.",
+      "score_total": 24,
+      "rejection_reason": null
+    },
+    {
+      "id": "bag-and-phone-charms",
+      "name": "Bag and phone charms",
+      "status": "rejected",
+      "summary": "Decorative charms for bags, phones and water bottles.",
+      "target_markets": [
+        "CH"
+      ],
+      "audience": "Women 16-30.",
+      "scores": {
+        "demand": 3,
+        "competition": 2,
+        "margin": 3,
+        "organic_marketing": 4,
+        "shipping_feasibility": 5,
+        "risk": 2,
+        "longevity": 1
+      },
+      "evidence": [
+        {
+          "claim": "Exploding Topics (updated 23 Nov 2026): bag charms 146.4K searches/month, +1,640% over 5 years; water bottle charms +8,600%.",
+          "source": "https://explodingtopics.com/blog/trending-products",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Fashion press says bag charms 'have reached their peak' as a trend and are moving to luxury and textured versions.",
+          "source": "https://www.whowhatwear.com/fashion/best-bag-charm-trends",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Labubu-driven charm interest peaked in July 2025 and declined through 2026 (Dazed).",
+          "source": "https://www.dazeddigital.com/fashion/article/70073/1/labubu-bubble-bursting-obituary-pop-mart-stock-plummet",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Trend past peak by launch",
+        "Character knockoffs (IP)",
+        "Metal parts: nickel/lead/cadmium limits unverifiable"
+      ],
+      "decision_notes": "Rejected: by a Q1-Q2 2027 launch the trend is likely past its peak, and cheap metal charms carry IP and chemical-compliance risk we cannot verify.",
+      "rejection_reason": "Fast-fashion micro-trend already past peak; IP knockoff and heavy-metal compliance risk.",
+      "score_total": 20
+    },
+    {
+      "id": "swiss-dialect-gifts-pod",
+      "name": "Swiss-German dialect cards and typography prints (POD)",
+      "status": "candidate",
+      "summary": "Greeting cards and small prints with Swiss-German dialect words and sayings, printed on demand.",
+      "target_markets": [
+        "CH"
+      ],
+      "audience": "Swiss gift buyers, Mother's Day and birthdays.",
+      "scores": {
+        "demand": 2,
+        "competition": 3,
+        "margin": 3,
+        "organic_marketing": 3,
+        "shipping_feasibility": 5,
+        "risk": 4,
+        "longevity": 3
+      },
+      "evidence": [
+        {
+          "claim": "Digitec/Galaxus already list Swiss-dialect postcards (Fotoeigenart: 'Merci öich', 'Bliib so wied bisch') from third-party sellers.",
+          "source": "https://www.digitec.ch/en/s1/product/fotoeigenart-postkarte-merci-oeich-1-pcs-greeting-cards-writing-paper-58181926",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Ex Libris sells saying postcards at CHF 3.90 each (price anchor).",
+          "source": "https://www.exlibris.ch/de/geschenke-fun/originelles/moin-moewe-postkarte/id/2099901339713/",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Very low price per card",
+        "Dialect copy needs native review",
+        "Demand size unknown"
+      ],
+      "decision_notes": "Candidate as an add-on product line inside the Swiss map-art store (same supplier and audience), not as a separate store.",
+      "score_total": 23,
+      "rejection_reason": null
+    },
+    {
+      "id": "non-electric-cleaning-tools",
+      "name": "Non-electric cleaning gadgets ('CleanTok')",
+      "status": "rejected",
+      "summary": "Brushes, rubber pet-hair brooms, squeegees, crevice tools.",
+      "target_markets": [
+        "CH"
+      ],
+      "audience": "Households 25-50.",
+      "scores": {
+        "demand": 3,
+        "competition": 1,
+        "margin": 2,
+        "organic_marketing": 5,
+        "shipping_feasibility": 4,
+        "risk": 4,
+        "longevity": 3
+      },
+      "evidence": [
+        {
+          "claim": "Swiss consumers already receive about 20 million small parcels a year from Asia (Temu/Shein/AliExpress scale), which sets very low reference prices for generic household gadgets.",
+          "source": "https://nielseniq.com/global/de/news-center/2026/schweizer-online-konsum-wachst-im-jahr-2025-erneut-um-6-prozent-das-wachstum-der-einkaufe-im-ausland-flacht-ab/",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Identical items on Temu at a fraction of any viable price",
+        "Branded originals (e.g. patented pet-hair rollers) invite knockoff risk"
+      ],
+      "decision_notes": "Rejected on structural grounds (evidence for this niche is thin): content works, but customers can buy the identical gadget on Temu for less, so the store adds no value.",
+      "rejection_reason": "Commodity gadgets with Temu price anchors; knockoff risk for the best-known items.",
+      "score_total": 22
+    }
+  ]
+}

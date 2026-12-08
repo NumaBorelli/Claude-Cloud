@@ -1,0 +1,2447 @@
+{
+  "updated": "2026-12-08",
+  "products": [
+    {
+      "id": "punch-needle-starter-kit",
+      "name": "Punch needle starter kit (floral, with frame, tool and yarn)",
+      "niche": "adult-slow-craft-kits",
+      "store": null,
+      "status": "selected",
+      "summary": "Beginner punch-needle kit: punch tool, pre-printed cloth (~20-25 cm), hoop or frame, yarn; own German step-by-step video/PDF guide.",
+      "why": "Strongest 3-second hook in the niche (rhythmic punching, then flipping to the looped side); Swiss shelf is thin (a handful of branded kits); light and unbreakable.",
+      "target_price": {
+        "amount": 27.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 6.5,
+        "shipping": 4.5,
+        "currency": "CHF",
+        "basis": "Product: AliExpress kits with hoop, tool and yarn listed at CHF 5.49-5.75 (GATYZTORY) and CHF 12.69 (with frame); CHF 6.50 assumed for a non-promo price. Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": 48,
+      "scores": {
+        "demand": 4,
+        "competition": 3,
+        "margin": 3,
+        "organic_marketing": 5,
+        "shipping_feasibility": 4,
+        "risk": 3,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "Galaxus: Folia punch needle set CHF 16.50.",
+          "source": "https://www.galaxus.ch/en/s2/product/folia-punch-needle-set-needlework-sets-12933417",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Galaxus: Figured'Art punch needle kit 'Pretty Blue Whale' CHF 19.70.",
+          "source": "https://www.galaxus.ch/en/s5/product/figuredart-punch-needle-kit-pretty-blue-whale-craft-sets-42063932",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Manor: DMC punch needle kit 'Panda Patrick' CHF 27.95 (page fetched by research sub-agent).",
+          "source": "https://www.manor.ch/de/p/10002335760",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "AliExpress punch needle kits CHF 5.49-12.69, sold counts 24-36 per listing (fragmented, quality unproven).",
+          "source": "https://www.aliexpress.com/w/wholesale-punch-needle-kit.html",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Etsy SS26: beginner needlepoint kit searches +175%; 'Soft Stitch Era'.",
+          "source": "https://community.etsy.com/forum/etsy-success-300/topic/etsy-insights-explore-the-trends-shaping-spring-and-summer-2026-165859/",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Sharp tool: adult-only (14+) labelling and copy",
+        "Kit quality varies (tool, cloth, yarn quantity): sample first",
+        "Yarn dyes: ask supplier for REACH/azo-dye compliance",
+        "Design IP: florals/abstracts only, no characters",
+        "No German retail price collected (search budget exhausted)",
+        "Red list (legal research A10): warnings for the sharp needle or tool must be in German, French and Italian unless symbols suffice (PrSV Art. 8); print them on our own insert.",
+        "Red list #4 and #8: adults-only positioning, never a children's activity; choose kits without glue or other chemical mixtures."
+      ],
+      "supplier_offers": [
+        {
+          "supplier": "aliexpress-direct",
+          "url": "https://www.aliexpress.com/w/wholesale-punch-needle-kit.html",
+          "price": 5.75,
+          "currency": "CHF",
+          "shipping_cost": null,
+          "shipping_days": null,
+          "ships_to": [
+            "CH"
+          ],
+          "rating": null,
+          "orders": 27,
+          "checked": "2026-12-08",
+          "notes": "indicative public listing (search-results page, prices shown in CHF to a Swiss visitor; 'free shipping' badge; shipping to CH, cost and days not verified on a product page). GATYZTORY floral kit incl. hoop, tool and yarn."
+        },
+        {
+          "supplier": "aliexpress-direct",
+          "url": "https://www.aliexpress.com/w/wholesale-punch-needle-kit.html",
+          "price": 12.69,
+          "currency": "CHF",
+          "shipping_cost": null,
+          "shipping_days": null,
+          "ships_to": [
+            "CH"
+          ],
+          "rating": null,
+          "orders": 36,
+          "checked": "2026-12-08",
+          "notes": "indicative public listing (search-results page, prices shown in CHF to a Swiss visitor; 'free shipping' badge; shipping to CH, cost and days not verified on a product page). 'Lemon Town' kit with frame."
+        }
+      ],
+      "rejection_reason": null
+    },
+    {
+      "id": "embroidery-beginner-kit-floral",
+      "name": "Beginner embroidery kit (single floral design, hoop included)",
+      "niche": "adult-slow-craft-kits",
+      "store": null,
+      "status": "selected",
+      "summary": "Pre-printed cotton, 15-20 cm bamboo hoop, floss, needles; German guide. Entry-price product.",
+      "why": "Cheapest way into the brand; before/after and back-side reveal are native TikTok formats; Amazon.de reviews complain about English-only instructions, so a German guide is a real differentiator.",
+      "target_price": {
+        "amount": 19.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 4.5,
+        "shipping": 3.5,
+        "currency": "CHF",
+        "basis": "Product: AliExpress beginner kits CHF 3.86 (2,000+ sold) to 6.97; sub-agent estimate of realistic cost CHF 4-8 per design. Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": 46,
+      "scores": {
+        "demand": 4,
+        "competition": 3,
+        "margin": 3,
+        "organic_marketing": 5,
+        "shipping_feasibility": 5,
+        "risk": 3,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "Brack: DMC Mindful Making Duo 'Blumen-Mandala' embroidery set CHF 16.45.",
+          "source": "https://www.brack.ch/dmc-stickset-mindful-making-duo-blumen-mandala-1477180",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Galaxus: Creativ Company mini craft kit embroidery CHF 15.70.",
+          "source": "https://www.galaxus.ch/de/productrating/ein-guenstiges-stickset-fuer-einsteiger-und-einsteigerinnen-11063052",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Manor: RICO-Design kits CHF 15.95 and 24.95 (pages fetched by research sub-agent).",
+          "source": "https://www.manor.ch/de/p/10003540626",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Amazon.de: JSRQT 20x20 kit EUR 7.99; Homwiz 4-kit set EUR 17.99.",
+          "source": "https://www.amazon.de/Homwiz-Erwachsene-Blumenmuster-Embroidery-Stickrahmen/dp/B0F4QYNL9P",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "AliExpress beginner embroidery kits CHF 3.86-19.89; butterfly kit 2,000+ sold, 5.0.",
+          "source": "https://www.aliexpress.com/w/wholesale-embroidery-kit-beginner.html",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Design IP: many 'modern embroidery' designs copy Etsy artists",
+        "Some listings are written for children: rewrite for adults only",
+        "Swiss branded kits at CHF 15.70-16.45 cap the price",
+        "Red list (legal research A10): warnings for the sharp needle or tool must be in German, French and Italian unless symbols suffice (PrSV Art. 8); print them on our own insert.",
+        "Red list #4 and #8: adults-only positioning, never a children's activity; choose kits without glue or other chemical mixtures."
+      ],
+      "supplier_offers": [
+        {
+          "supplier": "aliexpress-direct",
+          "url": "https://www.aliexpress.com/w/wholesale-embroidery-kit-beginner.html",
+          "price": 3.86,
+          "currency": "CHF",
+          "shipping_cost": null,
+          "shipping_days": null,
+          "ships_to": [
+            "CH"
+          ],
+          "rating": 5,
+          "orders": 2000,
+          "checked": "2026-12-08",
+          "notes": "indicative public listing (search-results page, prices shown in CHF to a Swiss visitor; 'free shipping' badge; shipping to CH, cost and days not verified on a product page). Butterfly printed kit."
+        }
+      ],
+      "rejection_reason": null
+    },
+    {
+      "id": "embroidery-starter-set-3-designs",
+      "name": "Embroidery starter set (3 floral designs)",
+      "niche": "adult-slow-craft-kits",
+      "store": null,
+      "status": "selected",
+      "summary": "Three beginner kits in one box (progressive difficulty) with a German video course; the order-value lifter.",
+      "why": "Lifts order value to ~CHF 40 while staying below the ~CHF 62 import-VAT line; 'three evenings, three pieces' is a series format for content.",
+      "target_price": {
+        "amount": 39.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 13.5,
+        "shipping": 5,
+        "currency": "CHF",
+        "basis": "Product: 3 x CHF 4.50 (see single kit). Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": 41,
+      "scores": {
+        "demand": 4,
+        "competition": 3,
+        "margin": 3,
+        "organic_marketing": 5,
+        "shipping_feasibility": 4,
+        "risk": 3,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "Amazon.de Homwiz 4-kit set EUR 17.99 shows multi-kit sets exist at low prices in DE.",
+          "source": "https://www.amazon.de/Homwiz-Erwachsene-Blumenmuster-Embroidery-Stickrahmen/dp/B0F4QYNL9P",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Manor marketplace partner sells a generic 3-hoop floral starter kit for CHF 62.00 (ceiling, not proof of volume; fetched by sub-agent).",
+          "source": "https://www.manor.ch/de/p/mp-3816ad22-tproduct",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Etsy SS26: beginner needlepoint kit searches +175%; 'Soft Stitch Era'.",
+          "source": "https://community.etsy.com/forum/etsy-success-300/topic/etsy-insights-explore-the-trends-shaping-spring-and-summer-2026-165859/",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Items must ship as one parcel (CJ consolidation); separate AliExpress sellers would mean several parcels",
+        "Same IP and quality risks as the single kit",
+        "Red list (legal research A10): warnings for the sharp needle or tool must be in German, French and Italian unless symbols suffice (PrSV Art. 8); print them on our own insert.",
+        "Red list #4 and #8: adults-only positioning, never a children's activity; choose kits without glue or other chemical mixtures."
+      ],
+      "supplier_offers": [],
+      "rejection_reason": null
+    },
+    {
+      "id": "modern-needlepoint-kit-geometric",
+      "name": "Modern needlepoint kit (geometric or public-domain design)",
+      "niche": "adult-slow-craft-kits",
+      "store": null,
+      "status": "shortlisted",
+      "summary": "Printed 13/14-mesh canvas ~15-20 cm, wool or acrylic yarn, needle; geometric stripes/checks or William-Morris-style public-domain motif.",
+      "why": "Strongest trend signal (Etsy beginner needlepoint +175%) and no Swiss retail shelf found; but no clean supplier found yet.",
+      "target_price": {
+        "amount": 39.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 12,
+        "shipping": 4.5,
+        "currency": "CHF",
+        "basis": "Product cost UNVERIFIED: AliExpress search returned mostly cross-stitch kits; CHF 12 assumed from sub-agent's reading of non-promo prices (CHF 8-22). Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": 46,
+      "scores": {
+        "demand": 4,
+        "competition": 4,
+        "margin": 3,
+        "organic_marketing": 5,
+        "shipping_feasibility": 5,
+        "risk": 2,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "Etsy SS26: beginner needlepoint kit searches +175%; 'Soft Stitch Era'.",
+          "source": "https://community.etsy.com/forum/etsy-success-300/topic/etsy-insights-explore-the-trends-shaping-spring-and-summer-2026-165859/",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "No needlepoint (Gobelin) canvas kits in Manor's embroidery range (only latch-hook kits CHF 69.95-109 and cross-stitch cushions); Galaxus sells canvas by the metre only (sub-agent, category pages).",
+          "source": "https://www.manor.ch/de/p/10002335760",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Amazon.de: Luca-S G603 Gobelin kit 23x30 cm EUR 44.75.",
+          "source": "https://www.amazon.de/Luca-S-G603-Gobelin-Mehrfarbig-23x30cm/dp/B0933K171Z",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Etsy beginner needlepoint kits roughly USD 25-43 (market page, search snapshot).",
+          "source": "https://www.etsy.com/market/beginner_needlepoint_kit",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Highest IP risk in the store: modern needlepoint is designer-driven and widely copied",
+        "Supplier not identified",
+        "Swiss demand for needlepoint specifically is unproven",
+        "Red list (legal research A10): warnings for the sharp needle or tool must be in German, French and Italian unless symbols suffice (PrSV Art. 8); print them on our own insert.",
+        "Red list #4 and #8: adults-only positioning, never a children's activity; choose kits without glue or other chemical mixtures."
+      ],
+      "supplier_offers": [],
+      "rejection_reason": null
+    },
+    {
+      "id": "magnetic-needle-minder",
+      "name": "Magnetic needle minder (floral/geometric)",
+      "niche": "adult-slow-craft-kits",
+      "store": null,
+      "status": "candidate",
+      "summary": "Enamel or metal disc with magnet that holds the needle; add-on at checkout.",
+      "why": "Raises order value; appears naturally in 'what's in my kit' clips.",
+      "target_price": {
+        "amount": 12.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 5,
+        "shipping": 0.5,
+        "currency": "CHF",
+        "basis": "Product: AliExpress listings shown at CHF 0.95 new-buyer price; savings shown imply CHF 4-6 regular (sub-agent calculation). Shipping as add-on. Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2). Add-on: the margin assumes it ships in the same parcel as a main item and shares that order's fixed fees; as a standalone order (own parcel CHF 3.50 est., full per-order fees) the margin would be 22%."
+      },
+      "est_gross_margin_pct": 49,
+      "scores": {
+        "demand": 3,
+        "competition": 3,
+        "margin": 3,
+        "organic_marketing": 2,
+        "shipping_feasibility": 5,
+        "risk": 2,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "AliExpress magnetic needle minders: sold counts 91-143 per listing, ratings 4.9-5.0, mostly new-buyer promo prices.",
+          "source": "https://www.aliexpress.com/w/wholesale-magnetic-needle-minder.html",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Moved from shortlisted to candidate after the legal red list (A10 #4 names magnets among items attractive to children): a small strong magnet in a decorative enamel shape is a swallowing hazard. Only with a plain design, a fully encased magnet, a supplier test report and a DE/FR/IT warning.",
+        "Strong small magnets: swallowing warning",
+        "Zinc-alloy enamel may contain lead/cadmium: ask for test report",
+        "Many designs copy illustrators",
+        "No Swiss retail price collected"
+      ],
+      "supplier_offers": [
+        {
+          "supplier": "aliexpress-direct",
+          "url": "https://www.aliexpress.com/w/wholesale-magnetic-needle-minder.html",
+          "price": 0.95,
+          "currency": "CHF",
+          "shipping_cost": null,
+          "shipping_days": null,
+          "ships_to": [
+            "CH"
+          ],
+          "rating": null,
+          "orders": 143,
+          "checked": "2026-12-08",
+          "notes": "indicative public listing (search-results page, prices shown in CHF to a Swiss visitor; 'free shipping' badge; shipping to CH, cost and days not verified on a product page). New-buyer promo price; regular price estimated CHF 4-6."
+        }
+      ],
+      "rejection_reason": null
+    },
+    {
+      "id": "punch-needle-coaster-kit",
+      "name": "Punch needle coaster kit (set of coasters)",
+      "niche": "adult-slow-craft-kits",
+      "store": null,
+      "status": "selected",
+      "summary": "Small punch-needle project that makes a set of coasters; gift-friendly entry product.",
+      "why": "Quick first project; cheap; good gift for Mother's Day. Promoted to selected as the store's fourth product after the needle minder moved to candidate (red list); no Swiss retail price was collected, so the CHF 19.90 price is set level with the entry embroidery kit.",
+      "target_price": {
+        "amount": 19.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 4,
+        "shipping": 3.5,
+        "currency": "CHF",
+        "basis": "Product: AliExpress coaster kits CHF 2.33-2.40 (16-23 sold) and CHF 2.35 (162 sold, 4.3); CHF 4.00 assumed (promo risk). Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": 49,
+      "scores": {
+        "demand": 3,
+        "competition": 3,
+        "margin": 3,
+        "organic_marketing": 4,
+        "shipping_feasibility": 5,
+        "risk": 3,
+        "longevity": 3
+      },
+      "evidence": [
+        {
+          "claim": "AliExpress punch-needle coaster kits CHF 2.33-2.40, up to 162 sold.",
+          "source": "https://www.aliexpress.com/w/wholesale-punch-needle-kit.html",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "No Swiss retail price evidence",
+        "Low price may signal low quality",
+        "Red list (legal research A10): warnings for the sharp needle or tool must be in German, French and Italian unless symbols suffice (PrSV Art. 8); print them on our own insert.",
+        "Red list #4 and #8: adults-only positioning, never a children's activity; choose kits without glue or other chemical mixtures."
+      ],
+      "supplier_offers": [
+        {
+          "supplier": "aliexpress-direct",
+          "url": "https://www.aliexpress.com/w/wholesale-punch-needle-kit.html",
+          "price": 2.35,
+          "currency": "CHF",
+          "shipping_cost": null,
+          "shipping_days": null,
+          "ships_to": [
+            "CH"
+          ],
+          "rating": 4.3,
+          "orders": 162,
+          "checked": "2026-12-08",
+          "notes": "indicative public listing (search-results page, prices shown in CHF to a Swiss visitor; 'free shipping' badge; shipping to CH, cost and days not verified on a product page). Coaster kit."
+        }
+      ],
+      "rejection_reason": null
+    },
+    {
+      "id": "stitch-markers-and-floss-box",
+      "name": "Stitch markers and floss organizer (gift or bundle filler)",
+      "niche": "adult-slow-craft-kits",
+      "store": null,
+      "status": "candidate",
+      "summary": "Locking stitch markers plus a 42-bobbin floss box.",
+      "why": "Only as a free gift above a basket threshold or inside bundles.",
+      "target_price": {
+        "amount": 9.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 4.85,
+        "shipping": 1,
+        "currency": "CHF",
+        "basis": "Product: AliExpress 61 locking markers CHF 1.64 (4,000+ sold) + 42-roll floss box CHF 3.21 (10,000+ sold). Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2). Add-on: the margin assumes it ships in the same parcel as a main item and shares that order's fixed fees; as a standalone order (own parcel CHF 3.50 est., full per-order fees) the margin would be 3%."
+      },
+      "est_gross_margin_pct": 33,
+      "scores": {
+        "demand": 3,
+        "competition": 1,
+        "margin": 2,
+        "organic_marketing": 2,
+        "shipping_feasibility": 4,
+        "risk": 4,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "Galaxus: Knitpro 30 lockable stitch markers CHF 5.80.",
+          "source": "https://www.galaxus.ch/de/s2/product/knitpro-maschenmarkierer-naehzubehoer-45057522",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Brack: Prym 21 stitch markers CHF 6.30.",
+          "source": "https://www.brack.ch/prym-maschenmarkierer-farbig-sortiert-1088128",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "AliExpress floss organizer box (42 rolls) CHF 3.21, 10,000+ sold.",
+          "source": "https://de.aliexpress.com/w/wholesale-stickgarn-organizer.html",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Hyper-saturated commodity",
+        "Swiss shops sell markers at CHF 6"
+      ],
+      "supplier_offers": [
+        {
+          "supplier": "aliexpress-direct",
+          "url": "https://de.aliexpress.com/w/wholesale-maschenmarkierer.html",
+          "price": 1.64,
+          "currency": "CHF",
+          "shipping_cost": null,
+          "shipping_days": null,
+          "ships_to": [
+            "CH"
+          ],
+          "rating": 4.9,
+          "orders": 4000,
+          "checked": "2026-12-08",
+          "notes": "indicative public listing (search-results page, prices shown in CHF to a Swiss visitor; 'free shipping' badge; shipping to CH, cost and days not verified on a product page). 61 resin locking markers."
+        }
+      ],
+      "rejection_reason": null
+    },
+    {
+      "id": "crochet-starter-tool-kit",
+      "name": "Crochet starter tool kit (hooks, yarn, markers, pouch)",
+      "niche": "adult-slow-craft-kits",
+      "store": null,
+      "status": "rejected",
+      "summary": "Ergonomic hooks, yarn, markers and pouch.",
+      "why": "Large crochet community.",
+      "target_price": {
+        "amount": 24.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 14,
+        "shipping": 5,
+        "currency": "CHF",
+        "basis": "Product: AliExpress portable kit CHF 13.64 (899 sold), hook kit with bag CHF 14.46. Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": 11,
+      "scores": {
+        "demand": 4,
+        "competition": 1,
+        "margin": 1,
+        "organic_marketing": 3,
+        "shipping_feasibility": 4,
+        "risk": 4,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "Manor: I Am Creative crochet kits CHF 15.95-16.95, DMC Amigurumi CHF 24.95; eStore 50-piece hook set CHF 14.95.",
+          "source": "https://www.manor.ch/de/p/10001748466",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "AliExpress crochet kits up to 4,000+ sold per listing: the most saturated item in the niche.",
+          "source": "https://www.aliexpress.com/w/wholesale-crochet-kit-beginner-adult.html",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Saturated",
+        "Swiss price band CHF 15-25 leaves ~9% margin"
+      ],
+      "supplier_offers": [],
+      "rejection_reason": "At the Swiss market price (CHF 15-25 at Manor/Galaxus) the estimated margin is about 11% (margin model of the niche report); most saturated listing type."
+    },
+    {
+      "id": "amigurumi-animal-kit",
+      "name": "Amigurumi animal crochet kit",
+      "niche": "adult-slow-craft-kits",
+      "store": null,
+      "status": "rejected",
+      "summary": "Kits for small plush crochet animals.",
+      "why": "Popular on TikTok.",
+      "target_price": {
+        "amount": 24.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 3.82,
+        "shipping": 4.5,
+        "currency": "CHF",
+        "basis": "Product: AliExpress AMAXIN 8-piece animal kits CHF 3.82 (464 sold). Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": 57,
+      "scores": {
+        "demand": 4,
+        "competition": 1,
+        "margin": 4,
+        "organic_marketing": 4,
+        "shipping_feasibility": 5,
+        "risk": 1,
+        "longevity": 3
+      },
+      "evidence": [
+        {
+          "claim": "AliExpress animal starter sets CHF 3.03 with 4,000+ sold.",
+          "source": "https://www.aliexpress.com/w/wholesale-crochet-kit-beginner-adult.html",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Finished item is a plush toy that appeals to children (toy-safety exposure)",
+        "Branded 'Woobles' look widely cloned"
+      ],
+      "supplier_offers": [],
+      "rejection_reason": "Toy-like result attractive to children (legal red list A10 #4, toy-safety exposure) and widespread knockoffs of a branded kit style (red list #13)."
+    },
+    {
+      "id": "wooden-yarn-bowl",
+      "name": "Wooden yarn bowl",
+      "niche": "adult-slow-craft-kits",
+      "store": null,
+      "status": "rejected",
+      "summary": "Pine or bamboo bowl with spiral slot.",
+      "why": "Cosy ASMR content.",
+      "target_price": {
+        "amount": 34.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 10.34,
+        "shipping": 6,
+        "currency": "CHF",
+        "basis": "Product: AliExpress CHF 6.16-14.57 (154-697 sold). Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": 44,
+      "scores": {
+        "demand": 3,
+        "competition": 3,
+        "margin": 3,
+        "organic_marketing": 3,
+        "shipping_feasibility": 2,
+        "risk": 3,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "AliExpress wooden yarn bowls CHF 6.16-14.57.",
+          "source": "https://www.aliexpress.com/w/wholesale-wooden-yarn-bowl.html",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "300-600 g, can crack or split",
+        "Lacquer smell complaints"
+      ],
+      "supplier_offers": [],
+      "rejection_reason": "Heavy for its price and prone to cracking (fragile/heavy exclusion); postpone."
+    },
+    {
+      "id": "embroidery-hoops-standalone",
+      "name": "Wooden embroidery hoops (sold alone)",
+      "niche": "adult-slow-craft-kits",
+      "store": null,
+      "status": "rejected",
+      "summary": "Single or multi-size hoops.",
+      "why": "Basic supply.",
+      "target_price": {
+        "amount": 9.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 1.69,
+        "shipping": 3.5,
+        "currency": "CHF",
+        "basis": "Product: AliExpress single hoop CHF 1.69. Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": 35,
+      "scores": {
+        "demand": 3,
+        "competition": 1,
+        "margin": 2,
+        "organic_marketing": 1,
+        "shipping_feasibility": 5,
+        "risk": 5,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "Brack: Creativ Company hoop 20 cm CHF 3.95.",
+          "source": "https://www.brack.ch/creativ-company-stickrahmen--20-cm-rund-710727",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Manor: Prym beech hoop 25 cm CHF 11.95.",
+          "source": "https://www.manor.ch/de/p/p0-11355805",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Commodity"
+      ],
+      "supplier_offers": [],
+      "rejection_reason": "Swiss retail sells hoops from CHF 3.95; include hoops inside kits instead."
+    },
+    {
+      "id": "padded-book-sleeve",
+      "name": "Padded quilted book sleeve (sized for German paperbacks)",
+      "niche": "reading-and-journaling-accessories",
+      "store": null,
+      "status": "selected",
+      "summary": "Quilted fabric sleeve with batting and zip/snap, inner size stated for German Taschenbuch and Klappenbroschur formats.",
+      "why": "Hero product: protects books in the bag, highly visual (slide-in, pattern reveal); low AliExpress saturation (max ~137 sold per listing).",
+      "target_price": {
+        "amount": 22.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 6.5,
+        "shipping": 3.5,
+        "currency": "CHF",
+        "basis": "Product: AliExpress padded sleeve with pen pocket CHF 6.35 (17 sold), A6 quilted CHF 4.99; CHF 6.50 assumed. Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": 46,
+      "scores": {
+        "demand": 4,
+        "competition": 3,
+        "margin": 3,
+        "organic_marketing": 5,
+        "shipping_feasibility": 5,
+        "risk": 4,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "Orell Fuessli: 'Buchhülle Herzensgrüße' (cotton) Fr. 19.90.",
+          "source": "https://www.orellfuessli.ch/shop/home/artikeldetails/ID37124714.html",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Orell Fuessli: 'Buchfilz' felt book sleeve CHF 19.90.",
+          "source": "https://www.orellfuessli.ch/shop/home/artikeldetails/A1011517252",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Orell Fuessli: Bookchair Milano leather sleeve CHF 49.90 (premium reference).",
+          "source": "https://www.orellfuessli.ch/shop/home/artikeldetails/A1044865942",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Thalia.de lists a padded 'My Booklove' sleeve (price not captured).",
+          "source": "https://www.thalia.de/shop/home/artikeldetails/A1071519738",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "AliExpress padded fabric book sleeves CHF 0.95-6.35; most listings under 40 sold.",
+          "source": "https://www.aliexpress.com/w/wholesale-padded-book-sleeve-fabric.html",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "BookTok drove 28 million book sales in Germany in 2025 (EUR 482m); the BookTok bestseller list covers Switzerland since 2024 (TikTok press release).",
+          "source": "https://newsroom.tiktok.com/booktok-50-millionen?lang=de-DE",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Wrong inner size is the main return driver: state dimensions per book format",
+        "Stitching and batting quality vary",
+        "Fabric prints may copy Etsy makers; no book/author/franchise prints (publishers license these)"
+      ],
+      "supplier_offers": [
+        {
+          "supplier": "aliexpress-direct",
+          "url": "https://www.aliexpress.com/w/wholesale-padded-book-sleeve-fabric.html",
+          "price": 6.35,
+          "currency": "CHF",
+          "shipping_cost": null,
+          "shipping_days": null,
+          "ships_to": [
+            "CH"
+          ],
+          "rating": null,
+          "orders": 17,
+          "checked": "2026-12-08",
+          "notes": "indicative public listing (search-results page, prices shown in CHF to a Swiss visitor; 'free shipping' badge; shipping to CH, cost and days not verified on a product page). Padded sleeve with pen pocket."
+        }
+      ],
+      "rejection_reason": null
+    },
+    {
+      "id": "thumb-page-holder",
+      "name": "Wooden thumb page holder",
+      "niche": "reading-and-journaling-accessories",
+      "store": null,
+      "status": "selected",
+      "summary": "Wooden ring that holds a book open with one thumb; offered in 2 sizes; sold as add-on and in bundles.",
+      "why": "Best 2-second demo in the niche ('read one-handed, coffee in the other'); traffic hook for the bundles.",
+      "target_price": {
+        "amount": 9.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 2,
+        "shipping": 0.5,
+        "currency": "CHF",
+        "basis": "Product: AliExpress wooden holder CHF 1.30 (9,000+ sold, 4.9; verified 2026-12-08), CHF 2.00 assumed without promo. Shipping as add-on. Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2). Add-on: the margin assumes it ships in the same parcel as a main item and shares that order's fixed fees; as a standalone order (own parcel CHF 3.50 est., full per-order fees) the margin would be 31%."
+      },
+      "est_gross_margin_pct": 67,
+      "scores": {
+        "demand": 3,
+        "competition": 2,
+        "margin": 5,
+        "organic_marketing": 5,
+        "shipping_feasibility": 5,
+        "risk": 4,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "Orell Fuessli: handmade beech thumb page holder Fr. 16.90.",
+          "source": "https://www.orellfuessli.ch/shop/home/artikeldetails/A1070899492",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Amazon.de wooden page holders about EUR 4.99-8.95 (search summary).",
+          "source": "https://www.amazon.de/BUNBAN-Seitenhalter-Daumenring-Massivholz-Lesezubeh%C3%B6r/dp/B0B1WC141F",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "AliExpress: wooden thumb bookmark CHF 1.30, 9,000+ sold, 4.9 (checked by this agent).",
+          "source": "https://fr.aliexpress.com/w/wholesale-thumb-book-page-holder.html",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Saturated commodity",
+        "Thumb sizes vary",
+        "Cheap wood may splinter",
+        "Do not use the brand name 'Thumb Thing'"
+      ],
+      "supplier_offers": [
+        {
+          "supplier": "aliexpress-direct",
+          "url": "https://fr.aliexpress.com/w/wholesale-thumb-book-page-holder.html",
+          "price": 1.3,
+          "currency": "CHF",
+          "shipping_cost": null,
+          "shipping_days": null,
+          "ships_to": [
+            "CH"
+          ],
+          "rating": 4.9,
+          "orders": 9000,
+          "checked": "2026-12-08",
+          "notes": "indicative public listing (search-results page, prices shown in CHF to a Swiss visitor; 'free shipping' badge; shipping to CH, cost and days not verified on a product page). Wooden thumb bookmark; promo '3 USD off 3 items'."
+        }
+      ],
+      "rejection_reason": null
+    },
+    {
+      "id": "cozy-reading-set-bundle",
+      "name": "Cozy reading set (sleeve, page holder, mini annotation set, 2 flexible magnetic bookmarks)",
+      "niche": "reading-and-journaling-accessories",
+      "store": null,
+      "status": "selected",
+      "summary": "Gift-ready bundle around the padded sleeve; the store's main product.",
+      "why": "Lifts the order to ~CHF 45 (below the ~CHF 62 import-VAT line) and makes China shipping economic; equivalent items at Swiss bookstores cost about CHF 49.60 (derived).",
+      "target_price": {
+        "amount": 44.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 12.5,
+        "shipping": 5,
+        "currency": "CHF",
+        "basis": "Product: sleeve 6.50 + holder 2.00 + mini annotation set 3.00 + bookmarks 1.00 (estimates from the listings in the component products). Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": 49,
+      "scores": {
+        "demand": 4,
+        "competition": 3,
+        "margin": 3,
+        "organic_marketing": 5,
+        "shipping_feasibility": 4,
+        "risk": 4,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "Derived comparison: Orell Fuessli sleeve Fr. 19.90 + page holder Fr. 16.90 + sticky-notes set Fr. 8.90 + Ex Libris magnetic bookmarks CHF 3.90 = CHF 49.60.",
+          "source": "https://www.orellfuessli.ch/kategorie/haftnotizen-32549/",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "BookTok drove 28 million book sales in Germany in 2025 (EUR 482m); the BookTok bestseller list covers Switzerland since 2024 (TikTok press release).",
+          "source": "https://newsroom.tiktok.com/booktok-50-millionen?lang=de-DE",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Bookmarks must be flexible magnetic-sheet type, not small neodymium magnets (red list A10 #4); no child-oriented motifs",
+        "Above CHF 62 only if combined with other items: the cart needs the import-charge notice (legal research A9)",
+        "Needs one consolidated parcel (CJ); four AliExpress sellers would mean four parcels",
+        "Landed cost unverified until samples and CJ quotes exist"
+      ],
+      "supplier_offers": [],
+      "rejection_reason": null
+    },
+    {
+      "id": "annotation-kit",
+      "name": "Annotation kit (transparent notes, tabs, pastel highlighters, pouch)",
+      "niche": "reading-and-journaling-accessories",
+      "store": null,
+      "status": "shortlisted",
+      "summary": "Curated BookTok annotation kit; mainly a bundle component.",
+      "why": "'Annotate with me' is a recognisable BookTok format.",
+      "target_price": {
+        "amount": 16.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 6,
+        "shipping": 3.5,
+        "currency": "CHF",
+        "basis": "Product: AliExpress transparent pad CHF 1.12 (3,000+ sold), tabs CHF 0.95-2.86, highlighters and pouch estimated CHF 3.50. Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": 30,
+      "scores": {
+        "demand": 4,
+        "competition": 1,
+        "margin": 2,
+        "organic_marketing": 4,
+        "shipping_feasibility": 5,
+        "risk": 4,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "Ex Libris: Korsch 'Sticky Notes Harmonie' (300 notes) CHF 11.80.",
+          "source": "https://www.exlibris.ch/de/buecher-buch/deutschsprachige-buecher/sticky-notes-harmonie/id/9783731881827/",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Amazon.de: Forhome 700 transparent notes + 6 highlighters EUR 4.99; Hoiny 1,000 sheets EUR 7.99 (3,283 ratings).",
+          "source": "https://www.amazon.de/Transparent-Haftnotizen-Durchsichtige-Highlighter-Notizb%C3%BCcher/dp/B0CRHPP1TV",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "AliExpress transparent sticky notes CHF 0.95-3.56, 2,000-3,000+ sold.",
+          "source": "https://fr.aliexpress.com/w/wholesale-transparent-sticky-notes-for-books.html",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "No scented pens or highlighters (scented products are red-list territory, A10 #8); not marketed to children",
+        "Amazon.de anchors at EUR 3-8: standalone it is weak",
+        "Adhesive residue or highlighter bleed-through complaints"
+      ],
+      "supplier_offers": [
+        {
+          "supplier": "aliexpress-direct",
+          "url": "https://fr.aliexpress.com/w/wholesale-transparent-sticky-notes-for-books.html",
+          "price": 1.12,
+          "currency": "CHF",
+          "shipping_cost": null,
+          "shipping_days": null,
+          "ships_to": [
+            "CH"
+          ],
+          "rating": 4.8,
+          "orders": 3000,
+          "checked": "2026-12-08",
+          "notes": "indicative public listing (search-results page, prices shown in CHF to a Swiss visitor; 'free shipping' badge; shipping to CH, cost and days not verified on a product page). 50-sheet transparent pad."
+        }
+      ],
+      "rejection_reason": null
+    },
+    {
+      "id": "leather-travel-journal",
+      "name": "Leather refillable travel journal (A6 or standard)",
+      "niche": "reading-and-journaling-accessories",
+      "store": null,
+      "status": "selected",
+      "summary": "Cowhide cover with elastic band and refill inserts; journaling hero product.",
+      "why": "Etsy says traveler journal searches doubled; 'set up my journal' content. Selected as the store's fourth product (highest margin of the remaining candidates, 4,000+ sold at 4.9 on the supplier side) on condition that a Swiss or German retail price check confirms the CHF 34.90 target before listing.",
+      "target_price": {
+        "amount": 34.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 8,
+        "shipping": 4.5,
+        "currency": "CHF",
+        "basis": "Product: AliExpress genuine cowhide cover CHF 6.24 (4,000+ sold, 4.9), A6 CHF 6.68 (1,000+), handmade CHF 7.96. Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": 55,
+      "scores": {
+        "demand": 4,
+        "competition": 3,
+        "margin": 4,
+        "organic_marketing": 4,
+        "shipping_feasibility": 5,
+        "risk": 3,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "Etsy SS26 'Dear Diary': traveler journal searches doubled, journal charms +395%.",
+          "source": "https://community.etsy.com/forum/etsy-success-300/topic/etsy-insights-explore-the-trends-shaping-spring-and-summer-2026-165859/",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "AliExpress leather travel journals CHF 0.95-14.10; cowhide cover CHF 6.24 with 4,000+ sold.",
+          "source": "https://fr.aliexpress.com/w/wholesale-travelers-notebook.html",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "No Swiss or German retail price collected: target price unvalidated",
+        "'Traveler's Notebook' is reportedly a trademark of Traveler's Company (unverified here): never use it in titles",
+        "Leather smell and stitching vary",
+        "Skin-contact leather: ask the supplier for a chromium VI test report; whether Swiss chemical rules require one is a question for the legal agent"
+      ],
+      "supplier_offers": [
+        {
+          "supplier": "aliexpress-direct",
+          "url": "https://fr.aliexpress.com/w/wholesale-travelers-notebook.html",
+          "price": 6.24,
+          "currency": "CHF",
+          "shipping_cost": null,
+          "shipping_days": null,
+          "ships_to": [
+            "CH"
+          ],
+          "rating": 4.9,
+          "orders": 4000,
+          "checked": "2026-12-08",
+          "notes": "indicative public listing (search-results page, prices shown in CHF to a Swiss visitor; 'free shipping' badge; shipping to CH, cost and days not verified on a product page). Genuine cowhide cover."
+        }
+      ],
+      "rejection_reason": null
+    },
+    {
+      "id": "german-reading-journal-pod",
+      "name": "German-language reading journal (own design, print on demand)",
+      "niche": "reading-and-journaling-accessories",
+      "store": null,
+      "status": "candidate",
+      "summary": "A5 reading tracker designed in German, printed on demand (ideally in Switzerland).",
+      "why": "The one product that is not a commodity; monthly 'fill my reading journal' content.",
+      "target_price": {
+        "amount": 24.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": null,
+        "shipping": null,
+        "currency": "CHF",
+        "basis": "Cost unknown: no POD journal price retrieved and Gelato's Swiss notebook range is unverified. Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": null,
+      "scores": {
+        "demand": 3,
+        "competition": 2,
+        "margin": 3,
+        "organic_marketing": 4,
+        "shipping_feasibility": 5,
+        "risk": 4,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "Orell Fuessli: 'Book Journal' (Bassermann, 160 pages) Fr. 16.90.",
+          "source": "https://www.orellfuessli.ch/shop/home/artikeldetails/A1077077256",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Ex Libris: 'Wort Welten Buchjournal XXL' CHF 23.20.",
+          "source": "https://www.exlibris.ch/de/buecher-buch/deutschsprachige-buecher/lisa-wirth/wort-welten-buchjournal-xxl-lesetagebuch-amp-buchjournal-fue/id/9783989423596/",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Ex Libris: Panini 'Reading Journal' CHF 35.90.",
+          "source": "https://exlibris.ch/de/buecher-buch/deutschsprachige-buecher/panini-books/reading-journal/id/9783833247309",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "German publishers already sell reading journals at CHF 16-24",
+        "Needs original layout design",
+        "POD journal cost could kill the margin"
+      ],
+      "supplier_offers": [],
+      "rejection_reason": null
+    },
+    {
+      "id": "magnetic-bookmarks",
+      "name": "Magnetic bookmarks (art motifs)",
+      "niche": "reading-and-journaling-accessories",
+      "store": null,
+      "status": "candidate",
+      "summary": "Folded magnetic clip bookmarks, public-domain art motifs; bundle filler.",
+      "why": "Cheap filler that makes bundles feel generous.",
+      "target_price": {
+        "amount": 6.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 1,
+        "shipping": 0.3,
+        "currency": "CHF",
+        "basis": "Product: AliExpress 2-pack CHF 0.95 (20,000+ sold), 12 art bookmarks CHF 2.16. Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2). Add-on: the margin assumes it ships in the same parcel as a main item and shares that order's fixed fees; as a standalone order (own parcel CHF 3.50 est., full per-order fees) the margin would be 20%."
+      },
+      "est_gross_margin_pct": 73,
+      "scores": {
+        "demand": 3,
+        "competition": 1,
+        "margin": 5,
+        "organic_marketing": 2,
+        "shipping_feasibility": 5,
+        "risk": 3,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "Ex Libris: magnetic bookmark set of 4 CHF 3.90 (page fetched by research sub-agent).",
+          "source": "https://www.exlibris.ch/de/geschenke-fun/originelles/magnet-lesezeichen-set-a-4-stk-/id/5055071504327/",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "AliExpress magnetic bookmarks CHF 0.95-2.76, up to 20,000+ sold.",
+          "source": "https://fr.aliexpress.com/w/wholesale-magnetic-bookmark.html",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "No standalone margin after shipping",
+        "Many designs are child-oriented; use adult/public-domain art only",
+        "Red list A10 #4 names magnets among items attractive to children: flexible sheet magnets only, no small neodymium magnets"
+      ],
+      "supplier_offers": [
+        {
+          "supplier": "aliexpress-direct",
+          "url": "https://fr.aliexpress.com/w/wholesale-magnetic-bookmark.html",
+          "price": 2.16,
+          "currency": "CHF",
+          "shipping_cost": null,
+          "shipping_days": null,
+          "ships_to": [
+            "CH"
+          ],
+          "rating": null,
+          "orders": 4000,
+          "checked": "2026-12-08",
+          "notes": "indicative public listing (search-results page, prices shown in CHF to a Swiss visitor; 'free shipping' badge; shipping to CH, cost and days not verified on a product page). 12 Van Gogh/Monet bookmarks."
+        }
+      ],
+      "rejection_reason": null
+    },
+    {
+      "id": "washi-tape-set",
+      "name": "Washi tape set (journaling filler)",
+      "niche": "reading-and-journaling-accessories",
+      "store": null,
+      "status": "candidate",
+      "summary": "10-32 rolls; inside journal bundles only.",
+      "why": "Journal set-up content.",
+      "target_price": {
+        "amount": 9.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 3.2,
+        "shipping": 0.5,
+        "currency": "CHF",
+        "basis": "Product: AliExpress 32 floral rolls CHF 3.21 (4,000+ sold), 10 vintage rolls CHF 3.55. Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2). Add-on: the margin assumes it ships in the same parcel as a main item and shares that order's fixed fees; as a standalone order (own parcel CHF 3.50 est., full per-order fees) the margin would be 19%."
+      },
+      "est_gross_margin_pct": 55,
+      "scores": {
+        "demand": 3,
+        "competition": 1,
+        "margin": 4,
+        "organic_marketing": 3,
+        "shipping_feasibility": 5,
+        "risk": 4,
+        "longevity": 3
+      },
+      "evidence": [
+        {
+          "claim": "AliExpress washi tape sets CHF 0.95-7.26, 2,000-4,000+ sold.",
+          "source": "https://fr.aliexpress.com/w/wholesale-washi-tape-set.html",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "No Swiss retail price collected",
+        "Prints copied from washi designers"
+      ],
+      "supplier_offers": [
+        {
+          "supplier": "aliexpress-direct",
+          "url": "https://fr.aliexpress.com/w/wholesale-washi-tape-set.html",
+          "price": 3.21,
+          "currency": "CHF",
+          "shipping_cost": null,
+          "shipping_days": null,
+          "ships_to": [
+            "CH"
+          ],
+          "rating": 4.9,
+          "orders": 4000,
+          "checked": "2026-12-08",
+          "notes": "indicative public listing (search-results page, prices shown in CHF to a Swiss visitor; 'free shipping' badge; shipping to CH, cost and days not verified on a product page). 32 floral rolls."
+        }
+      ],
+      "rejection_reason": null
+    },
+    {
+      "id": "book-stand",
+      "name": "Wooden book stand/holder",
+      "niche": "reading-and-journaling-accessories",
+      "store": null,
+      "status": "rejected",
+      "summary": "Foldable reading stand.",
+      "why": "Reading comfort.",
+      "target_price": {
+        "amount": 39.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": null,
+        "shipping": null,
+        "currency": "CHF",
+        "basis": "Not costed. Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": null,
+      "scores": {
+        "demand": 3,
+        "competition": 2,
+        "margin": 2,
+        "organic_marketing": 3,
+        "shipping_feasibility": 1,
+        "risk": 4,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "Galaxus lists Bookchair reading stands (price not captured).",
+          "source": "https://www.galaxus.ch/de/s14/product/bookchair-the-professional-bookrest-265-x-35-x-5-cm-buchstuetze-34516632",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "0.4-1.5 kg, bulky, hinges can break"
+      ],
+      "supplier_offers": [],
+      "rejection_reason": "Heavy and bulky (0.4-1.5 kg) for China shipping; Bookchair and Relaxdays already hold the Swiss shelf."
+    },
+    {
+      "id": "letter-writing-set",
+      "name": "Letter-writing paper set",
+      "niche": "reading-and-journaling-accessories",
+      "store": null,
+      "status": "rejected",
+      "summary": "Stationery sets for pen pals.",
+      "why": "Pinterest 'Pen Pals' trend.",
+      "target_price": {
+        "amount": 14.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": null,
+        "shipping": null,
+        "currency": "CHF",
+        "basis": "Not costed. Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": null,
+      "scores": {
+        "demand": 2,
+        "competition": 3,
+        "margin": 2,
+        "organic_marketing": 3,
+        "shipping_feasibility": 5,
+        "risk": 2,
+        "longevity": 3
+      },
+      "evidence": [
+        {
+          "claim": "AliExpress letter sets CHF 0.95-12.53, mostly under 130 sold; Chinese-text/kawaii designs, one character-IP listing.",
+          "source": "https://fr.aliexpress.com/w/wholesale-letter-writing-set.html",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "IP characters",
+        "Weak demand signal"
+      ],
+      "supplier_offers": [],
+      "rejection_reason": "Weak demand signal and IP-laden designs; if pursued, print own designs via POD."
+    },
+    {
+      "id": "book-light-rechargeable",
+      "name": "Rechargeable clip-on book light",
+      "niche": "reading-and-journaling-accessories",
+      "store": null,
+      "status": "rejected",
+      "summary": "Clip-on LED reading light.",
+      "why": "Natural BookTok upsell.",
+      "target_price": {
+        "amount": 19.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": null,
+        "shipping": null,
+        "currency": "CHF",
+        "basis": "Not costed. Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": null,
+      "scores": {
+        "demand": 4,
+        "competition": 2,
+        "margin": 3,
+        "organic_marketing": 4,
+        "shipping_feasibility": 3,
+        "risk": 1,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "BookTok drove 28 million book sales in Germany in 2025 (EUR 482m); the BookTok bestseller list covers Switzerland since 2024 (TikTok press release).",
+          "source": "https://newsroom.tiktok.com/booktok-50-millionen?lang=de-DE",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Li-ion battery and electrical conformity (CE/EMC, battery transport rules) cannot be verified"
+      ],
+      "supplier_offers": [],
+      "rejection_reason": "Excluded category: contains a lithium battery and electronics whose conformity we cannot verify."
+    },
+    {
+      "id": "peak-contour-poster-30x40",
+      "name": "Peak contour poster 30x40 cm (Swiss peaks, e.g. Matterhorn, Eiger, Pilatus, Säntis)",
+      "niche": "swiss-map-art-pod",
+      "store": null,
+      "status": "selected",
+      "summary": "Minimal contour-line poster generated from swisstopo elevation data, one design per well-known Swiss peak, printed on demand in Switzerland.",
+      "why": "Original design (no image-rights issue), production at Gelato's Swiss hub (no import VAT, no clearance fee, short transit; an internal advantage, not a sales claim), and the drawing animation can be rendered programmatically for TikTok/Pinterest.",
+      "target_price": {
+        "amount": 34.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 8,
+        "shipping": 7,
+        "currency": "CHF",
+        "basis": "Product: proxy CHF 8.00 for a 30x40 matte poster. POD cost is a proxy: Printful list price (30x40 cm enhanced matte poster EUR 8.41 incl. VAT, shipping from EUR 4.99; framed with mat from USD 22.95), because Gelato's Swiss prices returned 403. Domestic Swiss shipping CHF 7.00 for a poster tube, 9.00 framed, 2.50-3.00 flat (estimates). Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": 50,
+      "scores": {
+        "demand": 3,
+        "competition": 3,
+        "margin": 4,
+        "organic_marketing": 3,
+        "shipping_feasibility": 5,
+        "risk": 4,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "swisstopo free geodata may be used commercially and processed; source reference '© swisstopo' mandatory.",
+          "source": "https://www.swisstopo.admin.ch/ogd-conditions",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Switzerland is a Gelato production-hub country; >85% of Gelato orders produced in the destination country.",
+          "source": "https://support.gelato.com/en/articles/8996076-where-do-you-print-locally",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Printful 30x40 cm enhanced matte paper poster: from USD 8.25 (product data on page; search snippet showed EUR 8.41 incl. VAT, shipping from EUR 4.99). Used as cost proxy.",
+          "source": "https://www.printful.com/custom/wall-art/posters/enhanced-matte-paper-poster-cm",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Etsy (CH storefront, search snapshot): Switzerland elevation map print CHF 41.92 and topographic giclée poster CHF 32.61 with free shipping; Alps vintage relief map CHF 31.30; framed 3D Eiger map CHF 150.70.",
+          "source": "https://www.etsy.com/ch/market/switzerland_3d_map",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Etsy market page 'topographic map alps' shows many Alps contour prints; e.g. a Matterhorn minimalist contour print EUR 25.36 (search snapshot).",
+          "source": "https://www.etsy.com/market/topographic_map_alps",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Zazzle CH: retro Zermatt/Matterhorn travel poster CHF 35.15 (~28x39 cm).",
+          "source": "https://www.zazzle.ch/retro_swiss_travel_zermatt_and_mount_matterhorn_poster-228542456926778545",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "IKEA CH BILD 30x40 posters: CHF 4.95 single, CHF 14.95 for a 2-pack (low-price anchor).",
+          "source": "https://www.ikea.com/ch/en/p/bild-poster-three-cities-70521624/",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Etsy SS26 'Everyday Exhibits': wall art decor searches +110%, gallery print +80%.",
+          "source": "https://community.etsy.com/forum/etsy-success-300/topic/etsy-insights-explore-the-trends-shaping-spring-and-summer-2026-165859/",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Gelato CH price and product availability unverified",
+        "Topographic prints are common on Etsy",
+        "No Swiss cross or coat of arms in designs",
+        "Made-to-order: returns only for defects (state clearly)",
+        "No 'Swiss made', 'printed in Switzerland', Swiss-cross or similar origin claims in titles or ads (coordinator rule; MSchG Art. 47, UWG Art. 3, legal research A8); place names such as 'Matterhorn' describe the motif only.",
+        "Production location per order is Gelato's choice (over 85% in-country, not all): if an order is produced abroad, import charges can apply above CHF 62."
+      ],
+      "supplier_offers": [
+        {
+          "supplier": "gelato",
+          "url": "https://www.gelato.com/print-on-demand/switzerland",
+          "price": null,
+          "currency": "CHF",
+          "shipping_cost": null,
+          "shipping_days": null,
+          "ships_to": [
+            "CH"
+          ],
+          "rating": null,
+          "orders": null,
+          "checked": "2026-12-08",
+          "notes": "Swiss production hub per Gelato support page; page itself returned 403 to our fetcher; price must be read in the account."
+        }
+      ],
+      "rejection_reason": null
+    },
+    {
+      "id": "peak-contour-poster-50x70",
+      "name": "Peak contour poster 50x70 cm (Swiss peaks)",
+      "niche": "swiss-map-art-pod",
+      "store": null,
+      "status": "selected",
+      "summary": "Large format of the contour posters.",
+      "why": "Higher order value; produced in Switzerland by Gelato's hub, so the CHF 62 import line does not bind (if Gelato confirms CH production for this size).",
+      "target_price": {
+        "amount": 54.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 14,
+        "shipping": 7,
+        "currency": "CHF",
+        "basis": "Product: proxy CHF 14.00 for 50x70 (estimate scaled from the 30x40 proxy; no 50x70 price retrieved). POD cost is a proxy: Printful list price (30x40 cm enhanced matte poster EUR 8.41 incl. VAT, shipping from EUR 4.99; framed with mat from USD 22.95), because Gelato's Swiss prices returned 403. Domestic Swiss shipping CHF 7.00 for a poster tube, 9.00 framed, 2.50-3.00 flat (estimates). Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": 55,
+      "scores": {
+        "demand": 3,
+        "competition": 3,
+        "margin": 4,
+        "organic_marketing": 3,
+        "shipping_feasibility": 5,
+        "risk": 4,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "swisstopo free geodata may be used commercially and processed; source reference '© swisstopo' mandatory.",
+          "source": "https://www.swisstopo.admin.ch/ogd-conditions",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Switzerland is a Gelato production-hub country; >85% of Gelato orders produced in the destination country.",
+          "source": "https://support.gelato.com/en/articles/8996076-where-do-you-print-locally",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Etsy (CH storefront, search snapshot): Switzerland elevation map print CHF 41.92 and topographic giclée poster CHF 32.61 with free shipping; Alps vintage relief map CHF 31.30; framed 3D Eiger map CHF 150.70.",
+          "source": "https://www.etsy.com/ch/market/switzerland_3d_map",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Etsy SS26 'Everyday Exhibits': wall art decor searches +110%, gallery print +80%.",
+          "source": "https://community.etsy.com/forum/etsy-success-300/topic/etsy-insights-explore-the-trends-shaping-spring-and-summer-2026-165859/",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Cost proxy only",
+        "Frame not included; standard 50x70 frames are widely available in CH",
+        "No 'Swiss made', 'printed in Switzerland', Swiss-cross or similar origin claims in titles or ads (coordinator rule; MSchG Art. 47, UWG Art. 3, legal research A8); place names such as 'Matterhorn' describe the motif only.",
+        "Production location per order is Gelato's choice (over 85% in-country, not all): if an order is produced abroad, import charges can apply above CHF 62."
+      ],
+      "supplier_offers": [],
+      "rejection_reason": null
+    },
+    {
+      "id": "lake-depth-print-30x40",
+      "name": "Lake depth print 30x40 cm (bathymetry of Swiss lakes, e.g. Lake Zurich, Lake Lucerne, Lake Geneva)",
+      "niche": "swiss-map-art-pod",
+      "store": null,
+      "status": "selected",
+      "summary": "Depth-contour art of Swiss lakes from swisstopo lake-floor data.",
+      "why": "Differentiated from the common mountain topo prints; strong local identity ('my lake').",
+      "target_price": {
+        "amount": 34.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 8,
+        "shipping": 7,
+        "currency": "CHF",
+        "basis": "Product: proxy as for the 30x40 peak poster. POD cost is a proxy: Printful list price (30x40 cm enhanced matte poster EUR 8.41 incl. VAT, shipping from EUR 4.99; framed with mat from USD 22.95), because Gelato's Swiss prices returned 403. Domestic Swiss shipping CHF 7.00 for a poster tube, 9.00 framed, 2.50-3.00 flat (estimates). Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": 50,
+      "scores": {
+        "demand": 3,
+        "competition": 4,
+        "margin": 4,
+        "organic_marketing": 3,
+        "shipping_feasibility": 5,
+        "risk": 3,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "swisstopo free geodata may be used commercially and processed; source reference '© swisstopo' mandatory.",
+          "source": "https://www.swisstopo.admin.ch/ogd-conditions",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Switzerland is a Gelato production-hub country; >85% of Gelato orders produced in the destination country.",
+          "source": "https://support.gelato.com/en/articles/8996076-where-do-you-print-locally",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Etsy SS26 'Everyday Exhibits': wall art decor searches +110%, gallery print +80%.",
+          "source": "https://community.etsy.com/forum/etsy-success-300/topic/etsy-insights-explore-the-trends-shaping-spring-and-summer-2026-165859/",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Terms of the specific swisstopo lake-floor dataset (swissBATHY3D) not checked: verify it is among the free OGD products",
+        "No competitor search for lake bathymetry prints was possible (search budget exhausted): absence of competition is not proven",
+        "No 'Swiss made', 'printed in Switzerland', Swiss-cross or similar origin claims in titles or ads (coordinator rule; MSchG Art. 47, UWG Art. 3, legal research A8); place names such as 'Matterhorn' describe the motif only.",
+        "Production location per order is Gelato's choice (over 85% in-country, not all): if an order is produced abroad, import charges can apply above CHF 62."
+      ],
+      "supplier_offers": [],
+      "rejection_reason": null
+    },
+    {
+      "id": "hiking-region-map-poster",
+      "name": "Hiking region map poster 40x50 cm (e.g. Engadin, Berner Oberland, Alpstein)",
+      "niche": "swiss-map-art-pod",
+      "store": null,
+      "status": "selected",
+      "summary": "Stylised shaded-relief map with selected marked trails from swisstopo data.",
+      "why": "Ties into Switzerland's most popular sport (57% of residents hike); gift for hikers. Selected as the store's fourth product; it needs more design work than the contour posters, so it launches second.",
+      "target_price": {
+        "amount": 44.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 11,
+        "shipping": 7,
+        "currency": "CHF",
+        "basis": "Product: proxy CHF 11.00 for 40x50 (estimate). POD cost is a proxy: Printful list price (30x40 cm enhanced matte poster EUR 8.41 incl. VAT, shipping from EUR 4.99; framed with mat from USD 22.95), because Gelato's Swiss prices returned 403. Domestic Swiss shipping CHF 7.00 for a poster tube, 9.00 framed, 2.50-3.00 flat (estimates). Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": 53,
+      "scores": {
+        "demand": 3,
+        "competition": 3,
+        "margin": 4,
+        "organic_marketing": 3,
+        "shipping_feasibility": 5,
+        "risk": 4,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "swisstopo free geodata may be used commercially and processed; source reference '© swisstopo' mandatory.",
+          "source": "https://www.swisstopo.admin.ch/ogd-conditions",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "57% of Swiss residents (15+) hike (BASPO Sport Schweiz 2020 analysis).",
+          "source": "https://www.nau.ch/news/schweiz/schweizerinnen-und-schweizer-wanderten-2020-199-millionen-stunden-66111006",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Etsy (CH storefront, search snapshot): Switzerland elevation map print CHF 41.92 and topographic giclée poster CHF 32.61 with free shipping; Alps vintage relief map CHF 31.30; framed 3D Eiger map CHF 150.70.",
+          "source": "https://www.etsy.com/ch/market/switzerland_3d_map",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Trail data licensing: use swisstopo data only (not third-party trail apps)",
+        "Map design takes more effort than contour posters",
+        "No 'Swiss made', 'printed in Switzerland', Swiss-cross or similar origin claims in titles or ads (coordinator rule; MSchG Art. 47, UWG Art. 3, legal research A8); place names such as 'Matterhorn' describe the motif only.",
+        "Production location per order is Gelato's choice (over 85% in-country, not all): if an order is produced abroad, import charges can apply above CHF 62."
+      ],
+      "supplier_offers": [],
+      "rejection_reason": null
+    },
+    {
+      "id": "framed-contour-poster-30x40",
+      "name": "Framed contour poster 30x40 cm",
+      "niche": "swiss-map-art-pod",
+      "store": null,
+      "status": "shortlisted",
+      "summary": "Ready-to-hang version of the contour posters.",
+      "why": "Gift buyers want framed; higher order value, without import fees only if Gelato frames it in Switzerland.",
+      "target_price": {
+        "amount": 89,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 30,
+        "shipping": 9,
+        "currency": "CHF",
+        "basis": "Product: proxy CHF 30.00 (Printful framed with mat from USD 22.95 for the smallest size; 30x40 estimated higher). POD cost is a proxy: Printful list price (30x40 cm enhanced matte poster EUR 8.41 incl. VAT, shipping from EUR 4.99; framed with mat from USD 22.95), because Gelato's Swiss prices returned 403. Domestic Swiss shipping CHF 7.00 for a poster tube, 9.00 framed, 2.50-3.00 flat (estimates). Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": 50,
+      "scores": {
+        "demand": 3,
+        "competition": 3,
+        "margin": 4,
+        "organic_marketing": 3,
+        "shipping_feasibility": 2,
+        "risk": 3,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "Printful framed poster with mat: from USD 22.95 (size not stated).",
+          "source": "https://www.printful.com/custom/wall-art/framed-posters/framed-poster-with-frame-mat-cm",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Etsy (CH storefront, search snapshot): Switzerland elevation map print CHF 41.92 and topographic giclée poster CHF 32.61 with free shipping; Alps vintage relief map CHF 31.30; framed 3D Eiger map CHF 150.70.",
+          "source": "https://www.etsy.com/ch/market/switzerland_3d_map",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "CHF 89 is above the CHF 62 import line: if Gelato produces or frames it outside Switzerland, the customer pays import VAT plus a Swiss Post fee (CHF 13 + 3% for EU origin) at the door; confirm CH production for this SKU or show the import-charge notice before payment (legal research A9). Lower CX score.",
+        "Glazing can break in transit (fragile)",
+        "Gelato CH framed availability unverified",
+        "No 'Swiss made', 'printed in Switzerland', Swiss-cross or similar origin claims in titles or ads (coordinator rule; MSchG Art. 47, UWG Art. 3, legal research A8); place names such as 'Matterhorn' describe the motif only.",
+        "Production location per order is Gelato's choice (over 85% in-country, not all): if an order is produced abroad, import charges can apply above CHF 62."
+      ],
+      "supplier_offers": [],
+      "rejection_reason": null
+    },
+    {
+      "id": "swiss-dialect-print-a4",
+      "name": "Swiss-German dialect typography print A4",
+      "niche": "swiss-map-art-pod",
+      "store": null,
+      "status": "candidate",
+      "summary": "Typographic prints of dialect words and sayings; add-on line.",
+      "why": "Cheap add-on and gift; strongly local.",
+      "target_price": {
+        "amount": 19.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 5,
+        "shipping": 3,
+        "currency": "CHF",
+        "basis": "Product: estimate CHF 5.00 for an A4 print. POD cost is a proxy: Printful list price (30x40 cm enhanced matte poster EUR 8.41 incl. VAT, shipping from EUR 4.99; framed with mat from USD 22.95), because Gelato's Swiss prices returned 403. Domestic Swiss shipping CHF 7.00 for a poster tube, 9.00 framed, 2.50-3.00 flat (estimates). Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": 51,
+      "scores": {
+        "demand": 2,
+        "competition": 3,
+        "margin": 4,
+        "organic_marketing": 3,
+        "shipping_feasibility": 5,
+        "risk": 4,
+        "longevity": 3
+      },
+      "evidence": [
+        {
+          "claim": "Digitec lists Swiss-dialect postcards (Fotoeigenart 'Merci öich').",
+          "source": "https://www.digitec.ch/en/s1/product/fotoeigenart-postkarte-merci-oeich-1-pcs-greeting-cards-writing-paper-58181926",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Dialect copy needs native review",
+        "Demand size unknown",
+        "No 'Swiss made', 'printed in Switzerland', Swiss-cross or similar origin claims in titles or ads (coordinator rule; MSchG Art. 47, UWG Art. 3, legal research A8); place names such as 'Matterhorn' describe the motif only.",
+        "Production location per order is Gelato's choice (over 85% in-country, not all): if an order is produced abroad, import charges can apply above CHF 62."
+      ],
+      "supplier_offers": [],
+      "rejection_reason": null
+    },
+    {
+      "id": "dialect-greeting-cards-4pack",
+      "name": "Swiss-German dialect greeting cards (4-pack)",
+      "niche": "swiss-map-art-pod",
+      "store": null,
+      "status": "candidate",
+      "summary": "Folded cards for birthdays and Mother's Day.",
+      "why": "Mother's Day (2nd Sunday of May) falls in the launch window.",
+      "target_price": {
+        "amount": 16.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 6,
+        "shipping": 2.5,
+        "currency": "CHF",
+        "basis": "Product: estimate CHF 6.00 for 4 cards. POD cost is a proxy: Printful list price (30x40 cm enhanced matte poster EUR 8.41 incl. VAT, shipping from EUR 4.99; framed with mat from USD 22.95), because Gelato's Swiss prices returned 403. Domestic Swiss shipping CHF 7.00 for a poster tube, 9.00 framed, 2.50-3.00 flat (estimates). Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": 41,
+      "scores": {
+        "demand": 2,
+        "competition": 2,
+        "margin": 3,
+        "organic_marketing": 2,
+        "shipping_feasibility": 5,
+        "risk": 4,
+        "longevity": 3
+      },
+      "evidence": [
+        {
+          "claim": "Ex Libris sells saying postcards at CHF 3.90 each.",
+          "source": "https://www.exlibris.ch/de/geschenke-fun/originelles/moin-moewe-postkarte/id/2099901339713/",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Low order value",
+        "Gelato card availability in CH unverified",
+        "No 'Swiss made', 'printed in Switzerland', Swiss-cross or similar origin claims in titles or ads (coordinator rule; MSchG Art. 47, UWG Art. 3, legal research A8); place names such as 'Matterhorn' describe the motif only.",
+        "Production location per order is Gelato's choice (over 85% in-country, not all): if an order is produced abroad, import charges can apply above CHF 62."
+      ],
+      "supplier_offers": [],
+      "rejection_reason": null
+    },
+    {
+      "id": "personalised-hike-route-poster",
+      "name": "Personalised hike route poster (customer's own route)",
+      "niche": "swiss-map-art-pod",
+      "store": null,
+      "status": "candidate",
+      "summary": "Poster of a route the customer hiked, rendered on swisstopo relief.",
+      "why": "Highest willingness to pay; very shareable.",
+      "target_price": {
+        "amount": 59,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 11,
+        "shipping": 7,
+        "currency": "CHF",
+        "basis": "Product: proxy CHF 11.00 (40x50). POD cost is a proxy: Printful list price (30x40 cm enhanced matte poster EUR 8.41 incl. VAT, shipping from EUR 4.99; framed with mat from USD 22.95), because Gelato's Swiss prices returned 403. Domestic Swiss shipping CHF 7.00 for a poster tube, 9.00 framed, 2.50-3.00 flat (estimates). Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": 63,
+      "scores": {
+        "demand": 3,
+        "competition": 3,
+        "margin": 5,
+        "organic_marketing": 4,
+        "shipping_feasibility": 5,
+        "risk": 3,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "swisstopo free geodata may be used commercially and processed; source reference '© swisstopo' mandatory.",
+          "source": "https://www.swisstopo.admin.ch/ogd-conditions",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Needs a per-order rendering pipeline and manual QA",
+        "Customer route data is personal data (privacy notice needed)",
+        "Phase 2 only",
+        "No 'Swiss made', 'printed in Switzerland', Swiss-cross or similar origin claims in titles or ads (coordinator rule; MSchG Art. 47, UWG Art. 3, legal research A8); place names such as 'Matterhorn' describe the motif only.",
+        "Production location per order is Gelato's choice (over 85% in-country, not all): if an order is produced abroad, import charges can apply above CHF 62."
+      ],
+      "supplier_offers": [],
+      "rejection_reason": null
+    },
+    {
+      "id": "dog-snuffle-mat",
+      "name": "Snuffle mat for dogs",
+      "niche": "dog-enrichment-and-walks",
+      "store": null,
+      "status": "candidate",
+      "summary": "Felt/fleece snuffle mat ~40-70 cm.",
+      "why": "Most watchable dog clip; widest price gap of the dog items.",
+      "target_price": {
+        "amount": 29.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 6,
+        "shipping": 6,
+        "currency": "CHF",
+        "basis": "Product: AliExpress snuffle mats CHF 3.50-12.79 (4,000+ sold for top listings). Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": 50,
+      "scores": {
+        "demand": 4,
+        "competition": 2,
+        "margin": 4,
+        "organic_marketing": 5,
+        "shipping_feasibility": 3,
+        "risk": 3,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "Fressnapf CH: AniOne snuffle mat S CHF 16.95.",
+          "source": "https://www.fressnapf.ch/de/p/anione-schnueffelteppich-s-1358339/",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Galaxus: Trixie Junior snuffle mat CHF 18.50; Kerbl CHF 17.90-31.50.",
+          "source": "https://www.galaxus.ch/de/s15/product/trixie-junior-schnueffelteppich-hundespielzeug-13762277",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Brack: Hunter Billund snuffle mat CHF 38.90.",
+          "source": "https://www.brack.ch/hunter-hunde-spielzeug-billund-baer-schnueffelteppich-1561398",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "zooplus.ch shows a TIAKI snuffle mat 'Avocado' at CHF 7.90 and the kooa lick mat at CHF 3.50 (page fetched).",
+          "source": "https://www.zooplus.ch/shop/hunde/fressnapf/leckmatten/2172095",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "zooplus.de: Trixie Junior EUR 8.69, TIAKI 70x70 EUR 16.99.",
+          "source": "https://www.zooplus.de/shop/hunde/hundespielzeug/beschaeftigung/beschaeftigungsspielzeug/936811",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "AliExpress snuffle mats CHF 0.95-16.49; top listings 3,000-4,000+ sold.",
+          "source": "https://www.aliexpress.com/w/wholesale-snuffle-mat.html",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "zooplus.ch private label at CHF 7.90 undercuts",
+        "Chewed strips can be swallowed: 'use under supervision'",
+        "No anxiety/stress claims",
+        "Bulky"
+      ],
+      "supplier_offers": [
+        {
+          "supplier": "aliexpress-direct",
+          "url": "https://www.aliexpress.com/w/wholesale-snuffle-mat.html",
+          "price": 5.82,
+          "currency": "CHF",
+          "shipping_cost": null,
+          "shipping_days": null,
+          "ships_to": [
+            "CH"
+          ],
+          "rating": 4.9,
+          "orders": 4000,
+          "checked": "2026-12-08",
+          "notes": "indicative public listing (search-results page, prices shown in CHF to a Swiss visitor; 'free shipping' badge; shipping to CH, cost and days not verified on a product page). Snuffle mat for dogs."
+        }
+      ],
+      "rejection_reason": null
+    },
+    {
+      "id": "dog-enrichment-bundle",
+      "name": "Dog enrichment set (snuffle mat, lick mat, slow feeder)",
+      "niche": "dog-enrichment-and-walks",
+      "store": null,
+      "status": "candidate",
+      "summary": "Bundle of three enrichment items.",
+      "why": "Bundle to escape single-item price comparison.",
+      "target_price": {
+        "amount": 39.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 11.5,
+        "shipping": 7,
+        "currency": "CHF",
+        "basis": "Product: snuffle 6.00 + lick mat 2.50 + slow feeder 3.00 (estimates from AliExpress listings). Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": 41,
+      "scores": {
+        "demand": 4,
+        "competition": 1,
+        "margin": 3,
+        "organic_marketing": 5,
+        "shipping_feasibility": 3,
+        "risk": 3,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "zooplus.ch private-label equivalents: TIAKI snuffle mat CHF 7.90 + kooa lick mat CHF 3.50 + TIAKI slow feeder CHF 5.50 = CHF 16.90 (derived), i.e. our bundle would cost 2.4x.",
+          "source": "https://www.zooplus.ch/shop/hunde/fressnapf/kunststoff/fressnapf_einfarbig/2135825",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Value is weak against zooplus private label",
+        "Silicone food-contact claims need test reports",
+        "Whether the food-contact rules on the red list (A10 #7) cover pet bowls and lick mats is unclear: question for the legal agent"
+      ],
+      "supplier_offers": [],
+      "rejection_reason": null
+    },
+    {
+      "id": "dog-hike-set",
+      "name": "Dog hike set (2-in-1 water bottle, collapsible bowl, treat pouch, poop-bag dispenser)",
+      "niche": "dog-enrichment-and-walks",
+      "store": null,
+      "status": "candidate",
+      "summary": "Walk/hike bundle for Swiss trails.",
+      "why": "Fits Swiss hiking content.",
+      "target_price": {
+        "amount": 34.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 8,
+        "shipping": 5.5,
+        "currency": "CHF",
+        "basis": "Product: AliExpress 2-in-1 bottle USD 2.56 (summary), treat pouch CHF 2.16, bowl and dispenser estimated CHF 2.50. Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": 49,
+      "scores": {
+        "demand": 3,
+        "competition": 1,
+        "margin": 3,
+        "organic_marketing": 4,
+        "shipping_feasibility": 4,
+        "risk": 3,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "zooplus.ch: Nomad Tales 2-in-1 bottle CHF 10.50, 'Silicon Reisenapf' 500 ml CHF 2.90, Trixie poop-bag dispenser CHF 2.50, TIAKI treat pouch CHF 5.90 (sub-agent, pages fetched) = about CHF 21.80 combined (derived).",
+          "source": "https://www.zooplus.ch/shop/hunde/fressnapf/naepfe/1988745",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "AliExpress silicone treat pouches CHF 1.99-4.08, 659-2,000+ sold.",
+          "source": "https://www.aliexpress.com/w/wholesale-silicone-dog-treat-pouch.html",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Red list A10 #7 names bottles among food-contact items; a dog water bottle a person might also drink from needs a declaration of conformity or must be dropped",
+        "Bottles leak (main return driver)",
+        "Commodity items with CHF 2.50-10.50 Swiss anchors"
+      ],
+      "supplier_offers": [
+        {
+          "supplier": "aliexpress-direct",
+          "url": "https://www.aliexpress.com/w/wholesale-silicone-dog-treat-pouch.html",
+          "price": 2.16,
+          "currency": "CHF",
+          "shipping_cost": null,
+          "shipping_days": null,
+          "ships_to": [
+            "CH"
+          ],
+          "rating": 4.9,
+          "orders": 2000,
+          "checked": "2026-12-08",
+          "notes": "indicative public listing (search-results page, prices shown in CHF to a Swiss visitor; 'free shipping' badge; shipping to CH, cost and days not verified on a product page). Silicone treat pouch."
+        }
+      ],
+      "rejection_reason": null
+    },
+    {
+      "id": "dog-lick-mat",
+      "name": "Silicone lick mat with suction cups",
+      "niche": "dog-enrichment-and-walks",
+      "store": null,
+      "status": "rejected",
+      "summary": "Lick mat ~20x20 cm.",
+      "why": "Bath-time content.",
+      "target_price": {
+        "amount": 7.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 2.5,
+        "shipping": 3.5,
+        "currency": "CHF",
+        "basis": "Product: AliExpress basic mats CHF 1.59-4.19. Target price set just above the zooplus.ch private label (CHF 4.90) to show the margin at a price the Swiss market accepts. Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": 10,
+      "scores": {
+        "demand": 4,
+        "competition": 1,
+        "margin": 1,
+        "organic_marketing": 4,
+        "shipping_feasibility": 5,
+        "risk": 3,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "zooplus.ch shows a TIAKI snuffle mat 'Avocado' at CHF 7.90 and the kooa lick mat at CHF 3.50 (page fetched).",
+          "source": "https://www.zooplus.ch/shop/hunde/fressnapf/leckmatten/2172095",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "zooplus.ch TIAKI lick mat CHF 4.90.",
+          "source": "https://www.zooplus.ch/shop/hunde/hundespielzeug_hundesport/beschaeftigung/beschaeftigungsspielzeug/2454019",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Chewing",
+        "LickiMat shape lookalikes"
+      ],
+      "supplier_offers": [],
+      "rejection_reason": "Swiss private label at CHF 3.50-4.90 (zooplus.ch) leaves no room for a dropshipped item."
+    },
+    {
+      "id": "dog-collapsible-travel-bowl",
+      "name": "Collapsible silicone travel bowl",
+      "niche": "dog-enrichment-and-walks",
+      "store": null,
+      "status": "rejected",
+      "summary": "Folding bowl with carabiner.",
+      "why": "Hiking accessory.",
+      "target_price": {
+        "amount": 6.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 1.5,
+        "shipping": 3.5,
+        "currency": "CHF",
+        "basis": "Product: AliExpress folding bowls USD 0.99 promo (10,000+ sold, summary); CHF 1.50 assumed. Target price set near Swiss retail (CHF 2.90-11.90). Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": 12,
+      "scores": {
+        "demand": 3,
+        "competition": 1,
+        "margin": 1,
+        "organic_marketing": 3,
+        "shipping_feasibility": 5,
+        "risk": 4,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "zooplus.ch 'Silicon Reisenapf' 500 ml CHF 2.90, 1 l CHF 4.50.",
+          "source": "https://www.zooplus.ch/shop/hunde/fressnapf/naepfe/366074",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Commodity"
+      ],
+      "supplier_offers": [],
+      "rejection_reason": "Swiss retail CHF 2.90-4.50 (zooplus.ch); bundle filler at most."
+    },
+    {
+      "id": "dog-treat-pouch",
+      "name": "Silicone treat pouch",
+      "niche": "dog-enrichment-and-walks",
+      "store": null,
+      "status": "rejected",
+      "summary": "Clip-on treat pouch.",
+      "why": "Training accessory.",
+      "target_price": {
+        "amount": 8.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 2.16,
+        "shipping": 3.5,
+        "currency": "CHF",
+        "basis": "Product: AliExpress CHF 1.99-4.08. Target price set just above zooplus.ch private label (CHF 5.90). Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": 23,
+      "scores": {
+        "demand": 3,
+        "competition": 1,
+        "margin": 1,
+        "organic_marketing": 2,
+        "shipping_feasibility": 5,
+        "risk": 3,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "zooplus.ch TIAKI silicone treat pouch CHF 5.90.",
+          "source": "https://www.zooplus.ch/shop/hunde/fressnapf/naepfe/2067650",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Magnets if chewed"
+      ],
+      "supplier_offers": [],
+      "rejection_reason": "Saturated (2,000+ sold per AliExpress listing) and CHF 5.90 Swiss private label."
+    },
+    {
+      "id": "pilates-ring",
+      "name": "Pilates ring",
+      "niche": "home-pilates-accessories",
+      "store": null,
+      "status": "rejected",
+      "summary": "35-40 cm ring.",
+      "why": "Pilates trend.",
+      "target_price": {
+        "amount": 29.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": null,
+        "shipping": null,
+        "currency": "CHF",
+        "basis": "Supplier price not retrieved (AliExpress pages empty for the sub-agent). Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": null,
+      "scores": {
+        "demand": 4,
+        "competition": 1,
+        "margin": 1,
+        "organic_marketing": 3,
+        "shipping_feasibility": 2,
+        "risk": 3,
+        "longevity": 3
+      },
+      "evidence": [
+        {
+          "claim": "Decathlon CH Domyos Pilates ring CHF 21.90.",
+          "source": "https://www.decathlon.ch/de/p/pilates-ring/_/R-p-9224",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Decathlon DE Domyos ring EUR 14.99.",
+          "source": "https://www.decathlon.de/p/pilates-ring-ergonomisch-schwarz/9224/c251c251m8229681",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Bulky 40 cm parcel"
+      ],
+      "supplier_offers": [],
+      "rejection_reason": "Decathlon own brand at CHF 21.90 sets the ceiling; bulky parcel."
+    },
+    {
+      "id": "mini-pilates-ball",
+      "name": "Mini Pilates ball 24 cm",
+      "niche": "home-pilates-accessories",
+      "store": null,
+      "status": "rejected",
+      "summary": "Soft PVC ball.",
+      "why": "Common prop.",
+      "target_price": {
+        "amount": 14.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": null,
+        "shipping": null,
+        "currency": "CHF",
+        "basis": "Supplier price not retrieved. Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": null,
+      "scores": {
+        "demand": 4,
+        "competition": 1,
+        "margin": 1,
+        "organic_marketing": 3,
+        "shipping_feasibility": 5,
+        "risk": 2,
+        "longevity": 3
+      },
+      "evidence": [
+        {
+          "claim": "Decathlon CH Domyos Pilates ball 240 mm CHF 6.90-7.40.",
+          "source": "https://www.decathlon.ch/de/p/pilatesball-durchmesser-240-mm-blau/_/R-p-305188",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "PVC phthalates (REACH)"
+      ],
+      "supplier_offers": [],
+      "rejection_reason": "Decathlon sells it at CHF 6.90; PVC phthalate compliance unverifiable."
+    },
+    {
+      "id": "fabric-resistance-bands",
+      "name": "Fabric resistance bands (3-pack)",
+      "niche": "home-pilates-accessories",
+      "store": null,
+      "status": "rejected",
+      "summary": "Fabric loop bands.",
+      "why": "Glute workouts.",
+      "target_price": {
+        "amount": 24.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": null,
+        "shipping": null,
+        "currency": "CHF",
+        "basis": "Supplier price not retrieved. Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": null,
+      "scores": {
+        "demand": 4,
+        "competition": 1,
+        "margin": 2,
+        "organic_marketing": 4,
+        "shipping_feasibility": 5,
+        "risk": 3,
+        "longevity": 3
+      },
+      "evidence": [
+        {
+          "claim": "Decathlon CH Domyos textile mini band from CHF 5.90; Tunturi 3-set CHF 26.90 at Galaxus.",
+          "source": "https://www.decathlon.ch/en/p/mini-bande-elastique-fitness-resistance-5-kg-textile-turquoise/_/R-p-325119",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Latex labelling",
+        "Most saturated fitness content"
+      ],
+      "supplier_offers": [],
+      "rejection_reason": "Decathlon CHF 5.90 per band; saturated."
+    },
+    {
+      "id": "pilates-grip-socks",
+      "name": "Pilates grip socks (multi-pack)",
+      "niche": "home-pilates-accessories",
+      "store": null,
+      "status": "rejected",
+      "summary": "Anti-slip socks.",
+      "why": "Reformer look.",
+      "target_price": {
+        "amount": 24.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": null,
+        "shipping": null,
+        "currency": "CHF",
+        "basis": "Supplier price not retrieved. Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": null,
+      "scores": {
+        "demand": 4,
+        "competition": 1,
+        "margin": 2,
+        "organic_marketing": 4,
+        "shipping_feasibility": 5,
+        "risk": 2,
+        "longevity": 3
+      },
+      "evidence": [
+        {
+          "claim": "Decathlon CH Domyos grip socks CHF 8.40-8.90.",
+          "source": "https://www.decathlon.ch/de/p/anti-rutsch-socken-damen-grau/_/R-p-339174",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Sizing returns, cannot resell returned socks"
+      ],
+      "supplier_offers": [],
+      "rejection_reason": "Sizing-dependent apparel (returns) and Decathlon CHF 8.40 anchor."
+    },
+    {
+      "id": "ankle-wrist-weights",
+      "name": "Ankle/wrist weights 2 x 0.5 kg",
+      "niche": "home-pilates-accessories",
+      "store": null,
+      "status": "rejected",
+      "summary": "Neoprene cuffs.",
+      "why": "Pilates add-on.",
+      "target_price": {
+        "amount": 24.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": null,
+        "shipping": null,
+        "currency": "CHF",
+        "basis": "Supplier price not retrieved. Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": null,
+      "scores": {
+        "demand": 3,
+        "competition": 1,
+        "margin": 1,
+        "organic_marketing": 3,
+        "shipping_feasibility": 1,
+        "risk": 3,
+        "longevity": 3
+      },
+      "evidence": [
+        {
+          "claim": "Decathlon CH Domyos weights 2 x 0.5 kg CHF 12.90.",
+          "source": "https://www.decathlon.ch/de/p/gewichtsmanschetten-hand-und-fussgelenke-2-x-0-5-kg/359250/m8916668",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "1.1-1.2 kg shipped",
+        "Bangle look is a brand's trade dress"
+      ],
+      "supplier_offers": [],
+      "rejection_reason": "Heavy to ship and Decathlon CHF 12.90 anchor."
+    },
+    {
+      "id": "core-sliders",
+      "name": "Core sliders (2-pack)",
+      "niche": "home-pilates-accessories",
+      "store": null,
+      "status": "candidate",
+      "summary": "Gliding discs.",
+      "why": "No clear Decathlon own-brand anchor in CH.",
+      "target_price": {
+        "amount": 19.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": null,
+        "shipping": null,
+        "currency": "CHF",
+        "basis": "Supplier price not retrieved. Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": null,
+      "scores": {
+        "demand": 3,
+        "competition": 2,
+        "margin": 3,
+        "organic_marketing": 4,
+        "shipping_feasibility": 5,
+        "risk": 4,
+        "longevity": 3
+      },
+      "evidence": [
+        {
+          "claim": "Galaxus GladiatorFit core sliders about CHF 15.50; Manor CHF 19-22.",
+          "source": "https://www.galaxus.ch/de/s3/product/gladiatorfit-core-sliders-bauchtrainer-13241805",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Floor scratches",
+        "No fat-burn claims"
+      ],
+      "supplier_offers": [],
+      "rejection_reason": null
+    },
+    {
+      "id": "pilates-bar-kit",
+      "name": "Pilates bar kit with bands",
+      "niche": "home-pilates-accessories",
+      "store": null,
+      "status": "candidate",
+      "summary": "Split bar with two tube bands and foot loops.",
+      "why": "'Reformer at home' angle; no Decathlon own-brand equivalent.",
+      "target_price": {
+        "amount": 34.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": null,
+        "shipping": null,
+        "currency": "CHF",
+        "basis": "Supplier price not retrieved. Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": null,
+      "scores": {
+        "demand": 4,
+        "competition": 2,
+        "margin": 3,
+        "organic_marketing": 5,
+        "shipping_feasibility": 2,
+        "risk": 2,
+        "longevity": 3
+      },
+      "evidence": [
+        {
+          "claim": "Galaxus HMS Pilates set CHF 24.50; Amazon.de Relaxdays EUR 13.99.",
+          "source": "https://www.galaxus.ch/en/s3/product/hms-multifunctional-set-for-pilates-dc31-092-m-resistance-bands-34769690",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Tube snapping (injury liability)",
+        "Long, heavier parcel"
+      ],
+      "supplier_offers": [],
+      "rejection_reason": null
+    },
+    {
+      "id": "soil-blocker",
+      "name": "Soil blocker (seedling block maker)",
+      "niche": "balcony-and-seed-starting",
+      "store": null,
+      "status": "rejected",
+      "summary": "Hand tool that presses soil blocks.",
+      "why": "Seed-starting trend, Q1 timing.",
+      "target_price": {
+        "amount": 49.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 21.41,
+        "shipping": 6,
+        "currency": "CHF",
+        "basis": "Product: AliExpress CHF 16.86-34.82, 3-57 sold. Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": 36,
+      "scores": {
+        "demand": 2,
+        "competition": 4,
+        "margin": 2,
+        "organic_marketing": 3,
+        "shipping_feasibility": 3,
+        "risk": 4,
+        "longevity": 2
+      },
+      "evidence": [
+        {
+          "claim": "AliExpress soil blockers CHF 16.86-34.82 with 3-57 sold.",
+          "source": "https://www.aliexpress.com/w/wholesale-soil-blocker.html",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Seasonal",
+        "Expensive supply"
+      ],
+      "supplier_offers": [],
+      "rejection_reason": "Supply is expensive, demand unproven in this channel and the season is short."
+    },
+    {
+      "id": "padel-overgrip",
+      "name": "Padel overgrips",
+      "niche": "padel-accessories",
+      "store": null,
+      "status": "rejected",
+      "summary": "Grip tape.",
+      "why": "Padel growth.",
+      "target_price": {
+        "amount": 9.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": null,
+        "shipping": null,
+        "currency": "CHF",
+        "basis": "Not costed. Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": null,
+      "scores": {
+        "demand": 4,
+        "competition": 1,
+        "margin": 1,
+        "organic_marketing": 2,
+        "shipping_feasibility": 5,
+        "risk": 4,
+        "longevity": 3
+      },
+      "evidence": [
+        {
+          "claim": "Decathlon CH Kuikma overgrips CHF 4.50-5.90; 12-pack CHF 14.90.",
+          "source": "https://www.decathlon.ch/de/mehr-als-140-sportarten/padel/griffbander-und-overgrips",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Commodity"
+      ],
+      "supplier_offers": [],
+      "rejection_reason": "Consumable sold at CHF 4.50-5.90 by Decathlon CH."
+    }
+  ]
+}
