@@ -15,6 +15,20 @@ export const titles = {
   returns: 'Rückgabe und Gewährleistung',
 };
 
+/**
+ * Meta descriptions (70–155 characters with a typical store name). The store may
+ * pass its own description to override one.
+ * @type {Record<string, (h: any) => string>}
+ */
+export const descriptions = {
+  impressum: (h) => `Impressum von ${h.storeNameText()}: wer den Online-Shop betreibt, wie Sie uns erreichen und wer für den Inhalt dieser Website verantwortlich ist.`,
+  privacy: (h) => `Datenschutz bei ${h.storeNameText()}: welche Personendaten wir bei Besuch, Kontakt und Bestellung bearbeiten, wie lange wir sie aufbewahren und Ihre Rechte.`,
+  terms: (h) => `AGB von ${h.storeNameText()}: Vertragsschluss, Preise, Zahlung, Lieferung, Gewährleistung, Rückgabe, Haftung und anwendbares Recht für Bestellungen.`,
+  shipping: (h) => `Versand bei ${h.storeNameText()}: Lieferländer, Bearbeitungs- und Lieferzeiten, Versandkosten, Zölle und Einfuhrabgaben sowie Sendungsverfolgung.`,
+  returns: (h) => `Rückgabe und Gewährleistung bei ${h.storeNameText()}: freiwillige Rückgabe, Rücksendung und ihre Kosten, Rückerstattung und was bei Mängeln gilt.`,
+};
+
+export const storeNameFallback = 'diesem Online-Shop';
 export const missingWord = 'Fehlt';
 export const lastUpdated = 'Stand';
 export const previewNote =

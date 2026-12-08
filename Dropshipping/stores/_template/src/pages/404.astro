@@ -1,9 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
-import { t, url } from '../lib/site.js';
+import { lang, store, t, url } from '../lib/site.js';
+
+// Meta description in the store voice (du in German), 70–155 characters.
+const description =
+  lang === 'de'
+    ? `Diese Seite gibt es nicht oder nicht mehr. Geh zurück zur Startseite von ${store.name} oder stöbere im Shop nach deinem Lieblingsstück.`
+    : `This page does not exist or has moved. Head back to the ${store.name} home page or browse the shop to find what you were looking for.`;
 ---
 
-<Base title={t.not_found_title} noUrl>
+<Base title={t.not_found_title} description={description} noUrl>
   <div class="container not-found">
     <p class="eyebrow">404</p>
     <h1>{t.not_found_title}</h1>

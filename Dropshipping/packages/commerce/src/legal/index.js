@@ -5,7 +5,7 @@
 // Usage (in a store page):
 //   import { renderLegalPage } from '@portfolio/commerce/legal';
 //   const page = renderLegalPage('privacy', { lang, store, operator, siteUrl, hosting, preview, updated });
-//   <h1>{page.title}</h1> <Fragment set:html={page.html} />
+//   <h1>{page.title}</h1> <Fragment set:html={page.html} />   (page.description: meta description)
 //
 // Missing operator data (OPERATOR_JSON) or store policies render as visible
 // <mark class="legal-placeholder"> elements and are listed in `placeholders`.
@@ -38,6 +38,7 @@ export { EU_EEA_COUNTRIES, hasEuMarket };
  * @property {LegalPageId} page
  * @property {LegalLang} lang
  * @property {string} title
+ * @property {string} description         Plain-text meta description (generic, names the store)
  * @property {string} updated
  * @property {string} html                Semantic HTML, headings start at <h2>
  * @property {{id: string, heading: string}[]} toc
@@ -105,6 +106,7 @@ export function renderLegalPage(page, ctx) {
     page,
     lang,
     title: dict.titles[page],
+    description: dict.descriptions[page](h),
     updated,
     html: parts.map((p) => toHtml(p)).join('\n'),
     toc: sections.map((s) => ({ id: s.id, heading: s.heading })),

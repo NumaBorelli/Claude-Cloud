@@ -30,7 +30,7 @@ The shape is in `docs/ARCHITECTURE.md`. Optional extras read by the renderer:
 
 - `lang` (`de`/`en`), `voice` (`none` default), `hook_variant`, `experiment_id`
 - `music`: `{ title, url, license, accessed, file }`. `file` is a local path (relative to the content file, the repo root or `--assets`). The renderer never downloads music. Without `music.file` the video is silent and the checklist tells the human to pick a TikTok Commercial Music Library sound in the app. A music file needs `url` and `license` (licence proof), otherwise the gate fails.
-- `cta_text` (end-card line, default "Link in bio" / "Link in der Bio"; only keep that default if the bio link is set), `cta_url`
+- `cta_text` (end-card line, default "Link in bio" / "Link in der Bio"; only keep that default if the bio link is set), `cta_url` (absolute, or relative to the store such as `products/<id>/`: a relative one is resolved against the store's `url` in `data/stores.json` once its `status` is `live`; until then caption.txt has no link and the checklist says "Link folgt, sobald der Shop live ist")
 - `free_claim_ok: true` allows the words gratis/kostenlos/free when the claim is true
 - `visual_assets: [{ src, kind, license, source }]` registers extra images or clips that are not in the catalog
 
@@ -50,7 +50,7 @@ assets present and raster/video (no SVG), every image listed in the catalog with
 
 ## Look and fonts
 
-Per-store look comes from `brands/<id>/` (tried in order: `--brand`, `<slug>`, the niche/brand id in `data/stores.json`): `tokens.json` (accent, background and text colours are found by key name such as `accent|primary`, `background|bg`, `text|foreground`, as hex), `fonts/*.ttf|otf` (woff2 is not supported by ffmpeg), `logo.png` for the end card (SVG cannot be rasterised by ffmpeg here; without a PNG the wordmark text is used). Anything missing falls back to the neutral default (navy background, amber accent) and bundled fonts, and `meta.json` lists what was missing under `brand.notes`.
+Per-store look comes from `brands/<id>/` (tried in order: `--brand`, `<slug>`, the niche/brand id in `data/stores.json`): `tokens.json` (accent, background and text colours are found by key name such as `accent|primary`, `background|bg`, `text|foreground`, as hex), `fonts/*.ttf|otf` (woff2 is not supported by ffmpeg), `logo.png` for the end card (SVG cannot be rasterised by ffmpeg here; without a PNG the wordmark text is used). Optional `tokens.json → video` keys set the video colours, fonts and logo files, and `video.captionBoxAlpha` (0–1, default 0.58) the opacity of the box behind body captions. Text joined with a no-break space (U+00A0) never wraps at that space. Anything missing falls back to the neutral default (navy background, amber accent) and bundled fonts, and `meta.json` lists what was missing under `brand.notes`.
 
 Bundled fonts (`marketing/fonts/`, SIL Open Font License 1.1, licence texts next to the files): Anton (headlines/hook) and Lato Bold (body), from the Google Fonts repository. The licences allow embedding in videos and redistribution with the font files; they may not be sold on their own.
 

@@ -430,3 +430,31 @@ test('updated date is shown and returned', () => {
   const de = renderLegalPage('impressum', ctx({ lang: 'de', updated: '2026-12-08' }));
   assert.ok(de.html.includes('8. Dezember 2026'));
 });
+
+test('every legal page has a generic meta description of 70-155 characters that names the store', () => {
+  for (const name of ['Niton', 'Fadenabend', 'Demo Store']) {
+    for (const lang of LEGAL_LANGS) {
+      const seen = new Set();
+      for (const page of LEGAL_PAGES) {
+        const { description, title } = renderLegalPage(page, { lang, store: makeStore({ name }), operator: null });
+        assert.equal(typeof description, 'string', `${lang} ${page}`);
+        assert.ok(description.length >= 70 && description.length <= 155, `${lang} ${page} (${name}): ${description.length} chars`);
+        assert.ok(description.includes(name), `${lang} ${page}: names the store`);
+        assert.notEqual(description, `${title} · ${name}`, 'not the old short fallback');
+        assert.doesNotMatch(description, /[<>]|legal-placeholder|ß/, `${lang} ${page}: plain text, Swiss spelling`);
+        seen.add(description);
+      }
+      assert.equal(seen.size, LEGAL_PAGES.length, `${lang}: descriptions are distinct`);
+    }
+  }
+});
+
+test('the meta description is plain text (the page escapes it); a blank store name falls back to a neutral word', () => {
+  const de = renderLegalPage('impressum', { lang: 'de', store: makeStore({ name: 'A & B <Shop>' }), operator });
+  assert.match(de.description, /^Impressum von A & B <Shop>: /, 'plain text; the page template escapes it');
+  const blank = renderLegalPage('shipping', { lang: 'de', store: makeStore({ name: '  ' }), operator: null });
+  assert.match(blank.description, /^Versand bei diesem Online-Shop: /);
+  assert.ok(blank.description.length >= 70);
+  const en = renderLegalPage('returns', { lang: 'en', store: makeStore({ name: '' }), operator: null });
+  assert.match(en.description, /^Returns and warranty at this online shop: /);
+});

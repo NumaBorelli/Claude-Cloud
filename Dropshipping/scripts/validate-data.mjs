@@ -9,6 +9,8 @@
 //   products[].niche -> niches.json      products[].store -> stores.json
 //   products[].supplier_offers[].supplier -> suppliers.json
 //   stores[].niche -> niches.json        stores[] building/preview/live -> stores/<slug>/package.json
+//   stores[] and the template fixture: provider configs, and the problems
+//     resolveCheckout() reports (warning in preview, error for a live store)
 //   catalog/<slug>.json: store == file name, store exists, research_id -> products.json,
 //                        price currency == store currency, local image files exist
 //   content/<slug>.json: store exists, concepts[].catalog_item -> catalog/<slug>.json
@@ -18,10 +20,8 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, join } from 'node:path';
-import { getProvider, PROVIDERS } from '../packages/commerce/src/checkout/index.js';
-import { validateAnalytics } from '../packages/commerce/src/analytics.js';
-import { shipsToMismatch } from '../packages/commerce/src/preview.js';
 import { BUILD_STATUSES, DATA, ROOT, gh, log, rel } from './lib/common.mjs';
+import { storeConfigFindings } from './lib/store-config.mjs';
 
 const strict = process.argv.includes('--strict');
 const SCHEMAS = join(ROOT, 'schemas');
@@ -159,20 +159,9 @@ for (const s of stores) {
   checkStoreConfig(s, where);
 }
 
-/** Provider-level checks shared by stores.json and the template fixture. */
+/** Provider-level checks shared by stores.json and the template fixture (scripts/lib/store-config.mjs). */
 function checkStoreConfig(s, where) {
-  const c = s.checkout ?? {};
-  if (c.provider && PROVIDERS[c.provider] && ['configured', 'tested'].includes(c.status)) {
-    for (const p of getProvider(c.provider).validateConfig(c)) err(where, `store "${s.slug}": ${p}`);
-  }
-  for (const p of validateAnalytics(s.analytics)) err(where, `store "${s.slug}": ${p}`);
-  const mismatch = shipsToMismatch(s);
-  if (mismatch) (s.status === 'live' ? err : warn)(where, `store "${s.slug}": policies.ships_to must match markets (${mismatch})`);
-  if (s.status === 'live') {
-    if (c.status !== 'tested' || c.provider === 'none')
-      err(where, `store "${s.slug}" is live but checkout is not "tested" (docs/DECISIONS.md D4)`);
-    warn(where, `store "${s.slug}" is live: the build also requires OPERATOR_JSON and complete policies`);
-  }
+  for (const f of storeConfigFindings(s)) (f.level === 'error' ? err : warn)(where, f.msg);
 }
 
 // Template fixture (DEMO, not in stores.json)

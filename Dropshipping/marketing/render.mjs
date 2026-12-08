@@ -28,6 +28,9 @@ const LIMITS = { minDur: 8, maxDur: 60, softMaxDur: 40, maxMB: 50, maxCaptionCha
   maxBeatChars: 100, maxCps: 22, minBeatDur: 1.2, maxLines: 4, lufsMin: -16, lufsMax: -12, tpMax: -1.0 };
 const DEFAULT_FONT_HEAD = path.join(HERE, 'fonts', 'Anton-Regular.ttf');
 const DEFAULT_FONT_BODY = path.join(HERE, 'fonts', 'Lato-Bold.ttf');
+// Opacity of the box behind body (non-hook) captions; a brand overrides it with tokens.json video.captionBoxAlpha.
+export const DEFAULT_CAPTION_BOX_ALPHA = 0.58;
+const HOOK_BOX_ALPHA = 0.92;
 
 // ---------- small utils ----------
 const sha256 = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
@@ -61,7 +64,7 @@ function parseArgs(argv) {
 }
 
 // ---------- TTF metrics (text measuring without a browser) ----------
-function loadFontMetrics(file) {
+export function loadFontMetrics(file) {
   const fallback = { measure: (s, size) => [...s].length * size * 0.55, has: () => true, lineH: (size) => size * 1.3, ok: false };
   try {
     const b = fs.readFileSync(file);
@@ -140,13 +143,13 @@ function lum(hex) {
 }
 const readableOn = (bg) => (lum(bg) > 0.4 ? '#111111' : '#ffffff');
 
-function loadBrand(slug, storeInfo, brandOpt, notes) {
+export function loadBrand(slug, storeInfo, brandOpt, notes) {
   const cands = [];
   if (brandOpt) cands.push(path.resolve(brandOpt));
   for (const id of [slug, storeInfo?.niche, storeInfo?.niche_id, storeInfo?.brand, storeInfo?.brand_id].filter(Boolean)) cands.push(path.join(ROOT, 'brands', id));
   const dir = cands.find(isDir) || null;
   const brand = { dir, name: storeInfo?.name || storeInfo?.title || slug, accent: '#f2b705', bg: '#14213d', text: '#ffffff',
-    fontHead: DEFAULT_FONT_HEAD, fontBody: DEFAULT_FONT_BODY, logo: null, logoMark: null, hookBox: null, hookText: null, captionBox: null, captionText: null, cardBg: null, cardText: null, cardAccent: null, fontLicense: 'SIL OFL 1.1 (Anton, Lato; see marketing/fonts)', fromBrandKit: false };
+    fontHead: DEFAULT_FONT_HEAD, fontBody: DEFAULT_FONT_BODY, logo: null, logoMark: null, hookBox: null, hookText: null, captionBox: null, captionText: null, captionBoxAlpha: DEFAULT_CAPTION_BOX_ALPHA, cardBg: null, cardText: null, cardAccent: null, fontLicense: 'SIL OFL 1.1 (Anton, Lato; see marketing/fonts)', fromBrandKit: false };
   if (!dir) { notes.push('No brands/<id>/ directory found; using the neutral default look.'); return brand; }
   brand.fromBrandKit = true;
   const tf = path.join(dir, 'tokens.json');
@@ -159,6 +162,11 @@ function loadBrand(slug, storeInfo, brandOpt, notes) {
       brand.name = t.name || t.brand || t.title || brand.name;
       const vt = t.video || {};
       for (const [k, key] of [['hookBox', 'hookBox'], ['hookText', 'hookText'], ['captionBox', 'captionBox'], ['captionText', 'captionText'], ['cardBg', 'endCardBackground'], ['cardText', 'endCardText'], ['cardAccent', 'endCardAccent']]) if (hexOk(vt[key])) brand[k] = normHex(vt[key]);
+      if (vt.captionBoxAlpha !== undefined) {
+        const a = vt.captionBoxAlpha;
+        if (typeof a === 'number' && a >= 0 && a <= 1) brand.captionBoxAlpha = a;
+        else notes.push(`tokens.json video.captionBoxAlpha must be a number from 0 to 1 (got ${JSON.stringify(a)}); ${DEFAULT_CAPTION_BOX_ALPHA} used.`);
+      }
       brand.tokenVideo = vt;
     } catch (e) { notes.push(`brands/${path.basename(dir)}/tokens.json unreadable (${e.message}); default colours used.`); }
   } else notes.push('Brand kit has no tokens.json; default colours used.');
@@ -233,13 +241,19 @@ function resolveVisual(visual, beatIdx, reg, item, roots) {
 }
 
 // ---------- text layout ----------
-function wrap(text, fm, size, maxW) {
+// No-break spaces (U+00A0, U+2007 figure space, U+202F narrow no-break space) join words into one unit:
+// a line never breaks there. Once the lines are set they are drawn as plain spaces, so a font without
+// a no-break-space glyph shows no missing-glyph box.
+const NOBREAK = /[   ]/g;
+const BREAKABLE_SPACE = /[^\S   ]+/;
+const plainSpaces = (s) => s.replace(NOBREAK, ' ');
+export function wrap(text, fm, size, maxW) {
   const lines = [];
   for (const para of String(text).split('\n')) {
     let cur = '';
-    for (const word of para.split(/\s+/).filter(Boolean)) {
-      const t = cur ? cur + ' ' + word : word;
-      if (fm.measure(t, size) <= maxW || !cur) cur = t; else { lines.push(cur); cur = word; }
+    for (const unit of para.split(BREAKABLE_SPACE).filter(Boolean).map(plainSpaces)) {
+      const t = cur ? cur + ' ' + unit : unit;
+      if (fm.measure(t, size) <= maxW || !cur) cur = t; else { lines.push(cur); cur = unit; }
     }
     if (cur) lines.push(cur);
   }
@@ -291,15 +305,40 @@ function checkClaims(texts, concept, item) {
 }
 
 // ---------- URL / caption ----------
-function buildUrl(concept) {
-  if (!concept.cta_url) return null;
-  try {
-    const u = new URL(concept.cta_url);
-    u.searchParams.set('utm_source', 'tiktok'); u.searchParams.set('utm_medium', 'organic'); u.searchParams.set('utm_campaign', concept.id);
-    if (concept.hook_variant) u.searchParams.set('utm_content', String(concept.hook_variant));
-    return u.toString();
-  } catch { return null; }
+const HTTP_URL = /^https?:$/;
+/** data/stores.json `url` of the store, only once its status is "live" and the url is absolute http(s); else null. */
+function liveStoreUrl(storeInfo) {
+  if (storeInfo?.status !== 'live' || !storeInfo.url) return null;
+  try { const u = new URL(String(storeInfo.url)); return HTTP_URL.test(u.protocol) ? u : null; } catch { return null; }
 }
+/**
+ * Where the concept's cta_url points. An absolute http(s) URL is used as is. A relative one (e.g.
+ * "products/hoehenlinien-saentis/") is resolved against the store's live URL from data/stores.json;
+ * a leading "/" still means the store root, not the host root.
+ * @returns {{url: URL|null, kind: 'absolute'|'resolved'|'relative-not-live'|'missing'|'invalid', raw: string}}
+ */
+export function resolveCtaUrl(ctaUrl, storeInfo) {
+  const raw = String(ctaUrl ?? '').trim();
+  if (!raw) return { url: null, kind: 'missing', raw };
+  if (/^[a-z][a-z0-9+.-]*:/i.test(raw)) {
+    try { const u = new URL(raw); return HTTP_URL.test(u.protocol) ? { url: u, kind: 'absolute', raw } : { url: null, kind: 'invalid', raw }; } catch { return { url: null, kind: 'invalid', raw }; }
+  }
+  const base = liveStoreUrl(storeInfo);
+  if (!base) return { url: null, kind: 'relative-not-live', raw };
+  if (!base.pathname.endsWith('/')) base.pathname += '/';
+  base.search = ''; base.hash = '';
+  try { return { url: new URL(raw.replace(/^\/+/, ''), base), kind: 'resolved', raw }; } catch { return { url: null, kind: 'invalid', raw }; }
+}
+/** The tracked link for caption.txt and the checklist: resolveCtaUrl() plus UTM parameters (url is null when there is no link). */
+export function buildUrl(concept, storeInfo) {
+  const link = resolveCtaUrl(concept.cta_url, storeInfo);
+  if (!link.url) return { ...link, url: null };
+  const u = link.url;
+  u.searchParams.set('utm_source', 'tiktok'); u.searchParams.set('utm_medium', 'organic'); u.searchParams.set('utm_campaign', concept.id);
+  if (concept.hook_variant) u.searchParams.set('utm_content', String(concept.hook_variant));
+  return { ...link, url: u.toString() };
+}
+const LINK_LATER_DE = 'Link folgt, sobald der Shop live ist';
 const hashtagsOf = (c) => (c.hashtags || []).map((h) => '#' + String(h).replace(/^#+/, '').replace(/\s+/g, ''));
 
 // ---------- ffmpeg building blocks ----------
@@ -395,7 +434,7 @@ async function renderConcept(ctx, concept) {
   const unsafe = beats.filter((b) => b.layout && (!inSafe(b.layout.box) || b.layout.tooWide || b.layout.tooManyLines));
   gate('text.safe-zone', unsafe.length === 0, unsafe.length ? `beats outside safe area ${JSON.stringify(SAFE)}: ${unsafe.map((b) => b.i).join(', ')}` : `all text boxes inside x ${SAFE.x0}-${SAFE.x1}, y ${SAFE.y0}-${SAFE.y1}`);
   const miss = new Set();
-  for (const b of beats) for (const ch of b.text) if (!b.fm.has(ch)) miss.add(ch);
+  for (const b of beats) for (const ch of plainSpaces(b.text)) if (!b.fm.has(ch)) miss.add(ch); // no-break spaces are drawn as spaces
   gate('text.glyphs', miss.size === 0, miss.size ? `font lacks glyphs: ${[...miss].join(' ')}` : 'font covers all characters');
 
   // --- gates: claims, caption, link
@@ -406,11 +445,12 @@ async function renderConcept(ctx, concept) {
   gate('claims.forbidden', hits.length === 0, hits.join('; ') || 'no forbidden claims found');
   const tags = hashtagsOf(concept);
   const captionBody = String(concept.caption || '').trim();
-  const url = buildUrl(concept);
+  const link = buildUrl(concept, ctx.storeInfo);
+  const url = link.url;
   const captionTxt = [captionBody, tags.join(' '), url || ''].filter(Boolean).join('\n\n') + '\n';
   gate('caption.length', captionBody.length > 0 && captionTxt.length <= LIMITS.maxCaptionChars, `${captionTxt.length} chars (max ${LIMITS.maxCaptionChars})`);
   gate('caption.hashtags', tags.length >= 3 && tags.length <= 5, `${tags.length} hashtags (framework: 3-5)`, 'warn');
-  gate('link.cta-url', !!url, url ? url : 'concept.cta_url missing or invalid; caption has no link', 'warn');
+  gate('link.cta-url', !!url, linkDetail(link), 'warn');
 
   // --- music
   let music = null;
@@ -427,6 +467,7 @@ async function renderConcept(ctx, concept) {
     parameters: { width: W, height: H, fps: FPS, transition_s: TRANS, end_card_s: CARD_DUR, safe_zone: SAFE, lang, voice: concept.voice || 'none',
       hook_variant: concept.hook_variant || null, experiment_id: concept.experiment_id || null, planned_duration_s: +total.toFixed(2) },
     brand: { id: brand.dir ? path.basename(brand.dir) : null, name: brand.name, from_brand_kit: brand.fromBrandKit, accent: brand.accent, bg: brand.bg, text: brand.text,
+      caption_box_alpha: brand.captionBoxAlpha,
       font_head: rel(brand.fontHead), font_body: rel(brand.fontBody), font_license: brand.fontLicense, notes: ctx.brandNotes },
     beats: beats.map((b) => ({ i: b.i, start: +b.start.toFixed(2), dur: +b.dur.toFixed(2), text: b.text, visual: b.visual.ref, file: b.visual.file ? rel(b.visual.file) : null,
       font_size: b.layout?.size ?? null, lines: b.layout?.lines ?? [], box: b.layout?.box ?? null })),
@@ -448,7 +489,7 @@ async function renderConcept(ctx, concept) {
 
   // caption + checklist are written even when later gates fail
   fs.writeFileSync(path.join(outDir, 'caption.txt'), captionTxt);
-  fs.writeFileSync(path.join(outDir, 'checklist.md'), checklistMd({ concept, lang, music, url, outDir, brand }));
+  fs.writeFileSync(path.join(outDir, 'checklist.md'), checklistMd({ concept, lang, music, link, brand }));
   if (earlyFail || opts.check) { if (opts.check && !earlyFail) return finish('checked'); return finish('failed'); }
 
   // ---------- render segments ----------
@@ -486,7 +527,7 @@ async function renderConcept(ctx, concept) {
       if (b.layout) {
         const files = b.layout.lines.map((line, k) => { const fn = `t${b.i}_${k}.txt`; fs.writeFileSync(path.join(work, fn), line); return fn; });
         const hb = brand.hookBox || brand.accent, boxCol = b.isHook ? hb : (brand.captionBox || '#000000'), txtCol = b.isHook ? (brand.hookText || readableOn(hb)) : (brand.captionText || '#ffffff');
-        tail = `[bg]${textFilters(b.layout, files, b.isHook ? 'head.ttf' : 'body.ttf', txtCol, boxCol, b.isHook ? 0.92 : 0.58, b.isHook ? 0.2 : 0.3)}[out]`;
+        tail = `[bg]${textFilters(b.layout, files, b.isHook ? 'head.ttf' : 'body.ttf', txtCol, boxCol, b.isHook ? HOOK_BOX_ALPHA : brand.captionBoxAlpha, b.isHook ? 0.2 : 0.3)}[out]`;
       }
       ffmpeg([...args, '-filter_complex', `${chain};${tail}`, '-map', '[out]', '-r', String(FPS), '-an', '-c:v', 'libx264', '-preset', 'fast', '-crf', '16', '-pix_fmt', 'yuv420p', seg], work);
       segs.push({ file: seg, len: L });
@@ -622,7 +663,27 @@ async function makeVoice(ctx, concept, beats, work, lang) {
   return out;
 }
 
-function checklistMd({ concept, lang, music, url, brand }) {
+/** Gate detail for link.cta-url. @param {ReturnType<typeof buildUrl>} link */
+function linkDetail(link) {
+  switch (link.kind) {
+    case 'absolute': return link.url;
+    case 'resolved': return `${link.url} (cta_url "${link.raw}" resolved against the live store url in data/stores.json)`;
+    case 'relative-not-live': return `cta_url "${link.raw}" is relative and data/stores.json has no live url for the store yet; caption has no link (${LINK_LATER_DE})`;
+    case 'invalid': return `concept.cta_url "${link.raw}" is not a valid http(s) URL; caption has no link`;
+    default: return 'concept.cta_url missing; caption has no link';
+  }
+}
+
+/** Checklist step 7 (the link). @param {ReturnType<typeof buildUrl>} link */
+function linkStep(link) {
+  const url = link.url;
+  if (url) return `7. Link: the tracked URL is the last line of caption.txt. TikTok captions do not make links clickable, so the clickable place is the bio link: make sure the bio link points to ${url.split('?')[0]}. Only say "link in bio" if the bio link is set.`;
+  if (link.kind === 'relative-not-live') return `7. Link: ${LINK_LATER_DE}. The concept links to "${link.raw}" in the shop, but data/stores.json has no live URL for the store yet, so caption.txt has no link line. Do not mention a link in the post or the bio until the shop is live; then re-render so caption.txt gets the full link.`;
+  if (link.kind === 'invalid') return `7. Link: cta_url "${link.raw}" is not a valid http(s) URL; fix it in the concept before posting. Only say "link in bio" if the bio link is set.`;
+  return '7. Link: no cta_url was set in the concept; set one before posting. Only say "link in bio" if the bio link is set.';
+}
+
+export function checklistMd({ concept, lang, music, link, brand }) {
   const L = [];
   L.push(`# Posting checklist: ${concept.id}`, '');
   L.push(`Store: ${brand.name} | language: ${lang} | platform: ${concept.platform || 'tiktok'}`, '');
@@ -634,7 +695,7 @@ function checklistMd({ concept, lang, music, url, brand }) {
   else L.push(`4. Music: the file is silent. Add a sound from the TikTok Commercial Music Library inside the app (${concept.sound_note ? 'idea: ' + concept.sound_note : 'pick a calm, current track'}). Business accounts cannot use the general trending library.`);
   L.push('5. Caption: paste the content of caption.txt (text, hashtags, link line) into the description field.');
   L.push('6. Disclosure: open "More options" > "Disclose post content" > switch on "Your brand" (promotional content about our own shop). Do not skip this.');
-  L.push(`7. Link: ${url ? `the tracked URL is the last line of caption.txt. TikTok captions do not make links clickable, so the clickable place is the bio link: make sure the bio link points to ${url.split('?')[0]}.` : 'no cta_url was set in the concept; set one before posting.'} Only say "link in bio" if the bio link is set.`);
+  L.push(linkStep(link));
   L.push('8. Check the preview: text must not collide with TikTok buttons, caption and hashtags are visible. Post. Do not post two variants of the same body within 48 h.');
   L.push('9. After posting: set `status` to `posted`, fill `posted` (date, URL) in data/content/<store>.json. At 48 h and 7 days fill `metrics` (see marketing/README.md).', '');
   L.push('Hashtags used: ' + (hashtagsOf(concept).join(' ') || '(none)'), '');
@@ -669,7 +730,7 @@ async function main() {
   const brand = loadBrand(slug, storeInfo, o.brand, brandNotes);
   const outRoot = path.resolve(o.out || path.join(HERE, 'out'));
   const roots = assetRoots(slug, catalogFile, contentFile, o.assets ? path.resolve(o.assets) : null);
-  const ctx = { slug, catalog, brand, brandNotes, roots, outRoot, opts: o, ffmpegVersion, contentFile, catalogFile };
+  const ctx = { slug, storeInfo, catalog, brand, brandNotes, roots, outRoot, opts: o, ffmpegVersion, contentFile, catalogFile };
 
   let failed = 0;
   for (const c of concepts) {
@@ -683,5 +744,7 @@ async function main() {
   log('\nAll gates passed. A human watch is still required before posting (see checklist.md).');
 }
 
-main().catch((e) => { console.error('fatal:', e.stack || e.message); process.exit(2); });
+// Run only as a CLI; tests import the helpers above (wrap, resolveCtaUrl, buildUrl, loadBrand, checklistMd).
+const invokedDirectly = (() => { try { return fs.realpathSync(path.resolve(process.argv[1] ?? '')) === fs.realpathSync(fileURLToPath(import.meta.url)); } catch { return false; } })();
+if (invokedDirectly) main().catch((e) => { console.error('fatal:', e.stack || e.message); process.exit(2); });
 void os;

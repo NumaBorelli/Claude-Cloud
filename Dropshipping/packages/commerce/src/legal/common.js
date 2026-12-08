@@ -47,6 +47,7 @@ function dayRange(v) {
 /**
  * @typedef {object} Dict
  * @property {string} missingWord
+ * @property {string} storeNameFallback  used in plain text (meta descriptions) when the store has no name
  * @property {Record<string, string>} placeholderLabels
  */
 
@@ -130,6 +131,11 @@ export function createHelpers(ctx, dict) {
     /** Store name or placeholder. */
     storeName() {
       return isBlank(store.name) ? missing('store.name') : html`${store.name}`;
+    },
+
+    /** Store name as plain text, for meta descriptions (no markup, no placeholder). */
+    storeNameText() {
+      return isBlank(store.name) ? dict.storeNameFallback : String(store.name).trim();
     },
 
     /**

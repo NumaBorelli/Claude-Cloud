@@ -14,6 +14,17 @@ export const ANALYTICS_PROVIDERS = Object.freeze(['none', 'cloudflare-web-analyt
 const CF_TOKEN = /^[a-f0-9]{32}$/i;
 const GC_CODE = /^[a-z0-9][a-z0-9-]{0,62}$/;
 
+const CF_BEACON_SRC = 'https://static.cloudflareinsights.com/beacon.min.js';
+/**
+ * Where beacon.min.js posts its data when it is embedded manually (as here):
+ * "will report back to cloudflareinsights.com/cdn-cgi/rum", so connect-src
+ * needs cloudflareinsights.com (https://developers.cloudflare.com/web-analytics/faq/,
+ * section on CSP, accessed 2026-12-08).
+ */
+const CF_COLLECTOR = 'https://cloudflareinsights.com/cdn-cgi/rum';
+/** GoatCounter's count.js sends each pageview to the URL in data-goatcounter. @param {string} code */
+const gcEndpoint = (code) => `https://${code}.goatcounter.com/count`;
+
 /**
  * @param {{provider?: string, token?: string, code?: string}|null|undefined} config
  * @returns {string[]} problems; [] when usable
@@ -46,7 +57,7 @@ export function analyticsScripts(config) {
     case 'cloudflare-web-analytics':
       return [
         {
-          src: 'https://static.cloudflareinsights.com/beacon.min.js',
+          src: CF_BEACON_SRC,
           attrs: { defer: true, 'data-cf-beacon': JSON.stringify({ token: config.token }) },
         },
       ];
@@ -54,7 +65,7 @@ export function analyticsScripts(config) {
       return [
         {
           src: 'https://gc.zgo.at/count.js',
-          attrs: { async: true, 'data-goatcounter': `https://${config.code}.goatcounter.com/count` },
+          attrs: { async: true, 'data-goatcounter': gcEndpoint(config.code) },
         },
       ];
     default:
@@ -62,9 +73,29 @@ export function analyticsScripts(config) {
   }
 }
 
-/** Origins to list in a Content-Security-Policy / privacy page. @param {any} config */
+/** Script origins to list in a Content-Security-Policy (script-src) / privacy page. @param {any} config */
 export function analyticsOrigins(config) {
   return analyticsScripts(config).map((s) => new URL(s.src).origin);
+}
+
+/**
+ * Origins the loaded analytics script sends its data to: CSP connect-src (and
+ * img-src, since GoatCounter can count with an image). Derived from the tags
+ * analyticsScripts() returns, so it is empty exactly when nothing is loaded.
+ *   goatcounter               -> https://<code>.goatcounter.com (the data-goatcounter URL)
+ *   cloudflare-web-analytics  -> https://cloudflareinsights.com
+ * @param {any} config
+ * @returns {string[]}
+ */
+export function analyticsConnectOrigins(config) {
+  /** @type {string[]} */
+  const origins = [];
+  for (const s of analyticsScripts(config)) {
+    const gc = s.attrs['data-goatcounter'];
+    if (typeof gc === 'string') origins.push(new URL(gc).origin);
+    if (s.src === CF_BEACON_SRC) origins.push(new URL(CF_COLLECTOR).origin);
+  }
+  return [...new Set(origins)];
 }
 
 /**

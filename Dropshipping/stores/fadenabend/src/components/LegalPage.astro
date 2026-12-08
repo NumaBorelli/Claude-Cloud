@@ -11,7 +11,7 @@ interface Props {
   page: 'impressum' | 'privacy' | 'terms' | 'shipping' | 'returns';
   pageLang?: string;
   active?: string | null;
-  /** meta description; defaults to the page title (QA-13: the store may pass its own) */
+  /** meta description; defaults to the generic one from @portfolio/commerce/legal (QA-13: the store may pass its own) */
   description?: string;
 }
 const { page, pageLang = lang, active = null, description } = Astro.props;
@@ -35,7 +35,7 @@ const hrefFor = (l: string) => (l === lang ? url(`${page}/`) : url(`${l}/${page}
 const others = allLangs.filter((l) => l !== pageLang);
 ---
 
-<Base title={doc.title} description={description ?? `${doc.title} · ${store.name}`} active={active} pageLang={pageLang}>
+<Base title={doc.title} description={description ?? doc.description} active={active} pageLang={pageLang}>
   <div class="container legal">
     <header class="page-header">
       <h1>{heading}</h1>

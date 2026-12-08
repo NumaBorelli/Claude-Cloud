@@ -23,7 +23,7 @@
 // data blocks are fine), no third-party origins besides the ones above.
 // The policy is not active in `astro dev`; test with a build.
 import { loadStore } from '@portfolio/commerce/data';
-import { analyticsOrigins } from '@portfolio/commerce/analytics';
+import { analyticsConnectOrigins, analyticsOrigins } from '@portfolio/commerce/analytics';
 import { hasEuMarket } from '@portfolio/commerce/legal';
 import { PAYPAL_ENDPOINT, PAYPAL_SANDBOX_ENDPOINT } from '@portfolio/commerce/checkout/paypal-standard-cart';
 
@@ -38,29 +38,14 @@ function httpsOrigin(value) {
 }
 
 /**
- * Where the configured analytics script sends its data. Mirrors
- * @portfolio/commerce/analytics (analyticsScripts), which only lists script origins.
- * @param {any} cfg  stores.json analytics
- */
-function analyticsCollectors(cfg) {
-  switch (cfg?.provider) {
-    case 'goatcounter':
-      return [`https://${cfg.code}.goatcounter.com`];
-    case 'cloudflare-web-analytics':
-      return ['https://cloudflareinsights.com'];
-    default:
-      return [];
-  }
-}
-
-/**
  * The parts of the policy that depend on the store config (exported for tests).
  * @param {any} store  loadStore(slug)
  */
 export function cspSources(store) {
   // Same rule as src/lib/site.js: stores with an EU market load no analytics.
   const scripts = hasEuMarket(store.markets) ? [] : analyticsOrigins(store.analytics);
-  const collectors = scripts.length ? analyticsCollectors(store.analytics) : [];
+  // Where the analytics script sends its data (connect-src, img-src).
+  const collectors = scripts.length ? analyticsConnectOrigins(store.analytics) : [];
   const checkout = store.checkout ?? {};
   // The checkout Worker origin is not known until the Worker is deployed. Once
   // checkout.endpoint is set in data/stores.json it is allowed here automatically.

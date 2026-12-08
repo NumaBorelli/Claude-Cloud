@@ -1,9 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import { t, url } from '../lib/site.js';
+
+// Meta description in the store voice (du), 70–155 characters.
+const description = 'Diese Seite liegt ausserhalb unserer Karte. Such dein Motiv über die Suche oder geh zurück zur Startseite und entdecke alle Poster von Niton.';
 ---
 
-<Base title={t.not_found_title} noUrl>
+<Base title={t.not_found_title} description={description} noUrl>
   <div class="container not-found">
     <p class="eyebrow">Seite nicht gefunden</p>
     <h1>{t.not_found_title}</h1>

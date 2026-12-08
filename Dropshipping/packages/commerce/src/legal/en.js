@@ -15,6 +15,20 @@ export const titles = {
   returns: 'Returns and warranty',
 };
 
+/**
+ * Meta descriptions (70–155 characters with a typical store name). The store may
+ * pass its own description to override one.
+ * @type {Record<string, (h: any) => string>}
+ */
+export const descriptions = {
+  impressum: (h) => `Impressum (legal notice) of ${h.storeNameText()}: who operates the online shop, how to contact us and who is responsible for the content of this website.`,
+  privacy: (h) => `Privacy policy of ${h.storeNameText()}: which personal data we process when you visit, contact us or order, how long we keep it and your rights.`,
+  terms: (h) => `Terms and conditions of ${h.storeNameText()}: conclusion of the contract, prices, payment, delivery, warranty, returns, liability and applicable law.`,
+  shipping: (h) => `Shipping at ${h.storeNameText()}: delivery countries, processing and delivery times, shipping costs, import duties and taxes, and parcel tracking.`,
+  returns: (h) => `Returns and warranty at ${h.storeNameText()}: voluntary returns, how to send a product back and who pays, refunds, and what applies to defects.`,
+};
+
+export const storeNameFallback = 'this online shop';
 export const missingWord = 'Missing';
 export const lastUpdated = 'Last updated';
 export const previewNote =
