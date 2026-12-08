@@ -4,11 +4,13 @@ Newest entries go at the bottom. Each entry gives the decision, the evidence beh
 
 ## D1: GitHub Pages and GitHub Actions for hosting and automation (2026-12-08)
 
+> **Amended by D6.** GitHub Pages' terms prohibit e-commerce sites, so live stores move to Cloudflare Pages.
+
 - **Decision:** Deploy every store and the dashboard as static sites to GitHub Pages through GitHub Actions. Run scheduled jobs (health checks, data refresh) as Actions cron workflows.
 - **Evidence:** The repository is public (checked against the GitHub API: HTTP 200 without authentication). For public repositories, Pages and standard Actions runners cost nothing and need no card. Neither depends on the owner's computer being on.
 - **Alternatives:** Cloudflare Pages/Workers/D1 has a generous free tier and gives each store its own `*.pages.dev` subdomain, but needs an account that the owner creates. It remains the upgrade path once that account exists. Vercel's Hobby plan is restricted to non-commercial use (to be verified by the infra research), so it is unsuitable for stores.
 - **Revisit:** when a Cloudflare account exists, or if Pages' soft limits (1 GB site, 100 GB/month bandwidth) come into view.
-- **Caveats:** Scheduled workflows in public repositories are disabled after 60 days without repository activity. The monitor commits keep the repository active. Everything in the repository is public, including research data.
+- **Caveats:** Scheduled workflows in public repositories are disabled after 60 days without repository activity. Whether bot commits count as activity is undocumented, so a human should check the Actions tab every ~6 weeks. Everything in the repository is public, including research data.
 
 ## D2: Astro static sites, one project per store (2026-12-08)
 
@@ -29,3 +31,24 @@ Newest entries go at the bottom. Each entry gives the decision, the evidence beh
 ## D5: Claude reasoning only through the existing subscription (2026-12-08)
 
 - **Decision:** No Anthropic API key or other billed model. Recurring reasoning tasks run through Claude Code under the subscription, either as a scheduled cloud task or as the Claude Code GitHub Action with a subscription OAuth token. Both need the owner's one-time setup and count against subscription limits. Everything predictable is plain scripts.
+
+## D6: Hosting split. Dashboard and staging on GitHub Pages, live stores on Cloudflare Pages (2026-12-08)
+
+- **Decision:**
+  - GitHub Pages (through Actions) hosts the dashboard and preview/staging builds of the stores.
+  - Every store that goes live is deployed to Cloudflare Pages by Direct Upload from GitHub Actions, one project per store, each at `<slug>.pages.dev`.
+  - Preview stores move to Cloudflare as soon as the account exists.
+- **Evidence:** GitHub Pages' terms say it is "not intended for or allowed to be used as a free web-hosting service to run your online business, e-commerce site, or any other website that is primarily directed at either facilitating commercial transactions…". Cloudflare's free Pages plan allows commercial use: 100 projects, 500 builds/month, and static asset requests are free and unlimited. Quotes and URLs are in `research/infrastructure/free-tier-matrix.md`.
+- **Consequences:**
+  - Cloudflare's free-services terms forbid processing card data on the property, so checkout always redirects to the payment provider's hosted page.
+  - Store builds must work with an empty base prefix.
+- **Rejected:**
+  - Vercel Hobby (non-commercial only).
+  - Codeberg Pages (FOSS only).
+  - Deno Deploy (sunset notice for April 2027).
+  - Netlify free (a credit cap pauses every project at once). It stays a fallback.
+- **Related choices:**
+  - Analytics: GoatCounter (cookieless, no IP stored; small businesses allowed).
+  - Uptime: UptimeRobot free (commercial use allowed) plus an Actions health check.
+  - Recurring reasoning: Claude cloud scheduled tasks, so no token sits in the public repo.
+  - Domains: provider subdomains only (no legitimate free custom domain was found).

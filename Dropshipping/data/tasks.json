@@ -8,9 +8,11 @@
       "status": "open",
       "requires_human": true,
       "requires_authorization": false,
-      "why": "The deploy workflow can only publish once Pages is enabled; the GitHub CLI is not logged in here, so the setting cannot be changed automatically.",
+      "why": "The deploy workflow publishes the dashboard and preview stores to GitHub Pages only after Pages is enabled. The GitHub CLI isn't logged in here, so it can't be enabled automatically.",
       "how": "github.com/NumaBorelli/Claude-Cloud, then Settings > Pages > Build and deployment > Source: GitHub Actions.",
-      "blocks": ["deployment of all stores and the dashboard"]
+      "blocks": [
+        "deployment of all stores and the dashboard"
+      ]
     },
     {
       "id": "operator-identity",
@@ -21,7 +23,9 @@
       "requires_authorization": true,
       "why": "Swiss law (UWG Art. 3 para. 1 lit. s) requires online sellers to show a clear identity and address. The owner provides their details as the legal operator.",
       "how": "To be documented by the legal research (see research/legal/).",
-      "blocks": ["any store leaving preview mode"]
+      "blocks": [
+        "any store leaving preview mode"
+      ]
     },
     {
       "id": "payment-provider-account",
@@ -32,7 +36,10 @@
       "requires_authorization": true,
       "why": "Opening a payment account means accepting the provider's contract, so the owner must do it personally. The provider is chosen in research/legal/.",
       "how": "To be documented by the payments research.",
-      "blocks": ["checkout", "any store leaving preview mode"]
+      "blocks": [
+        "checkout",
+        "any store leaving preview mode"
+      ]
     },
     {
       "id": "supplier-account",
@@ -43,7 +50,10 @@
       "requires_authorization": true,
       "why": "Ordering from suppliers creates financial obligations and needs an account that accepts the platform's terms.",
       "how": "To be documented by the supplier research (see research/suppliers/).",
-      "blocks": ["order fulfilment", "official supplier product images"]
+      "blocks": [
+        "order fulfilment",
+        "official supplier product images"
+      ]
     },
     {
       "id": "tiktok-accounts",
@@ -54,7 +64,85 @@
       "requires_authorization": false,
       "why": "Posting content needs an account owned by the account holder, within TikTok's age rules. Content is prepared automatically.",
       "how": "To be documented by the marketing research (see research/marketing/).",
-      "blocks": ["publishing marketing content"]
+      "blocks": [
+        "publishing marketing content"
+      ]
+    },
+    {
+      "id": "github-safety-settings",
+      "title": "Set the GitHub Actions spending limit to $0 and turn on two-factor authentication",
+      "area": "infra",
+      "status": "open",
+      "requires_human": true,
+      "requires_authorization": false,
+      "why": "A $0 limit guarantees Actions can never bill; 2FA protects the repository that deploys the stores.",
+      "how": "github.com/settings/billing (spending limits) and github.com/settings/security. See section 8 of research/infrastructure/recommended-architecture.md for step-by-step instructions.",
+      "blocks": []
+    },
+    {
+      "id": "cloudflare-account",
+      "title": "Create a free Cloudflare account, an API token and the CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID repo secrets",
+      "area": "infra",
+      "status": "open",
+      "requires_human": true,
+      "requires_authorization": true,
+      "why": "GitHub Pages' terms prohibit e-commerce sites (decision D6); live stores are deployed to Cloudflare Pages. Stop if Cloudflare asks for a card.",
+      "how": "See section 8 of research/infrastructure/recommended-architecture.md for step-by-step instructions.",
+      "blocks": [
+        "any store going live"
+      ]
+    },
+    {
+      "id": "business-mailbox",
+      "title": "Create a free business mailbox for customer contact",
+      "area": "infra",
+      "status": "open",
+      "requires_human": true,
+      "requires_authorization": true,
+      "why": "The Impressum and contact pages need a working contact address; it will be part of OPERATOR_JSON.",
+      "how": "See section 8 of research/infrastructure/recommended-architecture.md for step-by-step instructions.",
+      "blocks": [
+        "operator-identity"
+      ]
+    },
+    {
+      "id": "goatcounter-uptimerobot",
+      "title": "Create free GoatCounter (analytics) and UptimeRobot (uptime) accounts",
+      "area": "infra",
+      "status": "open",
+      "requires_human": true,
+      "requires_authorization": true,
+      "why": "Analytics gives real traffic data for the dashboard and optimization; UptimeRobot alerts on outages. Both are free, and their terms allow commercial use.",
+      "how": "See section 8 of research/infrastructure/recommended-architecture.md for step-by-step instructions.",
+      "blocks": [
+        "real traffic metrics"
+      ]
+    },
+    {
+      "id": "protect-main-branch",
+      "title": "Add a branch rule on main that requires pull requests for automated agents (claude/* branches)",
+      "area": "infra",
+      "status": "open",
+      "requires_human": true,
+      "requires_authorization": false,
+      "why": "Scheduled Claude tasks push to claude/* branches; their changes should be reviewed before reaching main.",
+      "how": "See section 8 of research/infrastructure/recommended-architecture.md for step-by-step instructions.",
+      "blocks": [
+        "scheduled-research"
+      ]
+    },
+    {
+      "id": "scheduled-research",
+      "title": "Approve recurring Claude cloud tasks for research and content refresh (runs on the Claude subscription)",
+      "area": "research",
+      "status": "open",
+      "requires_human": true,
+      "requires_authorization": true,
+      "why": "Keeps market, product and content research running without the owner's computer, at no extra cost. It consumes subscription usage.",
+      "how": "The coordinator prepares the task prompts; the owner approves creating them (Claude Code /schedule).",
+      "blocks": [
+        "continuous research"
+      ]
     }
   ]
 }
