@@ -7,11 +7,11 @@
     "Experiments (research/marketing/content-experiment-framework.md): niton-e1-hook-peak and niton-e2-hook-lake vary only the hook text (body identical); niton-e3-format varies the format on one product; niton-e4-motif repeats the e1a/e2a structure with other motifs. No verdict before 3 posts per concept; the first 10 videos are measurement only.",
     "CTA: the store has no live URL (data/stores.json url null). cta_url holds the product path relative to the store base (e.g. products/hoehenlinien-saentis/); the renderer accepts only absolute URLs, so it warns and leaves the link out of caption.txt. cta_text is \"Shop in Vorbereitung\" instead of the default \"Link in der Bio\", because no bio link exists yet.",
     "When the store is live: set each unposted concept's cta_url to the absolute URL (store URL + path), change cta_text to \"Link in der Bio\" (or delete it to use that default) only after the TikTok bio link is set, then re-render.",
-    "Pinterest: 6 pin concepts (platform \"pinterest\"). p1-p3 have copy and a committed asset (pin_ready: true); p4-p6 need a new graphic. All stay at status \"idea\" because marketing/render.mjs --all-scripted (also used by the render-content workflow) renders every \"scripted\" concept regardless of platform and fails on pins. Pins need the live product URL, so none can be posted before the store is live.",
+    "Pinterest: 6 pin concepts (platform \"pinterest\"), all with copy and a committed asset (pin_ready: true). p4-p6 are static 1000x1500 graphics made by marketing/niton_pins.py from the print files; they show catalog prices, so re-run the script after any price change. All stay at status \"idea\" because marketing/render.mjs --all-scripted (also used by the render-content workflow) renders every \"scripted\" concept regardless of platform and fails on pins. Pins need the live product URL, so none can be posted before the store is live.",
     "Rendered TikTok concepts: status \"rendered\", asset = the local output path (marketing/out/ is git-ignored; CI re-renders on demand with workflow_dispatch and the concept id). A person sets \"ready-to-post\" after watching the video.",
     "Music: no music files. Every video is silent; pick a TikTok Commercial Music Library sound in the app (sound_note, checklist.md).",
     "Trademark rule (owner task T4, Swissreg not checked): place names appear only descriptively, generic noun first (Höhenlinien-Poster: …, Seetiefen-Poster: …, Relief-Poster: …); the hooks of the 12 scheduled TikTok concepts and all hashtags carry no place names. The held border-peak design is not used at all.",
-    "Visual assets: marketing/assets/niton/ (stills from the print files, 9:16 clips padded from the generator animations) and products/map-art/previews/ (generator output). All are committed; the rendered videos in marketing/out/ are git-ignored (asset holds the local path)."
+    "Visual assets: marketing/assets/niton/ (stills from the print files, 9:16 clips padded from the generator animations, pins/ for the Pinterest graphics) and products/map-art/previews/ (generator output). All are committed; the rendered videos in marketing/out/ are git-ignored (asset holds the local path)."
   ],
   "concepts": [
     {
@@ -53,7 +53,7 @@
           "visual": "saentis-poster"
         }
       ],
-      "caption": "Höhenlinien-Poster: Säntis, 2502 m ü. M. Alle 20 m eine Linie, berechnet aus dem Höhenmodell swissALTI3D. 50 × 70 oder 30 × 40 cm. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "caption": "Höhenlinien-Poster: Säntis, 2502 m ü. M. Berechnet aus dem Höhenmodell swissALTI3D. 50 × 70 cm mit einer Linie alle 20 m oder 30 × 40 cm mit einer Linie alle 40 m. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
       "hashtags": [
         "höhenlinien",
         "wandern",
@@ -246,7 +246,7 @@
           "visual": "eiger-poster"
         }
       ],
-      "caption": "Höhenlinien-Poster: Eiger, Mönch, Jungfrau. Alle 20 m eine Linie, berechnet aus dem Höhenmodell swissALTI3D. 50 × 70 oder 30 × 40 cm. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "caption": "Höhenlinien-Poster: Eiger, Mönch, Jungfrau. Berechnet aus dem Höhenmodell swissALTI3D. 50 × 70 cm mit einer Linie alle 20 m oder 30 × 40 cm mit einer Linie alle 40 m. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
       "hashtags": [
         "höhenlinien",
         "wandern",
@@ -342,7 +342,7 @@
           "visual": "saentis-poster"
         }
       ],
-      "caption": "Erkennst du den Berg? Die Auflösung kommt gleich nach der Zeichnung. Höhenlinien-Poster aus offenen Höhendaten, alle 20 m eine Linie, 50 × 70 oder 30 × 40 cm. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "caption": "Erkennst du den Berg? Die Auflösung kommt gleich nach der Zeichnung. Höhenlinien-Poster aus offenen Höhendaten: 50 × 70 cm mit einer Linie alle 20 m oder 30 × 40 cm mit einer Linie alle 40 m. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
       "hashtags": [
         "höhenlinien",
         "wandern",
@@ -719,7 +719,7 @@
           "visual": "saentis-poster"
         }
       ],
-      "caption": "Höhenlinien-Poster: Säntis, 2502 m ü. M. Alle 20 m eine Linie, berechnet aus dem Höhenmodell swissALTI3D. 50 × 70 oder 30 × 40 cm. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "caption": "Höhenlinien-Poster: Säntis, 2502 m ü. M. Berechnet aus dem Höhenmodell swissALTI3D. 50 × 70 cm mit einer Linie alle 20 m oder 30 × 40 cm mit einer Linie alle 40 m. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
       "hashtags": [
         "höhenlinien",
         "wandern",
@@ -912,7 +912,7 @@
           "visual": "pilatus-poster"
         }
       ],
-      "caption": "Höhenlinien-Poster: Pilatus, 2128 m ü. M. (Tomlishorn). Alle 10 m eine Linie, berechnet aus dem Höhenmodell swissALTI3D. 50 × 70 oder 30 × 40 cm. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "caption": "Höhenlinien-Poster: Pilatus, 2128 m ü. M. (Tomlishorn). Berechnet aus dem Höhenmodell swissALTI3D. 50 × 70 cm mit einer Linie alle 10 m oder 30 × 40 cm mit einer Linie alle 20 m. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
       "hashtags": [
         "höhenlinien",
         "wandern",
@@ -1009,7 +1009,7 @@
           "visual": "eiger-poster"
         }
       ],
-      "caption": "Höhenlinien-Poster: Eiger, Mönch, Jungfrau in zwei Farben, Papier und Nachtblau. Gleiche Höhendaten, alle 20 m eine Linie. 50 × 70 oder 30 × 40 cm. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "caption": "Höhenlinien-Poster: Eiger, Mönch, Jungfrau in zwei Farben, Papier und Nachtblau. Gleiche Höhendaten. 50 × 70 cm mit einer Linie alle 20 m oder 30 × 40 cm mit einer Linie alle 40 m. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
       "hashtags": [
         "höhenlinien",
         "wandbild",
@@ -1070,39 +1070,39 @@
       "id": "niton-e4c-relief-berner-oberland-stills",
       "catalog_item": "relief-berner-oberland",
       "platform": "tiktok",
-      "format": "Relief stills with slow Ken Burns (17 s); the generator has no animation for relief designs",
+      "format": "Relief reveal (generator animation of the print file: the lakes, then the land from the valleys to the summits), then the finished poster (19.5 s). The id still says \"stills\" for continuity; until 2026-12-08 this concept used stills only",
       "hook": "Eine ganze Region, gezeichnet aus Höhendaten.",
-      "angle": "Motif test: the region relief, as a stills-only baseline. Its full swissALTIRegio source reference is in the caption, as swisstopo requires for that dataset.",
+      "angle": "Motif test: the region relief, now in the same structure as e4a/e4b (generator animation, then the finished poster). The animation reveals pixels of the actual print file and re-shades nothing, so the light stays north-west as printed. Its full swissALTIRegio source reference is in the caption, as swisstopo requires for that dataset.",
       "script": [
         {
           "t": 0,
           "dur": 2.5,
           "text": "Eine ganze Region, gezeichnet aus Höhendaten.",
-          "visual": "relief-poster"
+          "visual": "clip:relief-reveal-1"
         },
         {
           "t": 2.5,
-          "dur": 3,
-          "text": "Licht aus Nordwesten, Höhen 1,5-fach überhöht.",
-          "visual": "relief-detail"
+          "dur": 5,
+          "text": "",
+          "visual": "clip:relief-reveal-2"
         },
         {
-          "t": 5.5,
+          "t": 7.5,
           "dur": 3,
           "text": "Relief-Poster:\nBerner Oberland",
           "visual": "relief-poster"
         },
         {
-          "t": 8.5,
+          "t": 10.5,
+          "dur": 3,
+          "text": "Licht aus Nordwesten, Höhen 1,5-fach überhöht.",
+          "visual": "relief-detail"
+        },
+        {
+          "t": 13.5,
           "dur": 3.5,
           "text": "Ohne Beschriftungen und Wege.\nDaten: © swisstopo",
           "visual": "relief-detail2"
-        },
-        {
-          "t": 12,
-          "dur": 2.5,
-          "text": "",
-          "visual": "relief-poster"
         }
       ],
       "caption": "Relief-Poster: Berner Oberland, 40 × 51 km als Schattenrelief mit Licht aus Nordwesten, ohne Beschriftungen und Wege. 50 × 70 oder 30 × 40 cm. Höhenmodell swissALTIRegio: Bundesamt für Landestopografie swisstopo; Tarquini S., I. Isola, M. Favalli, A. Battistini, G. Dotta (2023). TINITALY, a digital elevation model of Italy with a 10 meters cell size (Version 1.1). Istituto Nazionale di Geofisica e Vulcanologia (INGV). https://doi.org/10.13127/tinitaly/1.1; DGM Österreich, geoland.at; DGM1, Bayerische Vermessungsverwaltung – www.geodaten.bayern.de; DGM1, Baden-Württemberg: LGL, www.lgl-bw.de, dl-de/by-2-0; RGEAlti, Institut National de l'information géographique et forestière, données originales téléchargées sur https://geoservices.ign.fr/rgealti#telechargement5m, mise à jour du juillet 2023. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
@@ -1128,6 +1128,22 @@
       "schedule_day": 13,
       "human_watch_required": false,
       "visual_assets": [
+        {
+          "id": "relief-reveal-1",
+          "src": "marketing/assets/niton/berner-oberland-relief_reveal-9x16-part1.mp4",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhenmodell swissALTIRegio: Bundesamt für Landestopografie swisstopo (full source reference in the caption)",
+          "source": "berner-oberland-relief: generator reveal animation products/map-art/previews/anim/berner-oberland-relief.mp4 (1080x1350, 8 s, generate.py animate_relief): pixels of the 50x70 print file, the lakes first, then the land from the valleys to the summits; nothing re-shaded, light from the north-west as printed; seconds 0.0-3.1, padded to 1080x1920 with the animation's own decoded paper colour #F6F6F1 (animation placed at y = 200 px). Pixels not edited."
+        },
+        {
+          "id": "relief-reveal-2",
+          "src": "marketing/assets/niton/berner-oberland-relief_reveal-9x16-part2.mp4",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhenmodell swissALTIRegio: Bundesamt für Landestopografie swisstopo (full source reference in the caption)",
+          "source": "berner-oberland-relief: generator reveal animation products/map-art/previews/anim/berner-oberland-relief.mp4 (1080x1350, 8 s, generate.py animate_relief): pixels of the 50x70 print file, the lakes first, then the land from the valleys to the summits; nothing re-shaded, light from the north-west as printed; seconds 2.5-8.0 plus a 0.5 s hold of the last frame, padded to 1080x1920 with the animation's own decoded paper colour #F6F6F1 (animation placed at y = 200 px). Part 2 starts where part 1's hook beat ends, so the reveal runs on without a jump. Pixels not edited."
+        },
         {
           "id": "relief-poster",
           "src": "marketing/assets/niton/berner-oberland-relief_poster-9x16.webp",
@@ -1233,7 +1249,7 @@
       "hook": "Höhenlinien-Poster: Eiger, Mönch, Jungfrau, 50 × 70 cm, minimalistisch",
       "angle": "Search pin for \"Bergposter minimalistisch\" and \"Höhenlinien Poster\". The flat render is the generator preview (900x1200 on Nebel, committed).",
       "script": [],
-      "caption": "Minimalistisches Bergposter aus Höhenlinien: alle 20 m eine Linie, jede fünfte kräftiger, berechnet aus dem Höhenmodell swissALTI3D. 8,2 × 10,4 km der Berner Alpen, Norden oben, ohne Wege und Beschriftungen. 50 × 70 cm für CHF 54.90 oder 30 × 40 cm für CHF 34.90, Versand inklusive, ohne Rahmen. Digitale Ansicht der Druckdatei. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "caption": "Minimalistisches Bergposter aus Höhenlinien: im Format 50 × 70 cm alle 20 m eine Linie, jede fünfte kräftiger (30 × 40 cm: alle 40 m), berechnet aus dem Höhenmodell swissALTI3D. 8,2 × 10,4 km der Berner Alpen, Norden oben, ohne Wege und Beschriftungen. 50 × 70 cm für CHF 54.90 oder 30 × 40 cm für CHF 34.90, Versand inklusive, ohne Rahmen. Digitale Ansicht der Druckdatei. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
       "hashtags": [],
       "cta_url": "products/hoehenlinien-eiger-moench-jungfrau/",
       "sound_note": null,
@@ -1244,7 +1260,7 @@
       "variant_of": null,
       "lang": "de",
       "title": "Höhenlinien-Poster: Eiger, Mönch, Jungfrau, 50 × 70 cm, minimalistisch",
-      "description": "Minimalistisches Bergposter aus Höhenlinien: alle 20 m eine Linie, jede fünfte kräftiger, berechnet aus dem Höhenmodell swissALTI3D. 8,2 × 10,4 km der Berner Alpen, Norden oben, ohne Wege und Beschriftungen. 50 × 70 cm für CHF 54.90 oder 30 × 40 cm für CHF 34.90, Versand inklusive, ohne Rahmen. Digitale Ansicht der Druckdatei. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "description": "Minimalistisches Bergposter aus Höhenlinien: im Format 50 × 70 cm alle 20 m eine Linie, jede fünfte kräftiger (30 × 40 cm: alle 40 m), berechnet aus dem Höhenmodell swissALTI3D. 8,2 × 10,4 km der Berner Alpen, Norden oben, ohne Wege und Beschriftungen. 50 × 70 cm für CHF 54.90 oder 30 × 40 cm für CHF 34.90, Versand inklusive, ohne Rahmen. Digitale Ansicht der Druckdatei. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
       "board": "Berg Poster minimalistisch",
       "target_path": "products/hoehenlinien-eiger-moench-jungfrau/",
       "alt_text": "Höhenlinien-Poster in der Farbe Papier: feine dunkle Höhenlinien auf hellem Grund, darunter als Titel die Koordinaten 46.5776° N 8.0053° E.",
@@ -1259,7 +1275,7 @@
       "hook": "Höhenlinien-Poster: Säntis, ein Berg zeichnet sich aus echten Höhendaten",
       "angle": "The generator animation as-is (no text, silent). Pinterest needs a cover image: use products/map-art/previews/saentis-contour.webp.",
       "script": [],
-      "caption": "Linie für Linie, von unten bis zum Gipfel auf 2502 m ü. M.: so entsteht das Höhenlinien-Poster: Säntis. Alle 20 m eine Linie, berechnet aus dem Höhenmodell swissALTI3D. Wandbild für Wanderer, 50 × 70 oder 30 × 40 cm. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "caption": "Linie für Linie, von unten bis zum Gipfel auf 2502 m ü. M.: so entsteht das Höhenlinien-Poster: Säntis. Berechnet aus dem Höhenmodell swissALTI3D. Wandbild für Wanderer: 50 × 70 cm mit einer Linie alle 20 m oder 30 × 40 cm mit einer Linie alle 40 m. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
       "hashtags": [],
       "cta_url": "products/hoehenlinien-saentis/",
       "sound_note": null,
@@ -1270,7 +1286,7 @@
       "variant_of": null,
       "lang": "de",
       "title": "Höhenlinien-Poster: Säntis, ein Berg zeichnet sich aus echten Höhendaten",
-      "description": "Linie für Linie, von unten bis zum Gipfel auf 2502 m ü. M.: so entsteht das Höhenlinien-Poster: Säntis. Alle 20 m eine Linie, berechnet aus dem Höhenmodell swissALTI3D. Wandbild für Wanderer, 50 × 70 oder 30 × 40 cm. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "description": "Linie für Linie, von unten bis zum Gipfel auf 2502 m ü. M.: so entsteht das Höhenlinien-Poster: Säntis. Berechnet aus dem Höhenmodell swissALTI3D. Wandbild für Wanderer: 50 × 70 cm mit einer Linie alle 20 m oder 30 × 40 cm mit einer Linie alle 40 m. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
       "board": "Berge als Wandbild",
       "target_path": "products/hoehenlinien-saentis/",
       "alt_text": "Animation: Höhenlinien eines Berges werden von der tiefsten bis zur höchsten Linie nacheinander gezeichnet.",
@@ -1311,23 +1327,33 @@
       "hook": "Welche Farbe passt zu deinem Wohnzimmer? Höhenlinien-Poster in Papier und Nachtblau",
       "angle": "BRAND.md P4 shows three colourways; only Papier and Nachtblau are listed for this design, so the pin shows those two.",
       "script": [],
-      "caption": "Das gleiche Motiv in zwei Farben: Papier mit dunklen Linien auf hellem Grund, Nachtblau mit hellen Linien auf dunklem Grund. Höhenlinien-Poster: Eiger, Mönch, Jungfrau, alle 20 m eine Linie. Digitale Ansicht der Druckdatei. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "caption": "Das gleiche Motiv in zwei Farben: Papier mit dunklen Linien auf hellem Grund, Nachtblau mit hellen Linien auf dunklem Grund. Höhenlinien-Poster: Eiger, Mönch, Jungfrau, berechnet aus dem Höhenmodell swissALTI3D, im Format 50 × 70 cm alle 20 m eine Linie, in 30 × 40 cm alle 40 m. 30 × 40 cm für CHF 34.90, 50 × 70 cm für CHF 54.90, Versand inklusive, ohne Rahmen. Digitale Ansicht der Druckdatei. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
       "hashtags": [],
       "cta_url": "products/hoehenlinien-eiger-moench-jungfrau/",
       "sound_note": null,
       "status": "idea",
-      "asset": null,
+      "asset": "marketing/assets/niton/pins/p4-eiger-colourways.jpg",
       "posted": null,
       "metrics": null,
       "variant_of": null,
       "lang": "de",
       "title": "Welche Farbe passt zu deinem Wohnzimmer? Höhenlinien-Poster in Papier und Nachtblau",
-      "description": "Das gleiche Motiv in zwei Farben: Papier mit dunklen Linien auf hellem Grund, Nachtblau mit hellen Linien auf dunklem Grund. Höhenlinien-Poster: Eiger, Mönch, Jungfrau, alle 20 m eine Linie. Digitale Ansicht der Druckdatei. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "description": "Das gleiche Motiv in zwei Farben: Papier mit dunklen Linien auf hellem Grund, Nachtblau mit hellen Linien auf dunklem Grund. Höhenlinien-Poster: Eiger, Mönch, Jungfrau, berechnet aus dem Höhenmodell swissALTI3D, im Format 50 × 70 cm alle 20 m eine Linie, in 30 × 40 cm alle 40 m. 30 × 40 cm für CHF 34.90, 50 × 70 cm für CHF 54.90, Versand inklusive, ohne Rahmen. Digitale Ansicht der Druckdatei. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
       "board": "Wohnzimmer Wandbild",
       "target_path": "products/hoehenlinien-eiger-moench-jungfrau/",
-      "alt_text": "Zwei Höhenlinien-Poster nebeneinander: links hell mit dunklen Linien, rechts dunkelblau mit hellen Linien.",
-      "pin_ready": false,
-      "notes": "Needs a 1000x1500 side-by-side still made from the two 50x70 print files (same method as marketing/assets/niton/*_poster-9x16.webp). Post only once the store is live: the pin link must open the product page. Replace target_path/cta_url with the absolute URL then."
+      "alt_text": "Zwei Höhenlinien-Poster nebeneinander, darüber die Frage «Welche Farbe passt zu deinem Wohnzimmer?»: links Papier, hell mit dunklen Linien, rechts Nachtblau, dunkel mit hellen Linien. Darunter die Formate 30 × 40 cm für CHF 34.90 und 50 × 70 cm für CHF 54.90.",
+      "pin_ready": true,
+      "notes": "Pin graphic: marketing/assets/niton/pins/p4-eiger-colourways.jpg (1000x1500 JPEG), made by marketing/niton_pins.py from the print files. It shows the catalog prices (30 × 40 cm CHF 34.90, 50 × 70 cm CHF 54.90, Versand inklusive): re-run the script and re-check the pin whenever a price or a print file changes. Post only once the store is live: the pin link must open the product page. Replace target_path/cta_url with the absolute URL then.",
+      "visual_assets": [
+        {
+          "id": "p4-pin",
+          "src": "marketing/assets/niton/pins/p4-eiger-colourways.jpg",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "marketing/niton_pins.py (pin p4) from the 50x70 print files products/map-art/out/eiger-moench-jungfrau-contour_50x70.png (sha256 e1f5105f0490…) and products/map-art/out/eiger-moench-jungfrau-contour-midnight_50x70.png (sha256 f7379197ca9d…), each checked against its sidecar: 4 mm bleed (47 px per side) trimmed and the unprinted paper shown in its screen tone #F7F7F3, exactly as generate.py export-web does; each resized to 418 px wide (Lanczos) and placed side by side on the brand colour Nebel #E8ECEA with the brand poster shadow (tokens.json shadow.poster). Poster pixels otherwise not recoloured, cropped or retouched. Text in Barlow and DM Mono (brand kit, OFL); prices read from data/catalog/niton.json."
+        }
+      ]
     },
     {
       "id": "niton-pin-p5-gift-hausberg",
@@ -1337,23 +1363,33 @@
       "hook": "Geschenkidee für Wanderer: Höhenlinien-Poster: Pilatus, 2128 m",
       "angle": "Gift angle as a written line, not a customer quote: the sentence is set as our own copy, without quotation of a person.",
       "script": [],
-      "caption": "Für alle, die jeden Sommer auf denselben Berg steigen: das Höhenlinien-Poster: Pilatus, alle 10 m eine Linie, aus dem Höhenmodell swissALTI3D. 50 × 70 oder 30 × 40 cm, ohne Rahmen, Versand inklusive. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "caption": "Für alle, die jeden Sommer auf denselben Berg steigen: das Höhenlinien-Poster: Pilatus, 2128 m, aus dem Höhenmodell swissALTI3D, ohne Wege und Beschriftungen. Im Format 50 × 70 cm alle 10 m eine Linie (CHF 54.90), in 30 × 40 cm alle 20 m (CHF 34.90), Versand inklusive, ohne Rahmen. Digitale Ansicht der Druckdatei. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
       "hashtags": [],
       "cta_url": "products/hoehenlinien-pilatus/",
       "sound_note": null,
       "status": "idea",
-      "asset": null,
+      "asset": "marketing/assets/niton/pins/p5-gift-pilatus.jpg",
       "posted": null,
       "metrics": null,
       "variant_of": null,
       "lang": "de",
       "title": "Geschenkidee für Wanderer: Höhenlinien-Poster: Pilatus, 2128 m",
-      "description": "Für alle, die jeden Sommer auf denselben Berg steigen: das Höhenlinien-Poster: Pilatus, alle 10 m eine Linie, aus dem Höhenmodell swissALTI3D. 50 × 70 oder 30 × 40 cm, ohne Rahmen, Versand inklusive. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "description": "Für alle, die jeden Sommer auf denselben Berg steigen: das Höhenlinien-Poster: Pilatus, 2128 m, aus dem Höhenmodell swissALTI3D, ohne Wege und Beschriftungen. Im Format 50 × 70 cm alle 10 m eine Linie (CHF 54.90), in 30 × 40 cm alle 20 m (CHF 34.90), Versand inklusive, ohne Rahmen. Digitale Ansicht der Druckdatei. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
       "board": "Geschenkideen Wandern",
       "target_path": "products/hoehenlinien-pilatus/",
-      "alt_text": "Höhenlinien-Poster mit feinen dunklen Linien auf hellem Grund, darüber der Satz «Für alle, die jeden Sommer auf denselben Berg steigen».",
-      "pin_ready": false,
-      "notes": "Needs a 1000x1500 pin graphic: the Pilatus flat render plus the line in Barlow. Gift deadlines (e.g. Mother's Day 9 May 2027) only with measured delivery times. Post only once the store is live: the pin link must open the product page. Replace target_path/cta_url with the absolute URL then."
+      "alt_text": "Höhenlinien-Poster mit feinen dunklen Linien auf hellem Grund, darüber der Satz «Für alle, die jeden Sommer auf denselben Berg steigen». Daneben «Höhenlinien-Poster: Pilatus, 2128 m» und die Formate 30 × 40 cm für CHF 34.90 und 50 × 70 cm für CHF 54.90, Versand inklusive.",
+      "pin_ready": true,
+      "notes": "Pin graphic: marketing/assets/niton/pins/p5-gift-pilatus.jpg (1000x1500 JPEG), made by marketing/niton_pins.py from the print files. It shows the catalog prices (30 × 40 cm CHF 34.90, 50 × 70 cm CHF 54.90, Versand inklusive): re-run the script and re-check the pin whenever a price or a print file changes. Gift deadlines (e.g. Mother's Day 9 May 2027) only with measured delivery times. Post only once the store is live: the pin link must open the product page. Replace target_path/cta_url with the absolute URL then.",
+      "visual_assets": [
+        {
+          "id": "p5-pin",
+          "src": "marketing/assets/niton/pins/p5-gift-pilatus.jpg",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "marketing/niton_pins.py (pin p5) from the 50x70 print file products/map-art/out/pilatus-contour_50x70.png (sha256 1b5f1bf6a10a…), checked against its sidecar: 4 mm bleed (47 px per side) trimmed and the unprinted paper shown in its screen tone #F7F7F3, exactly as generate.py export-web does; resized to 556 px wide (Lanczos) on the brand colour Nebel #E8ECEA with the brand poster shadow. Poster pixels otherwise not recoloured, cropped or retouched. Typographic layout in Barlow and DM Mono (brand kit, OFL): the line is our own copy, not a quote. No room photo, no person, no reviews, no discount, no deadline. Prices read from data/catalog/niton.json; contour interval per format from the sidecars (50x70: 10 m, 30x40: 20 m)."
+        }
+      ]
     },
     {
       "id": "niton-pin-p6-size-comparison",
@@ -1363,23 +1399,33 @@
       "hook": "Bilderwand mit Bergpostern: 50 × 70 und 30 × 40 cm im Grössenvergleich",
       "angle": "The brand allows room mockups only as labelled, true-to-scale visualisations from licensed mockup sources; none exist. The honest size diagram (BRAND.md section 4, item 3) carries the same \"Bilderwand\" search intent.",
       "script": [],
-      "caption": "Wie gross ist 50 × 70 cm wirklich? Die beiden Posterformate neben einem A4-Blatt und einem Meterstab, massstabgetreu. Beide passen in Standardrahmen. Höhenlinien-, Seetiefen- und Relief-Poster aus Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "caption": "Wie gross ist 50 × 70 cm wirklich? Dasselbe Höhenlinien-Poster in beiden Formaten neben einem A4-Blatt und einem 1-m-Massstab, alles im gleichen Massstab gezeichnet. 30 × 40 cm für CHF 34.90, 50 × 70 cm für CHF 54.90, Versand inklusive, ohne Rahmen. Beide Formate passen in Standardrahmen. Höhenlinien-, Seetiefen- und Relief-Poster aus Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
       "hashtags": [],
       "cta_url": "shop/",
       "sound_note": null,
       "status": "idea",
-      "asset": null,
+      "asset": "marketing/assets/niton/pins/p6-size-comparison.jpg",
       "posted": null,
       "metrics": null,
       "variant_of": null,
       "lang": "de",
       "title": "Bilderwand mit Bergpostern: 50 × 70 und 30 × 40 cm im Grössenvergleich",
-      "description": "Wie gross ist 50 × 70 cm wirklich? Die beiden Posterformate neben einem A4-Blatt und einem Meterstab, massstabgetreu. Beide passen in Standardrahmen. Höhenlinien-, Seetiefen- und Relief-Poster aus Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "description": "Wie gross ist 50 × 70 cm wirklich? Dasselbe Höhenlinien-Poster in beiden Formaten neben einem A4-Blatt und einem 1-m-Massstab, alles im gleichen Massstab gezeichnet. 30 × 40 cm für CHF 34.90, 50 × 70 cm für CHF 54.90, Versand inklusive, ohne Rahmen. Beide Formate passen in Standardrahmen. Höhenlinien-, Seetiefen- und Relief-Poster aus Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
       "board": "Bilderwand Ideen",
       "target_path": "shop/",
-      "alt_text": "Massstabgetreue Skizze: zwei Posterumrisse 50 × 70 cm und 30 × 40 cm neben einem A4-Blatt und einem 1-m-Massstab.",
-      "pin_ready": false,
-      "notes": "Needs a size-diagram graphic (vector, own drawing). No room mockups, no AI rooms. Post only once the store is live: the pin link must open the product page. Replace target_path/cta_url with the absolute URL then."
+      "alt_text": "Massstabgetreuer Grössenvergleich: dasselbe Höhenlinien-Poster in 50 × 70 cm (CHF 54.90) und 30 × 40 cm (CHF 34.90) neben einem gestrichelten A4-Blatt, darunter ein 1-m-Massstab.",
+      "pin_ready": true,
+      "notes": "Pin graphic: marketing/assets/niton/pins/p6-size-comparison.jpg (1000x1500 JPEG), made by marketing/niton_pins.py from the print files. It shows the catalog prices (30 × 40 cm CHF 34.90, 50 × 70 cm CHF 54.90, Versand inklusive): re-run the script and re-check the pin whenever a price or a print file changes. No room mockups and no AI rooms: the diagram replaces BRAND.md P6. Post only once the store is live: the pin link must open the product page. Replace target_path/cta_url with the absolute URL then.",
+      "visual_assets": [
+        {
+          "id": "p6-pin",
+          "src": "marketing/assets/niton/pins/p6-size-comparison.jpg",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "marketing/niton_pins.py (pin p6): a flat size diagram at one scale, 8 px per cm. The 50x70 print file products/map-art/out/eiger-moench-jungfrau-contour_50x70.png (sha256 e1f5105f0490…) is drawn 400x560 px, the 30x40 print file products/map-art/out/eiger-moench-jungfrau-contour_30x40.png (sha256 56c5fab55463…) 240x320 px; both checked against their sidecars, 4 mm bleed (47 px per side) trimmed and the unprinted paper shown in its screen tone #F7F7F3, exactly as generate.py export-web does, Lanczos. Next to them a dashed A4 outline (21 x 29.7 cm = 168x238 px) and a 1 m scale bar (800 px). No room, no mockup. Poster pixels otherwise not recoloured, cropped or retouched. Prices read from data/catalog/niton.json."
+        }
+      ]
     }
   ]
 }

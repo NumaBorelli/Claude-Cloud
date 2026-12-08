@@ -15,7 +15,7 @@ files, the web previews and a JSON sidecar per poster.
   - detail crops;
   - sidecars;
   - `named/` (review only);
-  - `anim/` (line-drawing videos).
+  - `anim/` (animations: line drawing for contour and lake designs, a reveal of the print file for relief designs).
 - `catalog-hints.json` (committed): store-facing facts per design, built from the sidecars.
 - `out/` (git-ignored): print files (PNG and PDF) and animation frames.
 - `cache/` (git-ignored): downloaded data. Delete it to force a fresh download.
@@ -31,6 +31,7 @@ python -m venv .venv
 .venv/Scripts/python generate.py all                      # every design, 50x70 + 30x40, PNG + PDF, previews, sidecars
 .venv/Scripts/python generate.py all --only eiger-moench-jungfrau-contour --sizes 50x70 --no-pdf   # one quick print file
 .venv/Scripts/python generate.py animate --only eiger-moench-jungfrau-contour zugersee-depth      # line-drawing MP4 (needs ffmpeg on PATH)
+.venv/Scripts/python generate.py animate --only berner-oberland-relief   # relief reveal MP4 (needs the print file: run 'all' first)
 .venv/Scripts/python generate.py hints                    # rebuild catalog-hints.json from the sidecars
 .venv/Scripts/python generate.py export-web --dest ../../stores/niton/public/images/posters   # store images (see below)
 ```
@@ -86,7 +87,7 @@ The image paths are stable; the store agent links them.
 | `previews/<id>_detail.webp` | 1:1 crop of the 50x70 print file (1200x1200 px = 10x10 cm at 300 dpi), centred on the Fixpunkt | yes |
 | `previews/<id>_<size>.json` | Sidecar, described below | yes |
 | `previews/named/<id>.webp` | Review only: the same poster with the place name in the title. Do not publish before the Swissreg check. | yes |
-| `previews/anim/<id>.mp4` | Line-drawing animation, 1080x1350, 8 s, H.264. Frames are in `out/anim/<id>/`. | yes |
+| `previews/anim/<id>.mp4` | Animation, 1080x1350, 8 s, H.264: line drawing (contour, lake) or reveal of the print file (relief). Frames are in `out/anim/<id>/`. | yes |
 
 **The sidecar (`<id>_<size>.json`) contains:**
 - the design parameters and the generator and package versions;
@@ -278,7 +279,15 @@ https://support.gelato.com/en/articles/8996346 (file types).
 
 **Frame per size.** The 50x70 and 30x40 map fields have different aspect ratios (0.79 and 0.84), so the frame grows slightly on one side and the computed area and elevation range differ a little between sizes. Each sidecar records its own values.
 
-**Animation.** It shows lines only, on the paper colour, with no text. It is meant as a social or product-page loop; add titles in the editor. It exists for contour and lake designs only. So far it is rendered for `eiger-moench-jungfrau-contour` and `zugersee-depth`; render more with `generate.py animate --only <id>`.
+**Animation.** It is meant as a social or product-page loop with no text; add titles in the editor. Render it with `generate.py animate --only <id>`; `previews/anim/` holds the rendered ones.
+- **Contour and lake designs:** the lines are drawn one after another from the lowest to the highest (lakes: shoreline first, then the isobaths from shallow to deep), on the paper colour. The lines are redrawn for the screen; they are not cut from the print file.
+- **Relief designs** (`animate_relief`): a reveal of the actual print file, with no re-shading.
+  - It uses the map field of the lead-size print file (`out/<id>_50x70.png`, neatline left out), downscaled to 908 px wide and shown in the paper's screen tone, with the same 8 % margin as the line drawings.
+  - The print file must match the PNG checksum in its sidecar, so run `all` first. The command stops otherwise.
+  - From 0.1 to 0.9 s the lakes fade in. The lake mask is the print's own flat-water mask (same DEM window, 10 m grid and minimum lake area as `style_relief`).
+  - Then a rising height level, taken from the same cached DEM window, reveals the land from the valley floors to the summits. The last 1.5 s hold the complete map field.
+  - Every frame shows only print-file pixels or bare paper. The light therefore always comes from the poster's own direction (Firn: Licht aus Nordwesten).
+  - The animation is deterministic: two runs gave the same MP4 bytes. `berner-oberland-relief.mp4` is 0.92 MB.
 
 ## Add a region or design
 

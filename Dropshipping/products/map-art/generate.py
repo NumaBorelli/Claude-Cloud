@@ -7,6 +7,7 @@ Usage (from products/map-art/, with the venv active):
     python generate.py render --id my-niesen --bbox-wgs84 7.60,46.62,7.70,46.68 --style contour \
         --summits Niesen --name Niesen --area "Berner Voralpen" --interval 20
     python generate.py animate --only eiger-moench-jungfrau-contour  # line-drawing video (needs ffmpeg on PATH)
+    python generate.py animate --only berner-oberland-relief         # relief: reveal of the print file (run all first)
     python generate.py fetch-fonts                   # fallback fonts (only if the brand kit is missing)
 
 Visual rules (palettes, line weights, layout, fonts, credits) come from the brand kit
@@ -439,18 +440,114 @@ def animate(design: dict, regions: dict, style: L.Style, seconds=8.0, fps=30, si
             drawn += 1
         canvas.draw()
         Image.fromarray(np.asarray(canvas.buffer_rgba())[..., :3].copy()).save(fdir / f"f{i:04d}.png")
-    mp4 = PREVIEWS / "anim" / f"{design['id']}.mp4"
+    return encode_mp4(fdir, PREVIEWS / "anim" / f"{design['id']}.mp4", fps)
+
+
+def encode_mp4(fdir: Path, mp4: Path, fps: int, crf: int = 24) -> Path:
+    """Frames f0000.png ... in fdir -> H.264 MP4 without audio or metadata (reproducible bytes)."""
     ff = shutil.which("ffmpeg")
     if ff:
         mp4.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run([ff, "-y", "-loglevel", "error", "-framerate", str(fps), "-i", str(fdir / "f%04d.png"),
-                        "-c:v", "libx264", "-preset", "slow", "-pix_fmt", "yuv420p", "-crf", "24",
+                        "-c:v", "libx264", "-preset", "slow", "-pix_fmt", "yuv420p", "-crf", str(crf),
                         "-movflags", "+faststart", "-an", "-map_metadata", "-1", "-fflags", "+bitexact",
                         "-flags:v", "+bitexact", str(mp4)], check=True)
-        print(f"  -> {mp4.relative_to(ROOT)} ({mp4.stat().st_size / 1e6:.1f} MB); frames in {fdir.relative_to(ROOT)}")
+        print(f"  -> {mp4.relative_to(ROOT)} ({mp4.stat().st_size / 1e6:.2f} MB); frames in {fdir.relative_to(ROOT)}")
     else:
         print(f"  ffmpeg not found; frames only, in {fdir.relative_to(ROOT)}")
     return mp4
+
+
+def animate_relief(design: dict, regions: dict, style: L.Style, seconds=8.0, fps=30, size_px=(1080, 1350),
+                   crf: int = 24) -> Path:
+    """Relief designs: the map field of the lead-size print file appears in two steps, then holds:
+    first the lakes (0.1-0.9 s), then the land from the valley floors to the summits.
+
+    Every frame shows only pixels of the actual print file (downscaled, paper in its screen tone) or bare
+    paper. Nothing is re-shaded, so the light direction is the poster's own. Where a pixel appears is
+    decided by the same DEM window as the print: the lakes are the print's own flat-water mask, and a land
+    pixel fades in while a rising height level passes it. The print file must match its sidecar checksum
+    (run 'all' first)."""
+    from scipy import ndimage
+
+    did = design["id"]
+    region = dict(regions[design["region"]])
+    pal = style.flat_palette(design.get("palette") or style.default_palette)
+    lead = design["sizes"][0]
+    png, side = OUT / f"{did}_{lead}.png", PREVIEWS / f"{did}_{lead}.json"
+    if not png.exists() or not side.exists():
+        raise SystemExit(f"[{did}] needs {png.name} and {side.name}: run 'generate.py all --only {did}' first")
+    if S.sha256_file(png) != load_json(side)["outputs"]["print_png"]["sha256"]:
+        raise SystemExit(f"[{did}] {png.name} differs from its sidecar checksum: re-render with 'generate.py all'")
+    # map field of the print file, exactly as render_map()/compose() place it (neatline left out)
+    tw, th = SIZES[lead]
+    mx, my, mw, mh = L.layout_boxes(style, tw, th)["map"]
+    ppm = DPI / 25.4
+    wpx, hpx = int(round(mw * ppm)), int(round(mh * ppm))
+    bbox = fit_bbox(region["center"], region["min_w_m"], region["min_h_m"], wpx / hpx)
+    x0, y0 = int(round((mx + BLEED_MM) * ppm)), int(round((my + BLEED_MM) * ppm))
+    inset = 2  # px; the neatline sits outside the map field, this only guards against rounding
+    with Image.open(png) as im:
+        field = L.screen_tone(im.convert("RGB").crop((x0 + inset, y0 + inset, x0 + wpx - inset, y0 + hpx - inset)), pal)
+    sx, sy = (bbox[2] - bbox[0]) / wpx, (bbox[3] - bbox[1]) / hpx
+    fbox = (bbox[0] + inset * sx, bbox[1] + inset * sy, bbox[2] - inset * sx, bbox[3] - inset * sy)
+    W, H = size_px
+    margin = int(W * 0.08)  # same margin as the line-drawing videos; the whole map field, contained
+    k = min((W - 2 * margin) / field.width, (H - 2 * margin) / field.height)
+    fw, fh = int(round(field.width * k)), int(round(field.height * k))
+    shown = np.asarray(field.resize((fw, fh), Image.Resampling.LANCZOS), dtype=np.float32)
+    ox, oy = (W - fw) // 2, (H - fh) // 2
+    # heights on the video grid, from the same (cached) DEM window as the print
+    pad = 0.03 * (bbox[2] - bbox[0])
+    dem, _ = S.load_dem(region["dem"], (bbox[0] - pad, bbox[1] - pad, bbox[2] + pad, bbox[3] + pad),
+                        region.get("dem_res", S.DEM_SOURCES[region["dem"]]["native_res"]))
+    z, _, _ = R.resample_to_bbox(dem, fbox, (fbox[2] - fbox[0]) / fw)
+    z = R.fill_nan(z).astype(np.float32)
+    if z.shape != (fh, fw):
+        z = np.asarray(Image.fromarray(z, "F").resize((fw, fh), Image.Resampling.BILINEAR), dtype=np.float32)
+    z = ndimage.gaussian_filter(z, 1.5)  # soft, unfrayed front
+    # the lakes: the print's flat-water mask (style_relief: same grid, resolution and minimum area),
+    # averaged down to the video grid and widened by one pixel to take in the shoreline
+    opt = dict(design.get("options", {}))
+    for key in [k_ for k_ in opt if k_.endswith("_by_size")]:
+        per = opt.pop(key)
+        if lead in per:
+            opt[key[: -len("_by_size")]] = per[lead]
+    wres = opt.get("work_res", dem.res)
+    zw, _, _ = R.resample_to_bbox(dem, bbox, wres)
+    water = R.flat_water_mask(zw, wres, opt.get("min_lake_m2", 15000)).astype(np.float32)
+    lake = np.asarray(Image.fromarray(water, "F").crop((inset * sx / wres, inset * sy / wres, water.shape[1] - inset * sx / wres,
+                                                         water.shape[0] - inset * sy / wres))
+                      .resize((fw, fh), Image.Resampling.BOX), dtype=np.float32)
+    lake = ndimage.maximum_filter(np.clip(lake * 2.0, 0, 1), size=3)
+    land = z[lake < 0.5]
+    zs = np.sort(land if land.size else z.ravel())
+    soft = 0.04 * float(zs[-1] - zs[0])
+    bg = R.rgb(pal["paper"] if pal["ink_coverage"] != "none" else pal["paper_screen"]) * 255.0
+    canvas = np.empty((H, W, 3), dtype=np.float32)
+    canvas[:] = bg
+
+    fdir = OUT / "anim" / did
+    if fdir.exists():
+        shutil.rmtree(fdir)
+    fdir.mkdir(parents=True)
+    n_frames = int(seconds * fps)
+    hold = int(1.5 * fps)
+    lake_start, lake_end = int(0.1 * fps), int(0.9 * fps)
+    draw_frames = n_frames - hold - lake_end
+    for i in range(n_frames):
+        t = min(1.0, max(0.0, (i - lake_start) / max(lake_end - lake_start, 1)))
+        a_lake = lake * (t * t * (3 - 2 * t))
+        p = min(1.0, max(0.0, (i - lake_end + 1) / max(draw_frames, 1)))
+        e = 1.0 - (1.0 - p) ** 1.4  # quick start in the valleys, slowing towards the summits
+        # equal map area per unit of time, blended with equal height steps (so the summits still come last)
+        q = float(zs[min(len(zs) - 1, int(e * (len(zs) - 1)))])
+        level = 0.5 * q + 0.5 * (zs[0] + e * (zs[-1] - zs[0])) - soft + 2 * soft * e
+        a = np.clip((level - z) / soft, 0.0, 1.0)
+        a = np.maximum(a * a * (3 - 2 * a), a_lake)[..., None]
+        canvas[oy:oy + fh, ox:ox + fw] = bg * (1 - a) + shown * a
+        Image.fromarray((canvas + 0.5).astype(np.uint8), "RGB").save(fdir / f"f{i:04d}.png")
+    return encode_mp4(fdir, PREVIEWS / "anim" / f"{did}.mp4", fps, crf)
 
 
 # --------------------------------------------------------------------------
@@ -537,7 +634,9 @@ def cmd_hints(_args):
         if mp4.exists():
             imgs["animation"] = {"path": f"products/map-art/previews/anim/{d['id']}.mp4", "px": [1080, 1350],
                                  "bytes": mp4.stat().st_size, "kind": "video",
-                                 "caption_de": "Animation: die Linien der Druckdatei werden nacheinander gezeichnet"}
+                                 "caption_de": ("Animation: erst die Seen, dann das Relief der Druckdatei von den Tälern "
+                                                "bis zu den Gipfeln" if d["style"] == "relief" else
+                                                "Animation: die Linien der Druckdatei werden nacheinander gezeichnet")}
         pal = style.palettes[lead["look"]["palette"]]
         names = sorted({name} | {s_["name"] for s_ in summits})
         out.append({
@@ -666,6 +765,9 @@ def cmd_animate(args):
         if d["style"] in ("contour", "lake"):
             print(f"[{d['id']}] animation")
             animate(d, regions, style, seconds=args.seconds)
+        elif d["style"] == "relief":
+            print(f"[{d['id']}] relief reveal animation (from the print file)")
+            animate_relief(d, regions, style, seconds=args.seconds)
 
 
 def cmd_render(args):
@@ -722,7 +824,8 @@ def main(argv=None):
     ex.add_argument("--include-held", action="store_true")
     ex.add_argument("--height", type=int, default=1200, help="main image height in px")
     ex.add_argument("--card-height", type=int, default=784, help="card image height in px")
-    an = sub.add_parser("animate", help="line-drawing animation (frames + MP4) for contour and lake designs")
+    an = sub.add_parser("animate", help="animation (frames + MP4): line drawing for contour and lake designs, "
+                                       "a low-to-high reveal of the print file for relief designs")
     an.add_argument("--only", nargs="*", help="design ids")
     an.add_argument("--seconds", type=float, default=8.0)
     an.add_argument("--include-held", action="store_true")

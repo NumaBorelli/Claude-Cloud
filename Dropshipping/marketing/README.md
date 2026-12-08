@@ -58,6 +58,29 @@ Bundled fonts (`marketing/fonts/`, SIL Open Font License 1.1, licence texts next
 
 Only active when both `--voice-cmd` (or env `RENDER_VOICE_CMD`) is given and the concept has `voice` other than `none`. The command template runs once per beat through the shell; placeholders `{text_file}`, `{out}`, `{lang}`, `{voice}`; it must write an audio file to `{out}`. Example (tone, for testing): `--voice-cmd "ffmpeg -y -f lavfi -i sine=f=500:d=1.2 {out}"`. Use only voices whose licence allows commercial use (see the toolchain report) and record the voice id and licence in the concept.
 
+## Static Pinterest pins (Niton)
+
+`render.mjs` makes videos only. The three static Niton pins (concepts `niton-pin-p4`, `-p5` and `-p6` in `data/content/niton.json`) come from `niton_pins.py`. It uses Pillow from the map-art venv, and needs no install and no network:
+
+```bash
+products/map-art/.venv/Scripts/python marketing/niton_pins.py              # p4, p5, p6
+products/map-art/.venv/Scripts/python marketing/niton_pins.py --only p6
+```
+
+**Output.** `marketing/assets/niton/pins/<pin>.jpg`: 1000x1500 px (2:3), JPEG 4:4:4, under 400 kB. The files are committed, and the same inputs give the same bytes.
+
+**Inputs.**
+- The print files in `products/map-art/out/` (git-ignored), so run `generate.py all` first.
+- Each print file must match the PNG checksum in its sidecar; otherwise the script stops.
+- Posters are prepared exactly as `generate.py export-web` prepares them: bleed trimmed, paper in its screen tone, then a Lanczos resize. Nothing else is changed.
+
+**Rules built in.**
+- Brand fonts, colours and wordmark come from `brands/swiss-map-art-pod/`.
+- Prices are read from `data/catalog/niton.json`. **Re-run the script after any price change**, because the pins show prices.
+- Every pin carries "Daten: © swisstopo" and labels the posters as "Digitale Ansicht der Druckdatei".
+- No rooms, people, quotes, reviews, discounts or deadlines.
+- Place names only generic noun first.
+
 ## How a human posts a package
 
 1. Download the artifact from the `render-content` GitHub Actions run (kept 7 days), or render locally.

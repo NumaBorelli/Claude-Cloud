@@ -1342,6 +1342,16 @@
     "named_review_only": {
      "path": "products/map-art/previews/named/berner-oberland-relief.webp",
      "note": "REVIEW ONLY: shows the place name in the title; do not publish before the Swissreg check"
+    },
+    "animation": {
+     "path": "products/map-art/previews/anim/berner-oberland-relief.mp4",
+     "px": [
+      1080,
+      1350
+     ],
+     "bytes": 920250,
+     "kind": "video",
+     "caption_de": "Animation: erst die Seen, dann das Relief der Druckdatei von den Tälern bis zu den Gipfeln"
     }
    },
    "sizes": [
