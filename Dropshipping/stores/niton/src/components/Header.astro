@@ -1,6 +1,7 @@
 ---
 import { nav, store, t, url } from '../lib/site.js';
 import Icon from './Icon.astro';
+import Logo from './Logo.astro';
 
 interface Props {
   active?: string | null;
@@ -10,8 +11,8 @@ const { active = null } = Astro.props;
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href={url('')}>
-      <span class="brand-name">{store.name}</span>
+    <a class="brand" href={url('')} aria-label={`${store.name}, ${t.nav_home}`}>
+      <Logo height={20} />
     </a>
     <nav class="site-nav" aria-label={t.nav_label}>
       <ul>
@@ -45,8 +46,8 @@ const { active = null } = Astro.props;
     position: sticky;
     top: 0;
     z-index: var(--z-header);
-    background: color-mix(in srgb, var(--color-bg) 92%, transparent);
-    backdrop-filter: saturate(1.4) blur(10px);
+    background: color-mix(in srgb, var(--color-bg) 94%, transparent);
+    backdrop-filter: blur(10px);
     border-bottom: var(--border-width) solid var(--color-border);
   }
   .header-inner {
@@ -60,9 +61,6 @@ const { active = null } = Astro.props;
     margin-right: auto;
     color: var(--color-text);
     text-decoration: none;
-    font-family: var(--font-display);
-    font-size: var(--text-xl);
-    line-height: 1;
     padding-block: var(--space-3);
   }
   .site-nav {
@@ -78,7 +76,7 @@ const { active = null } = Astro.props;
   }
   .site-nav ul {
     display: flex;
-    gap: var(--space-5);
+    gap: var(--space-4);
     margin: 0;
     padding: 0 0 var(--space-3);
     list-style: none;
@@ -88,14 +86,16 @@ const { active = null } = Astro.props;
     color: var(--color-text-muted);
     text-decoration: none;
     font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.02em;
     padding-block: var(--space-2);
     display: inline-block;
-    border-bottom: 2px solid transparent;
+    border-bottom: 1px solid transparent;
   }
   .site-nav a:hover,
   .site-nav a[aria-current='page'] {
     color: var(--color-text);
-    border-bottom-color: var(--color-accent);
+    border-bottom-color: var(--color-text);
   }
   .header-actions {
     display: flex;
@@ -115,6 +115,7 @@ const { active = null } = Astro.props;
     border-radius: var(--radius-pill);
     background: var(--color-accent);
     color: var(--color-accent-contrast);
+    font-family: var(--font-mono);
     font-size: 0.6875rem;
     font-weight: var(--weight-semibold);
     line-height: 1.15rem;
@@ -124,12 +125,13 @@ const { active = null } = Astro.props;
     .site-nav {
       order: 0;
       width: auto;
-      margin: 0 var(--space-4) 0 0;
+      margin: 0 var(--space-5) 0 0;
       padding: 0;
       overflow: visible;
     }
     .site-nav ul {
       padding: 0;
+      gap: var(--space-5);
     }
   }
 </style>

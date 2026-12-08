@@ -1,11 +1,40 @@
 ---
+// Niton product page. Order of emphasis (brand kit BRAND.md section 5):
+// the poster on its wall, then title, price and format, what you see, paper and
+// print, delivery, source and licence, returns, questions.
+// Images are flat renders of the real print file (kind "illustration") and are
+// labelled as such. Colourways switch the gallery (src/scripts/product.js).
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import ProductImage from '../../components/ProductImage.astro';
-import Price from '../../components/Price.astro';
+import PosterView from '../../components/PosterView.astro';
+import SizeDiagram from '../../components/SizeDiagram.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Icon from '../../components/Icon.astro';
 import { renderMarkdown } from '@portfolio/commerce/markdown';
 import { productJsonLd } from '@portfolio/commerce/seo';
-import { abs, assetPath, bundleParts, describeDelivery, facts, fill, items, origin, preview, productPath, store, t, url, vatRegistered } from '../../lib/site.js';
+import { legalTitle } from '@portfolio/commerce/legal';
+import {
+  abs,
+  assetPath,
+  cartImageSrc,
+  describeDelivery,
+  facts,
+  fill,
+  items,
+  lang,
+  money,
+  origin,
+  policies,
+  preview,
+  priceNote,
+  priceRange,
+  productPath,
+  shippingIncluded,
+  store,
+  t,
+  url,
+} from '../../lib/site.js';
+import { collectionPath, itemsOf, regionOf, styleOf } from '../../lib/collections.js';
 
 export function getStaticPaths() {
   return items.map((item) => ({ params: { id: item.id }, props: { item } }));
@@ -13,8 +42,10 @@ export function getStaticPaths() {
 
 const { item } = Astro.props;
 const path = productPath(item);
-const productImages = item.images.filter((i: any) => i.kind === 'product');
-const jsonLd = productJsonLd(item, {
+
+// JSON-LD: the core builds it (no ratings, offers only when live). With several
+// formats the single Offer becomes an AggregateOffer over the variant prices.
+const jsonLd: any = productJsonLd(item, {
   storeName: store.name,
   url: origin ? abs(`products/${item.id}/`) : null,
   currency: store.currency,
@@ -22,75 +53,163 @@ const jsonLd = productJsonLd(item, {
   imageUrl: assetPath,
   preview,
 });
+const range = priceRange(item);
+if (jsonLd.offers && range.min !== range.max) {
+  jsonLd.offers = { '@type': 'AggregateOffer', lowPrice: range.min.toFixed(2), highPrice: range.max.toFixed(2), priceCurrency: store.currency, offerCount: item.variants.length };
+}
+
+const first = item.variants[0] ?? null;
 const cartItem = {
   id: item.id,
   title: item.title,
   price: item.price.amount,
   currency: item.price.currency,
-  image: item.images[0]?.src ?? null,
+  image: first?.image ?? cartImageSrc(item),
   url: path,
   addon_only: item.addon_only === true,
 };
-const parts = bundleParts(item);
-const shipsFrom = item.shipping?.ships_from ?? facts.shipsFrom;
-const delivery = item.shipping?.estimate_days ? fill(t.product_delivery, { days: item.shipping.estimate_days }) : describeDelivery();
+
+// Option groups (Format, Farbe) over the flat variant list.
+const formats = [...new Map(item.variants.map((v: any) => [v.options?.format, v])).values()].filter((v: any) => v.options?.format);
+const colourways: { id: string; label: string; hint?: string }[] = item.colourways ?? [];
+const firstColour = first?.options?.farbe ?? null;
+
+// Gallery groups: one per colourway (or a single group).
+const groups = colourways.length ? colourways.map((c) => c.id) : [null];
+const imagesOf = (group: string | null) => item.images.filter((i: any) => (i.group ?? null) === group);
+const roleOf = (group: string | null, role: string) => imagesOf(group).find((i: any) => i.role === role) ?? null;
+
+const style = styleOf(item);
+const region = regionOf(item);
+const motif = Object.entries(item.motif ?? {}).filter(([, v]) => v);
 const specs = Object.entries(item.specs ?? {}).filter(([, v]) => v);
+const delivery = item.shipping?.estimate_days ? fill(t.product_delivery, { days: item.shipping.estimate_days }) : describeDelivery();
+const shipsFrom = item.shipping?.ships_from ?? facts.shipsFrom;
+const returnsText = policies.returns_window_days === 0 ? t.returns_made_to_order : t.returns_pending;
+const related = (region ? itemsOf(region, items) : []).filter((i: any) => i.id !== item.id);
+const relatedStyle = related.length ? [] : (style ? itemsOf(style, items) : []).filter((i: any) => i.id !== item.id);
+const more = (related.length ? related : relatedStyle).slice(0, 4);
+const moreTitle = related.length && region ? fill(t.more_from, { region: region.title }) : style ? fill(t.more_style, { style: style.eyebrow }) : '';
+const ogImage = item.images[0] ? assetPath(item.images[0].src) : null;
+// "Höhenlinien-Poster: Eiger, …" -> the generic noun as a small first line.
+const [titleKind, titleMotif] = item.title.includes(': ') ? [item.title.split(': ')[0], item.title.split(': ').slice(1).join(': ')] : [null, item.title];
 ---
 
-<Base
-  title={item.title}
-  description={item.summary || item.subtitle}
-  image={productImages[0] ? assetPath(productImages[0].src) : null}
-  type="product"
-  jsonLd={jsonLd}
-  active="shop"
->
+<Base title={item.title} description={item.summary || item.subtitle} image={ogImage} type="product" jsonLd={jsonLd} active={style?.slug ?? 'shop'}>
   <div class="container">
-    <Breadcrumbs trail={[{ href: url(''), label: t.nav_home }, { href: url('shop/'), label: t.nav_shop }, { label: item.title }]} />
+    <Breadcrumbs
+      trail={[
+        { href: url(''), label: t.nav_home },
+        ...(style ? [{ href: url(collectionPath('style', style.slug)), label: style.title }] : [{ href: url('shop/'), label: t.nav_shop }]),
+        { label: item.title },
+      ]}
+    />
 
-    <div class="product">
-      <div class="gallery">
-        <ProductImage item={item} eager sizes="(min-width: 64rem) 50vw, 100vw" showNote />
+    <div class="product" data-product-page data-first-colour={firstColour}>
+      <div class="stage">
         {
-          item.images.length > 1 && (
-            <ul class="thumbs">
-              {item.images.slice(1).map((_: any, i: number) => (
-                <li>
-                  <ProductImage item={item} index={i + 1} sizes="25vw" showNote />
-                </li>
-              ))}
-            </ul>
-          )
+          groups.map((g, gi) => {
+            const poster = roleOf(g, 'poster');
+            return (
+              poster && (
+                <div class="stage-group" data-colour-group={g ?? undefined} hidden={gi > 0}>
+                  <PosterView image={poster} eager={gi === 0} wall="5 / 6" scale="66%" sizes="(min-width: 64rem) 52vw, 100vw" />
+                </div>
+              )
+            );
+          })
         }
+        <p class="render-note small muted">
+          <Icon name="sheet" size={18} />
+          <span>{t.render_caption} {t.render_caption_format}</span>
+        </p>
       </div>
 
       <div class="buy">
-        <h1>{item.title}</h1>
-        {item.subtitle && <p class="subtitle">{item.subtitle}</p>}
-        <p class="buy-price" data-product-price>
-          <Price item={item} showCompare />
+        <p class="eyebrow">
+          {style && <a href={url(collectionPath('style', style.slug))}>{style.title}</a>}
+          {style && region && <span aria-hidden="true"> · </span>}
+          {region && <a href={url(collectionPath('region', region.slug))}>{region.title}</a>}
         </p>
-        <p class="small muted">
-          {vatRegistered ? t.price_note_vat : t.price_note} (<a href={url('shipping/')}>{t.shipping_link}</a>)
-        </p>
+        <h1>
+          {titleKind ? (
+            <>
+              <span class="h1-kind">{titleKind}:</span> {titleMotif}
+            </>
+          ) : (
+            item.title
+          )}
+        </h1>
+        {item.subtitle && <p class="subtitle mono">{item.subtitle}</p>}
 
-        {item.addon_only && <p class="notice small" data-addon-only>{t.product_addon_only}</p>}
+        <p class="buy-price" data-product-price>
+          <span class="amount" data-price-display>{money(first?.price ?? item.price.amount)}</span>
+        </p>
+        <p class="price-note small muted">
+          {priceNote} · <a href={url('shipping/')}>{t.shipping_info}</a>
+        </p>
 
         <form class="buy-form" data-add-to-cart data-item={JSON.stringify(cartItem)}>
           {
             item.variants.length > 0 && (
-              <div class="field">
-                <label for="variant">{t.variant}</label>
-                <select class="select" id="variant" name="variant">
-                  {item.variants.map((v: any) => (
-                    <option value={v.id} data-price={v.price} data-label={v.label}>
-                      {v.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <select name="variant" hidden aria-hidden="true" tabindex="-1" data-variant-select>
+                {item.variants.map((v: any) => (
+                  <option
+                    value={v.id}
+                    data-price={v.price}
+                    data-label={v.label}
+                    data-format={v.options?.format}
+                    data-colour={v.options?.farbe}
+                    data-image={v.image ?? undefined}
+                  >
+                    {v.label}
+                  </option>
+                ))}
+              </select>
             )
           }
+          {
+            formats.length > 0 && (
+              <fieldset class="options" data-option="format">
+                <legend class="label-mono">{t.format_label}</legend>
+                <div class="option-row">
+                  {formats.map((v: any, i: number) => (
+                    <label class="option">
+                      <input type="radio" name="opt-format" value={v.options.format} checked={i === 0} />
+                      <span class="option-body">
+                        <span class="option-title">{v.label.split(' · ')[0]}</span>
+                        <span class="option-meta mono">{money(v.price)}</span>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            )
+          }
+          {
+            colourways.length > 0 && (
+              <fieldset class="options" data-option="colour">
+                <legend class="label-mono">{t.colour_label}</legend>
+                <div class="option-row">
+                  {colourways.map((c, i) => (
+                    <label class="option">
+                      <input type="radio" name="opt-colour" value={c.id} checked={i === 0} />
+                      <span class="option-body">
+                        <span class="option-title">
+                          <span class:list={['swatch', `swatch-${c.id}`]} aria-hidden="true" />
+                          {c.label}
+                        </span>
+                        {c.hint && <span class="option-meta">{c.hint}</span>}
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            )
+          }
+          <p class="frame-hint small muted">
+            <span data-frame-hint>{t.frame_hint} {(first?.label ?? '').split(' · ')[0]}</span>
+          </p>
           <div class="buy-row">
             <div class="field qty-field">
               <label for="qty">{t.cart_qty}</label>
@@ -101,53 +220,81 @@ const specs = Object.entries(item.specs ?? {}).filter(([, v]) => v);
           <noscript><p class="small muted">{t.cart_requires_js}</p></noscript>
         </form>
 
-        <div class="ship-note small">
-          {shipsFrom && <p>{fill(t.product_ships_from, { from: shipsFrom })}</p>}
-          <p>{delivery}</p>
-        </div>
+        <ul class="facts small">
+          <li>
+            <Icon name="sheet" size={20} />
+            <div>
+              <strong>{t.made_to_order_title}.</strong>
+              {t.made_to_order_body}
+              {shipsFrom ? fill(t.product_ships_from, { from: shipsFrom }) : t.production_pending}
+            </div>
+          </li>
+          <li>
+            <Icon name="truck" size={20} />
+            <div>
+              {shippingIncluded && <strong>{t.price_note_included}. </strong>}
+              {delivery}
+            </div>
+          </li>
+          <li>
+            <Icon name="marker" size={20} />
+            <div>
+              <strong>{item.data_credit?.short ?? 'Daten: © swisstopo'}.</strong> {t.independence}
+            </div>
+          </li>
+        </ul>
+      </div>
 
+      <div class="more-views">
         {
-          parts.length > 0 && (
-            <section aria-labelledby="bundle-title" data-bundle>
-              <h2 id="bundle-title" class="h-small">
-                {t.bundle_contents}
-              </h2>
-              <ul class="benefits">
-                {parts.map((p) => (
-                  <li>
-                    {p.qty} × {p.href ? <a href={p.href}>{p.name}</a> : p.name}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )
+          groups.map((g, gi) => {
+            const detail = roleOf(g, 'detail');
+            return (
+              detail && (
+                <figure class="detail" data-colour-group={g ?? undefined} hidden={gi > 0}>
+                  <img
+                    src={assetPath(detail.src)}
+                    alt={detail.alt}
+                    width={detail.width}
+                    height={detail.height}
+                    loading="lazy"
+                    decoding="async"
+                    sizes="(min-width: 64rem) 26vw, (min-width: 40rem) 50vw, 100vw"
+                  />
+                  <figcaption class="small muted">{t.detail_caption}</figcaption>
+                </figure>
+              )
+            );
+          })
         }
-        {
-          item.benefits?.length > 0 && (
-            <section aria-labelledby="benefits-title">
-              <h2 id="benefits-title" class="h-small">
-                {t.product_benefits}
-              </h2>
-              <ul class="benefits">
-                {item.benefits.map((b: string) => (
-                  <li>{b}</li>
-                ))}
-              </ul>
-            </section>
-          )
-        }
+        <div class="size">
+          <SizeDiagram selected={first?.options?.format ?? '50x70'} />
+        </div>
       </div>
     </div>
 
     <div class="details">
+      <section class="details-main" aria-labelledby="details-title">
+        <h2 id="details-title">{t.product_details}</h2>
+        {item.description_md && <div class="prose" set:html={renderMarkdown(item.description_md, { minHeading: 3 })} />}
+      </section>
+
       {
-        item.description_md && (
-          <section aria-labelledby="details-title" class="prose">
-            <h2 id="details-title">{t.product_details}</h2>
-            <Fragment set:html={renderMarkdown(item.description_md, { minHeading: 3 })} />
+        motif.length > 0 && (
+          <section class="motif" aria-labelledby="motif-title">
+            <h2 id="motif-title">{t.product_motif}</h2>
+            <dl class="data-list">
+              {motif.map(([k, v]) => (
+                <div>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
           </section>
         )
       }
+
       {
         specs.length > 0 && (
           <section aria-labelledby="specs-title">
@@ -165,9 +312,26 @@ const specs = Object.entries(item.specs ?? {}).filter(([, v]) => v);
           </section>
         )
       }
+
+      <section aria-labelledby="delivery-title">
+        <h2 id="delivery-title">{t.product_shipping}</h2>
+        <div class="prose small-prose">
+          <p><strong>{t.made_to_order_title}.</strong> {t.made_to_order_body}</p>
+          <p>{shipsFrom ? fill(t.product_ships_from, { from: shipsFrom }) : t.production_pending}</p>
+          <p>
+            {shippingIncluded && <>{t.price_note_included}. </>}{delivery} <a href={url('shipping/')}>{legalTitle('shipping', lang)}</a>
+          </p>
+          <h3>{t.product_returns}</h3>
+          <p>
+            {returnsText} <a href={url('returns/')}>{legalTitle('returns', lang)}</a>
+          </p>
+        </div>
+      </section>
+
+
       {
         item.faq?.length > 0 && (
-          <section aria-labelledby="faq-title">
+          <section class="faq" aria-labelledby="faq-title">
             <h2 id="faq-title">{t.product_faq}</h2>
             {item.faq.map((f: any) => (
               <details class="disclosure">
@@ -178,40 +342,186 @@ const specs = Object.entries(item.specs ?? {}).filter(([, v]) => v);
           </section>
         )
       }
+
+      <section aria-labelledby="source-title">
+        <h2 id="source-title">{t.product_source}</h2>
+        <div class="prose small-prose">
+          <p><strong>{item.data_credit?.short ?? 'Daten: © swisstopo'}</strong></p>
+          {item.data_credit?.full && <p class="credit-full">{item.data_credit.full}</p>}
+          <p>{t.independence}</p>
+        </div>
+      </section>
     </div>
+
+    {
+      more.length > 0 && (
+        <section class="section related" aria-labelledby="related-title">
+          <div class="section-head">
+            <h2 id="related-title">{moreTitle}</h2>
+            {region && related.length > 0 && (
+              <a class="link-arrow" href={url(collectionPath('region', region.slug))}>
+                {region.title} <Icon name="arrow" size={18} />
+              </a>
+            )}
+          </div>
+          <ul class="grid-products">
+            {more.map((i: any) => (
+              <ProductCard item={i} />
+            ))}
+          </ul>
+        </section>
+      )
+    }
   </div>
 </Base>
+
+<script>
+  import '../../scripts/product.js';
+</script>
 
 <style>
   .product {
     display: grid;
+    grid-template-areas: 'stage' 'buy' 'more';
     gap: var(--space-6);
     padding-top: var(--space-5);
   }
-  .thumbs {
+  .stage {
+    grid-area: stage;
+  }
+  .buy {
+    grid-area: buy;
+  }
+  .more-views {
+    grid-area: more;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-3);
-    list-style: none;
+    gap: var(--space-6);
+  }
+  .render-note {
+    display: flex;
+    gap: var(--space-2);
+    align-items: flex-start;
     margin: var(--space-3) 0 0;
-    padding: 0;
+  }
+  .render-note :global(.icon) {
+    flex: none;
+    margin-top: 0.1rem;
+  }
+  .eyebrow a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .eyebrow a:hover {
+    color: var(--color-text);
+    text-decoration: underline;
   }
   .buy h1 {
-    font-size: var(--text-2xl);
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-3);
+  }
+  .h1-kind {
+    display: block;
+    font-size: var(--text-lg);
+    font-weight: var(--weight-medium);
+    letter-spacing: 0;
+    color: var(--color-text-muted);
     margin-bottom: var(--space-2);
   }
   .subtitle {
     color: var(--color-text-muted);
-    font-size: var(--text-lg);
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-5);
   }
   .buy-price {
-    font-size: var(--text-xl);
-    margin: var(--space-5) 0 var(--space-1);
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-medium);
+    font-variant-numeric: tabular-nums;
+    margin: 0 0 var(--space-1);
+  }
+  .price-note {
+    margin-bottom: var(--space-5);
   }
   .buy-form {
-    margin-block: var(--space-5);
     padding-block: var(--space-5);
     border-block: var(--border-width) solid var(--color-border);
+    margin-bottom: var(--space-5);
+  }
+  .options {
+    border: 0;
+    margin: 0 0 var(--space-5);
+    padding: 0;
+    min-width: 0;
+  }
+  .options legend {
+    padding: 0;
+    margin-bottom: var(--space-3);
+  }
+  .option-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+  .option {
+    position: relative;
+    display: block;
+    cursor: pointer;
+  }
+  .option input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .option-body {
+    display: grid;
+    gap: var(--space-1);
+    min-height: 100%;
+    padding: var(--space-3) var(--space-4);
+    border: var(--border-width) solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out);
+  }
+  .option:hover .option-body {
+    border-color: var(--color-text);
+  }
+  .option input:checked + .option-body {
+    border-color: var(--color-accent);
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+    background: var(--color-accent-soft);
+  }
+  .option input:focus-visible + .option-body {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  .option-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: var(--weight-semibold);
+  }
+  .option-meta {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+  .swatch {
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 1px;
+    border: var(--border-width) solid var(--color-border-strong);
+    flex: none;
+  }
+  .swatch-papier {
+    background: linear-gradient(135deg, #f3efe6 0 60%, #1e2a36 60% 64%, #f3efe6 64%);
+  }
+  .swatch-nachtblau {
+    background: linear-gradient(135deg, #17222e 0 60%, #eae4d6 60% 64%, #17222e 64%);
+  }
+  .frame-hint {
+    margin: calc(var(--space-2) * -1) 0 var(--space-5);
   }
   .buy-row {
     display: flex;
@@ -225,31 +535,104 @@ const specs = Object.entries(item.specs ?? {}).filter(([, v]) => v);
     width: 5.5rem;
     margin: 0;
   }
-  .ship-note p {
-    margin-bottom: var(--space-2);
+  .facts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-4);
     color: var(--color-text-muted);
   }
-  .h-small {
-    font-family: var(--font-body);
-    font-size: var(--text-base);
-    font-weight: var(--weight-semibold);
-    margin-top: var(--space-5);
+  .facts li {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: start;
   }
-  .benefits {
-    padding-left: var(--space-5);
+  .facts strong {
+    color: var(--color-text);
+    font-weight: var(--weight-semibold);
+  }
+  .facts :global(.icon) {
+    color: var(--color-text);
+    margin-top: 0.1rem;
+  }
+  .detail {
+    margin: 0;
+  }
+  .detail img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-2);
+  }
+  .detail figcaption {
+    margin-top: var(--space-3);
+  }
+  .size {
+    align-self: end;
   }
   .details {
     display: grid;
     gap: var(--space-7);
+    margin-top: var(--space-section);
     padding-top: var(--space-7);
+    border-top: var(--border-width) solid var(--color-border);
   }
   .details h2 {
     font-size: var(--text-xl);
   }
+  .data-list {
+    margin: 0;
+    font-size: var(--text-sm);
+  }
+  .data-list div {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, 38%) minmax(0, 1fr);
+    gap: var(--space-3);
+    padding-block: var(--space-2);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+  .data-list dt {
+    color: var(--color-text-muted);
+  }
+  .data-list dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    letter-spacing: var(--tracking-mono);
+    font-size: var(--text-xs);
+    line-height: 1.7;
+  }
+  .small-prose {
+    font-size: var(--text-sm);
+  }
+  .small-prose h3 {
+    font-size: var(--text-base);
+    margin-top: var(--space-5);
+  }
+  .credit-full {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.7;
+    color: var(--color-text-muted);
+    overflow-wrap: anywhere;
+  }
+  .related {
+    padding-bottom: 0;
+  }
+  @media (min-width: 40rem) {
+    .more-views {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+  }
   @media (min-width: 64rem) {
     .product {
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-      gap: var(--space-8);
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      grid-template-areas: 'stage buy' 'more buy';
+      grid-template-rows: auto 1fr;
+      column-gap: var(--space-8);
+      row-gap: var(--space-7);
       align-items: start;
     }
     .buy {
@@ -257,10 +640,8 @@ const specs = Object.entries(item.specs ?? {}).filter(([, v]) => v);
       top: calc(var(--header-height) + var(--space-5));
     }
     .details {
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    }
-    .details > :first-child {
-      grid-row: span 2;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-8);
     }
   }
 </style>

@@ -2,13 +2,20 @@
 import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import { items, store, t, tags } from '../../lib/site.js';
+import { regions, styles } from '../../lib/collections.js';
+
+// Filter options grouped as in the navigation: by motif, then by region.
+const styleTags = styles.filter((c) => tags.includes(c.tag));
+const regionTags = regions.filter((c) => tags.includes(c.tag));
+const otherTags = tags.filter((tag) => !styleTags.some((c) => c.tag === tag) && !regionTags.some((c) => c.tag === tag));
 ---
 
 <Base title={t.shop_title} description={`${t.shop_intro} · ${store.name}`} active="shop">
   <div class="container">
     <header class="page-header">
+      <p class="eyebrow" data-shop-count>{t.shop_count(items.length)}</p>
       <h1>{t.shop_title}</h1>
-      <p data-shop-count>{t.shop_count(items.length)}</p>
+      <p>{t.shop_intro}</p>
     </header>
 
     {
@@ -19,7 +26,21 @@ import { items, store, t, tags } from '../../lib/site.js';
               <label for="shop-tag">{t.shop_filter}</label>
               <select class="select" id="shop-tag" name="tag">
                 <option value="">{t.shop_filter_all}</option>
-                {tags.map((tag) => (
+                {styleTags.length > 0 && (
+                  <optgroup label={t.collections_style}>
+                    {styleTags.map((c) => (
+                      <option value={c.tag}>{c.title} ({c.eyebrow})</option>
+                    ))}
+                  </optgroup>
+                )}
+                {regionTags.length > 0 && (
+                  <optgroup label={t.collections_region}>
+                    {regionTags.map((c) => (
+                      <option value={c.tag}>{c.title}</option>
+                    ))}
+                  </optgroup>
+                )}
+                {otherTags.map((tag) => (
                   <option value={tag}>{tag}</option>
                 ))}
               </select>

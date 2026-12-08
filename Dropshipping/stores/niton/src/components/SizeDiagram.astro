@@ -1,0 +1,101 @@
+---
+// Size comparison drawn to scale in centimetres: both poster formats next to an
+// A4 sheet, on one baseline, with a 1 m scale bar. Honest about size, which
+// room mockups usually are not. The selected format is highlighted by
+// src/scripts/product.js (data-size-format on the <svg>).
+import { t } from '../lib/site.js';
+
+interface Props {
+  selected?: string;
+}
+const { selected = '50x70' } = Astro.props;
+const shapes = [
+  { id: '50x70', x: 0, w: 50, h: 70, label: '50 × 70' },
+  { id: '30x40', x: 57, w: 30, h: 40, label: '30 × 40' },
+  { id: 'a4', x: 94, w: 21, h: 29.7, label: 'A4' },
+];
+const base = 70;
+const ticks = Array.from({ length: 11 }, (_, i) => i * 10);
+---
+
+<figure class="size-figure">
+  <svg
+    class="size-diagram"
+    viewBox="-1.5 -1.5 118 97"
+    role="img"
+    aria-labelledby="size-title size-desc"
+    data-size-format={selected}
+  >
+    <title id="size-title">{t.size_title}</title>
+    <desc id="size-desc">{t.size_caption}</desc>
+    {
+      shapes.map((s) => (
+        <g class:list={['shape', s.id === 'a4' ? 'shape-ref' : 'shape-format']} data-format={s.id}>
+          <rect x={s.x} y={base - s.h} width={s.w} height={s.h} />
+          <text x={s.x + s.w / 2} y={base + 6} text-anchor="middle">
+            {s.label}
+          </text>
+        </g>
+      ))
+    }
+    <line class="baseline" x1="-1" y1={base} x2="116" y2={base} />
+    <g class="scale">
+      <line x1="0" y1="84" x2="100" y2="84" />
+      {ticks.map((x) => <line x1={x} y1={x % 50 === 0 ? 81.5 : 82.6} x2={x} y2="84" />)}
+      <text x="0" y="90.5" text-anchor="start">0</text>
+      <text x="50" y="90.5" text-anchor="middle">50 cm</text>
+      <text x="100" y="90.5" text-anchor="end">1 m</text>
+    </g>
+  </svg>
+  <figcaption class="small muted">{t.size_caption}</figcaption>
+</figure>
+
+<style>
+  .size-figure {
+    margin: 0;
+  }
+  .size-diagram {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    color: var(--color-text);
+    font-family: var(--font-mono);
+  }
+  .size-diagram text {
+    font-size: 3.9px;
+    fill: var(--color-text-muted);
+    letter-spacing: 0.02em;
+  }
+  .shape rect {
+    fill: var(--color-surface);
+    stroke: var(--color-border-strong);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    transition:
+      fill var(--duration-base) var(--ease-out),
+      stroke var(--duration-base) var(--ease-out);
+  }
+  .shape-ref rect {
+    fill: none;
+    stroke-dasharray: 3 2;
+  }
+  .size-diagram[data-size-format='50x70'] [data-format='50x70'] rect,
+  .size-diagram[data-size-format='30x40'] [data-format='30x40'] rect {
+    fill: var(--color-accent-soft);
+    stroke: var(--color-accent);
+    stroke-width: 2;
+  }
+  .size-diagram[data-size-format='50x70'] [data-format='50x70'] text,
+  .size-diagram[data-size-format='30x40'] [data-format='30x40'] text {
+    fill: var(--color-text);
+  }
+  .baseline,
+  .scale line {
+    stroke: var(--color-text-muted);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+  figcaption {
+    margin-top: var(--space-3);
+  }
+</style>

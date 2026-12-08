@@ -2,63 +2,78 @@
 // General FAQ built from the store policies (no invented facts). Product-
 // specific questions live on each product page (catalog item faq[]).
 import Base from '../layouts/Base.astro';
-import { checkout, facts, lang, policies, store, t, url } from '../lib/site.js';
+import { checkout, facts, lang, policies, shippingIncluded, t, url } from '../lib/site.js';
 import { legalTitle } from '@portfolio/commerce/legal';
+import { importCharges } from '@portfolio/commerce/import-charges';
 
-const de = lang === 'de';
 const pending = t.trust_policy_pending;
+const threshold = importCharges(policies).threshold_chf;
+// Niton: German only, "du". General questions from the store policies (no
+// invented facts); product questions live on each product page.
 const entries = [
   {
-    q: de ? 'Wohin liefern Sie?' : 'Where do you deliver?',
-    a: de ? `Wir liefern nach: ${facts.shipsTo}.` : `We deliver to: ${facts.shipsTo}.`,
+    q: 'Wie entstehen die Poster?',
+    a: 'Ein Programm berechnet die Linien aus den offenen Geodaten von swisstopo: Höhen aus swissALTI3D, Seetiefen aus swissBATHY3D. Ausschnitt, Linienabstand, Farben und Schrift legen wir für jedes Motiv fest. Gedruckt wird erst nach deiner Bestellung, bei unserem Druckpartner.',
   },
   {
-    q: de ? 'Wie lange dauert die Lieferung?' : 'How long does delivery take?',
+    q: 'Ist ein Rahmen dabei?',
+    a: 'Nein. Die Poster kommen ohne Rahmen. Sie passen in handelsübliche Rahmen im Format 30 × 40 cm bzw. 50 × 70 cm.',
+  },
+  {
+    q: 'Kann ich mit den Postern wandern gehen?',
+    a: 'Nein. Unsere Poster zeigen nur die Form der Landschaft, ohne Wege, Strassen und Beschriftungen. Zum Wandern brauchst du eine Landeskarte.',
+  },
+  {
+    q: 'Sind die Bilder im Shop Fotos?',
+    a: 'Nein, es sind digitale Ansichten der Druckdatei. Farben auf Papier können leicht abweichen. Fotos eines echten Drucks zeigen wir, sobald der erste Testdruck da ist.',
+  },
+  {
+    q: 'Kann ich einen eigenen Ausschnitt bestellen?',
+    a: 'Nein. Wir gestalten jedes Motiv einzeln und bieten keine frei wählbaren Kartenausschnitte an. Wenn dir ein Berg oder See fehlt, schreib uns: Wir sammeln Wünsche für neue Motive.',
+  },
+  {
+    q: 'Wohin liefert ihr?',
+    a: facts.shipsTo === 'CH' ? 'Im Moment nur in die Schweiz.' : `Wir liefern nach: ${facts.shipsTo}.`,
+  },
+  {
+    q: 'Was kostet der Versand?',
+    a: shippingIncluded ? 'Nichts extra: Der Versand innerhalb der Schweiz ist im Preis inbegriffen.' : pending,
+  },
+  {
+    q: 'Wie lange dauert die Lieferung?',
     a: facts.deliveryDays
-      ? de
-        ? `Voraussichtlich ${policies.processing_days ? `${policies.processing_days} Werktage Bearbeitung plus ` : ''}${facts.deliveryDays} Werktage Versand. Das ist eine Schätzung, keine Garantie.`
-        : `An estimated ${policies.processing_days ? `${policies.processing_days} business days of processing plus ` : ''}${facts.deliveryDays} business days in transit. This is an estimate, not a guarantee.`
-      : pending,
+      ? `Etwa ${policies.processing_days ? `${policies.processing_days} Werktage für den Druck plus ` : ''}${facts.deliveryDays} Werktage für den Versand. Das ist eine Schätzung, keine Garantie.`
+      : t.product_shipping_unknown,
   },
   {
-    q: de ? 'Fallen Zollgebühren oder Einfuhrsteuern an?' : 'Will I pay customs duties or import VAT?',
+    q: 'Fallen Zoll oder Einfuhrsteuern an?',
     a:
       policies.duties === 'included'
-        ? de
-          ? 'Nein. Allfällige Einfuhrabgaben übernehmen wir.'
-          : 'No. We cover any import charges.'
+        ? 'Nein. Allfällige Einfuhrabgaben übernehmen wir.'
         : policies.duties === 'customer'
-          ? de
-            ? 'Möglicherweise. Bei Sendungen aus dem Ausland können Einfuhrabgaben und Gebühren des Zustellers anfallen, die Sie bei der Zustellung bezahlen. Details auf der Versandseite.'
-            : 'Possibly. Parcels from abroad can be charged import VAT, duties and carrier fees, which you pay on delivery. See the shipping page.'
+          ? `Möglicherweise, wenn ein Poster aus dem Ausland kommt und die Bestellung über rund CHF ${threshold} liegt. Details auf der Versandseite.`
           : pending,
   },
   {
-    q: de ? 'Kann ich zurückgeben?' : 'Can I return an item?',
+    q: 'Kann ich ein Poster zurückgeben?',
     a:
-      facts.returnsDays !== null && facts.returnsDays !== undefined
-        ? facts.returnsDays > 0
-          ? de
-            ? `Ja, innerhalb von ${facts.returnsDays} Tagen nach Erhalt. Bedingungen auf der Seite «${legalTitle('returns', lang)}».`
-            : `Yes, within ${facts.returnsDays} days of delivery. Conditions are on the ${legalTitle('returns', lang)} page.`
-          : de
-            ? 'Wir bieten keine freiwillige Rückgabe an; die gesetzliche Gewährleistung gilt.'
-            : 'We do not offer voluntary returns; the statutory warranty applies.'
-        : pending,
+      policies.returns_window_days === 0
+        ? t.returns_made_to_order
+        : facts.returnsDays
+          ? `Ja, innerhalb von ${facts.returnsDays} Tagen nach Erhalt. Die Bedingungen stehen auf der Seite «${legalTitle('returns', lang)}».`
+          : t.returns_pending,
   },
   {
-    q: de ? 'Wie kann ich bezahlen?' : 'How can I pay?',
-    a: checkout.enabled
-      ? de
-        ? `Über ${checkout.label}. Sie bezahlen auf der sicheren Seite des Anbieters.`
-        : `With ${checkout.label}. You pay on the provider's secure page.`
-      : de
-        ? 'Dieser Shop nimmt noch keine Bestellungen an.'
-        : 'This store does not accept orders yet.',
+    q: 'Wie kann ich bezahlen?',
+    a: checkout.enabled ? `Über ${checkout.label}. Du bezahlst auf der sicheren Seite des Anbieters.` : 'Noch gar nicht: Der Shop nimmt noch keine Bestellungen an.',
   },
   {
-    q: de ? 'Wie erreiche ich Sie?' : 'How can I contact you?',
-    a: de ? 'Über das Kontaktformular oder per E-Mail; die Adresse steht im Impressum.' : 'Through the contact form or by email; the address is in the Impressum.',
+    q: 'Arbeitet Niton mit swisstopo zusammen?',
+    a: 'Nein. Wir nutzen die offenen Geodaten von swisstopo und nennen die Quelle auf jedem Poster. ' + t.independence,
+  },
+  {
+    q: 'Wie erreiche ich euch?',
+    a: 'Über das Kontaktformular oder per E-Mail. Unsere Adresse steht im Impressum.',
   },
 ];
 ---
@@ -66,7 +81,9 @@ const entries = [
 <Base title={t.faq_title} active="faq">
   <div class="container">
     <header class="page-header">
+      <p class="eyebrow">Hilfe</p>
       <h1>{t.faq_title}</h1>
+      <p>Fragen zu einem bestimmten Poster beantworten wir auf der jeweiligen Produktseite.</p>
     </header>
     <div class="prose">
       {

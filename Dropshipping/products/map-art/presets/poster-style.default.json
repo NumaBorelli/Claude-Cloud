@@ -1,0 +1,30 @@
+{
+  "_doc": "Neutral fallback in the same schema as brands/swiss-map-art-pod/poster-palettes.json. Used only when the brand file is missing. Fonts resolve against products/map-art/cache/fonts (python generate.py fetch-fonts).",
+  "brand": "",
+  "lines": {
+    "contour_minor_mm": {"30x40": 0.12, "50x70": 0.15},
+    "contour_index_mm": {"30x40": 0.30, "50x70": 0.40},
+    "index_every": 5,
+    "shoreline_mm": {"30x40": 0.40, "50x70": 0.50},
+    "depth_contour_mm": {"30x40": 0.10, "50x70": 0.12},
+    "neatline_mm": {"30x40": 0.25, "50x70": 0.35},
+    "min_gap_between_lines_mm": 0.6
+  },
+  "layout": {"margin": 0.08, "title_block": 0.17},
+  "typography": {
+    "title": {"font_file": "jost__Jost[wght].ttf", "weight": 560, "case": "upper", "size": 0.042, "tracking_em": 0.28},
+    "data_line": {"font_file": "ibmplexmono__IBMPlexMono-Regular.ttf", "size": 0.011, "tracking_em": 0.06},
+    "secondary_line": {"font_file": "jost__Jost[wght].ttf", "weight": 400, "size": 0.011, "tracking_em": 0.02},
+    "credit": {"font_file": "ibmplexmono__IBMPlexMono-Light.ttf", "size": 0.0075, "min_size_pt": 6, "tracking_em": 0.04,
+               "text_swisstopo": "Höhendaten © swisstopo", "text_swisstopo_lake": "Seegrund und Höhendaten © swisstopo"}
+  },
+  "palettes": [
+    {"id": "firn", "default": true, "paper": {"color": "#FFFFFF", "ink_coverage": "none", "screen_preview": "#F7F7F3"},
+     "ink": "#1E2A36", "contour_minor": "#7C8892", "contour_index": "#1E2A36", "elevation_ramp": null,
+     "shoreline": "#1E2A36", "water": "#DCE7EE",
+     "depth_ramp": ["#E3ECF2", "#A8C3D6", "#6290AF", "#2C5A80", "#132F48"],
+     "depth_contour": {"color": "#FFFFFF", "opacity": 0.55},
+     "relief": {"highlight": "#FFFFFF", "shadow": "#2E4A62", "shadow_opacity": 0.55, "light_azimuth_deg": 315, "light_altitude_deg": 40},
+     "text": {"title": "#1E2A36", "secondary": "#56616B", "credit": "#5E6A74"}, "accent": "#C8502A"}
+  ]
+}

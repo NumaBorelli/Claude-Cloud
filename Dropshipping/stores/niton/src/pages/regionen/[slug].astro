@@ -1,0 +1,13 @@
+---
+// Collections by region (only regions with at least one listed poster).
+import CollectionPage from '../../components/CollectionPage.astro';
+import { itemsOf, regions } from '../../lib/collections.js';
+import { items } from '../../lib/site.js';
+
+export function getStaticPaths() {
+  return regions.filter((c) => itemsOf(c, items).length > 0).map((c) => ({ params: { slug: c.slug }, props: { collection: c } }));
+}
+const { collection } = Astro.props;
+---
+
+<CollectionPage collection={collection} />

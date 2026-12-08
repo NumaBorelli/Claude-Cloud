@@ -1,0 +1,145 @@
+{
+  "_comment": "Named regions. 'center' and 'min_w_m'/'min_h_m' are LV95 (EPSG:2056) metres: the generator expands the smaller side to the map area's aspect ratio, so one region fits every poster size. 'summits' are official names looked up in swissNAMES3D (position and height). 'dem' picks the elevation source (see README: swissalti3d = Switzerland and Liechtenstein only, 2/4 m; swissaltiregio = 10 m incl. neighbouring countries, long mandatory source reference). 'lakes' are swissBATHY3D lake ids; 'level_probe' is a point on the lake where the water level is read from swissALTI3D.",
+  "regions": {
+    "eiger-moench-jungfrau": {
+      "name": "Eiger, Mönch, Jungfrau",
+      "kind": "peak",
+      "center": [
+        2641900,
+        1156800
+      ],
+      "min_w_m": 8200,
+      "min_h_m": 8200,
+      "dem": "swissalti3d",
+      "dem_res": 4,
+      "summits": [
+        "Eiger",
+        "Mönch",
+        "Jungfrau"
+      ],
+      "area": "Berner Alpen"
+    },
+    "pilatus": {
+      "name": "Pilatus",
+      "kind": "peak",
+      "center": [
+        2661600,
+        1203100
+      ],
+      "min_w_m": 6600,
+      "min_h_m": 6600,
+      "dem": "swissalti3d",
+      "dem_res": 4,
+      "summits": [
+        "Tomlishorn",
+        "Esel"
+      ],
+      "area": "Zentralschweiz"
+    },
+    "saentis": {
+      "name": "Säntis",
+      "kind": "peak",
+      "center": [
+        2745200,
+        1235300
+      ],
+      "min_w_m": 7200,
+      "min_h_m": 7200,
+      "dem": "swissalti3d",
+      "dem_res": 4,
+      "summits": [
+        "Säntis",
+        "Altmann"
+      ],
+      "area": "Alpstein"
+    },
+    "matterhorn": {
+      "name": "Matterhorn",
+      "kind": "peak",
+      "center": [
+        2617350,
+        1091900
+      ],
+      "min_w_m": 6800,
+      "min_h_m": 6800,
+      "dem": "swissaltiregio",
+      "dem_res": 10,
+      "summits": [
+        "Matterhorn"
+      ],
+      "area": "Walliser Alpen",
+      "note": "Border peak: swissALTI3D covers Switzerland and Liechtenstein only, so this region uses swissALTIRegio (10 m; TINITALY data south of the border) and must print swissALTIRegio's full source reference. 'Matterhorn' is a registered word mark of Zermatt Tourismus: held until a Swissreg check."
+    },
+    "zugersee": {
+      "name": "Zugersee",
+      "kind": "lake",
+      "center": [
+        2679800,
+        1219500
+      ],
+      "min_w_m": 6500,
+      "min_h_m": 14600,
+      "lakes": [
+        "zugersee"
+      ],
+      "dem": null,
+      "level_probe": [
+        2680500,
+        1219500
+      ],
+      "area": "Zug · Schwyz · Luzern"
+    },
+    "thunersee": {
+      "name": "Thunersee",
+      "kind": "lake",
+      "center": [
+        2622250,
+        1172150
+      ],
+      "min_w_m": 17200,
+      "min_h_m": 11000,
+      "lakes": [
+        "thunersee"
+      ],
+      "dem": null,
+      "level_probe": [
+        2622500,
+        1170500
+      ],
+      "area": "Berner Oberland"
+    },
+    "berner-oberland": {
+      "name": "Berner Oberland",
+      "kind": "relief",
+      "center": [
+        2633000,
+        1159500
+      ],
+      "min_w_m": 40000,
+      "min_h_m": 43000,
+      "dem": "swissaltiregio",
+      "dem_res": 10,
+      "summits": [],
+      "area": "Thunersee bis Aletschgletscher",
+      "note": "Wide relief needs 10 m data: swissALTI3D is only published at 0.5/2 m (4 m overview), which would be ~2000 tiles here. swissALTIRegio requires its own full source reference on the print."
+    },
+    "oberengadiner-seen": {
+      "name": "Silsersee, Silvaplanersee",
+      "kind": "lake",
+      "center": [
+        2777300,
+        1144600
+      ],
+      "min_w_m": 9600,
+      "min_h_m": 8600,
+      "lakes": [
+        "silsersee",
+        "silvaplanersee"
+      ],
+      "dem": "swissalti3d",
+      "dem_res": 4,
+      "area": "Oberengadin",
+      "note": "Not in the first set: swissBATHY3D covers only the deeper parts of these lakes."
+    }
+  }
+}

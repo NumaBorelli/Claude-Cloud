@@ -67,6 +67,10 @@ const seo = buildSeo({
     {seo.og.map((m) => <meta property={m.property} content={m.content} />)}
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="preload" href={url('fonts/barlow-latin-400-normal.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={url('fonts/barlow-latin-600-normal.woff2')} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#F4F5F2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0F151B" media="(prefers-color-scheme: dark)" />
     {jsonLd && <script is:inline type="application/ld+json" set:html={safeJson(jsonLd)} />}
     <script is:inline type="application/json" id="ui-strings" set:html={safeJson(clientStrings(lang))} />
     {analytics.map((s) => <script is:inline src={s.src} {...s.attrs} />)}

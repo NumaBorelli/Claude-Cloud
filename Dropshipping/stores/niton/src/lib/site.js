@@ -114,12 +114,13 @@ export const termsVersion = computeTermsVersion({ store, operator, hosting, prev
 /** Last-updated date shown on legal pages: the build date (YYYY-MM-DD). */
 export const buildDate = new Date().toISOString().slice(0, 10);
 
-/** Main navigation. */
+/** Main navigation (Niton: by motif, then the brand story). */
 export const nav = [
   { href: url('shop/'), label: t.nav_shop, key: 'shop' },
+  { href: url('motive/gipfel/'), label: t.nav_peaks, key: 'gipfel' },
+  { href: url('motive/seen/'), label: t.nav_lakes, key: 'seen' },
+  { href: url('motive/relief/'), label: t.nav_relief, key: 'relief' },
   { href: url('about/'), label: t.nav_about, key: 'about' },
-  { href: url('faq/'), label: t.nav_faq, key: 'faq' },
-  { href: url('contact/'), label: t.nav_contact, key: 'contact' },
 ];
 
 /** Payment-provider display name (only when checkout is enabled). */
@@ -135,3 +136,31 @@ export const facts = {
 
 export const describeDelivery = () =>
   facts.deliveryDays ? fill(t.product_delivery, { days: facts.deliveryDays }) : t.product_shipping_unknown;
+
+/**
+ * Shipping included in the prices? Derived from the store policy (one source
+ * of truth): shipping_fee 0 means "Versand inklusive"; unknown or a fee means
+ * "zzgl. Versand". Never a VAT note (the operator is not VAT-registered).
+ */
+export const shippingIncluded = Boolean(policies.shipping_fee) && Number(policies.shipping_fee.amount) === 0;
+export const priceNote = vatRegistered ? t.price_note_vat : shippingIncluded ? t.price_note_included : t.price_note;
+
+/** First image of an item, preferring a small card rendition when the catalog has one. */
+export function cardImage(item) {
+  const img = item.images?.[0];
+  if (!img) return null;
+  return img.thumb ? { ...img, src: img.thumb.src, width: img.thumb.width, height: img.thumb.height, full: img } : img;
+}
+
+/** Image src (relative to public/) used for cart lines: the small rendition when present. */
+export const cartImageSrc = (item) => cardImage(item)?.src ?? null;
+
+/** Format and price per size, lead size first (catalog variant order). */
+export function sizePrices(item) {
+  const seen = new Map();
+  for (const v of item.variants) {
+    const f = v.options?.format;
+    if (f && !seen.has(f)) seen.set(f, { format: f, label: v.label.split(' · ')[0], price: v.price });
+  }
+  return [...seen.values()];
+}

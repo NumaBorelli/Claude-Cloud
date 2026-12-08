@@ -1,7 +1,7 @@
 ---
 // Slide-in cart (<dialog>: focus trap, Esc to close, inert background).
 // Checkout itself happens on the cart page.
-import { t, url } from '../lib/site.js';
+import { priceNote, t, url } from '../lib/site.js';
 import Icon from './Icon.astro';
 ---
 
@@ -23,6 +23,7 @@ import Icon from './Icon.astro';
         <span>{t.cart_subtotal}</span>
         <strong data-cart-subtotal></strong>
       </p>
+      <p class="drawer-note small muted">{priceNote}</p>
       <a class="btn btn-primary btn-block" href={url('cart/')}>{t.cart_view}</a>
       <button type="button" class="btn btn-secondary btn-block" data-cart-close>{t.cart_continue}</button>
     </div>

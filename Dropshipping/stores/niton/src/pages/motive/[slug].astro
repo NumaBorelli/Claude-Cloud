@@ -1,0 +1,12 @@
+---
+// Collections by style: Gipfel (Höhenlinien), Seen (Seetiefen), Relief.
+import CollectionPage from '../../components/CollectionPage.astro';
+import { styles } from '../../lib/collections.js';
+
+export function getStaticPaths() {
+  return styles.map((c) => ({ params: { slug: c.slug }, props: { collection: c } }));
+}
+const { collection } = Astro.props;
+---
+
+<CollectionPage collection={collection} />

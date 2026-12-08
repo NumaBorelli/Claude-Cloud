@@ -1,34 +1,159 @@
 ---
+// Niton home page (brand kit BRAND.md section 5 "Home page"):
+// hero with the lead poster drawing itself in, three doors (Gipfel, Seen,
+// Relief), how a poster is made, all motifs, regions, the Niton story, and the
+// honest trust strip. No reviews, counters or urgency.
 import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
+import PosterView from '../components/PosterView.astro';
 import TrustSection from '../components/TrustSection.astro';
 import Icon from '../components/Icon.astro';
-import { items, store, t, url } from '../lib/site.js';
+import Logo from '../components/Logo.astro';
+import { items, money, store, t, url } from '../lib/site.js';
+import { collectionPath, itemsOf, regions, styles } from '../lib/collections.js';
 
-const featured = items.slice(0, 8);
+const lead = items[0] ?? null;
+const heroImage = lead?.images?.find((i: any) => i.role === 'poster') ?? lead?.images?.[0] ?? null;
+const doors = styles
+  .map((c) => {
+    const list = itemsOf(c, items);
+    const cover = list[0]?.images?.find((i: any) => i.role === 'poster') ?? null;
+    return { ...c, count: list.length, cover };
+  })
+  .filter((d) => d.count > 0);
+const regionList = regions.map((r) => ({ ...r, count: itemsOf(r, items).length })).filter((r) => r.count > 0);
+const prices = [...new Set(items.flatMap((i: any) => i.variants.map((v: any) => v.price)))].sort((a, b) => a - b);
+
+// Values from the generator's design files (products/map-art/previews/*.json:
+// render.work_res_m), not typed in from memory.
+const steps = [
+  {
+    n: '01',
+    title: 'Daten',
+    body: 'swisstopo misst die Schweiz: das Höhenmodell swissALTI3D, den Seegrund mit swissBATHY3D. Wir rechnen mit einem Raster von 4 Metern, beim Relief mit 10 Metern.',
+  },
+  {
+    n: '02',
+    title: 'Linien',
+    body: 'Ein Programm zieht daraus die Höhen- oder Tiefenlinien. Ausschnitt, Linienabstand, Farben und Schrift legen wir für jedes Motiv fest.',
+  },
+  {
+    n: '03',
+    title: 'Druck',
+    body: 'Gedruckt wird erst, wenn du bestellst, bei unserem Druckpartner. Unten auf jedem Poster steht die Quelle: © swisstopo.',
+  },
+];
 ---
 
-<Base description={store.tagline}>
+<Base description="Poster von Schweizer Gipfeln, Seen und Regionen, gezeichnet aus den offenen Geodaten von swisstopo. Höhenlinien, Seetiefen und Relief in 30 × 40 und 50 × 70 cm.">
   <section class="hero">
     <div class="container hero-inner">
-      <p class="eyebrow">{store.name}</p>
-      <h1>{store.tagline || store.name}</h1>
-      <a class="btn btn-primary" href={url('shop/')}>
-        {t.home_cta}
-        <Icon name="arrow" size={18} />
-      </a>
+      <div class="hero-copy">
+        <p class="eyebrow">Poster aus Schweizer Geodaten</p>
+        <h1>{store.tagline || 'Dein Berg, gezeichnet aus Höhendaten.'}</h1>
+        <p class="hero-lead">
+          Gipfel, Seen und Regionen der Schweiz, berechnet aus den offenen Geodaten von swisstopo. Ruhig, präzise, auf Bestellung gedruckt.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={url('motive/gipfel/')}>
+            Gipfel ansehen
+            <Icon name="arrow" size={18} />
+          </a>
+          <a class="btn btn-secondary" href={url('motive/seen/')}>Seen ansehen</a>
+        </div>
+        <dl class="hero-facts mono">
+          <div>
+            <dt>Formate</dt>
+            <dd>30 × 40 · 50 × 70 cm</dd>
+          </div>
+          {
+            prices.length > 0 && (
+              <div>
+                <dt>Preise</dt>
+                <dd>{prices.map((p) => money(p)).join(' · ')}</dd>
+              </div>
+            )
+          }
+          <div>
+            <dt>Quelle</dt>
+            <dd>© swisstopo</dd>
+          </div>
+        </dl>
+      </div>
+      {
+        heroImage && lead && (
+          <a class="hero-poster" href={url(`products/${lead.id}/`)} aria-label={lead.title}>
+            <PosterView image={heroImage} eager wall="1 / 1" scale="60%" sizes="(min-width: 64rem) 46vw, 100vw" alt={heroImage.alt} attrs={{ 'data-draw': '' }} />
+            <span class="hero-caption mono">{lead.subtitle}</span>
+          </a>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    doors.length > 0 && (
+      <section class="container section doors-section" aria-labelledby="doors-title">
+        <div class="section-head">
+          <h2 id="doors-title">Drei Arten, die Schweiz zu zeichnen</h2>
+        </div>
+        <ul class="doors">
+          {doors.map((d) => (
+            <li>
+              <a class="door" href={url(collectionPath('style', d.slug))}>
+                {d.cover && <PosterView image={d.cover} wall="4 / 3" scale="44%" sizes="(min-width: 64rem) 30vw, 100vw" alt="" />}
+                <div class="door-body">
+                  <p class="eyebrow">
+                    {d.eyebrow} · {d.count === 1 ? '1 Motiv' : `${d.count} Motive`}
+                  </p>
+                  <h3>
+                    {d.title}
+                    <Icon name="arrow" size={20} />
+                  </h3>
+                  <p class="muted">{d.intro}</p>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section class="making" aria-labelledby="making-title">
+    <div class="container section">
+      <div class="section-head">
+        <h2 id="making-title">So entsteht ein Poster</h2>
+        <p class="muted making-intro">Gemessen, nicht erfunden: Jede Linie ist eine echte Höhe oder Tiefe.</p>
+      </div>
+      <ol class="steps">
+        {
+          steps.map((s) => (
+            <li>
+              <span class="step-n mono" aria-hidden="true">
+                {s.n}
+              </span>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))
+        }
+      </ol>
     </div>
   </section>
 
   <section class="container section" aria-labelledby="featured-title">
     <div class="section-head">
       <h2 id="featured-title">{t.home_featured}</h2>
-      {items.length > featured.length && <a href={url('shop/')}>{t.home_cta}</a>}
+      <a class="link-arrow" href={url('shop/')}>
+        {t.home_cta}
+        <Icon name="arrow" size={18} />
+      </a>
     </div>
     {
-      featured.length ? (
+      items.length ? (
         <ul class="grid-products">
-          {featured.map((item, i) => (
+          {items.slice(0, 8).map((item, i) => (
             <ProductCard item={item} eager={i < 2} />
           ))}
         </ul>
@@ -36,36 +161,390 @@ const featured = items.slice(0, 8);
         <p class="muted">{t.shop_empty}</p>
       )
     }
+    {
+      regionList.length > 0 && (
+        <nav class="regions" aria-labelledby="regions-title">
+          <h2 id="regions-title" class="label-mono">
+            Nach Region
+          </h2>
+          <ul>
+            {regionList.map((r) => (
+              <li>
+                <a href={url(collectionPath('region', r.slug))}>
+                  {r.title} <span class="mono">{r.count}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
   </section>
 
-  <div class="container">
+  <section class="story" aria-labelledby="story-title">
+    <div class="container story-inner">
+      <div class="story-mark" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="120" height="120" class="mark-draw">
+          <circle cx="60" cy="60" r="52" />
+          <path d="M60 30 C63 30 64.5 31.5 66 34 L88 74 C90 78 88 82 83 82 L37 82 C32 82 30 78 32 74 L54 34 C55.5 31.5 57 30 60 30 Z" />
+          <circle class="mark-dot" cx="60" cy="66" r="5" />
+        </svg>
+      </div>
+      <div class="story-copy">
+        <p class="eyebrow">Warum Niton</p>
+        <h2 id="story-title">Alle Höhen beginnen im See.</h2>
+        <p>
+          Im Hafen von Genf liegen zwei Findlinge im Wasser, die Pierres du Niton. Auf dem grösseren ist der Ausgangspunkt der Schweizer Höhenmessung
+          markiert: 373,6 m ü. M. Von diesem Punkt aus wird gerechnet, wie hoch ein Gipfel ist und wo die Oberfläche eines Sees liegt.
+        </p>
+        <a class="link-arrow" href={url('about/')}>
+          Mehr über Niton
+          <Icon name="arrow" size={18} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container section trust-wrap">
     <TrustSection />
   </div>
 </Base>
 
 <style>
+  /* ---- Hero ---- */
   .hero {
-    background:
-      radial-gradient(80% 120% at 85% 0%, var(--color-accent-soft) 0%, transparent 60%),
-      var(--color-surface-2);
     border-bottom: var(--border-width) solid var(--color-border);
   }
   .hero-inner {
-    padding-block: clamp(4rem, 3rem + 6vw, 8rem);
+    display: grid;
+    gap: var(--space-7);
+    padding-block: var(--space-7) var(--space-8);
+    align-items: center;
   }
   .hero h1 {
     font-size: var(--text-hero);
-    max-width: 18ch;
-    margin-bottom: var(--space-6);
-  }
-  .section-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-4);
+    max-width: 14ch;
     margin-bottom: var(--space-5);
   }
-  .section-head h2 {
+  .hero-lead {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    max-width: 34rem;
+    margin-bottom: var(--space-6);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-7);
+  }
+  .hero-actions .btn {
+    flex: 1 1 100%;
+  }
+  .hero-facts {
+    display: grid;
+    gap: var(--space-2) var(--space-6);
     margin: 0;
+    padding-top: var(--space-4);
+    border-top: var(--border-width) solid var(--color-border);
+    font-size: var(--text-xs);
+  }
+  .hero-facts div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+  .hero-facts dt {
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-caps);
+  }
+  .hero-facts dd {
+    margin: 0;
+  }
+  .hero-poster {
+    display: block;
+    position: relative;
+    color: inherit;
+    text-decoration: none;
+  }
+  .hero-caption {
+    position: absolute;
+    left: var(--space-4);
+    bottom: var(--space-3);
+    font-size: 0.6875rem;
+    color: var(--color-text-muted);
+  }
+  .hero-poster:hover :global(.poster) {
+    box-shadow: var(--shadow-lg);
+  }
+  /* Signature move: the poster draws itself in from top to bottom, like a plotter. */
+  .hero-poster :global([data-draw] .poster) {
+    animation: plot var(--duration-draw) var(--ease-draw) 200ms both;
+  }
+  .hero-poster :global([data-draw])::after {
+    content: '';
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    height: 1px;
+    background: var(--color-signal);
+    top: 15%;
+    opacity: 0;
+    animation: scan var(--duration-draw) var(--ease-draw) 200ms both;
+  }
+  @keyframes plot {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes scan {
+    0% {
+      top: 15%;
+      opacity: 1;
+    }
+    92% {
+      opacity: 1;
+    }
+    100% {
+      top: 85%;
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-poster :global([data-draw] .poster),
+    .hero-poster :global([data-draw])::after {
+      animation: none;
+    }
+  }
+
+  /* ---- Doors ---- */
+  .doors {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-6) var(--space-5);
+  }
+  .door {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+  .door-body {
+    padding-top: var(--space-4);
+  }
+  .door h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-2);
+  }
+  .door h3 :global(.icon) {
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+  .door:hover h3 :global(.icon) {
+    transform: translateX(4px);
+  }
+  .door:hover :global(.poster) {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+  }
+  .door p:last-child {
+    margin: 0;
+    max-width: 30rem;
+  }
+
+  /* ---- How it is made ---- */
+  .making {
+    background: var(--color-surface);
+    border-block: var(--border-width) solid var(--color-border);
+  }
+  .making-intro {
+    margin: 0;
+  }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-6);
+    counter-reset: none;
+  }
+  .steps li {
+    padding-top: var(--space-4);
+    border-top: var(--border-width) solid var(--color-text);
+  }
+  .step-n {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-4);
+  }
+  .steps h3 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-2);
+  }
+  .steps p {
+    margin: 0;
+    color: var(--color-text-muted);
+    max-width: 30rem;
+  }
+
+  /* ---- Regions ---- */
+  .regions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+    margin-top: var(--space-7);
+    padding-top: var(--space-5);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+  .regions h2 {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-weight: var(--weight-regular);
+  }
+  .regions ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .regions a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.5rem;
+    padding: var(--space-1) var(--space-4);
+    border: var(--border-width) solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: var(--weight-medium);
+  }
+  .regions a:hover {
+    border-color: var(--color-text);
+    background: var(--color-surface);
+  }
+  .regions .mono {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  /* ---- Story band (ink) ---- */
+  .story {
+    background: var(--color-band-bg);
+    color: var(--color-band-text);
+  }
+  .story-inner {
+    display: grid;
+    gap: var(--space-6);
+    padding-block: var(--space-section);
+    align-items: center;
+  }
+  .story .eyebrow {
+    color: var(--color-band-muted);
+  }
+  .story h2 {
+    font-size: var(--text-3xl);
+    max-width: 18ch;
+  }
+  .story p {
+    max-width: 38rem;
+    color: var(--color-band-text);
+  }
+  .story .link-arrow {
+    color: var(--color-band-link);
+  }
+  .story :focus-visible {
+    outline-color: var(--color-band-signal);
+  }
+  .mark-draw {
+    width: clamp(6rem, 14vw, 10rem);
+    height: auto;
+    fill: none;
+    stroke: var(--color-band-text);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+  }
+  .mark-draw circle:first-child,
+  .mark-draw path {
+    stroke-dasharray: 340;
+    stroke-dashoffset: 0;
+  }
+  .mark-dot {
+    fill: var(--color-band-signal);
+    stroke: none;
+  }
+  @supports (animation-timeline: view()) {
+    .mark-draw circle:first-child,
+    .mark-draw path {
+      animation: draw-line linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
+    }
+  }
+  @keyframes draw-line {
+    from {
+      stroke-dashoffset: 340;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mark-draw circle:first-child,
+    .mark-draw path {
+      animation: none;
+    }
+  }
+
+  .trust-wrap {
+    padding-top: var(--space-7);
+    padding-bottom: 0;
+  }
+
+  @media (min-width: 30rem) {
+    .hero-actions .btn {
+      flex: 0 0 auto;
+    }
+    .hero-facts {
+      grid-template-columns: repeat(3, auto);
+      justify-content: start;
+    }
+    .hero-facts div {
+      display: block;
+    }
+    .hero-facts dt {
+      margin-bottom: var(--space-1);
+    }
+  }
+  @media (min-width: 48rem) {
+    .doors {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-6);
+    }
+    .story-inner {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+  }
+  @media (min-width: 64rem) {
+    .hero-inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: var(--space-8);
+      padding-block: var(--space-8);
+    }
   }
 </style>

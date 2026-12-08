@@ -1,0 +1,265 @@
+{
+ "design_id": "berner-oberland-relief-alpengluehen",
+ "product": "relief-art-region-print",
+ "size": "30x40",
+ "orientation": "portrait",
+ "style": "relief",
+ "status": "draft",
+ "swissreg_cleared": false,
+ "title_mode": "coordinates",
+ "generator": {
+  "name": "products/map-art/generate.py",
+  "version": "1.1.0",
+  "packages": {
+   "python": "3.13.6",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "matplotlib": "3.11.2",
+   "pillow": "13.0.0",
+   "tifffile": "2026.11.26",
+   "imagecodecs": "2026.11.11",
+   "pyproj": "3.8.0"
+  }
+ },
+ "region": {
+  "id": "berner-oberland",
+  "name": "Berner Oberland",
+  "area": "Thunersee bis Aletschgletscher",
+  "bbox_lv95": [
+   2613000.0,
+   1135608.9,
+   2653000.0,
+   1183391.1
+  ],
+  "center_wgs84": [
+   7.8692,
+   46.58596
+  ],
+  "map_scale": "1:158’800",
+  "note": "Wide relief needs 10 m data: swissALTI3D is only published at 0.5/2 m (4 m overview), which would be ~2000 tiles here. swissALTIRegio requires its own full source reference on the print."
+ },
+ "summits": [],
+ "fixpunkt_lv95": null,
+ "render": {
+  "z_min_m": 547.501,
+  "z_max_m": 4273.502,
+  "z_max_lv95": [
+   2652735.0,
+   1154236.1290322582
+  ],
+  "work_res_m": 10,
+  "water_px": 778641,
+  "light_azimuth_deg": 300,
+  "light_altitude_deg": 25,
+  "area_km2": 1911.29
+ },
+ "options": {
+  "exaggeration": 1.5,
+  "relief_smooth_m": 6,
+  "min_lake_m2": 400000,
+  "tint_strength": 0.22,
+  "detail_lv95": [
+   2635600,
+   1159200
+  ]
+ },
+ "look": {
+  "source": "brands/swiss-map-art-pod/poster-palettes.json",
+  "palette": "alpengluehen",
+  "palette_name": "Alpenglühen",
+  "palette_values": {
+   "id": "alpengluehen",
+   "paper": "#FAF4EE",
+   "paper_screen": "#FAF4EE",
+   "ink_coverage": "tint",
+   "ink": "#3A2D45",
+   "contour": "#3A2D45",
+   "contour_index": "#3A2D45",
+   "elevation_ramp": [
+    "#4B3F63",
+    "#65466E",
+    "#824E71",
+    "#A0566C",
+    "#B95F5F",
+    "#CB6A4C",
+    "#D6793C"
+   ],
+   "shore": "#3A2D45",
+   "water": "#E7DDE6",
+   "depth": [
+    [
+     0.0,
+     "#EFE3E8"
+    ],
+    [
+     0.125,
+     "#DDCBD8"
+    ],
+    [
+     0.25,
+     "#C6B0C6"
+    ],
+    [
+     0.375,
+     "#AC95B3"
+    ],
+    [
+     0.5,
+     "#90799D"
+    ],
+    [
+     0.625,
+     "#755F86"
+    ],
+    [
+     0.75,
+     "#5B486E"
+    ],
+    [
+     0.875,
+     "#433456"
+    ],
+    [
+     1.0,
+     "#2E2440"
+    ]
+   ],
+   "isobath": "#FAF4EE",
+   "isobath_alpha": 0.55,
+   "relief_light": "#F6C9A0",
+   "relief_shadow": "#4B3F63",
+   "shadow_opacity": 0.6,
+   "light_az": 300,
+   "light_alt": 25,
+   "title": "#3A2D45",
+   "secondary": "#6E5E78",
+   "credit": "#6E5E78",
+   "accent": "#C8502A",
+   "print_risk": "medium: the light paper tint must print evenly; check the tint and the brightest ramp steps on a test print."
+  },
+  "lines_mm": {
+   "minor": 0.12,
+   "index": 0.3,
+   "index_every": 5,
+   "shore": 0.4,
+   "depth": 0.1,
+   "neat": 0.25,
+   "min_gap": 0.6,
+   "boost_mm": 0.0
+  },
+  "fonts": {
+   "title": {
+    "file": "brands/swiss-map-art-pod/fonts/Barlow-SemiBold.ttf",
+    "licence": "SIL Open Font License 1.1"
+   },
+   "data_line": {
+    "file": "brands/swiss-map-art-pod/fonts/DMMono-Regular.ttf",
+    "licence": "SIL Open Font License 1.1"
+   },
+   "secondary_line": {
+    "file": "brands/swiss-map-art-pod/fonts/Barlow-Regular.ttf",
+    "licence": "SIL Open Font License 1.1"
+   },
+   "credit": {
+    "file": "brands/swiss-map-art-pod/fonts/DMMono-Light.ttf",
+    "licence": "SIL Open Font License 1.1"
+   }
+  }
+ },
+ "text": {
+  "title_mode": "coordinates",
+  "title": "46.5860° N 7.8692° E",
+  "data_line": "1911 km² · 548–4274 m ü. M.",
+  "secondary_line": "Reliefschattierung, Licht aus Westnordwesten",
+  "credit": "Höhendaten © swisstopo · Niton",
+  "credit_extra": "Höhenmodell swissALTIRegio: Bundesamt für Landestopografie swisstopo; Tarquini S., I. Isola, M. Favalli, A. Battistini, G. Dotta (2023). TINITALY, a digital elevation model of Italy with a 10 meters cell size (Version 1.1). Istituto Nazionale di Geofisica e Vulcanologia (INGV). https://doi.org/10.13127/tinitaly/1.1; DGM Österreich, geoland.at; DGM1, Bayerische Vermessungsverwaltung – www.geodaten.bayern.de; DGM1, Baden-Württemberg: LGL, www.lgl-bw.de, dl-de/by-2-0; RGEAlti, Institut National de l'information géographique et forestière, données originales téléchargées sur https://geoservices.ign.fr/rgealti#telechargement5m, mise à jour du juillet 2023"
+ },
+ "attribution": {
+  "on_print": "Höhendaten © swisstopo · Niton Höhenmodell swissALTIRegio: Bundesamt für Landestopografie swisstopo; Tarquini S., I. Isola, M. Favalli, A. Battistini, G. Dotta (2023). TINITALY, a digital elevation model of Italy with a 10 meters cell size (Version 1.1). Istituto Nazionale di Geofisica e Vulcanologia (INGV). https://doi.org/10.13127/tinitaly/1.1; DGM Österreich, geoland.at; DGM1, Bayerische Vermessungsverwaltung – www.geodaten.bayern.de; DGM1, Baden-Württemberg: LGL, www.lgl-bw.de, dl-de/by-2-0; RGEAlti, Institut National de l'information géographique et forestière, données originales téléchargées sur https://geoservices.ign.fr/rgealti#telechargement5m, mise à jour du juillet 2023",
+  "store_text": "Höhenmodell swissALTIRegio: Bundesamt für Landestopografie swisstopo; Tarquini S., I. Isola, M. Favalli, A. Battistini, G. Dotta (2023). TINITALY, a digital elevation model of Italy with a 10 meters cell size (Version 1.1). Istituto Nazionale di Geofisica e Vulcanologia (INGV). https://doi.org/10.13127/tinitaly/1.1; DGM Österreich, geoland.at; DGM1, Bayerische Vermessungsverwaltung – www.geodaten.bayern.de; DGM1, Baden-Württemberg: LGL, www.lgl-bw.de, dl-de/by-2-0; RGEAlti, Institut National de l'information géographique et forestière, données originales téléchargées sur https://geoservices.ign.fr/rgealti#telechargement5m, mise à jour du juillet 2023. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo."
+ },
+ "data_sources": [
+  {
+   "dataset": "swissALTIRegio",
+   "provider": "Federal Office of Topography swisstopo, with third-party data for areas outside Switzerland",
+   "collection": "ch.swisstopo.swissaltiregio",
+   "resolution_m": 10,
+   "bbox_lv95": [
+    2611800.0,
+    1134400.0,
+    2654200.0,
+    1184600.0
+   ],
+   "stac_items": [
+    "swissaltiregio"
+   ],
+   "files": [
+    "https://data.geo.admin.ch/ch.swisstopo.swissaltiregio/swissaltiregio/swissaltiregio_2056_5728.tif"
+   ],
+   "versions": [],
+   "licence": "swisstopo OGD terms of use; swissALTIRegio requires its own source reference (see attribution)",
+   "licence_url": "https://www.swisstopo.admin.ch/en/height-model-swissaltiregio",
+   "attribution": "Bundesamt für Landestopografie swisstopo; Tarquini S., I. Isola, M. Favalli, A. Battistini, G. Dotta (2023). TINITALY, a digital elevation model of Italy with a 10 meters cell size (Version 1.1). Istituto Nazionale di Geofisica e Vulcanologia (INGV). https://doi.org/10.13127/tinitaly/1.1; DGM Österreich, geoland.at; DGM1, Bayerische Vermessungsverwaltung – www.geodaten.bayern.de; DGM1, Baden-Württemberg: LGL, www.lgl-bw.de, dl-de/by-2-0; RGEAlti, Institut National de l'information géographique et forestière, données originales téléchargées sur https://geoservices.ign.fr/rgealti#telechargement5m, mise à jour du juillet 2023",
+   "access": "HTTP range requests on Cloud-Optimized GeoTIFFs (data.geo.admin.ch STAC API, no login)",
+   "retrieved": "2026-12-08",
+   "cache_file": "swissaltiregio_6d6722aeaa2773a9.npz (cropped)"
+  }
+ ],
+ "outputs": {
+  "print_png": {
+   "path": "out/berner-oberland-relief-alpengluehen_30x40.png",
+   "sha256": "0ba52af2c8ba4e88f7d6925dda38c82d78956d36e491b400b73bf51a08df9b63",
+   "bytes": 15220863,
+   "px": [
+    3638,
+    4819
+   ],
+   "dpi": 300,
+   "colour": "sRGB IEC61966-2.1 (ICC embedded), 8-bit RGB",
+   "trim_mm": [
+    300.0,
+    400.0
+   ],
+   "bleed_mm": 4.0,
+   "with_bleed_mm": [
+    308.0,
+    408.0
+   ]
+  },
+  "print_pdf": {
+   "path": "out/berner-oberland-relief-alpengluehen_30x40.pdf",
+   "sha256": "049fa43b9d88f45ae061ac0b3e13258ca4803c6912b1edbe60ad88ad0642a2ad",
+   "bytes": 5303983,
+   "note": "raster PDF (JPEG q95, 4:4:4) at 300 dpi incl. bleed; not PDF/X-4; metadata dates = newest data retrieval date (reproducible bytes)"
+  }
+ },
+ "layout": {
+  "map_field_mm": [
+   24.0,
+   24.0,
+   252.0,
+   301.0
+  ],
+  "title_block_mm": [
+   24.0,
+   325.0,
+   252.0,
+   51.0
+  ],
+  "margin_mm": 24.0,
+  "fixpunkt_mm": 1.2,
+  "title_size_mm": 12.6,
+  "title_baseline_mm": 343.99,
+  "data_baseline_mm": 352.99,
+  "secondary_baseline_mm": 359.59,
+  "credit_size_mm": 2.25,
+  "credit_size_pt": 6.4,
+  "credit_extra_lines": 4,
+  "credit_extra_size_pt": 6.0,
+  "secondary_credit_overlap": false,
+  "block_bottom_mm": 374.8,
+  "block_limit_mm": 376.0,
+  "title_cap_top_mm": 334.92,
+  "block_top_mm": 325.0
+ }
+}

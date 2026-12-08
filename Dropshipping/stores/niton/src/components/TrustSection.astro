@@ -1,30 +1,27 @@
 ---
-// Honest trust section: real policies only. A payment badge appears only once
-// a checkout provider is enabled; unknown facts say so instead of guessing.
-import { checkout, facts, fill, paymentProvider, t, url } from '../lib/site.js';
+// Honest trust strip (brand kit: "Trust elements that are honest at launch").
+// Only facts that are true today: printed to order, the data source, shipping
+// as decided in the store policy, a real contact. A payment row appears only
+// once a checkout provider is enabled. No reviews, counters or ratings.
+import { checkout, facts, fill, paymentProvider, shippingIncluded, t, url } from '../lib/site.js';
 import Icon from './Icon.astro';
 
-const rows = [
-  {
-    icon: 'truck',
-    title: t.trust_shipping,
-    body: facts.deliveryDays ? fill(t.trust_shipping_body, { to: facts.shipsTo, days: facts.deliveryDays }) : t.trust_policy_pending,
-    href: url('shipping/'),
-  },
-  {
-    icon: 'return',
-    title: t.trust_returns,
-    body: facts.returnsDays ? fill(t.trust_returns_body, { days: facts.returnsDays }) : t.trust_returns_none,
-    href: url('returns/'),
-  },
-  {
-    icon: 'lock',
-    title: t.trust_payment,
-    body: checkout.enabled && paymentProvider ? fill(t.trust_payment_body, { provider: paymentProvider }) : t.trust_payment_none,
-    href: url('terms/'),
-  },
+const shippingBody = [
+  shippingIncluded ? `Versand nach ${facts.shipsTo === 'CH' ? 'der Schweiz' : facts.shipsTo} inklusive.` : '',
+  facts.deliveryDays ? fill(t.product_delivery, { days: facts.deliveryDays }) : t.product_shipping_unknown,
+]
+  .filter(Boolean)
+  .join(' ');
+
+const rows: { icon: 'sheet' | 'marker' | 'truck' | 'lock' | 'mail'; title: string; body: string; href: string }[] = [
+  { icon: 'sheet', title: 'Auf Bestellung gedruckt', body: 'Dein Poster entsteht erst nach deiner Bestellung. Nichts liegt auf Lager.', href: url('shipping/') },
+  { icon: 'marker', title: 'Quelle auf jedem Poster', body: 'Daten © swisstopo, gedruckt auf dem Poster und genannt auf jeder Produktseite.', href: url('about/') },
+  { icon: 'truck', title: t.trust_shipping, body: shippingBody, href: url('shipping/') },
+  ...(checkout.enabled && paymentProvider
+    ? [{ icon: 'lock' as const, title: t.trust_payment, body: fill(t.trust_payment_body, { provider: paymentProvider }), href: url('terms/') }]
+    : []),
   { icon: 'mail', title: t.trust_contact, body: t.trust_contact_body, href: url('contact/') },
-] as const;
+];
 ---
 
 <section class="trust" aria-labelledby="trust-title">
@@ -34,7 +31,7 @@ const rows = [
       rows.map((r) => (
         <li>
           <span class="trust-icon">
-            <Icon name={r.icon} />
+            <Icon name={r.icon} size={24} />
           </span>
           <div>
             <h3>
@@ -52,30 +49,25 @@ const rows = [
   .trust ul {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-    gap: var(--space-5);
+    gap: var(--space-6) var(--space-5);
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: var(--space-6) 0 0;
+    border-top: var(--border-width) solid var(--color-border);
   }
   .trust li {
-    display: flex;
+    display: grid;
     gap: var(--space-3);
-    align-items: flex-start;
+    align-content: start;
   }
   .trust-icon {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: var(--radius-pill);
-    background: var(--color-accent-soft);
-    color: var(--color-accent);
+    color: var(--color-text);
   }
   .trust h3 {
     font-family: var(--font-body);
     font-size: var(--text-base);
     font-weight: var(--weight-semibold);
+    letter-spacing: 0;
     margin: 0 0 var(--space-1);
   }
   .trust h3 a {

@@ -184,15 +184,16 @@
     },
     {
       "id": "trademark-check",
-      "title": "Confirm the trademark search for each store name before launch",
+      "title": "Run the trademark search for the store names and every place name in Niton poster titles",
       "area": "legal",
       "status": "open",
       "requires_human": true,
       "requires_authorization": false,
       "why": "A store name that collides with a registered mark creates legal risk (MSchG).",
-      "how": "Search swissreg.ch and the EUIPO eSearch for each store name, AND for every peak and lake name used in poster titles (classes 16, 20, 27). 'Matterhorn' is a registered mark of Zermatt Tourismus.",
+      "how": "On swissreg.ch and in the EUIPO eSearch, search the store names (Niton, Fadenabend; classes 16, 20, 27 and 35) and every place name in a Niton catalog title: Eiger, Mönch, Jungfrau, Pilatus, Säntis, Thunersee, Zugersee and Berner Oberland (classes 16, 20, 27). Matterhorn is a registered mark of Zermatt Tourismus and stays on hold. Until a name is cleared, the poster face shows only coordinates. The store titles use the names descriptively (generic noun first), and only in preview. For each cleared name, set swissreg_cleared: true in products/map-art/presets/designs.json, then run generate.py all --only <id> and generate.py export-web, so that the name is printed on the poster.",
       "blocks": [
-        "store launch"
+        "any store leaving preview mode",
+        "place names on the poster face"
       ]
     },
     {

@@ -1,0 +1,21 @@
+# Map-art generator (products/map-art). Install into a local venv:
+#   python -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt   (Windows)
+#   python -m venv .venv && .venv/bin/python -m pip install -r requirements.txt       (macOS/Linux)
+# Pinned so that renders are reproducible (same versions -> same pixels -> same checksums).
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
+pillow==13.0.0
+tifffile==2026.11.26
+imagecodecs==2026.11.11
+pyproj==3.8.0
+# matplotlib dependencies, pinned for reproducibility
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+packaging==26.4
+pyparsing==3.3.3
+python-dateutil==4.0.0
+certifi==2026.11.20
+tzdata==2026.6

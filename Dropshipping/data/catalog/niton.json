@@ -1,5 +1,762 @@
 {
   "updated": "2026-12-08",
   "store": "niton",
-  "items": []
+  "items": [
+    {
+      "id": "hoehenlinien-eiger-moench-jungfrau",
+      "research_id": "peak-contour-poster-50x70",
+      "status": "listed",
+      "title": "Höhenlinien-Poster: Eiger, Mönch, Jungfrau",
+      "subtitle": "Berner Alpen · 3967 · 4106 · 4158 m ü. M.",
+      "price": {
+        "amount": 54.9,
+        "currency": "CHF"
+      },
+      "compare_at": null,
+      "summary": "Eiger, Mönch und Jungfrau als Höhenlinien: 8,2 × 10,4 km der Berner Alpen, gezeichnet aus dem Höhenmodell von swisstopo. In Papier oder Nachtblau.",
+      "description_md": "Die drei bekanntesten Gipfel der Berner Alpen, so wie das Höhenmodell sie misst. Alle 20 Meter eine Linie, jede fünfte etwas kräftiger. Wo die Linien eng zusammenrücken, wird es steil, etwa in der Eiger-Nordwand.\n\nDer Ausschnitt ist 8,2 km breit und 10,4 km hoch, Norden ist oben. Ein Punkt markiert den Gipfel des Eigers; die Gipfelhöhen stammen aus swissNAMES3D. Wege, Strassen und Ortsnamen gibt es nicht: nur die Form der Berge.\n\nZwei Farben: **Papier** mit dunklen Linien auf hellem Grund, **Nachtblau** mit hellen Linien auf dunklem Grund.",
+      "motif": {
+        "Ausschnitt": "8,2 × 10,4 km, Norden oben",
+        "Massstab": "1:19 500 (bei 50 × 70 cm)",
+        "Höhenlinien": "alle 20 m, Zählkurven alle 100 m",
+        "Gipfel": "Eiger 3967 m, Mönch 4106 m, Jungfrau 4158 m ü. M.",
+        "Koordinaten": "46.5776° N, 8.0053° E (Eiger)",
+        "Nicht enthalten": "Wege, Strassen, Ortsnamen"
+      },
+      "specs": {
+        "Formate": "50 × 70 cm oder 30 × 40 cm, Hochformat",
+        "Rahmen": "nicht inbegriffen; passt in Standardrahmen 50 × 70 bzw. 30 × 40 cm",
+        "Papier": "Angabe folgt nach dem ersten Testdruck",
+        "Druck": "auf Bestellung, durch unseren Druckpartner",
+        "Druckdatei": "300 dpi, sRGB, mit 4 mm Beschnittzugabe"
+      },
+      "data_credit": {
+        "short": "Daten: © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+        "full": "Höhenmodell swissALTI3D: © swisstopo (Bundesamt für Landestopografie swisstopo). Namen und Höhen der Gipfel: swissNAMES3D 2026 (Punkte), © swisstopo. Lizenz: Nutzungsbedingungen OGD von swisstopo, https://www.swisstopo.admin.ch/ogd-conditions"
+      },
+      "colourways": [
+        {
+          "id": "papier",
+          "label": "Papier",
+          "hint": "dunkle Linien auf hellem Grund"
+        },
+        {
+          "id": "nachtblau",
+          "label": "Nachtblau",
+          "hint": "helle Linien auf dunklem Grund"
+        }
+      ],
+      "variants": [
+        {
+          "id": "50x70-papier",
+          "label": "50 × 70 cm · Papier",
+          "price": 54.9,
+          "research_id": "peak-contour-poster-50x70",
+          "options": {
+            "format": "50x70",
+            "farbe": "papier"
+          },
+          "image": "images/posters/eiger-moench-jungfrau-contour-card.webp"
+        },
+        {
+          "id": "50x70-nachtblau",
+          "label": "50 × 70 cm · Nachtblau",
+          "price": 54.9,
+          "research_id": "peak-contour-poster-50x70",
+          "options": {
+            "format": "50x70",
+            "farbe": "nachtblau"
+          },
+          "image": "images/posters/eiger-moench-jungfrau-contour-midnight-card.webp"
+        },
+        {
+          "id": "30x40-papier",
+          "label": "30 × 40 cm · Papier",
+          "price": 34.9,
+          "research_id": "peak-contour-poster-30x40",
+          "options": {
+            "format": "30x40",
+            "farbe": "papier"
+          },
+          "image": "images/posters/eiger-moench-jungfrau-contour-card.webp"
+        },
+        {
+          "id": "30x40-nachtblau",
+          "label": "30 × 40 cm · Nachtblau",
+          "price": 34.9,
+          "research_id": "peak-contour-poster-30x40",
+          "options": {
+            "format": "30x40",
+            "farbe": "nachtblau"
+          },
+          "image": "images/posters/eiger-moench-jungfrau-contour-midnight-card.webp"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/posters/eiger-moench-jungfrau-contour.webp",
+          "alt": "Höhenlinien-Poster Eiger, Mönch, Jungfrau in der Farbe Papier: feine dunkle Höhenlinien auf hellem Grund, darunter als Titel die Koordinaten 46.5776° N 8.0053° E.",
+          "kind": "illustration",
+          "role": "poster",
+          "group": "papier",
+          "width": 857,
+          "height": 1200,
+          "thumb": {
+            "src": "images/posters/eiger-moench-jungfrau-contour-card.webp",
+            "width": 560,
+            "height": 784
+          },
+          "credit": "Daten: © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "license": "Eigenes Design von Niton; Geodaten: swisstopo OGD",
+          "source": "products/map-art generator, design \"eiger-moench-jungfrau-contour\" (50x70 web preview)"
+        },
+        {
+          "src": "images/posters/eiger-moench-jungfrau-contour-detail.webp",
+          "alt": "Detail in Originalgrösse: dicht gestaffelte Höhenlinien in der Farbe Papier.",
+          "kind": "illustration",
+          "role": "detail",
+          "group": "papier",
+          "width": 1200,
+          "height": 1200,
+          "credit": "Daten: © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "license": "Eigenes Design von Niton; Geodaten: swisstopo OGD",
+          "source": "products/map-art generator, design \"eiger-moench-jungfrau-contour\" (1:1 detail crop of the 50x70 print file)"
+        },
+        {
+          "src": "images/posters/eiger-moench-jungfrau-contour-midnight.webp",
+          "alt": "Höhenlinien-Poster Eiger, Mönch, Jungfrau in der Farbe Nachtblau: helle Höhenlinien auf dunkelblauem Grund, darunter als Titel die Koordinaten 46.5776° N 8.0053° E.",
+          "kind": "illustration",
+          "role": "poster",
+          "group": "nachtblau",
+          "width": 857,
+          "height": 1200,
+          "thumb": {
+            "src": "images/posters/eiger-moench-jungfrau-contour-midnight-card.webp",
+            "width": 560,
+            "height": 784
+          },
+          "credit": "Daten: © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "license": "Eigenes Design von Niton; Geodaten: swisstopo OGD",
+          "source": "products/map-art generator, design \"eiger-moench-jungfrau-contour-midnight\" (50x70 web preview)"
+        },
+        {
+          "src": "images/posters/eiger-moench-jungfrau-contour-midnight-detail.webp",
+          "alt": "Detail in Originalgrösse: helle Höhenlinien auf Nachtblau.",
+          "kind": "illustration",
+          "role": "detail",
+          "group": "nachtblau",
+          "width": 1200,
+          "height": 1200,
+          "credit": "Daten: © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "license": "Eigenes Design von Niton; Geodaten: swisstopo OGD",
+          "source": "products/map-art generator, design \"eiger-moench-jungfrau-contour-midnight\" (1:1 detail crop of the 50x70 print file)"
+        }
+      ],
+      "shipping": {
+        "estimate_days": null,
+        "ships_from": null,
+        "basis": "Gedruckt auf Bestellung durch den Druckpartner. Produktions- und Versandland je Format sind noch nicht bestätigt (Gelato-Konto fehlt); bis dahin bleibt die Angabe offen."
+      },
+      "tags": [
+        "Höhenlinien",
+        "Berner Oberland"
+      ],
+      "faq": [
+        {
+          "q": "Ist ein Rahmen dabei?",
+          "a": "Nein. Das Poster kommt ohne Rahmen. Es passt in handelsübliche Rahmen im Format 50 × 70 cm bzw. 30 × 40 cm."
+        },
+        {
+          "q": "Wie genau sind die Linien?",
+          "a": "Ein Programm berechnet sie aus dem Höhenmodell swissALTI3D. Für ein ruhiges Bild werden die Höhen vorher leicht geglättet; einzelne Felsdetails verschwinden dabei. In sehr steilem Gelände lässt es Zwischenlinien weg, damit die Linien nicht ineinanderlaufen."
+        },
+        {
+          "q": "Welche Farbe passt zu mir?",
+          "a": "Papier wirkt leicht und passt zu hellen Wänden und Holz. Nachtblau ist vollflächig dunkel gedruckt und wirkt wie eine Grafik. Dunkle Flächen zeigen auf Papier eher Druckspuren; das prüfen wir mit dem ersten Testdruck."
+        },
+        {
+          "q": "Ist das Format 30 × 40 cm einfach kleiner?",
+          "a": "Fast. Das Format 30 × 40 cm hat ein anderes Seitenverhältnis (3:4 statt 5:7). Das Motiv wird dafür neu berechnet: gleicher Ort, leicht anderer Ausschnitt und ein anderer Massstab. Die Ansichten hier zeigen das Format 50 × 70 cm."
+        },
+        {
+          "q": "Sieht das Poster gedruckt genauso aus wie hier?",
+          "a": "Die Bilder hier sind digitale Ansichten der Druckdatei, kein Foto eines Drucks. Farben auf Papier können je nach Bildschirm und Papier leicht abweichen. Fotos eines echten Drucks zeigen wir, sobald der erste Testdruck da ist."
+        },
+        {
+          "q": "Kann ich damit wandern gehen?",
+          "a": "Nein. Das Poster zeigt nur die Form der Landschaft, ohne Wege, Strassen und Hütten. Zum Wandern brauchst du eine Landeskarte."
+        }
+      ]
+    },
+    {
+      "id": "seetiefen-thunersee",
+      "research_id": "lake-depth-print-30x40",
+      "status": "listed",
+      "title": "Seetiefen-Poster: Thunersee",
+      "subtitle": "Berner Oberland · grösste Tiefe 216 m",
+      "price": {
+        "amount": 54.9,
+        "currency": "CHF"
+      },
+      "compare_at": null,
+      "summary": "Der Grund des Thunersees in Blaustufen: Tiefenlinien alle 10 m, aus den Seegrund-Daten swissBATHY3D von swisstopo.",
+      "description_md": "Von oben siehst du nur die Oberfläche. Dieses Poster zeigt, was darunter liegt: den Grund des Thunersees, Stufe für Stufe. Je dunkler das Blau, desto tiefer. Alle 10 Meter eine Tiefenlinie, bis zur tiefsten Stelle bei 216 m.\n\nDas Ufer ist eine feine Linie, das Land rundherum bleibt leer, damit der See die Hauptrolle spielt. Der Ausschnitt ist 17 km breit, Norden ist oben.",
+      "motif": {
+        "Ausschnitt": "17,2 × 21,9 km, Norden oben",
+        "Massstab": "1:40 900 (bei 50 × 70 cm)",
+        "Tiefenlinien": "alle 10 m",
+        "Grösste Tiefe": "216 m (laut swissBATHY3D)",
+        "Koordinaten": "46.6820° N, 7.7433° E (tiefste Stelle)",
+        "Nicht enthalten": "Wege, Strassen, Ortsnamen",
+        "Seespiegel": "558 m ü. M. (aus swissALTI3D)"
+      },
+      "specs": {
+        "Formate": "50 × 70 cm oder 30 × 40 cm, Hochformat",
+        "Rahmen": "nicht inbegriffen; passt in Standardrahmen 50 × 70 bzw. 30 × 40 cm",
+        "Papier": "Angabe folgt nach dem ersten Testdruck",
+        "Druck": "auf Bestellung, durch unseren Druckpartner",
+        "Druckdatei": "300 dpi, sRGB, mit 4 mm Beschnittzugabe"
+      },
+      "data_credit": {
+        "short": "Daten: © swisstopo (swissBATHY3D, swissALTI3D)",
+        "full": "Seegrund: swissBATHY3D, © swisstopo (Bundesamt für Landestopografie swisstopo). Gelände: swissALTI3D, © swisstopo. Lizenz: Nutzungsbedingungen OGD von swisstopo, https://www.swisstopo.admin.ch/ogd-conditions"
+      },
+      "variants": [
+        {
+          "id": "50x70",
+          "label": "50 × 70 cm",
+          "price": 54.9,
+          "research_id": null,
+          "options": {
+            "format": "50x70"
+          }
+        },
+        {
+          "id": "30x40",
+          "label": "30 × 40 cm",
+          "price": 34.9,
+          "research_id": "lake-depth-print-30x40",
+          "options": {
+            "format": "30x40"
+          }
+        }
+      ],
+      "images": [
+        {
+          "src": "images/posters/thunersee-depth.webp",
+          "alt": "Seetiefen-Poster Thunersee: der See in Blaustufen von hell am Ufer bis dunkel in der Tiefe, darunter als Titel die Koordinaten 46.6820° N 7.7433° E.",
+          "kind": "illustration",
+          "role": "poster",
+          "group": null,
+          "width": 857,
+          "height": 1200,
+          "thumb": {
+            "src": "images/posters/thunersee-depth-card.webp",
+            "width": 560,
+            "height": 784
+          },
+          "credit": "Daten: © swisstopo (swissBATHY3D, swissALTI3D)",
+          "license": "Eigenes Design von Niton; Geodaten: swisstopo OGD",
+          "source": "products/map-art generator, design \"thunersee-depth\" (50x70 web preview)"
+        },
+        {
+          "src": "images/posters/thunersee-depth-detail.webp",
+          "alt": "Detail in Originalgrösse: weisse Tiefenlinien zwischen den Blaustufen des Thunersees.",
+          "kind": "illustration",
+          "role": "detail",
+          "group": null,
+          "width": 1200,
+          "height": 1200,
+          "credit": "Daten: © swisstopo (swissBATHY3D, swissALTI3D)",
+          "license": "Eigenes Design von Niton; Geodaten: swisstopo OGD",
+          "source": "products/map-art generator, design \"thunersee-depth\" (1:1 detail crop of the 50x70 print file)"
+        }
+      ],
+      "shipping": {
+        "estimate_days": null,
+        "ships_from": null,
+        "basis": "Gedruckt auf Bestellung durch den Druckpartner. Produktions- und Versandland je Format sind noch nicht bestätigt (Gelato-Konto fehlt); bis dahin bleibt die Angabe offen."
+      },
+      "tags": [
+        "Seetiefen",
+        "Berner Oberland"
+      ],
+      "faq": [
+        {
+          "q": "Ist ein Rahmen dabei?",
+          "a": "Nein. Das Poster kommt ohne Rahmen. Es passt in handelsübliche Rahmen im Format 50 × 70 cm bzw. 30 × 40 cm."
+        },
+        {
+          "q": "Woher kommen die Tiefen?",
+          "a": "Aus swissBATHY3D, dem Modell des Seegrunds von swisstopo. Die tiefste Stelle auf dem Poster ist die tiefste Stelle in diesen Daten."
+        },
+        {
+          "q": "Ist das Format 30 × 40 cm einfach kleiner?",
+          "a": "Fast. Das Format 30 × 40 cm hat ein anderes Seitenverhältnis (3:4 statt 5:7). Das Motiv wird dafür neu berechnet: gleicher Ort, leicht anderer Ausschnitt und ein anderer Massstab. Die Ansichten hier zeigen das Format 50 × 70 cm."
+        },
+        {
+          "q": "Sieht das Poster gedruckt genauso aus wie hier?",
+          "a": "Die Bilder hier sind digitale Ansichten der Druckdatei, kein Foto eines Drucks. Farben auf Papier können je nach Bildschirm und Papier leicht abweichen. Fotos eines echten Drucks zeigen wir, sobald der erste Testdruck da ist."
+        }
+      ]
+    },
+    {
+      "id": "relief-berner-oberland",
+      "research_id": "relief-region-print-50x70",
+      "status": "listed",
+      "title": "Relief-Poster: Berner Oberland",
+      "subtitle": "Vom Thunersee zum Aletschgletscher",
+      "price": {
+        "amount": 54.9,
+        "currency": "CHF"
+      },
+      "compare_at": null,
+      "summary": "Das Berner Oberland als Schattenrelief: 40 × 51 km vom Thunersee bis zum Aletschgletscher, mit den höchsten Gipfeln der Region.",
+      "description_md": "Eine ganze Region auf einem Blatt: vom Thunersee und Brienzersee im Norden bis zum Aletschgletscher im Süden. Das Relief ist mit Licht aus Nordwesten schattiert, die Höhen sind dafür 1,5-fach überhöht. Die Seen liegen als ruhige Flächen zwischen den Bergen.\n\nDer Ausschnitt ist 40 km breit und 51 km hoch, Norden ist oben. Er reicht von 548 bis 4271 m ü. M. (Werte aus dem Höhenmodell); der höchste Gipfel darin ist das Finsteraarhorn mit offiziell 4274 m. Beschriftungen, Wege und Routen gibt es nicht: Das Poster ist ein Bild der Landschaft, keine Karte zum Wandern.",
+      "motif": {
+        "Ausschnitt": "40 × 51 km, Norden oben",
+        "Massstab": "rund 1:95 000 (bei 50 × 70 cm)",
+        "Schattierung": "Licht aus Nordwesten, Höhen 1,5-fach überhöht",
+        "Höchster Punkt": "Finsteraarhorn 4274 m ü. M.",
+        "Koordinaten": "46.5860° N, 7.8692° E (Mitte)",
+        "Nicht enthalten": "Beschriftungen, Wege, Routen",
+        "Höhen im Ausschnitt": "548–4271 m ü. M. (aus dem Höhenmodell)"
+      },
+      "specs": {
+        "Formate": "50 × 70 cm oder 30 × 40 cm, Hochformat",
+        "Rahmen": "nicht inbegriffen; passt in Standardrahmen 50 × 70 bzw. 30 × 40 cm",
+        "Papier": "Angabe folgt nach dem ersten Testdruck",
+        "Druck": "auf Bestellung, durch unseren Druckpartner",
+        "Druckdatei": "300 dpi, sRGB, mit 4 mm Beschnittzugabe"
+      },
+      "data_credit": {
+        "short": "Daten: © swisstopo (swissALTIRegio, swissNAMES3D 2026)",
+        "full": "Höhenmodell swissALTIRegio: Bundesamt für Landestopografie swisstopo; Tarquini S., I. Isola, M. Favalli, A. Battistini, G. Dotta (2023). TINITALY, a digital elevation model of Italy with a 10 meters cell size (Version 1.1). Istituto Nazionale di Geofisica e Vulcanologia (INGV). https://doi.org/10.13127/tinitaly/1.1; DGM Österreich, geoland.at; DGM1, Bayerische Vermessungsverwaltung – www.geodaten.bayern.de; DGM1, Baden-Württemberg: LGL, www.lgl-bw.de, dl-de/by-2-0; RGEAlti, Institut National de l'information géographique et forestière, données originales téléchargées sur https://geoservices.ign.fr/rgealti#telechargement5m, mise à jour du juillet 2023. Namen und Höhen der Gipfel: swissNAMES3D 2026 (Punkte), © swisstopo. Lizenz: Nutzungsbedingungen OGD von swisstopo, https://www.swisstopo.admin.ch/ogd-conditions"
+      },
+      "variants": [
+        {
+          "id": "50x70",
+          "label": "50 × 70 cm",
+          "price": 54.9,
+          "research_id": "relief-region-print-50x70",
+          "options": {
+            "format": "50x70"
+          }
+        },
+        {
+          "id": "30x40",
+          "label": "30 × 40 cm",
+          "price": 34.9,
+          "research_id": null,
+          "options": {
+            "format": "30x40"
+          }
+        }
+      ],
+      "images": [
+        {
+          "src": "images/posters/berner-oberland-relief.webp",
+          "alt": "Relief-Poster Berner Oberland: schattiertes Gebirgsrelief in Grau und Weiss, oben Thunersee und Brienzersee als helle Flächen, darunter als Titel die Koordinaten 46.5860° N 7.8692° E.",
+          "kind": "illustration",
+          "role": "poster",
+          "group": null,
+          "width": 857,
+          "height": 1200,
+          "thumb": {
+            "src": "images/posters/berner-oberland-relief-card.webp",
+            "width": 560,
+            "height": 784
+          },
+          "credit": "Daten: © swisstopo (swissALTIRegio, swissNAMES3D 2026)",
+          "license": "Eigenes Design von Niton; Geodaten: swisstopo OGD",
+          "source": "products/map-art generator, design \"berner-oberland-relief\" (50x70 web preview)"
+        },
+        {
+          "src": "images/posters/berner-oberland-relief-detail.webp",
+          "alt": "Detail in Originalgrösse: Schattenrelief der Gipfel und Gletscher.",
+          "kind": "illustration",
+          "role": "detail",
+          "group": null,
+          "width": 1200,
+          "height": 1200,
+          "credit": "Daten: © swisstopo (swissALTIRegio, swissNAMES3D 2026)",
+          "license": "Eigenes Design von Niton; Geodaten: swisstopo OGD",
+          "source": "products/map-art generator, design \"berner-oberland-relief\" (1:1 detail crop of the 50x70 print file)"
+        }
+      ],
+      "shipping": {
+        "estimate_days": null,
+        "ships_from": null,
+        "basis": "Gedruckt auf Bestellung durch den Druckpartner. Produktions- und Versandland je Format sind noch nicht bestätigt (Gelato-Konto fehlt); bis dahin bleibt die Angabe offen."
+      },
+      "tags": [
+        "Relief",
+        "Berner Oberland"
+      ],
+      "faq": [
+        {
+          "q": "Ist ein Rahmen dabei?",
+          "a": "Nein. Das Poster kommt ohne Rahmen. Es passt in handelsübliche Rahmen im Format 50 × 70 cm bzw. 30 × 40 cm."
+        },
+        {
+          "q": "Warum stehen so viele Quellen in der Angabe?",
+          "a": "Das Höhenmodell swissALTIRegio von swisstopo deckt auch die Nachbarländer ab und setzt sich aus Daten mehrerer Länder zusammen. swisstopo verlangt dafür eine vollständige Quellenangabe. Sie steht auf dem Poster und auf dieser Seite."
+        },
+        {
+          "q": "Ist das Format 30 × 40 cm einfach kleiner?",
+          "a": "Fast. Das Format 30 × 40 cm hat ein anderes Seitenverhältnis (3:4 statt 5:7). Das Motiv wird dafür neu berechnet: gleicher Ort, leicht anderer Ausschnitt und ein anderer Massstab. Die Ansichten hier zeigen das Format 50 × 70 cm."
+        },
+        {
+          "q": "Sieht das Poster gedruckt genauso aus wie hier?",
+          "a": "Die Bilder hier sind digitale Ansichten der Druckdatei, kein Foto eines Drucks. Farben auf Papier können je nach Bildschirm und Papier leicht abweichen. Fotos eines echten Drucks zeigen wir, sobald der erste Testdruck da ist."
+        },
+        {
+          "q": "Kann ich damit wandern gehen?",
+          "a": "Nein. Das Poster zeigt nur die Form der Landschaft, ohne Wege, Strassen und Hütten. Zum Wandern brauchst du eine Landeskarte."
+        }
+      ]
+    },
+    {
+      "id": "hoehenlinien-pilatus",
+      "research_id": "peak-contour-poster-50x70",
+      "status": "listed",
+      "title": "Höhenlinien-Poster: Pilatus",
+      "subtitle": "Zentralschweiz · Tomlishorn 2128 m ü. M.",
+      "price": {
+        "amount": 54.9,
+        "currency": "CHF"
+      },
+      "compare_at": null,
+      "summary": "Der Pilatus als Höhenlinien: 6,6 × 8,4 km rund um Tomlishorn und Esel, gezeichnet aus dem Höhenmodell von swisstopo.",
+      "description_md": "Der Hausberg von Luzern, so wie das Höhenmodell ihn misst. Alle 10 Meter eine Linie, jede fünfte etwas kräftiger. Ein Punkt markiert das Tomlishorn (2128 m), den höchsten Punkt des Pilatus; gleich daneben liegt der Esel (2119 m).\n\nDer Ausschnitt ist 6,6 km breit und 8,4 km hoch, Norden ist oben. Wege, Bahnen und Ortsnamen gibt es nicht: nur die Form des Bergs.",
+      "motif": {
+        "Ausschnitt": "6,6 × 8,4 km, Norden oben",
+        "Massstab": "1:15 700 (bei 50 × 70 cm)",
+        "Höhenlinien": "alle 10 m, Zählkurven alle 50 m",
+        "Gipfel": "Tomlishorn 2128 m, Esel 2119 m ü. M.",
+        "Koordinaten": "46.9739° N, 8.2412° E (Tomlishorn)",
+        "Nicht enthalten": "Wege, Bahnen, Ortsnamen"
+      },
+      "specs": {
+        "Formate": "50 × 70 cm oder 30 × 40 cm, Hochformat",
+        "Rahmen": "nicht inbegriffen; passt in Standardrahmen 50 × 70 bzw. 30 × 40 cm",
+        "Papier": "Angabe folgt nach dem ersten Testdruck",
+        "Druck": "auf Bestellung, durch unseren Druckpartner",
+        "Druckdatei": "300 dpi, sRGB, mit 4 mm Beschnittzugabe"
+      },
+      "data_credit": {
+        "short": "Daten: © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+        "full": "Höhenmodell swissALTI3D: © swisstopo (Bundesamt für Landestopografie swisstopo). Namen und Höhen der Gipfel: swissNAMES3D 2026 (Punkte), © swisstopo. Lizenz: Nutzungsbedingungen OGD von swisstopo, https://www.swisstopo.admin.ch/ogd-conditions"
+      },
+      "variants": [
+        {
+          "id": "50x70",
+          "label": "50 × 70 cm",
+          "price": 54.9,
+          "research_id": "peak-contour-poster-50x70",
+          "options": {
+            "format": "50x70"
+          }
+        },
+        {
+          "id": "30x40",
+          "label": "30 × 40 cm",
+          "price": 34.9,
+          "research_id": "peak-contour-poster-30x40",
+          "options": {
+            "format": "30x40"
+          }
+        }
+      ],
+      "images": [
+        {
+          "src": "images/posters/pilatus-contour.webp",
+          "alt": "Höhenlinien-Poster Pilatus: feine dunkle Höhenlinien auf hellem Grund, darunter als Titel die Koordinaten 46.9739° N 8.2412° E.",
+          "kind": "illustration",
+          "role": "poster",
+          "group": null,
+          "width": 857,
+          "height": 1200,
+          "thumb": {
+            "src": "images/posters/pilatus-contour-card.webp",
+            "width": 560,
+            "height": 784
+          },
+          "credit": "Daten: © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "license": "Eigenes Design von Niton; Geodaten: swisstopo OGD",
+          "source": "products/map-art generator, design \"pilatus-contour\" (50x70 web preview)"
+        },
+        {
+          "src": "images/posters/pilatus-contour-detail.webp",
+          "alt": "Detail in Originalgrösse: Höhenlinien am Pilatus.",
+          "kind": "illustration",
+          "role": "detail",
+          "group": null,
+          "width": 1200,
+          "height": 1200,
+          "credit": "Daten: © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "license": "Eigenes Design von Niton; Geodaten: swisstopo OGD",
+          "source": "products/map-art generator, design \"pilatus-contour\" (1:1 detail crop of the 50x70 print file)"
+        }
+      ],
+      "shipping": {
+        "estimate_days": null,
+        "ships_from": null,
+        "basis": "Gedruckt auf Bestellung durch den Druckpartner. Produktions- und Versandland je Format sind noch nicht bestätigt (Gelato-Konto fehlt); bis dahin bleibt die Angabe offen."
+      },
+      "tags": [
+        "Höhenlinien",
+        "Zentralschweiz"
+      ],
+      "faq": [
+        {
+          "q": "Ist ein Rahmen dabei?",
+          "a": "Nein. Das Poster kommt ohne Rahmen. Es passt in handelsübliche Rahmen im Format 50 × 70 cm bzw. 30 × 40 cm."
+        },
+        {
+          "q": "Wie genau sind die Linien?",
+          "a": "Ein Programm berechnet sie aus dem Höhenmodell swissALTI3D. Für ein ruhiges Bild werden die Höhen vorher leicht geglättet; einzelne Felsdetails verschwinden dabei. In sehr steilem Gelände lässt es Zwischenlinien weg, damit die Linien nicht ineinanderlaufen."
+        },
+        {
+          "q": "Ist das Format 30 × 40 cm einfach kleiner?",
+          "a": "Fast. Das Format 30 × 40 cm hat ein anderes Seitenverhältnis (3:4 statt 5:7). Das Motiv wird dafür neu berechnet: gleicher Ort, leicht anderer Ausschnitt und ein anderer Massstab. Die Ansichten hier zeigen das Format 50 × 70 cm."
+        },
+        {
+          "q": "Sieht das Poster gedruckt genauso aus wie hier?",
+          "a": "Die Bilder hier sind digitale Ansichten der Druckdatei, kein Foto eines Drucks. Farben auf Papier können je nach Bildschirm und Papier leicht abweichen. Fotos eines echten Drucks zeigen wir, sobald der erste Testdruck da ist."
+        },
+        {
+          "q": "Kann ich damit wandern gehen?",
+          "a": "Nein. Das Poster zeigt nur die Form der Landschaft, ohne Wege, Strassen und Hütten. Zum Wandern brauchst du eine Landeskarte."
+        }
+      ]
+    },
+    {
+      "id": "seetiefen-zugersee",
+      "research_id": "lake-depth-print-30x40",
+      "status": "listed",
+      "title": "Seetiefen-Poster: Zugersee",
+      "subtitle": "Zug · Schwyz · Luzern · grösste Tiefe 198 m",
+      "price": {
+        "amount": 54.9,
+        "currency": "CHF"
+      },
+      "compare_at": null,
+      "summary": "Der Grund des Zugersees in Blaustufen: Tiefenlinien alle 10 m, aus den Seegrund-Daten swissBATHY3D von swisstopo.",
+      "description_md": "Der Zugersee liegt in drei Kantonen und ist tiefer, als viele denken. Dieses Poster zeigt seinen Grund, Stufe für Stufe: je dunkler das Blau, desto tiefer. Alle 10 Meter eine Tiefenlinie, bis zur tiefsten Stelle bei 198 m.\n\nDas Ufer ist eine feine Linie, das Land rundherum bleibt leer, damit der See die Hauptrolle spielt. Der Ausschnitt ist 11,5 km breit, Norden ist oben.",
+      "motif": {
+        "Ausschnitt": "11,5 × 14,6 km, Norden oben",
+        "Massstab": "1:27 300 (bei 50 × 70 cm)",
+        "Tiefenlinien": "alle 10 m",
+        "Grösste Tiefe": "198 m (laut swissBATHY3D)",
+        "Koordinaten": "47.1020° N, 8.4911° E (tiefste Stelle)",
+        "Nicht enthalten": "Wege, Strassen, Ortsnamen",
+        "Seespiegel": "414 m ü. M. (aus swissALTI3D)"
+      },
+      "specs": {
+        "Formate": "50 × 70 cm oder 30 × 40 cm, Hochformat",
+        "Rahmen": "nicht inbegriffen; passt in Standardrahmen 50 × 70 bzw. 30 × 40 cm",
+        "Papier": "Angabe folgt nach dem ersten Testdruck",
+        "Druck": "auf Bestellung, durch unseren Druckpartner",
+        "Druckdatei": "300 dpi, sRGB, mit 4 mm Beschnittzugabe"
+      },
+      "data_credit": {
+        "short": "Daten: © swisstopo (swissBATHY3D, swissALTI3D)",
+        "full": "Seegrund: swissBATHY3D, © swisstopo (Bundesamt für Landestopografie swisstopo). Gelände: swissALTI3D, © swisstopo. Lizenz: Nutzungsbedingungen OGD von swisstopo, https://www.swisstopo.admin.ch/ogd-conditions"
+      },
+      "variants": [
+        {
+          "id": "50x70",
+          "label": "50 × 70 cm",
+          "price": 54.9,
+          "research_id": null,
+          "options": {
+            "format": "50x70"
+          }
+        },
+        {
+          "id": "30x40",
+          "label": "30 × 40 cm",
+          "price": 34.9,
+          "research_id": "lake-depth-print-30x40",
+          "options": {
+            "format": "30x40"
+          }
+        }
+      ],
+      "images": [
+        {
+          "src": "images/posters/zugersee-depth.webp",
+          "alt": "Seetiefen-Poster Zugersee: der See in Blaustufen von hell am Ufer bis dunkel in der Tiefe, darunter als Titel die Koordinaten 47.1020° N 8.4911° E.",
+          "kind": "illustration",
+          "role": "poster",
+          "group": null,
+          "width": 857,
+          "height": 1200,
+          "thumb": {
+            "src": "images/posters/zugersee-depth-card.webp",
+            "width": 560,
+            "height": 784
+          },
+          "credit": "Daten: © swisstopo (swissBATHY3D, swissALTI3D)",
+          "license": "Eigenes Design von Niton; Geodaten: swisstopo OGD",
+          "source": "products/map-art generator, design \"zugersee-depth\" (50x70 web preview)"
+        },
+        {
+          "src": "images/posters/zugersee-depth-detail.webp",
+          "alt": "Detail in Originalgrösse: weisse Tiefenlinien zwischen den Blaustufen des Zugersees.",
+          "kind": "illustration",
+          "role": "detail",
+          "group": null,
+          "width": 1200,
+          "height": 1200,
+          "credit": "Daten: © swisstopo (swissBATHY3D, swissALTI3D)",
+          "license": "Eigenes Design von Niton; Geodaten: swisstopo OGD",
+          "source": "products/map-art generator, design \"zugersee-depth\" (1:1 detail crop of the 50x70 print file)"
+        }
+      ],
+      "shipping": {
+        "estimate_days": null,
+        "ships_from": null,
+        "basis": "Gedruckt auf Bestellung durch den Druckpartner. Produktions- und Versandland je Format sind noch nicht bestätigt (Gelato-Konto fehlt); bis dahin bleibt die Angabe offen."
+      },
+      "tags": [
+        "Seetiefen",
+        "Zentralschweiz"
+      ],
+      "faq": [
+        {
+          "q": "Ist ein Rahmen dabei?",
+          "a": "Nein. Das Poster kommt ohne Rahmen. Es passt in handelsübliche Rahmen im Format 50 × 70 cm bzw. 30 × 40 cm."
+        },
+        {
+          "q": "Woher kommen die Tiefen?",
+          "a": "Aus swissBATHY3D, dem Modell des Seegrunds von swisstopo. Die tiefste Stelle auf dem Poster ist die tiefste Stelle in diesen Daten."
+        },
+        {
+          "q": "Ist das Format 30 × 40 cm einfach kleiner?",
+          "a": "Fast. Das Format 30 × 40 cm hat ein anderes Seitenverhältnis (3:4 statt 5:7). Das Motiv wird dafür neu berechnet: gleicher Ort, leicht anderer Ausschnitt und ein anderer Massstab. Die Ansichten hier zeigen das Format 50 × 70 cm."
+        },
+        {
+          "q": "Sieht das Poster gedruckt genauso aus wie hier?",
+          "a": "Die Bilder hier sind digitale Ansichten der Druckdatei, kein Foto eines Drucks. Farben auf Papier können je nach Bildschirm und Papier leicht abweichen. Fotos eines echten Drucks zeigen wir, sobald der erste Testdruck da ist."
+        }
+      ]
+    },
+    {
+      "id": "hoehenlinien-saentis",
+      "research_id": "peak-contour-poster-50x70",
+      "status": "listed",
+      "title": "Höhenlinien-Poster: Säntis",
+      "subtitle": "Alpstein · 2502 m ü. M.",
+      "price": {
+        "amount": 54.9,
+        "currency": "CHF"
+      },
+      "compare_at": null,
+      "summary": "Der Säntis als Höhenlinien: 7,2 × 9,2 km des Alpsteins, gezeichnet aus dem Höhenmodell von swisstopo.",
+      "description_md": "Der höchste Berg im Alpstein, so wie das Höhenmodell ihn misst. Alle 20 Meter eine Linie, jede fünfte etwas kräftiger. Ein Punkt markiert den Gipfel des Säntis (2502 m); gleich daneben liegt der Altmann (2435 m).\n\nDer Ausschnitt ist 7,2 km breit und 9,2 km hoch, Norden ist oben. Wege, Bahnen und Ortsnamen gibt es nicht: nur die Form des Gebirges.",
+      "motif": {
+        "Ausschnitt": "7,2 × 9,2 km, Norden oben",
+        "Massstab": "1:17 100 (bei 50 × 70 cm)",
+        "Höhenlinien": "alle 20 m, Zählkurven alle 100 m",
+        "Gipfel": "Säntis 2502 m, Altmann 2435 m ü. M.",
+        "Koordinaten": "47.2494° N, 9.3432° E (Säntis)",
+        "Nicht enthalten": "Wege, Bahnen, Ortsnamen"
+      },
+      "specs": {
+        "Formate": "50 × 70 cm oder 30 × 40 cm, Hochformat",
+        "Rahmen": "nicht inbegriffen; passt in Standardrahmen 50 × 70 bzw. 30 × 40 cm",
+        "Papier": "Angabe folgt nach dem ersten Testdruck",
+        "Druck": "auf Bestellung, durch unseren Druckpartner",
+        "Druckdatei": "300 dpi, sRGB, mit 4 mm Beschnittzugabe"
+      },
+      "data_credit": {
+        "short": "Daten: © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+        "full": "Höhenmodell swissALTI3D: © swisstopo (Bundesamt für Landestopografie swisstopo). Namen und Höhen der Gipfel: swissNAMES3D 2026 (Punkte), © swisstopo. Lizenz: Nutzungsbedingungen OGD von swisstopo, https://www.swisstopo.admin.ch/ogd-conditions"
+      },
+      "variants": [
+        {
+          "id": "50x70",
+          "label": "50 × 70 cm",
+          "price": 54.9,
+          "research_id": "peak-contour-poster-50x70",
+          "options": {
+            "format": "50x70"
+          }
+        },
+        {
+          "id": "30x40",
+          "label": "30 × 40 cm",
+          "price": 34.9,
+          "research_id": "peak-contour-poster-30x40",
+          "options": {
+            "format": "30x40"
+          }
+        }
+      ],
+      "images": [
+        {
+          "src": "images/posters/saentis-contour.webp",
+          "alt": "Höhenlinien-Poster Säntis: feine dunkle Höhenlinien auf hellem Grund, darunter als Titel die Koordinaten 47.2494° N 9.3432° E.",
+          "kind": "illustration",
+          "role": "poster",
+          "group": null,
+          "width": 857,
+          "height": 1200,
+          "thumb": {
+            "src": "images/posters/saentis-contour-card.webp",
+            "width": 560,
+            "height": 784
+          },
+          "credit": "Daten: © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "license": "Eigenes Design von Niton; Geodaten: swisstopo OGD",
+          "source": "products/map-art generator, design \"saentis-contour\" (50x70 web preview)"
+        },
+        {
+          "src": "images/posters/saentis-contour-detail.webp",
+          "alt": "Detail in Originalgrösse: Höhenlinien im Alpstein.",
+          "kind": "illustration",
+          "role": "detail",
+          "group": null,
+          "width": 1200,
+          "height": 1200,
+          "credit": "Daten: © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "license": "Eigenes Design von Niton; Geodaten: swisstopo OGD",
+          "source": "products/map-art generator, design \"saentis-contour\" (1:1 detail crop of the 50x70 print file)"
+        }
+      ],
+      "shipping": {
+        "estimate_days": null,
+        "ships_from": null,
+        "basis": "Gedruckt auf Bestellung durch den Druckpartner. Produktions- und Versandland je Format sind noch nicht bestätigt (Gelato-Konto fehlt); bis dahin bleibt die Angabe offen."
+      },
+      "tags": [
+        "Höhenlinien",
+        "Ostschweiz"
+      ],
+      "faq": [
+        {
+          "q": "Ist ein Rahmen dabei?",
+          "a": "Nein. Das Poster kommt ohne Rahmen. Es passt in handelsübliche Rahmen im Format 50 × 70 cm bzw. 30 × 40 cm."
+        },
+        {
+          "q": "Wie genau sind die Linien?",
+          "a": "Ein Programm berechnet sie aus dem Höhenmodell swissALTI3D. Für ein ruhiges Bild werden die Höhen vorher leicht geglättet; einzelne Felsdetails verschwinden dabei. In sehr steilem Gelände lässt es Zwischenlinien weg, damit die Linien nicht ineinanderlaufen."
+        },
+        {
+          "q": "Ist das Format 30 × 40 cm einfach kleiner?",
+          "a": "Fast. Das Format 30 × 40 cm hat ein anderes Seitenverhältnis (3:4 statt 5:7). Das Motiv wird dafür neu berechnet: gleicher Ort, leicht anderer Ausschnitt und ein anderer Massstab. Die Ansichten hier zeigen das Format 50 × 70 cm."
+        },
+        {
+          "q": "Sieht das Poster gedruckt genauso aus wie hier?",
+          "a": "Die Bilder hier sind digitale Ansichten der Druckdatei, kein Foto eines Drucks. Farben auf Papier können je nach Bildschirm und Papier leicht abweichen. Fotos eines echten Drucks zeigen wir, sobald der erste Testdruck da ist."
+        },
+        {
+          "q": "Kann ich damit wandern gehen?",
+          "a": "Nein. Das Poster zeigt nur die Form der Landschaft, ohne Wege, Strassen und Hütten. Zum Wandern brauchst du eine Landeskarte."
+        }
+      ]
+    }
+  ]
 }

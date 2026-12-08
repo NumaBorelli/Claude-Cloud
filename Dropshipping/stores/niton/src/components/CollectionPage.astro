@@ -1,0 +1,131 @@
+---
+// One collection (style or region): intro, the posters, and links to the
+// sibling collections. Membership comes from catalog tags (src/lib/collections.js).
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import ProductCard from './ProductCard.astro';
+import { items, t, url } from '../lib/site.js';
+import { collectionPath, itemsOf, regions, styles, type Collection } from '../lib/collections.js';
+
+interface Props {
+  collection: Collection;
+}
+const { collection: c } = Astro.props;
+const list = itemsOf(c, items);
+const siblings = (c.kind === 'style' ? styles : regions)
+  .filter((s) => s.slug !== c.slug)
+  .map((s) => ({ ...s, count: itemsOf(s, items).length }))
+  .filter((s) => s.count > 0);
+const others = (c.kind === 'style' ? regions : styles).map((s) => ({ ...s, count: itemsOf(s, items).length })).filter((s) => s.count > 0);
+const description = `${c.eyebrow === 'Region' ? `Poster aus der Region ${c.title}` : `${c.eyebrow} von Niton`}: ${c.intro}`;
+---
+
+<Base title={c.kind === 'style' ? `${c.title}: ${c.eyebrow}` : `${c.title}: Poster der Region`} description={description} active={c.kind === 'style' ? c.slug : 'shop'}>
+  <div class="container">
+    <Breadcrumbs trail={[{ href: url(''), label: t.nav_home }, { href: url('shop/'), label: t.nav_shop }, { label: c.title }]} />
+    <header class="page-header collection-header">
+      <p class="eyebrow">{c.eyebrow} · {list.length === 1 ? '1 Motiv' : `${list.length} Motive`}</p>
+      <h1>{c.title}</h1>
+      <p>{c.intro}</p>
+    </header>
+
+    {
+      list.length ? (
+        <ul class="grid-products">
+          {list.map((item, i) => (
+            <ProductCard item={item} eager={i < 2} headingLevel="h2" />
+          ))}
+        </ul>
+      ) : (
+        <p class="muted">{t.shop_empty}</p>
+      )
+    }
+
+    <nav class="more-collections" aria-label={c.kind === 'style' ? t.collections_style : t.collections_region}>
+      {
+        siblings.length > 0 && (
+          <div>
+            <p class="label-mono">{c.kind === 'style' ? t.collections_style : t.collections_region}</p>
+            <ul>
+              {siblings.map((s) => (
+                <li>
+                  <a href={url(collectionPath(s.kind, s.slug))}>
+                    {s.title} <span class="mono">{s.count}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+      {
+        others.length > 0 && (
+          <div>
+            <p class="label-mono">{c.kind === 'style' ? t.collections_region : t.collections_style}</p>
+            <ul>
+              {others.map((s) => (
+                <li>
+                  <a href={url(collectionPath(s.kind, s.slug))}>
+                    {s.title} <span class="mono">{s.count}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </nav>
+  </div>
+</Base>
+
+<style>
+  .collection-header h1 {
+    font-size: var(--text-hero);
+  }
+  .collection-header p:last-child {
+    font-size: var(--text-lg);
+  }
+  .more-collections {
+    display: grid;
+    gap: var(--space-5);
+    margin-top: var(--space-section);
+    padding-top: var(--space-5);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+  .more-collections p {
+    margin-bottom: var(--space-3);
+  }
+  .more-collections ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .more-collections a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.5rem;
+    padding: var(--space-1) var(--space-4);
+    border: var(--border-width) solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: var(--weight-medium);
+  }
+  .more-collections a:hover {
+    border-color: var(--color-text);
+    background: var(--color-surface);
+  }
+  .more-collections .mono {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+  @media (min-width: 48rem) {
+    .more-collections {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

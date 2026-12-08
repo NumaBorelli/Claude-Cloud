@@ -191,8 +191,14 @@ for (const form of /** @type {NodeListOf<HTMLFormElement>} */ (document.querySel
   button?.removeAttribute('disabled');
   const selected = () => {
     const opt = select?.selectedOptions[0];
+    // Niton: a variant may carry its own image (colourway), shown in the cart line.
     return opt
-      ? { variant: opt.value, variant_label: opt.dataset.label || opt.textContent || '', price: Number(opt.dataset.price) }
+      ? {
+          variant: opt.value,
+          variant_label: opt.dataset.label || opt.textContent || '',
+          price: Number(opt.dataset.price),
+          ...(opt.dataset.image ? { image: opt.dataset.image } : {}),
+        }
       : { variant: null, variant_label: null, price: Number(item.price) };
   };
   select?.addEventListener('change', () => {

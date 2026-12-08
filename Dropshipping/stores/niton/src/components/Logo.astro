@@ -1,0 +1,25 @@
+---
+// Niton wordmark. The ink logo vanishes on dark backgrounds, so dark mode
+// gets logo-inverse.svg (brand kit rule). Never redraw the letters in a font.
+import { assetPath, store } from '../lib/site.js';
+
+interface Props {
+  height?: number;
+  /** force the light (inverse) version, e.g. on a dark band */
+  inverse?: boolean;
+}
+const { height = 22, inverse = false } = Astro.props;
+const width = Math.round((476 / 108) * height);
+---
+
+<picture class="logo">
+  {!inverse && <source srcset={assetPath('brand/logo-inverse.svg')} media="(prefers-color-scheme: dark)" />}
+  <img src={assetPath(inverse ? 'brand/logo-inverse.svg' : 'brand/logo.svg')} alt={store.name} width={width} height={height} />
+</picture>
+
+<style>
+  .logo,
+  .logo img {
+    display: block;
+  }
+</style>

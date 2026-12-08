@@ -1,0 +1,477 @@
+{
+ "design_id": "saentis-contour-alpengluehen",
+ "product": "peak-contour-poster",
+ "size": "30x40",
+ "orientation": "portrait",
+ "style": "contour",
+ "status": "draft",
+ "swissreg_cleared": false,
+ "title_mode": "coordinates",
+ "generator": {
+  "name": "products/map-art/generate.py",
+  "version": "1.1.0",
+  "packages": {
+   "python": "3.13.6",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "matplotlib": "3.11.2",
+   "pillow": "13.0.0",
+   "tifffile": "2026.11.26",
+   "imagecodecs": "2026.11.11",
+   "pyproj": "3.8.0"
+  }
+ },
+ "region": {
+  "id": "saentis",
+  "name": "Säntis",
+  "area": "Alpstein",
+  "bbox_lv95": [
+   2741600.0,
+   1230999.6,
+   2748800.0,
+   1239600.4
+  ],
+  "center_wgs84": [
+   9.35696,
+   47.25264
+  ],
+  "map_scale": "1:28’600",
+  "note": null
+ },
+ "summits": [
+  {
+   "name": "Säntis",
+   "height_m": 2502.0,
+   "lv95": [
+    2744171.0,
+    1234917.0
+   ],
+   "source": "swissNAMES3D 2026 (official name and height), © swisstopo"
+  },
+  {
+   "name": "Altmann",
+   "height_m": 2435.0,
+   "lv95": [
+    2746340.0,
+    1233872.0
+   ],
+   "source": "swissNAMES3D 2026 (official name and height), © swisstopo"
+  }
+ ],
+ "fixpunkt_lv95": [
+  2744171.0,
+  1234917.0
+ ],
+ "render": {
+  "contour_interval_m": 40.0,
+  "index_interval_m": 200.0,
+  "z_min_m": 937.415,
+  "z_max_m": 2490.112,
+  "smooth_m": 16,
+  "work_res_m": 4,
+  "minor_lines_dropped_pct": 0.59,
+  "index_lines_dropped_pct": 0.0,
+  "line_mm": {
+   "minor": 0.12,
+   "index": 0.3
+  }
+ },
+ "options": {
+  "interval_m": 40,
+  "smooth_m": 16
+ },
+ "look": {
+  "source": "brands/swiss-map-art-pod/poster-palettes.json",
+  "palette": "alpengluehen",
+  "palette_name": "Alpenglühen",
+  "palette_values": {
+   "id": "alpengluehen",
+   "paper": "#FAF4EE",
+   "paper_screen": "#FAF4EE",
+   "ink_coverage": "tint",
+   "ink": "#3A2D45",
+   "contour": "#3A2D45",
+   "contour_index": "#3A2D45",
+   "elevation_ramp": [
+    "#4B3F63",
+    "#65466E",
+    "#824E71",
+    "#A0566C",
+    "#B95F5F",
+    "#CB6A4C",
+    "#D6793C"
+   ],
+   "shore": "#3A2D45",
+   "water": "#E7DDE6",
+   "depth": [
+    [
+     0.0,
+     "#EFE3E8"
+    ],
+    [
+     0.125,
+     "#DDCBD8"
+    ],
+    [
+     0.25,
+     "#C6B0C6"
+    ],
+    [
+     0.375,
+     "#AC95B3"
+    ],
+    [
+     0.5,
+     "#90799D"
+    ],
+    [
+     0.625,
+     "#755F86"
+    ],
+    [
+     0.75,
+     "#5B486E"
+    ],
+    [
+     0.875,
+     "#433456"
+    ],
+    [
+     1.0,
+     "#2E2440"
+    ]
+   ],
+   "isobath": "#FAF4EE",
+   "isobath_alpha": 0.55,
+   "relief_light": "#F6C9A0",
+   "relief_shadow": "#4B3F63",
+   "shadow_opacity": 0.6,
+   "light_az": 300,
+   "light_alt": 25,
+   "title": "#3A2D45",
+   "secondary": "#6E5E78",
+   "credit": "#6E5E78",
+   "accent": "#C8502A",
+   "print_risk": "medium: the light paper tint must print evenly; check the tint and the brightest ramp steps on a test print."
+  },
+  "lines_mm": {
+   "minor": 0.12,
+   "index": 0.3,
+   "index_every": 5,
+   "shore": 0.4,
+   "depth": 0.1,
+   "neat": 0.25,
+   "min_gap": 0.6,
+   "boost_mm": 0.0
+  },
+  "fonts": {
+   "title": {
+    "file": "brands/swiss-map-art-pod/fonts/Barlow-SemiBold.ttf",
+    "licence": "SIL Open Font License 1.1"
+   },
+   "data_line": {
+    "file": "brands/swiss-map-art-pod/fonts/DMMono-Regular.ttf",
+    "licence": "SIL Open Font License 1.1"
+   },
+   "secondary_line": {
+    "file": "brands/swiss-map-art-pod/fonts/Barlow-Regular.ttf",
+    "licence": "SIL Open Font License 1.1"
+   },
+   "credit": {
+    "file": "brands/swiss-map-art-pod/fonts/DMMono-Light.ttf",
+    "licence": "SIL Open Font License 1.1"
+   }
+  }
+ },
+ "text": {
+  "title_mode": "coordinates",
+  "title": "47.2494° N 9.3432° E",
+  "data_line": "2502 m ü. M.",
+  "secondary_line": "Höhenkurven alle 40 m",
+  "credit": "Höhendaten © swisstopo · Niton",
+  "credit_extra": ""
+ },
+ "attribution": {
+  "on_print": "Höhendaten © swisstopo · Niton",
+  "store_text": "swissALTI3D, swissNAMES3D 2026 (points): © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo."
+ },
+ "data_sources": [
+  {
+   "dataset": "swissALTI3D",
+   "provider": "Federal Office of Topography swisstopo",
+   "collection": "ch.swisstopo.swissalti3d",
+   "resolution_m": 4,
+   "bbox_lv95": [
+    2741384.0,
+    1230780.0,
+    2749016.0,
+    1239820.0
+   ],
+   "stac_items": [
+    "swissalti3d_2026_2741-1230",
+    "swissalti3d_2026_2741-1231",
+    "swissalti3d_2026_2741-1232",
+    "swissalti3d_2026_2741-1233",
+    "swissalti3d_2026_2741-1234",
+    "swissalti3d_2026_2741-1235",
+    "swissalti3d_2026_2741-1236",
+    "swissalti3d_2026_2741-1237",
+    "swissalti3d_2026_2741-1238",
+    "swissalti3d_2026_2741-1239",
+    "swissalti3d_2026_2742-1230",
+    "swissalti3d_2026_2742-1231",
+    "swissalti3d_2026_2742-1232",
+    "swissalti3d_2026_2742-1233",
+    "swissalti3d_2026_2742-1234",
+    "swissalti3d_2026_2742-1235",
+    "swissalti3d_2026_2742-1236",
+    "swissalti3d_2026_2742-1237",
+    "swissalti3d_2026_2742-1238",
+    "swissalti3d_2026_2742-1239",
+    "swissalti3d_2026_2743-1230",
+    "swissalti3d_2026_2743-1231",
+    "swissalti3d_2026_2743-1232",
+    "swissalti3d_2026_2743-1233",
+    "swissalti3d_2026_2743-1234",
+    "swissalti3d_2026_2743-1235",
+    "swissalti3d_2026_2743-1236",
+    "swissalti3d_2026_2743-1237",
+    "swissalti3d_2026_2743-1238",
+    "swissalti3d_2026_2743-1239",
+    "swissalti3d_2026_2744-1230",
+    "swissalti3d_2026_2744-1231",
+    "swissalti3d_2026_2744-1232",
+    "swissalti3d_2026_2744-1233",
+    "swissalti3d_2026_2744-1234",
+    "swissalti3d_2026_2744-1235",
+    "swissalti3d_2026_2744-1236",
+    "swissalti3d_2026_2744-1237",
+    "swissalti3d_2026_2744-1238",
+    "swissalti3d_2026_2744-1239",
+    "swissalti3d_2026_2745-1230",
+    "swissalti3d_2026_2745-1231",
+    "swissalti3d_2026_2745-1232",
+    "swissalti3d_2026_2745-1233",
+    "swissalti3d_2026_2745-1234",
+    "swissalti3d_2026_2745-1235",
+    "swissalti3d_2026_2745-1236",
+    "swissalti3d_2026_2745-1237",
+    "swissalti3d_2026_2745-1238",
+    "swissalti3d_2026_2745-1239",
+    "swissalti3d_2026_2746-1230",
+    "swissalti3d_2026_2746-1231",
+    "swissalti3d_2026_2746-1232",
+    "swissalti3d_2026_2746-1233",
+    "swissalti3d_2026_2746-1234",
+    "swissalti3d_2026_2746-1235",
+    "swissalti3d_2026_2746-1236",
+    "swissalti3d_2026_2746-1237",
+    "swissalti3d_2026_2746-1238",
+    "swissalti3d_2026_2746-1239",
+    "swissalti3d_2026_2747-1230",
+    "swissalti3d_2026_2747-1231",
+    "swissalti3d_2026_2747-1232",
+    "swissalti3d_2026_2747-1233",
+    "swissalti3d_2026_2747-1234",
+    "swissalti3d_2026_2747-1235",
+    "swissalti3d_2026_2747-1236",
+    "swissalti3d_2026_2747-1237",
+    "swissalti3d_2026_2747-1238",
+    "swissalti3d_2026_2747-1239",
+    "swissalti3d_2026_2748-1230",
+    "swissalti3d_2026_2748-1231",
+    "swissalti3d_2026_2748-1232",
+    "swissalti3d_2026_2748-1233",
+    "swissalti3d_2026_2748-1234",
+    "swissalti3d_2026_2748-1235",
+    "swissalti3d_2026_2748-1236",
+    "swissalti3d_2026_2748-1237",
+    "swissalti3d_2026_2748-1238",
+    "swissalti3d_2026_2748-1239",
+    "swissalti3d_2026_2749-1230",
+    "swissalti3d_2026_2749-1231",
+    "swissalti3d_2026_2749-1232",
+    "swissalti3d_2026_2749-1233",
+    "swissalti3d_2026_2749-1234",
+    "swissalti3d_2026_2749-1235",
+    "swissalti3d_2026_2749-1236",
+    "swissalti3d_2026_2749-1237",
+    "swissalti3d_2026_2749-1238",
+    "swissalti3d_2026_2749-1239"
+   ],
+   "files": [
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2741-1230/swissalti3d_2026_2741-1230_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2741-1231/swissalti3d_2026_2741-1231_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2741-1232/swissalti3d_2026_2741-1232_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2741-1233/swissalti3d_2026_2741-1233_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2741-1234/swissalti3d_2026_2741-1234_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2741-1235/swissalti3d_2026_2741-1235_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2741-1236/swissalti3d_2026_2741-1236_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2741-1237/swissalti3d_2026_2741-1237_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2741-1238/swissalti3d_2026_2741-1238_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2741-1239/swissalti3d_2026_2741-1239_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2742-1230/swissalti3d_2026_2742-1230_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2742-1231/swissalti3d_2026_2742-1231_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2742-1232/swissalti3d_2026_2742-1232_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2742-1233/swissalti3d_2026_2742-1233_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2742-1234/swissalti3d_2026_2742-1234_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2742-1235/swissalti3d_2026_2742-1235_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2742-1236/swissalti3d_2026_2742-1236_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2742-1237/swissalti3d_2026_2742-1237_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2742-1238/swissalti3d_2026_2742-1238_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2742-1239/swissalti3d_2026_2742-1239_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2743-1230/swissalti3d_2026_2743-1230_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2743-1231/swissalti3d_2026_2743-1231_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2743-1232/swissalti3d_2026_2743-1232_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2743-1233/swissalti3d_2026_2743-1233_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2743-1234/swissalti3d_2026_2743-1234_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2743-1235/swissalti3d_2026_2743-1235_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2743-1236/swissalti3d_2026_2743-1236_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2743-1237/swissalti3d_2026_2743-1237_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2743-1238/swissalti3d_2026_2743-1238_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2743-1239/swissalti3d_2026_2743-1239_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2744-1230/swissalti3d_2026_2744-1230_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2744-1231/swissalti3d_2026_2744-1231_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2744-1232/swissalti3d_2026_2744-1232_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2744-1233/swissalti3d_2026_2744-1233_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2744-1234/swissalti3d_2026_2744-1234_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2744-1235/swissalti3d_2026_2744-1235_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2744-1236/swissalti3d_2026_2744-1236_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2744-1237/swissalti3d_2026_2744-1237_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2744-1238/swissalti3d_2026_2744-1238_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2744-1239/swissalti3d_2026_2744-1239_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2745-1230/swissalti3d_2026_2745-1230_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2745-1231/swissalti3d_2026_2745-1231_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2745-1232/swissalti3d_2026_2745-1232_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2745-1233/swissalti3d_2026_2745-1233_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2745-1234/swissalti3d_2026_2745-1234_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2745-1235/swissalti3d_2026_2745-1235_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2745-1236/swissalti3d_2026_2745-1236_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2745-1237/swissalti3d_2026_2745-1237_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2745-1238/swissalti3d_2026_2745-1238_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2745-1239/swissalti3d_2026_2745-1239_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2746-1230/swissalti3d_2026_2746-1230_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2746-1231/swissalti3d_2026_2746-1231_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2746-1232/swissalti3d_2026_2746-1232_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2746-1233/swissalti3d_2026_2746-1233_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2746-1234/swissalti3d_2026_2746-1234_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2746-1235/swissalti3d_2026_2746-1235_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2746-1236/swissalti3d_2026_2746-1236_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2746-1237/swissalti3d_2026_2746-1237_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2746-1238/swissalti3d_2026_2746-1238_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2746-1239/swissalti3d_2026_2746-1239_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2747-1230/swissalti3d_2026_2747-1230_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2747-1231/swissalti3d_2026_2747-1231_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2747-1232/swissalti3d_2026_2747-1232_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2747-1233/swissalti3d_2026_2747-1233_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2747-1234/swissalti3d_2026_2747-1234_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2747-1235/swissalti3d_2026_2747-1235_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2747-1236/swissalti3d_2026_2747-1236_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2747-1237/swissalti3d_2026_2747-1237_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2747-1238/swissalti3d_2026_2747-1238_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2747-1239/swissalti3d_2026_2747-1239_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2748-1230/swissalti3d_2026_2748-1230_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2748-1231/swissalti3d_2026_2748-1231_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2748-1232/swissalti3d_2026_2748-1232_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2748-1233/swissalti3d_2026_2748-1233_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2748-1234/swissalti3d_2026_2748-1234_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2748-1235/swissalti3d_2026_2748-1235_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2748-1236/swissalti3d_2026_2748-1236_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2748-1237/swissalti3d_2026_2748-1237_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2748-1238/swissalti3d_2026_2748-1238_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2748-1239/swissalti3d_2026_2748-1239_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2749-1230/swissalti3d_2026_2749-1230_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2749-1231/swissalti3d_2026_2749-1231_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2749-1232/swissalti3d_2026_2749-1232_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2749-1233/swissalti3d_2026_2749-1233_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2749-1234/swissalti3d_2026_2749-1234_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2749-1235/swissalti3d_2026_2749-1235_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2749-1236/swissalti3d_2026_2749-1236_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2749-1237/swissalti3d_2026_2749-1237_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2749-1238/swissalti3d_2026_2749-1238_2_2056_5728.tif",
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2749-1239/swissalti3d_2026_2749-1239_2_2056_5728.tif"
+   ],
+   "versions": [
+    "2026"
+   ],
+   "licence": "swisstopo OGD terms of use (free use incl. commercial; source reference mandatory)",
+   "licence_url": "https://www.swisstopo.admin.ch/ogd-conditions",
+   "attribution": "© swisstopo",
+   "access": "HTTP range requests on Cloud-Optimized GeoTIFFs (data.geo.admin.ch STAC API, no login)",
+   "retrieved": "2026-12-08",
+   "cache_file": "swissalti3d_c195c13c2a6fd65e.npz (cropped)"
+  },
+  {
+   "dataset": "swissNAMES3D 2026 (points)",
+   "provider": "Federal Office of Topography swisstopo",
+   "collection": "ch.swisstopo.swissnames3d",
+   "stac_items": [
+    "swissnames3d_2026"
+   ],
+   "file": "https://data.geo.admin.ch/ch.swisstopo.swissnames3d/swissnames3d_2026/swissnames3d_2026_2056.csv.zip",
+   "member": "swissNAMES3D_PKT.csv",
+   "sha256": "337b8047929a1cc6586ab8ee6044dfb3babc1b7099fbe4320a84b4cc53b81896",
+   "retrieved": "2026-12-08",
+   "licence": "swisstopo OGD terms of use (free use incl. commercial; source reference mandatory)",
+   "licence_url": "https://www.swisstopo.admin.ch/ogd-conditions",
+   "attribution": "© swisstopo"
+  }
+ ],
+ "outputs": {
+  "print_png": {
+   "path": "out/saentis-contour-alpengluehen_30x40.png",
+   "sha256": "a8dec7561cd7f58d6b8566cb774822a651347cdc40a396e795dd85fc360da8e6",
+   "bytes": 4633172,
+   "px": [
+    3638,
+    4819
+   ],
+   "dpi": 300,
+   "colour": "sRGB IEC61966-2.1 (ICC embedded), 8-bit RGB",
+   "trim_mm": [
+    300.0,
+    400.0
+   ],
+   "bleed_mm": 4.0,
+   "with_bleed_mm": [
+    308.0,
+    408.0
+   ]
+  },
+  "print_pdf": {
+   "path": "out/saentis-contour-alpengluehen_30x40.pdf",
+   "sha256": "e8ab22eca850f9e151867d179372295a8e32802a7b87c5307d5a23623ce09d03",
+   "bytes": 4955315,
+   "note": "raster PDF (JPEG q95, 4:4:4) at 300 dpi incl. bleed; not PDF/X-4; metadata dates = newest data retrieval date (reproducible bytes)"
+  }
+ },
+ "layout": {
+  "map_field_mm": [
+   24.0,
+   24.0,
+   252.0,
+   301.0
+  ],
+  "title_block_mm": [
+   24.0,
+   325.0,
+   252.0,
+   51.0
+  ],
+  "margin_mm": 24.0,
+  "fixpunkt_mm": 1.2,
+  "title_size_mm": 12.6,
+  "title_baseline_mm": 359.2,
+  "data_baseline_mm": 368.2,
+  "secondary_baseline_mm": 374.8,
+  "credit_size_mm": 2.25,
+  "credit_size_pt": 6.4,
+  "credit_extra_lines": 0,
+  "credit_extra_size_pt": 0.0,
+  "secondary_credit_overlap": false,
+  "block_bottom_mm": 374.8,
+  "block_limit_mm": 376.0,
+  "title_cap_top_mm": 350.13,
+  "block_top_mm": 325.0
+ }
+}

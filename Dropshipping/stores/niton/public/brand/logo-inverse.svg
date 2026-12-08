@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -4 476 108" width="476" height="108" role="img" aria-labelledby="niton-inv-title" color="#E8EDF0">
+  <title id="niton-inv-title">Niton</title>
+  <!-- Inverse version for dark backgrounds (dark-mode tokens: text #E8EDF0, signal #E8875A). -->
+  <!-- Wordmark NITON. Hand-drawn geometry, no font dependency. Cap height 100, stem 12.
+       The O is a peak seen from above: the ring, one contour line shaped like a pyramid peak
+       (and like the triangulation-point symbol on maps), and the fixed point (signal dot).
+       Ink follows currentColor when the SVG is inlined (set CSS color); as <img> it is #131B23. -->
+  <g fill="currentColor">
+    <!-- N -->
+    <rect x="0" y="0" width="12" height="100"/>
+    <rect x="68" y="0" width="12" height="100"/>
+    <polygon points="0,0 14.5,0 80,100 65.5,100"/>
+    <!-- I -->
+    <rect x="120" y="0" width="12" height="100"/>
+    <!-- T -->
+    <rect x="158" y="0" width="72" height="12"/>
+    <rect x="188" y="0" width="12" height="100"/>
+    <!-- N -->
+    <rect x="392" y="0" width="12" height="100"/>
+    <rect x="460" y="0" width="12" height="100"/>
+    <polygon points="392,0 406.5,0 472,100 457.5,100"/>
+  </g>
+  <!-- O: ring and contour line -->
+  <g fill="none" stroke="currentColor" stroke-linejoin="round">
+    <circle cx="306" cy="50" r="46.5" stroke-width="11"/>
+    <path d="M291.03 42Q301.42 13.44 320.93 36.73Q340.44 60.02 310.54 65.29Q280.63 70.55 291.03 42Z" stroke-width="5.5"/>
+  </g>
+  <!-- Fixed point (Fixpunkt) -->
+  <circle cx="309" cy="45" r="5.5" fill="#E8875A"/>
+</svg>

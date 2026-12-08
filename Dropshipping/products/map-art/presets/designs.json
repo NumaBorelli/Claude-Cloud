@@ -1,0 +1,216 @@
+{
+  "_comment": "Designs rendered by 'python generate.py all'. Visual rules come from the Niton brand kit (brands/swiss-map-art-pod/poster-palettes.json); 'palette' is a brand palette id (firn = default, nachtblau, alpengluehen). 'sizes': the first size (50x70, the lead product) also produces the web preview and the detail crop. 'name' is the place name, shown in the title ONLY when 'swissreg_cleared' is true (brand trademark rule); until then the title is the coordinates and no place name is printed. 'area' is the region text of the secondary line (name mode only). 'hold': true designs are skipped unless --include-held. Options: interval_m / isobath_m (line interval), smooth_m (terrain smoothing before contouring), shore_generalise_m (lakes: shoreline generalisation, default 12 m), relief_smooth_m, exaggeration, neatline, fixpunkt. 'detail_lv95' (optional): centre of the 1:1 detail crop; default is the Fixpunkt, or the highest point for relief. Design ids are stable: the store links previews/<id>.webp and previews/<id>_detail.webp (the '-midnight' id predates the brand name 'Nachtblau' and is kept for that reason). '<option>_by_size' overrides an option for one size (30x40 uses a wider contour interval so minor lines keep the brand's 0.6 mm minimum gap at the smaller scale).",
+  "designs": [
+    {
+      "id": "eiger-moench-jungfrau-contour",
+      "product": "peak-contour-poster",
+      "region": "eiger-moench-jungfrau",
+      "style": "contour",
+      "palette": "firn",
+      "sizes": [
+        "50x70",
+        "30x40"
+      ],
+      "name": "Eiger",
+      "area": "Berner Alpen",
+      "swissreg_cleared": false,
+      "options": {
+        "interval_m": 20,
+        "smooth_m": 14,
+        "interval_m_by_size": {
+          "30x40": 40
+        }
+      }
+    },
+    {
+      "id": "eiger-moench-jungfrau-contour-midnight",
+      "product": "peak-contour-poster",
+      "region": "eiger-moench-jungfrau",
+      "style": "contour",
+      "palette": "nachtblau",
+      "sizes": [
+        "50x70",
+        "30x40"
+      ],
+      "name": "Eiger",
+      "area": "Berner Alpen",
+      "swissreg_cleared": false,
+      "options": {
+        "interval_m": 20,
+        "smooth_m": 14,
+        "interval_m_by_size": {
+          "30x40": 40
+        }
+      }
+    },
+    {
+      "id": "pilatus-contour",
+      "product": "peak-contour-poster",
+      "region": "pilatus",
+      "style": "contour",
+      "palette": "firn",
+      "sizes": [
+        "50x70",
+        "30x40"
+      ],
+      "name": "Pilatus",
+      "area": "Zentralschweiz",
+      "swissreg_cleared": false,
+      "options": {
+        "interval_m": 10,
+        "smooth_m": 12,
+        "interval_m_by_size": {
+          "30x40": 20
+        }
+      }
+    },
+    {
+      "id": "saentis-contour",
+      "product": "peak-contour-poster",
+      "region": "saentis",
+      "style": "contour",
+      "palette": "firn",
+      "sizes": [
+        "50x70",
+        "30x40"
+      ],
+      "name": "Säntis",
+      "area": "Alpstein",
+      "swissreg_cleared": false,
+      "options": {
+        "interval_m": 20,
+        "smooth_m": 16,
+        "interval_m_by_size": {
+          "30x40": 40
+        }
+      }
+    },
+    {
+      "id": "saentis-contour-alpengluehen",
+      "product": "peak-contour-poster",
+      "region": "saentis",
+      "style": "contour",
+      "palette": "alpengluehen",
+      "sizes": [
+        "50x70",
+        "30x40"
+      ],
+      "name": "Säntis",
+      "area": "Alpstein",
+      "swissreg_cleared": false,
+      "options": {
+        "interval_m": 20,
+        "smooth_m": 16,
+        "interval_m_by_size": {
+          "30x40": 40
+        }
+      }
+    },
+    {
+      "id": "zugersee-depth",
+      "product": "lake-depth-print",
+      "region": "zugersee",
+      "style": "lake",
+      "palette": "firn",
+      "sizes": [
+        "50x70",
+        "30x40"
+      ],
+      "name": "Zugersee",
+      "area": "Zug · Schwyz · Luzern",
+      "swissreg_cleared": false,
+      "options": {
+        "isobath_m": 10,
+        "depth_gamma": 0.8,
+        "smooth_m": 8,
+        "work_res": 4
+      }
+    },
+    {
+      "id": "thunersee-depth",
+      "product": "lake-depth-print",
+      "region": "thunersee",
+      "style": "lake",
+      "palette": "firn",
+      "sizes": [
+        "50x70",
+        "30x40"
+      ],
+      "name": "Thunersee",
+      "area": "Berner Oberland",
+      "swissreg_cleared": false,
+      "options": {
+        "isobath_m": 10,
+        "depth_gamma": 0.8,
+        "smooth_m": 8,
+        "work_res": 4
+      }
+    },
+    {
+      "id": "berner-oberland-relief",
+      "product": "relief-art-region-print",
+      "region": "berner-oberland",
+      "style": "relief",
+      "palette": "firn",
+      "sizes": [
+        "50x70",
+        "30x40"
+      ],
+      "name": "Berner Oberland",
+      "area": "Vom Thunersee zum Aletschgletscher",
+      "swissreg_cleared": false,
+      "options": {
+        "exaggeration": 1.5,
+        "relief_smooth_m": 6,
+        "min_lake_m2": 400000,
+        "detail_lv95": [
+          2635600,
+          1159200
+        ]
+      }
+    },
+    {
+      "id": "berner-oberland-relief-alpengluehen",
+      "product": "relief-art-region-print",
+      "region": "berner-oberland",
+      "style": "relief",
+      "palette": "alpengluehen",
+      "sizes": [
+        "50x70",
+        "30x40"
+      ],
+      "name": "Berner Oberland",
+      "area": "Vom Thunersee zum Aletschgletscher",
+      "swissreg_cleared": false,
+      "options": {
+        "exaggeration": 1.5,
+        "relief_smooth_m": 6,
+        "min_lake_m2": 400000,
+        "tint_strength": 0.22,
+        "detail_lv95": [
+          2635600,
+          1159200
+        ]
+      }
+    },
+    {
+      "id": "matterhorn-contour",
+      "hold": true,
+      "hold_reason": "'Matterhorn' is a registered word mark of Zermatt Tourismus (coordinator rule 5); border peak rendered from swissALTIRegio (TINITALY south of the border). Review only until a Swissreg check clears classes 16/20/27.",
+      "product": "peak-contour-poster",
+      "region": "matterhorn",
+      "style": "contour",
+      "palette": "firn",
+      "sizes": [
+        "50x70"
+      ],
+      "name": "Matterhorn",
+      "area": "Walliser Alpen",
+      "swissreg_cleared": false,
+      "options": {
+        "interval_m": 20,
+        "smooth_m": 18
+      }
+    }
+  ]
+}

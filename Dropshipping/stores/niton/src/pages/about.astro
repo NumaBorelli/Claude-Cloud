@@ -1,49 +1,154 @@
 ---
-// About page. Fork: replace the copy with the brand's real story. Keep it
-// factual: no invented founders, customer counts, awards or reviews.
+// About Niton. Factual only: no invented founders, customer counts, awards or
+// reviews. The Niton facts follow the German Wikipedia article "Pierre du
+// Niton" (which cites GeoIV Art. 5 para. 2); check them against fedlex before
+// the store goes live (brand kit BRAND.md section 1).
 import Base from '../layouts/Base.astro';
 import TrustSection from '../components/TrustSection.astro';
-import { demo, lang, store, t, url } from '../lib/site.js';
-
-const copy = {
-  en: {
-    lead: `${store.name} is an online shop for ${store.markets.join(', ')}.`,
-    how: 'How it works',
-    howBody:
-      'We select products and work with suppliers who ship them directly to you. That keeps our range focused, but it also means delivery takes longer than from a local warehouse, and an order may arrive in several parcels. We state delivery times as estimates on every product page and on the shipping page.',
-    honest: 'What we promise',
-    honestBody:
-      'Clear final prices in Swiss francs, real contact details in the Impressum, and policies you can read before you buy. No fake discounts, no invented reviews, no countdown timers.',
-    demoNote: 'This is the demo of the reference template. The products and texts are samples.',
-  },
-  de: {
-    lead: `${store.name} ist ein Onlineshop für ${store.markets.join(', ')}.`,
-    how: 'So funktioniert es',
-    howBody:
-      'Wir wählen Produkte aus und arbeiten mit Lieferanten, die direkt an Sie versenden. So bleibt unser Sortiment fokussiert; die Lieferung dauert aber länger als aus einem lokalen Lager, und eine Bestellung kann in mehreren Paketen ankommen. Lieferzeiten geben wir auf jeder Produktseite und auf der Versandseite als Schätzung an.',
-    honest: 'Was wir versprechen',
-    honestBody:
-      'Klare Endpreise in Schweizer Franken, echte Kontaktangaben im Impressum und Bedingungen, die Sie vor dem Kauf lesen können. Keine Scheinrabatte, keine erfundenen Bewertungen, keine Countdown-Timer.',
-    demoNote: 'Dies ist die Demo der Referenzvorlage. Produkte und Texte sind Beispiele.',
-  },
-}[lang === 'de' ? 'de' : 'en'];
+import Icon from '../components/Icon.astro';
+import { demo, store, t, url } from '../lib/site.js';
 ---
 
-<Base title={t.about_title} active="about">
+<Base title={t.about_title} description="Niton zeichnet Poster von Schweizer Gipfeln, Seen und Regionen aus den offenen Geodaten von swisstopo." active="about">
   <div class="container">
-    <header class="page-header">
-      <h1>{t.about_title}</h1>
-      <p>{copy.lead}</p>
+    <header class="page-header about-header">
+      <p class="eyebrow">{t.about_title}</p>
+      <h1>Alle Höhen beginnen im See.</h1>
     </header>
-    <div class="prose">
-      {demo && <p class="notice">{copy.demoNote}</p>}
-      <h2>{copy.how}</h2>
-      <p>{copy.howBody} <a href={url('shipping/')}>{t.shipping_link}</a></p>
-      <h2>{copy.honest}</h2>
-      <p>{copy.honestBody}</p>
+
+    <div class="about-grid">
+      <div class="prose about-copy">
+        {demo && <p class="notice">Dies ist die Demo der Referenzvorlage.</p>}
+        <p class="lead">
+          Im Hafen von Genf liegen zwei Findlinge im Wasser, die Pierres du Niton. Auf dem grösseren ist der Repère Pierre du Niton markiert: der
+          Ausgangspunkt der Höhenmessung in der Schweiz, festgelegt auf 373,6 m ü. M. Von diesem Punkt aus wird gerechnet, wie hoch ein Gipfel ist und wo
+          die Oberfläche eines Sees liegt.
+        </p>
+        <p>
+          Davon haben wir unseren Namen. Unsere Poster zeigen genau das: Höhen und Tiefen, gemessen statt erfunden. Die Linien rechnet ein Programm aus den
+          offenen Geodaten von swisstopo. Ausschnitt, Linienabstand, Farben und Schrift legen wir für jedes Motiv fest. Gedruckt wird erst, wenn du bestellst.
+        </p>
+
+        <h2>Was wir machen</h2>
+        <p>
+          Poster von Schweizer Gipfeln, Seen und Regionen: <a href={url('motive/gipfel/')}>Höhenlinien</a>, <a href={url('motive/seen/')}>Seetiefen</a> und
+          <a href={url('motive/relief/')}>Relief</a>. Wir zeigen nur die Form der Landschaft, ohne Wege, Symbole und Beschriftungen. Zum Wandern brauchst du
+          eine Landeskarte. Für die Wand gibt es Niton.
+        </p>
+
+        <h2>Woher die Daten kommen</h2>
+        <p>
+          Die Höhen stammen aus swissALTI3D, die Tiefen der Seen aus swissBATHY3D, die Namen und Höhen der Gipfel aus swissNAMES3D: offene Geodaten des
+          Bundesamts für Landestopografie swisstopo, die auch kommerziell genutzt werden dürfen, wenn die Quelle genannt wird. Deshalb steht «© swisstopo» auf
+          jedem Poster und auf jeder Produktseite. {t.independence}
+        </p>
+
+        <h2>Wer hinter Niton steht</h2>
+        <p>
+          Niton ist ein kleiner Onlineshop für die Schweiz, geführt von einer Person als Einzelunternehmen. Name und Adresse stehen im
+          <a href={url('impressum/')}>Impressum</a>. Gedruckt und verschickt wird von einem Druckpartner; Lieferzeiten nennen wir als Schätzung und erst, wenn
+          wir sie gemessen haben.
+        </p>
+        <p>
+          Was wir nicht machen: keine Scheinrabatte, keine erfundenen Bewertungen, keine Countdowns. Fragen beantworten wir per
+          <a href={url('contact/')}>E-Mail</a>.
+        </p>
+      </div>
+
+      <aside class="about-facts" aria-label="Fixpunkt">
+        <svg viewBox="0 0 120 120" class="about-mark" aria-hidden="true">
+          <circle cx="60" cy="60" r="52" />
+          <path d="M60 30 C63 30 64.5 31.5 66 34 L88 74 C90 78 88 82 83 82 L37 82 C32 82 30 78 32 74 L54 34 C55.5 31.5 57 30 60 30 Z" />
+          <circle class="dot" cx="60" cy="66" r="5" />
+        </svg>
+        <dl class="mono">
+          <div>
+            <dt>Fixpunkt</dt>
+            <dd>Repère Pierre du Niton, Genf</dd>
+          </div>
+          <div>
+            <dt>Höhe</dt>
+            <dd>373,6 m ü. M.</dd>
+          </div>
+          <div>
+            <dt>Daten</dt>
+            <dd>swissALTI3D · swissBATHY3D · swissNAMES3D</dd>
+          </div>
+          <div>
+            <dt>Quelle</dt>
+            <dd>© swisstopo</dd>
+          </div>
+        </dl>
+        <a class="btn btn-primary" href={url('shop/')}>
+          {t.home_cta}
+          <Icon name="arrow" size={18} />
+        </a>
+      </aside>
     </div>
+
     <div class="section">
       <TrustSection />
     </div>
   </div>
 </Base>
+
+<style>
+  .about-header h1 {
+    font-size: var(--text-hero);
+    max-width: 14ch;
+  }
+  .about-grid {
+    display: grid;
+    gap: var(--space-7);
+  }
+  .lead {
+    font-size: var(--text-lg);
+  }
+  .about-facts {
+    display: grid;
+    gap: var(--space-5);
+    align-content: start;
+    padding: var(--space-6);
+    background: var(--color-surface-2);
+    border-radius: var(--radius-sm);
+  }
+  .about-mark {
+    width: 5.5rem;
+    height: auto;
+    fill: none;
+    stroke: var(--color-text);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+  }
+  .about-mark .dot {
+    fill: var(--color-signal);
+    stroke: none;
+  }
+  .about-facts dl {
+    margin: 0;
+    font-size: var(--text-xs);
+  }
+  .about-facts dl div {
+    padding-block: var(--space-2);
+    border-top: var(--border-width) solid var(--color-border-strong);
+  }
+  .about-facts dt {
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-caps);
+    margin-bottom: var(--space-1);
+  }
+  .about-facts dd {
+    margin: 0;
+  }
+  @media (min-width: 64rem) {
+    .about-grid {
+      grid-template-columns: minmax(0, 1fr) 20rem;
+      gap: var(--space-8);
+    }
+    .about-facts {
+      position: sticky;
+      top: calc(var(--header-height) + var(--space-5));
+    }
+  }
+</style>

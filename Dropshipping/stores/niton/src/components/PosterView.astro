@@ -1,0 +1,55 @@
+---
+// A poster lying on the calm "Nebel" wall: the flat render at its true ratio,
+// never cropped (the title block and the data credit stay visible).
+import { assetPath } from '../lib/site.js';
+
+interface Props {
+  image: { src: string; alt: string; width?: number; height?: number; thumb?: { src: string; width: number; height: number } };
+  eager?: boolean;
+  sizes?: string;
+  /** aspect ratio of the wall behind the poster */
+  wall?: string;
+  /** poster width as a share of the wall width */
+  scale?: string;
+  /** alt text override ('' for decorative duplicates) */
+  alt?: string;
+  attrs?: Record<string, string>;
+}
+const { image, eager = false, sizes = '(min-width: 64rem) 22vw, (min-width: 40rem) 30vw, 46vw', wall = '4 / 5', scale = '70%', alt, attrs = {} } = Astro.props;
+const srcset = image.thumb ? `${assetPath(image.thumb.src)} ${image.thumb.width}w, ${assetPath(image.src)} ${image.width ?? 857}w` : undefined;
+---
+
+<div class="poster-wall" style={`--wall-ratio: ${wall}; --poster-scale: ${scale}`} {...attrs}>
+  <img
+    class="poster"
+    src={assetPath(image.thumb && !eager ? image.thumb.src : image.src)}
+    srcset={srcset}
+    sizes={srcset ? sizes : undefined}
+    alt={alt ?? image.alt}
+    width={image.width ?? 857}
+    height={image.height ?? 1200}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+    fetchpriority={eager ? 'high' : undefined}
+  />
+</div>
+
+<style>
+  .poster-wall {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: var(--wall-ratio);
+    background: var(--color-surface-2);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+  .poster {
+    width: var(--poster-scale);
+    height: auto;
+    box-shadow: var(--shadow-poster);
+    transition:
+      transform var(--duration-base) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out);
+  }
+</style>

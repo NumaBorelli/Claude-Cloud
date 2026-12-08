@@ -42,7 +42,14 @@ if (page) {
   };
 
   // Re-price once on load.
-  const { lines: fresh, changed } = reconcileLines(cart.items(), catalog);
+  const reconciled = reconcileLines(cart.items(), catalog);
+  // Niton: reconcileLines resets the image to the item image; a colourway
+  // variant has its own (catalog-data variants[].image).
+  const fresh = reconciled.lines.map((l) => {
+    const img = l.variant ? catalog[l.id]?.variants?.[l.variant]?.image : null;
+    return img ? { ...l, image: img } : l;
+  });
+  const changed = reconciled.changed || fresh.some((l, i) => l.image !== cart.items()[i]?.image);
   if (changed) {
     const removed = fresh.length < cart.items().length;
     cart.replace(fresh);

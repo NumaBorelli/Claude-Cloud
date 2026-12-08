@@ -1,0 +1,314 @@
+{
+ "design_id": "thunersee-depth",
+ "product": "lake-depth-print",
+ "size": "50x70",
+ "orientation": "portrait",
+ "style": "lake",
+ "status": "draft",
+ "swissreg_cleared": false,
+ "title_mode": "coordinates",
+ "generator": {
+  "name": "products/map-art/generate.py",
+  "version": "1.1.0",
+  "packages": {
+   "python": "3.13.6",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "matplotlib": "3.11.2",
+   "pillow": "13.0.0",
+   "tifffile": "2026.11.26",
+   "imagecodecs": "2026.11.11",
+   "pyproj": "3.8.0"
+  }
+ },
+ "region": {
+  "id": "thunersee",
+  "name": "Thunersee",
+  "area": "Berner Oberland",
+  "bbox_lv95": [
+   2613650.0,
+   1161195.9,
+   2630850.0,
+   1183104.1
+  ],
+  "center_wgs84": [
+   7.72956,
+   46.70019
+  ],
+  "map_scale": "1:40’900",
+  "note": null
+ },
+ "summits": [],
+ "fixpunkt_lv95": [
+  2623308.0,
+  1170126.1221527918
+ ],
+ "render": {
+  "water_level_m": 557.66,
+  "lake_levels_m": [
+   557.66
+  ],
+  "max_depth_m": 216.191,
+  "deepest_point_lv95": [
+   2623308.0,
+   1170126.1221527918
+  ],
+  "lake_bbox_lv95": [
+   2614478.0,
+   1167064.1221527918,
+   2630126.0,
+   1177296.1221527918
+  ],
+  "lake_area_km2": 47.753,
+  "isobath_interval_m": 10.0,
+  "work_res_m": 4,
+  "shoreline_cells": 11668,
+  "shoreline_next_to_nodata_pct": 0.63,
+  "line_mm": {
+   "isobath": 0.12,
+   "shoreline": 0.5
+  }
+ },
+ "options": {
+  "isobath_m": 10,
+  "depth_gamma": 0.8,
+  "smooth_m": 8,
+  "work_res": 4
+ },
+ "look": {
+  "source": "brands/swiss-map-art-pod/poster-palettes.json",
+  "palette": "firn",
+  "palette_name": "Firn",
+  "palette_values": {
+   "id": "firn",
+   "paper": "#FFFFFF",
+   "paper_screen": "#F7F7F3",
+   "ink_coverage": "none",
+   "ink": "#1A2430",
+   "contour": "#7C8892",
+   "contour_index": "#1A2430",
+   "elevation_ramp": null,
+   "shore": "#1A2430",
+   "water": "#DCE7EE",
+   "depth": [
+    [
+     0.0,
+     "#E3ECF2"
+    ],
+    [
+     0.125,
+     "#C8DAE6"
+    ],
+    [
+     0.25,
+     "#A8C3D6"
+    ],
+    [
+     0.375,
+     "#86A9C3"
+    ],
+    [
+     0.5,
+     "#6290AF"
+    ],
+    [
+     0.625,
+     "#43749A"
+    ],
+    [
+     0.75,
+     "#2C5A80"
+    ],
+    [
+     0.875,
+     "#1B4264"
+    ],
+    [
+     1.0,
+     "#132F48"
+    ]
+   ],
+   "isobath": "#FFFFFF",
+   "isobath_alpha": 0.55,
+   "relief_light": "#FFFFFF",
+   "relief_shadow": "#2E4A62",
+   "shadow_opacity": 0.55,
+   "light_az": 315,
+   "light_alt": 40,
+   "title": "#1A2430",
+   "secondary": "#56616B",
+   "credit": "#5E6A74",
+   "accent": "#C8502A",
+   "print_risk": "low"
+  },
+  "lines_mm": {
+   "minor": 0.15,
+   "index": 0.4,
+   "index_every": 5,
+   "shore": 0.5,
+   "depth": 0.12,
+   "neat": 0.35,
+   "min_gap": 0.6,
+   "boost_mm": 0.0
+  },
+  "fonts": {
+   "title": {
+    "file": "brands/swiss-map-art-pod/fonts/Barlow-SemiBold.ttf",
+    "licence": "SIL Open Font License 1.1"
+   },
+   "data_line": {
+    "file": "brands/swiss-map-art-pod/fonts/DMMono-Regular.ttf",
+    "licence": "SIL Open Font License 1.1"
+   },
+   "secondary_line": {
+    "file": "brands/swiss-map-art-pod/fonts/Barlow-Regular.ttf",
+    "licence": "SIL Open Font License 1.1"
+   },
+   "credit": {
+    "file": "brands/swiss-map-art-pod/fonts/DMMono-Light.ttf",
+    "licence": "SIL Open Font License 1.1"
+   }
+  }
+ },
+ "text": {
+  "title_mode": "coordinates",
+  "title": "46.6820° N 7.7433° E",
+  "data_line": "558 m ü. M. · max. 216 m tief",
+  "secondary_line": "Seetiefen · Tiefenkurven alle 10 m",
+  "credit": "Seegrund und Höhendaten © swisstopo · Niton",
+  "credit_extra": ""
+ },
+ "attribution": {
+  "on_print": "Seegrund und Höhendaten © swisstopo · Niton",
+  "store_text": "swissBATHY3D, swissALTI3D: © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo."
+ },
+ "data_sources": [
+  {
+   "dataset": "swissBATHY3D",
+   "lake": "thunersee",
+   "provider": "Federal Office of Topography swisstopo",
+   "collection": "ch.swisstopo.swissbathy3d",
+   "stac_items": [
+    "swissbathy3d_thunersee"
+   ],
+   "file": "https://data.geo.admin.ch/ch.swisstopo.swissbathy3d/swissbathy3d_thunersee/swissbathy3d_thunersee_2056_5728.esriasciigrid.zip",
+   "sha256": "367d332fd462aa475f4ed7311b88a34a975ee465ff12e7e5edab813141197088",
+   "retrieved": "2026-12-08",
+   "resolution_m": 4.0,
+   "licence": "swisstopo OGD terms of use (free use incl. commercial; source reference mandatory)",
+   "licence_url": "https://www.swisstopo.admin.ch/ogd-conditions",
+   "attribution": "© swisstopo"
+  },
+  {
+   "dataset": "swissALTI3D",
+   "provider": "Federal Office of Topography swisstopo",
+   "collection": "ch.swisstopo.swissalti3d",
+   "resolution_m": 4.0,
+   "bbox_lv95": [
+    2622000.0,
+    1170000.0,
+    2623000.0,
+    1171000.0
+   ],
+   "stac_items": [
+    "swissalti3d_2025_2622-1170"
+   ],
+   "files": [
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2622-1170/swissalti3d_2025_2622-1170_2_2056_5728.tif"
+   ],
+   "versions": [
+    "2025"
+   ],
+   "licence": "swisstopo OGD terms of use (free use incl. commercial; source reference mandatory)",
+   "licence_url": "https://www.swisstopo.admin.ch/ogd-conditions",
+   "attribution": "© swisstopo",
+   "access": "HTTP range requests on Cloud-Optimized GeoTIFFs (data.geo.admin.ch STAC API, no login)",
+   "retrieved": "2026-12-08",
+   "cache_file": "swissalti3d_6c912b42149b109f.npz",
+   "use": "water level read at LV95 2622500/1170500: 557.66 m a.s.l."
+  }
+ ],
+ "outputs": {
+  "print_png": {
+   "path": "out/thunersee-depth_50x70.png",
+   "sha256": "167bc0a77868530a513866c923c681ae92529f0a19259957275a1ed50d8ba811",
+   "bytes": 3320307,
+   "px": [
+    6000,
+    8362
+   ],
+   "dpi": 300,
+   "colour": "sRGB IEC61966-2.1 (ICC embedded), 8-bit RGB",
+   "trim_mm": [
+    500.0,
+    700.0
+   ],
+   "bleed_mm": 4.0,
+   "with_bleed_mm": [
+    508.0,
+    708.0
+   ]
+  },
+  "print_pdf": {
+   "path": "out/thunersee-depth_50x70.pdf",
+   "sha256": "1b8e51823d12887d18069b329feda195c091961afebe480688c4e373f702f129",
+   "bytes": 2847723,
+   "note": "raster PDF (JPEG q95, 4:4:4) at 300 dpi incl. bleed; not PDF/X-4; metadata dates = newest data retrieval date (reproducible bytes)"
+  },
+  "preview": {
+   "path": "previews/thunersee-depth.webp",
+   "sha256": "d3bdf15eb9474a9bf2388fe75d270e6dd89975bf87a2e4045e7c2e63c8e72d9c",
+   "bytes": 22204,
+   "px": [
+    900,
+    1200
+   ],
+   "note": "flat render of the print file on #E8ECEA (Nebel)"
+  },
+  "detail_preview": {
+   "path": "previews/thunersee-depth_detail.webp",
+   "sha256": "7b0675e22a256d234ae22c84f96ad1c4623f0f9dde7f7767dd12572db855f958",
+   "bytes": 102778,
+   "px": [
+    1200,
+    1200
+   ],
+   "note": "1:1 crop of the 50x70 print file (300 dpi, about 10 x 10 cm)"
+  },
+  "review_named_preview": {
+   "path": "previews/named/thunersee-depth.webp",
+   "sha256": "056ae1c58eaa831681cddf154e056313bad697fcaf28f31f2d509dced0c660b1",
+   "bytes": 20736,
+   "note": "REVIEW ONLY: shows the place name in the title; do not publish before the Swissreg check"
+  }
+ },
+ "layout": {
+  "map_field_mm": [
+   40.0,
+   40.0,
+   420.0,
+   535.0
+  ],
+  "title_block_mm": [
+   40.0,
+   575.0,
+   420.0,
+   85.0
+  ],
+  "margin_mm": 40.0,
+  "fixpunkt_mm": 1.8,
+  "title_size_mm": 21.0,
+  "title_baseline_mm": 632.0,
+  "data_baseline_mm": 647.0,
+  "secondary_baseline_mm": 658.0,
+  "credit_size_mm": 3.75,
+  "credit_size_pt": 10.6,
+  "credit_extra_lines": 0,
+  "credit_extra_size_pt": 0.0,
+  "secondary_credit_overlap": false,
+  "block_bottom_mm": 658.0,
+  "block_limit_mm": 660.0,
+  "title_cap_top_mm": 616.88,
+  "block_top_mm": 575.0
+ }
+}

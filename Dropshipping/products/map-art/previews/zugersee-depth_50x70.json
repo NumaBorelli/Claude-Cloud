@@ -1,0 +1,315 @@
+{
+ "design_id": "zugersee-depth",
+ "product": "lake-depth-print",
+ "size": "50x70",
+ "orientation": "portrait",
+ "style": "lake",
+ "status": "draft",
+ "swissreg_cleared": false,
+ "title_mode": "coordinates",
+ "generator": {
+  "name": "products/map-art/generate.py",
+  "version": "1.1.0",
+  "packages": {
+   "python": "3.13.6",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "matplotlib": "3.11.2",
+   "pillow": "13.0.0",
+   "tifffile": "2026.11.26",
+   "imagecodecs": "2026.11.11",
+   "pyproj": "3.8.0"
+  }
+ },
+ "region": {
+  "id": "zugersee",
+  "name": "Zugersee",
+  "area": "Zug · Schwyz · Luzern",
+  "bbox_lv95": [
+   2674068.8,
+   1212200.0,
+   2685531.2,
+   1226800.0
+  ],
+  "center_wgs84": [
+   8.49026,
+   47.12168
+  ],
+  "map_scale": "1:27’300",
+  "note": null
+ },
+ "summits": [],
+ "fixpunkt_lv95": [
+  2679894.824181041,
+  1217314.0
+ ],
+ "render": {
+  "water_level_m": 413.72,
+  "lake_levels_m": [
+   NaN,
+   413.72
+  ],
+  "max_depth_m": 197.914,
+  "deepest_point_lv95": [
+   2679894.824181041,
+   1217314.0
+  ],
+  "lake_bbox_lv95": [
+   2676884.824181041,
+   1212832.0,
+   2682748.824181041,
+   1226232.0
+  ],
+  "lake_area_km2": 38.423,
+  "isobath_interval_m": 10.0,
+  "work_res_m": 4,
+  "shoreline_cells": 9480,
+  "shoreline_next_to_nodata_pct": 1.7,
+  "line_mm": {
+   "isobath": 0.12,
+   "shoreline": 0.5
+  }
+ },
+ "options": {
+  "isobath_m": 10,
+  "depth_gamma": 0.8,
+  "smooth_m": 8,
+  "work_res": 4
+ },
+ "look": {
+  "source": "brands/swiss-map-art-pod/poster-palettes.json",
+  "palette": "firn",
+  "palette_name": "Firn",
+  "palette_values": {
+   "id": "firn",
+   "paper": "#FFFFFF",
+   "paper_screen": "#F7F7F3",
+   "ink_coverage": "none",
+   "ink": "#1A2430",
+   "contour": "#7C8892",
+   "contour_index": "#1A2430",
+   "elevation_ramp": null,
+   "shore": "#1A2430",
+   "water": "#DCE7EE",
+   "depth": [
+    [
+     0.0,
+     "#E3ECF2"
+    ],
+    [
+     0.125,
+     "#C8DAE6"
+    ],
+    [
+     0.25,
+     "#A8C3D6"
+    ],
+    [
+     0.375,
+     "#86A9C3"
+    ],
+    [
+     0.5,
+     "#6290AF"
+    ],
+    [
+     0.625,
+     "#43749A"
+    ],
+    [
+     0.75,
+     "#2C5A80"
+    ],
+    [
+     0.875,
+     "#1B4264"
+    ],
+    [
+     1.0,
+     "#132F48"
+    ]
+   ],
+   "isobath": "#FFFFFF",
+   "isobath_alpha": 0.55,
+   "relief_light": "#FFFFFF",
+   "relief_shadow": "#2E4A62",
+   "shadow_opacity": 0.55,
+   "light_az": 315,
+   "light_alt": 40,
+   "title": "#1A2430",
+   "secondary": "#56616B",
+   "credit": "#5E6A74",
+   "accent": "#C8502A",
+   "print_risk": "low"
+  },
+  "lines_mm": {
+   "minor": 0.15,
+   "index": 0.4,
+   "index_every": 5,
+   "shore": 0.5,
+   "depth": 0.12,
+   "neat": 0.35,
+   "min_gap": 0.6,
+   "boost_mm": 0.0
+  },
+  "fonts": {
+   "title": {
+    "file": "brands/swiss-map-art-pod/fonts/Barlow-SemiBold.ttf",
+    "licence": "SIL Open Font License 1.1"
+   },
+   "data_line": {
+    "file": "brands/swiss-map-art-pod/fonts/DMMono-Regular.ttf",
+    "licence": "SIL Open Font License 1.1"
+   },
+   "secondary_line": {
+    "file": "brands/swiss-map-art-pod/fonts/Barlow-Regular.ttf",
+    "licence": "SIL Open Font License 1.1"
+   },
+   "credit": {
+    "file": "brands/swiss-map-art-pod/fonts/DMMono-Light.ttf",
+    "licence": "SIL Open Font License 1.1"
+   }
+  }
+ },
+ "text": {
+  "title_mode": "coordinates",
+  "title": "47.1020° N 8.4911° E",
+  "data_line": "414 m ü. M. · max. 198 m tief",
+  "secondary_line": "Seetiefen · Tiefenkurven alle 10 m",
+  "credit": "Seegrund und Höhendaten © swisstopo · Niton",
+  "credit_extra": ""
+ },
+ "attribution": {
+  "on_print": "Seegrund und Höhendaten © swisstopo · Niton",
+  "store_text": "swissBATHY3D, swissALTI3D: © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo."
+ },
+ "data_sources": [
+  {
+   "dataset": "swissBATHY3D",
+   "lake": "zugersee",
+   "provider": "Federal Office of Topography swisstopo",
+   "collection": "ch.swisstopo.swissbathy3d",
+   "stac_items": [
+    "swissbathy3d_zugersee"
+   ],
+   "file": "https://data.geo.admin.ch/ch.swisstopo.swissbathy3d/swissbathy3d_zugersee/swissbathy3d_zugersee_2056_5728.esriasciigrid.zip",
+   "sha256": "075fc64f00795621e7c79b8712a378c83167d4610b64323b5c93f241315053ad",
+   "retrieved": "2026-12-08",
+   "resolution_m": 4.0,
+   "licence": "swisstopo OGD terms of use (free use incl. commercial; source reference mandatory)",
+   "licence_url": "https://www.swisstopo.admin.ch/ogd-conditions",
+   "attribution": "© swisstopo"
+  },
+  {
+   "dataset": "swissALTI3D",
+   "provider": "Federal Office of Topography swisstopo",
+   "collection": "ch.swisstopo.swissalti3d",
+   "resolution_m": 4.0,
+   "bbox_lv95": [
+    2680000.0,
+    1219000.0,
+    2681000.0,
+    1220000.0
+   ],
+   "stac_items": [
+    "swissalti3d_2026_2680-1219"
+   ],
+   "files": [
+    "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2680-1219/swissalti3d_2026_2680-1219_2_2056_5728.tif"
+   ],
+   "versions": [
+    "2026"
+   ],
+   "licence": "swisstopo OGD terms of use (free use incl. commercial; source reference mandatory)",
+   "licence_url": "https://www.swisstopo.admin.ch/ogd-conditions",
+   "attribution": "© swisstopo",
+   "access": "HTTP range requests on Cloud-Optimized GeoTIFFs (data.geo.admin.ch STAC API, no login)",
+   "retrieved": "2026-12-08",
+   "cache_file": "swissalti3d_cd6fb933764f4360.npz",
+   "use": "water level read at LV95 2680500/1219500: 413.72 m a.s.l."
+  }
+ ],
+ "outputs": {
+  "print_png": {
+   "path": "out/zugersee-depth_50x70.png",
+   "sha256": "8f95efbe7159733f11b6ec3f1682746cb00762599f346a0cdb61942d90b4d3c3",
+   "bytes": 3867272,
+   "px": [
+    6000,
+    8362
+   ],
+   "dpi": 300,
+   "colour": "sRGB IEC61966-2.1 (ICC embedded), 8-bit RGB",
+   "trim_mm": [
+    500.0,
+    700.0
+   ],
+   "bleed_mm": 4.0,
+   "with_bleed_mm": [
+    508.0,
+    708.0
+   ]
+  },
+  "print_pdf": {
+   "path": "out/zugersee-depth_50x70.pdf",
+   "sha256": "013d7d3bb6526d98574db98c3f551a37b9d1ba44864f889e0de87b15b2e12605",
+   "bytes": 3241020,
+   "note": "raster PDF (JPEG q95, 4:4:4) at 300 dpi incl. bleed; not PDF/X-4; metadata dates = newest data retrieval date (reproducible bytes)"
+  },
+  "preview": {
+   "path": "previews/zugersee-depth.webp",
+   "sha256": "070f4aa8630eb7da064ef88cf0be327223994db3de017f123dea612d8d58b369",
+   "bytes": 28516,
+   "px": [
+    900,
+    1200
+   ],
+   "note": "flat render of the print file on #E8ECEA (Nebel)"
+  },
+  "detail_preview": {
+   "path": "previews/zugersee-depth_detail.webp",
+   "sha256": "b484c8c15e138384a8572a0d5c5bee6b8a0cf7fb1923461521e1f7b8c3959d51",
+   "bytes": 127626,
+   "px": [
+    1200,
+    1200
+   ],
+   "note": "1:1 crop of the 50x70 print file (300 dpi, about 10 x 10 cm)"
+  },
+  "review_named_preview": {
+   "path": "previews/named/zugersee-depth.webp",
+   "sha256": "d505412ab41ee1d99ff294d823672fa205652d9f24250c50a617f7eb52eff471",
+   "bytes": 27480,
+   "note": "REVIEW ONLY: shows the place name in the title; do not publish before the Swissreg check"
+  }
+ },
+ "layout": {
+  "map_field_mm": [
+   40.0,
+   40.0,
+   420.0,
+   535.0
+  ],
+  "title_block_mm": [
+   40.0,
+   575.0,
+   420.0,
+   85.0
+  ],
+  "margin_mm": 40.0,
+  "fixpunkt_mm": 1.8,
+  "title_size_mm": 21.0,
+  "title_baseline_mm": 632.0,
+  "data_baseline_mm": 647.0,
+  "secondary_baseline_mm": 658.0,
+  "credit_size_mm": 3.75,
+  "credit_size_pt": 10.6,
+  "credit_extra_lines": 0,
+  "credit_extra_size_pt": 0.0,
+  "secondary_credit_overlap": false,
+  "block_bottom_mm": 658.0,
+  "block_limit_mm": 660.0,
+  "title_cap_top_mm": 616.88,
+  "block_top_mm": 575.0
+ }
+}

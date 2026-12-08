@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { safeJson } from '@portfolio/commerce/html';
 import { importCharges, shipsFromAbroad } from '@portfolio/commerce/import-charges';
 import { toMinor } from '@portfolio/commerce/format';
-import { checkout, fill, items, lang, preview, productPath, store, t, termsVersion, url } from '../lib/site.js';
+import { cartImageSrc, checkout, fill, items, lang, preview, productPath, store, t, termsVersion, url } from '../lib/site.js';
 
 // Catalog snapshot for re-pricing the stored cart (prices come from here, not from localStorage).
 const catalogData = Object.fromEntries(
@@ -13,10 +13,10 @@ const catalogData = Object.fromEntries(
       title: item.title,
       price: item.price.amount,
       currency: item.price.currency,
-      image: item.images[0]?.src ?? null,
+      image: cartImageSrc(item),
       url: productPath(item),
       addon_only: item.addon_only === true,
-      variants: Object.fromEntries(item.variants.map((v: any) => [v.id, { label: v.label, price: v.price }])),
+      variants: Object.fromEntries(item.variants.map((v: any) => [v.id, { label: v.label, price: v.price, image: v.image ?? null }])),
     },
   ]),
 );
@@ -54,8 +54,9 @@ const cartConfig = {
     <div class="cart-layout">
       <div>
         <ul class="cart-lines" data-cart-lines></ul>
-        <div data-cart-empty>
-          <p class="muted">{t.cart_empty}</p>
+        <div class="cart-empty" data-cart-empty>
+          <p>{t.cart_empty}</p>
+          <p class="muted small">Schau dich bei den <a href={url('motive/gipfel/')}>Gipfeln</a>, <a href={url('motive/seen/')}>Seen</a> oder beim <a href={url('motive/relief/')}>Relief</a> um.</p>
           <a class="btn btn-secondary" href={url('shop/')}>{t.cart_continue}</a>
         </div>
       </div>
@@ -105,10 +106,19 @@ const cartConfig = {
     display: grid;
     gap: var(--space-6);
   }
+  .cart-empty {
+    padding: var(--space-7) 0;
+    border-top: var(--border-width) solid var(--color-border);
+  }
+  .cart-empty p:first-child {
+    font-size: var(--text-lg);
+    font-weight: var(--weight-medium);
+    margin-bottom: var(--space-2);
+  }
   .summary {
     padding: var(--space-5);
     border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-sm);
     background: var(--color-surface);
     align-self: start;
   }
