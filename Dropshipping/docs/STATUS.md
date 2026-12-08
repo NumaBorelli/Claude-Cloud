@@ -16,14 +16,19 @@ The status values below follow the brief's distinction. The coordinator updates 
 | Component | Status | Notes |
 |---|---|---|
 | Coordination docs and architecture contract | implemented | `docs/` |
-| Market and product research | in progress | wave 1 |
-| Supplier research | in progress | wave 1 |
-| Legal, compliance and payments research | in progress | wave 1 |
-| Infrastructure research | in progress | wave 1 |
-| Marketing research | in progress | wave 1 |
-| Commerce core, store template, build, CI | in progress | wave 1 |
-| Dashboard | in progress | wave 1 |
-| Stores | not started | wave 2, after niche selection |
-| Checkout / payments | needs manual approval | the owner opens the account; see `data/tasks.json` |
-| Supplier accounts and orders | needs manual approval | the owner opens the account |
-| TikTok posting | needs manual approval | the account belongs to the account holder; content is prepared automatically |
+| Market and product research | implemented | `research/market/`; 15 niches, 45 products, 3 stores recommended; independent cross-review running |
+| Supplier research | implemented | `research/suppliers/`; CJdropshipping (physical) and Gelato (print-on-demand, CH production) |
+| Legal, compliance and payments research | implemented | `research/legal/`; decision D7 |
+| Infrastructure research | implemented | `research/infrastructure/`; decision D6 |
+| Marketing research | implemented | `research/marketing/` |
+| Dashboard | implemented, tested locally by its agent | `apps/dashboard/`; not deployed (needs the deploy workflow plus GitHub Pages enabled); local builds need Node ≥ 22.23.4 |
+| Commerce core, store template, build, CI | in progress | platform agent |
+| Brand identities (3 stores) | in progress | `brands/` |
+| Map-art poster generator | in progress | `products/map-art/` |
+| Video rendering pipeline | in progress | `marketing/` |
+| Stores | not started | built after brands and template are ready |
+| Checkout / payments | needs manual approval | Stripe account opened by the owner; Worker-based checkout is planned (D7) |
+| Supplier accounts and orders | needs manual approval | the owner opens the accounts; sample orders cost money |
+| TikTok posting | needs manual approval | TikTok's API cannot post publicly without an audit; the system prepares ready-to-post packages |
+| Analytics | awaiting configuration | GoatCounter account (owner) |
+| Live hosting for stores | awaiting configuration | Cloudflare account (owner); GitHub Pages terms prohibit e-commerce |
