@@ -22,11 +22,13 @@ The status values below follow the brief's distinction. The coordinator updates 
 | Infrastructure research | implemented | `research/infrastructure/`; decision D6 |
 | Marketing research | implemented | `research/marketing/` |
 | Dashboard | implemented, tested locally by its agent | `apps/dashboard/`; not deployed (needs the deploy workflow plus GitHub Pages enabled); local builds need Node ≥ 22.23.4 |
-| Commerce core, store template, build, CI | in progress | platform agent |
-| Brand identities (3 stores) | in progress | `brands/` |
-| Map-art poster generator | in progress | `products/map-art/` |
-| Video rendering pipeline | in progress | `marketing/` |
-| Stores | not started | built after brands and template are ready |
+| Commerce core, store template, build, CI | implemented, tested (75 tests; CI build passes) | not deployed: GitHub Pages not enabled yet. Unfinished follow-up: shipping-included legal wording |
+| Brand identities | implemented | Fadenabend and Niton; the reading brand is parked (D8) |
+| Map-art poster generator | in progress (stopped at usage limit, uncommitted) | `products/map-art/` |
+| Video rendering pipeline | implemented, tested locally | `marketing/` |
+| Store: Fadenabend | implemented, tested locally (preview mode) | not deployed; launch #2 |
+| Store: Niton | in progress (stopped at usage limit, uncommitted) | launch #1 |
+| Security review | not started | stopped at usage limit |
 | Checkout / payments | needs manual approval | Stripe account opened by the owner; Worker-based checkout is planned (D7) |
 | Supplier accounts and orders | needs manual approval | the owner opens the accounts; sample orders cost money |
 | TikTok posting | needs manual approval | TikTok's API cannot post publicly without an audit; the system prepares ready-to-post packages |
