@@ -46,7 +46,6 @@
  "render": {
   "water_level_m": 413.72,
   "lake_levels_m": [
-   NaN,
    413.72
   ],
   "max_depth_m": 197.914,
@@ -232,8 +231,8 @@
  "outputs": {
   "print_png": {
    "path": "out/zugersee-depth_50x70.png",
-   "sha256": "8f95efbe7159733f11b6ec3f1682746cb00762599f346a0cdb61942d90b4d3c3",
-   "bytes": 3867272,
+   "sha256": "dda6fe77cc38716c21189fb60ab7d27f87794cf06fa94cf27ae03fcd7ee1b0c5",
+   "bytes": 3867271,
    "px": [
     6000,
     8362

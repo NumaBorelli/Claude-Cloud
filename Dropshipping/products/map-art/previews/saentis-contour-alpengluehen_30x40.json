@@ -420,8 +420,8 @@
  "outputs": {
   "print_png": {
    "path": "out/saentis-contour-alpengluehen_30x40.png",
-   "sha256": "a8dec7561cd7f58d6b8566cb774822a651347cdc40a396e795dd85fc360da8e6",
-   "bytes": 4633172,
+   "sha256": "508cea476e440a217ac2978e4ef7e54d4393b88016c30571a1d982a0c51e2532",
+   "bytes": 4633169,
    "px": [
     3638,
     4819

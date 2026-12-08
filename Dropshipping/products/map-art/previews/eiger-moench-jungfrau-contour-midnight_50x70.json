@@ -482,8 +482,8 @@
  "outputs": {
   "print_png": {
    "path": "out/eiger-moench-jungfrau-contour-midnight_50x70.png",
-   "sha256": "9f6b11558446aedd62666f58c82df6e17d19acedfc52455a2eb17d3d21e0cb81",
-   "bytes": 17279633,
+   "sha256": "f7379197ca9da5c8b33a9350a3c4cbe68765d5efb77daf133c79f045d4c71bc1",
+   "bytes": 17279630,
    "px": [
     6000,
     8362

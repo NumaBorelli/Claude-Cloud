@@ -208,8 +208,8 @@
  "outputs": {
   "print_png": {
    "path": "out/berner-oberland-relief-alpengluehen_30x40.png",
-   "sha256": "0ba52af2c8ba4e88f7d6925dda38c82d78956d36e491b400b73bf51a08df9b63",
-   "bytes": 15220863,
+   "sha256": "e23484a07a75c2f45e7428afc418823330cc5f8cdac5a223eba443c073c89767",
+   "bytes": 15220861,
    "px": [
     3638,
     4819

@@ -338,7 +338,7 @@ def style_lake(cv: MapCanvas, bathy, dem, level_m, pal: dict, opt: dict, lines: 
     ext = np.argwhere(lake)
     (r0, c0), (r1, c1) = ext.min(0), ext.max(0)
     return {"water_level_m": float(np.nanmax(m["levels"][lake])),
-            "lake_levels_m": sorted({round(float(v), 2) for v in np.unique(m["levels"][lake])}),
+            "lake_levels_m": sorted({round(float(v), 2) for v in np.unique(m["levels"][lake]) if np.isfinite(v)}),
             "max_depth_m": dmax, "deepest_point_lv95": [float(xs[c]), float(ys[r])],
             "lake_bbox_lv95": [float(xs[c0] - res / 2), float(ys[r1] - res / 2), float(xs[c1] + res / 2),
                                float(ys[r0] + res / 2)],

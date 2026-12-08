@@ -199,8 +199,8 @@
  "outputs": {
   "print_png": {
    "path": "out/berner-oberland-relief_30x40.png",
-   "sha256": "b20c159e61ba25e3425bbb27a27fa89dc0a33bedf727ad960183a2422b4bd8b0",
-   "bytes": 14380422,
+   "sha256": "95f0485dae4d3921709cdec39e3185c7122fb65795d2131e54328adb9354015d",
+   "bytes": 14380421,
    "px": [
     3638,
     4819

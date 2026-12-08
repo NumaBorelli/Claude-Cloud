@@ -231,8 +231,8 @@
  "outputs": {
   "print_png": {
    "path": "out/thunersee-depth_50x70.png",
-   "sha256": "167bc0a77868530a513866c923c681ae92529f0a19259957275a1ed50d8ba811",
-   "bytes": 3320307,
+   "sha256": "d213d4edac33b5c16ef7826693d6a4ddc6e44d9cee4b81f878e71d24557b5511",
+   "bytes": 3320305,
    "px": [
     6000,
     8362

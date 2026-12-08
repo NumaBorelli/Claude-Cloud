@@ -392,8 +392,8 @@
  "outputs": {
   "print_png": {
    "path": "out/pilatus-contour_50x70.png",
-   "sha256": "587a14a8fe4d4866e6ae1165f8c48b7b1687dfb605bcaac2c0c6b08391545f2f",
-   "bytes": 20487375,
+   "sha256": "1b5f1bf6a10a9ff95842eb4bf0f9614cd926e36fa8b96490ca7bda551c88f70e",
+   "bytes": 20487373,
    "px": [
     6000,
     8362

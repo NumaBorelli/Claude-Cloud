@@ -1,0 +1,1385 @@
+{
+  "updated": "2026-12-08",
+  "store": "niton",
+  "notes": [
+    "Posting plan: 12 TikTok concepts with post_order 1-12 over 13 days (schedule_day). Variants of the same body (same experiment and test_variable \"hook\") are at least 72 h apart (framework: never within 48 h).",
+    "Human watch: the first 10 videos of the store (human_watch_required: true, post_order 1-10) must be watched in full by a person before posting: text, claims, numbers, the poster shown unaltered.",
+    "Experiments (research/marketing/content-experiment-framework.md): niton-e1-hook-peak and niton-e2-hook-lake vary only the hook text (body identical); niton-e3-format varies the format on one product; niton-e4-motif repeats the e1a/e2a structure with other motifs. No verdict before 3 posts per concept; the first 10 videos are measurement only.",
+    "CTA: the store has no live URL (data/stores.json url null). cta_url holds the product path relative to the store base (e.g. products/hoehenlinien-saentis/); the renderer accepts only absolute URLs, so it warns and leaves the link out of caption.txt. cta_text is \"Shop in Vorbereitung\" instead of the default \"Link in der Bio\", because no bio link exists yet.",
+    "When the store is live: set each unposted concept's cta_url to the absolute URL (store URL + path), change cta_text to \"Link in der Bio\" (or delete it to use that default) only after the TikTok bio link is set, then re-render.",
+    "Pinterest: 6 pin concepts (platform \"pinterest\"). p1-p3 have copy and a committed asset (pin_ready: true); p4-p6 need a new graphic. All stay at status \"idea\" because marketing/render.mjs --all-scripted (also used by the render-content workflow) renders every \"scripted\" concept regardless of platform and fails on pins. Pins need the live product URL, so none can be posted before the store is live.",
+    "Rendered TikTok concepts: status \"rendered\", asset = the local output path (marketing/out/ is git-ignored; CI re-renders on demand with workflow_dispatch and the concept id). A person sets \"ready-to-post\" after watching the video.",
+    "Music: no music files. Every video is silent; pick a TikTok Commercial Music Library sound in the app (sound_note, checklist.md).",
+    "Trademark rule (owner task T4, Swissreg not checked): place names appear only descriptively, generic noun first (Höhenlinien-Poster: …, Seetiefen-Poster: …, Relief-Poster: …); the hooks of the 12 scheduled TikTok concepts and all hashtags carry no place names. The held border-peak design is not used at all.",
+    "Visual assets: marketing/assets/niton/ (stills from the print files, 9:16 clips padded from the generator animations) and products/map-art/previews/ (generator output). All are committed; the rendered videos in marketing/out/ are git-ignored (asset holds the local path)."
+  ],
+  "concepts": [
+    {
+      "id": "niton-e1a-saentis-drawing-demo",
+      "catalog_item": "hoehenlinien-saentis",
+      "platform": "tiktok",
+      "format": "Satisfying demo: line drawing, then the finished poster (19 s)",
+      "hook": "Schau zu, wie aus Höhendaten ein Berg wird.",
+      "angle": "Hook test, peak body. A = process/demo hook (\"watch it being made\"). Body identical in A/B/C: the drawing runs on without text, then the title, the line interval with the data credit, and the whole poster without text.",
+      "script": [
+        {
+          "t": 0,
+          "dur": 2.5,
+          "text": "Schau zu, wie aus Höhendaten ein Berg wird.",
+          "visual": "clip:saentis-draw-1"
+        },
+        {
+          "t": 2.5,
+          "dur": 5,
+          "text": "",
+          "visual": "clip:saentis-draw-2"
+        },
+        {
+          "t": 7.5,
+          "dur": 3,
+          "text": "Höhenlinien-Poster: Säntis, 2502 m",
+          "visual": "saentis-poster"
+        },
+        {
+          "t": 10.5,
+          "dur": 3.5,
+          "text": "Alle 20 m eine Linie, jede fünfte kräftiger.\nDaten: © swisstopo",
+          "visual": "saentis-detail"
+        },
+        {
+          "t": 14,
+          "dur": 2.5,
+          "text": "",
+          "visual": "saentis-poster"
+        }
+      ],
+      "caption": "Höhenlinien-Poster: Säntis, 2502 m ü. M. Alle 20 m eine Linie, berechnet aus dem Höhenmodell swissALTI3D. 50 × 70 oder 30 × 40 cm. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "hashtags": [
+        "höhenlinien",
+        "wandern",
+        "schweizerberge",
+        "wandbild",
+        "posterliebe"
+      ],
+      "cta_url": "products/hoehenlinien-saentis/",
+      "cta_text": "Shop in Vorbereitung",
+      "sound_note": "Stummes Video. Beim Posten in der TikTok-App einen ruhigen, instrumentalen Track aus der Commercial Music Library wählen (z. B. Piano oder Ambient, leise). Keine Songs aus der allgemeinen Bibliothek.",
+      "status": "rendered",
+      "asset": "marketing/out/niton/niton-e1a-saentis-drawing-demo/video.mp4",
+      "posted": null,
+      "metrics": null,
+      "variant_of": null,
+      "lang": "de",
+      "experiment_id": "niton-e1-hook-peak",
+      "hook_variant": "A",
+      "test_variable": "hook",
+      "post_order": 1,
+      "schedule_day": 1,
+      "human_watch_required": true,
+      "visual_assets": [
+        {
+          "id": "saentis-draw-1",
+          "src": "marketing/assets/niton/saentis-contour_draw-9x16-part1.mp4",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "saentis-contour: generator line-drawing animation products/map-art/previews/anim/saentis-contour.mp4 (1080x1350, 8 s), seconds 0.0-3.1, padded to 1080x1920 with the animation's own paper colour #F5F6F2 (animation placed at y = 200 px). Lines not edited."
+        },
+        {
+          "id": "saentis-draw-2",
+          "src": "marketing/assets/niton/saentis-contour_draw-9x16-part2.mp4",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "saentis-contour: generator line-drawing animation products/map-art/previews/anim/saentis-contour.mp4 (1080x1350, 8 s), seconds 2.5-8.0 plus a 1.5 s hold of the last frame, padded to 1080x1920 with the animation's own paper colour #F5F6F2 (animation placed at y = 200 px). Part 2 starts where part 1's hook beat ends, so the drawing runs on without a jump. Lines not edited."
+        },
+        {
+          "id": "saentis-poster",
+          "src": "marketing/assets/niton/saentis-contour_poster-9x16.webp",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "saentis-contour: 50x70 print file products/map-art/out/saentis-contour_50x70.png; 4 mm bleed (47 px per side) trimmed, resized to 1215 px wide (Lanczos), centred on a 1620x2880 canvas in the brand colour Nebel #E8ECEA with the brand poster shadow (tokens.json shadow.poster). Poster pixels not recoloured, cropped or retouched."
+        },
+        {
+          "id": "saentis-detail",
+          "src": "marketing/assets/niton/saentis-contour_detail-9x16.webp",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "saentis-contour: 1:1 pixel crop (1080x1920 px = 9.1 x 16.3 cm at 300 dpi) of the 50x70 print file products/map-art/out/saentis-contour_50x70.png after trimming the bleed, centred on the Fixpunkt (Säntis summit), placed at 70 % of the crop height. Not retouched."
+        }
+      ]
+    },
+    {
+      "id": "niton-e2a-zugersee-depth-result",
+      "catalog_item": "seetiefen-zugersee",
+      "platform": "tiktok",
+      "format": "Depth reveal: shoreline, then the depth lines from shallow to deep (19 s)",
+      "hook": "So tief ist dieser See wirklich.",
+      "angle": "Hook test, lake body. A = curiosity about the real depth. Body identical in A/B/C.",
+      "script": [
+        {
+          "t": 0,
+          "dur": 3,
+          "text": "So tief ist dieser See wirklich.",
+          "visual": "clip:zugersee-draw-1"
+        },
+        {
+          "t": 3,
+          "dur": 4.5,
+          "text": "",
+          "visual": "clip:zugersee-draw-2"
+        },
+        {
+          "t": 7.5,
+          "dur": 3,
+          "text": "Seetiefen-Poster: Zugersee",
+          "visual": "zugersee-poster"
+        },
+        {
+          "t": 10.5,
+          "dur": 3.5,
+          "text": "Alle 10 m eine Tiefenlinie, bis 198 m.\nDaten: © swisstopo",
+          "visual": "zugersee-detail"
+        },
+        {
+          "t": 14,
+          "dur": 2.5,
+          "text": "",
+          "visual": "zugersee-poster"
+        }
+      ],
+      "caption": "Seetiefen-Poster: Zugersee, bis 198 m tief. Alle 10 m eine Tiefenlinie, aus dem Seegrund-Modell swissBATHY3D. 50 × 70 oder 30 × 40 cm. Seegrund und Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "hashtags": [
+        "seetiefen",
+        "schweizerseen",
+        "wandbild",
+        "posterliebe"
+      ],
+      "cta_url": "products/seetiefen-zugersee/",
+      "cta_text": "Shop in Vorbereitung",
+      "sound_note": "Stummes Video. Beim Posten in der TikTok-App einen ruhigen, instrumentalen Track aus der Commercial Music Library wählen (z. B. Piano oder Ambient, leise). Keine Songs aus der allgemeinen Bibliothek.",
+      "status": "rendered",
+      "asset": "marketing/out/niton/niton-e2a-zugersee-depth-result/video.mp4",
+      "posted": null,
+      "metrics": null,
+      "variant_of": null,
+      "lang": "de",
+      "experiment_id": "niton-e2-hook-lake",
+      "hook_variant": "A",
+      "test_variable": "hook",
+      "post_order": 2,
+      "schedule_day": 2,
+      "human_watch_required": true,
+      "visual_assets": [
+        {
+          "id": "zugersee-draw-1",
+          "src": "marketing/assets/niton/zugersee-depth_draw-9x16-part1.mp4",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Seegrund und Höhendaten © swisstopo (swissBATHY3D, swissALTI3D)",
+          "source": "zugersee-depth: generator line-drawing animation products/map-art/previews/anim/zugersee-depth.mp4 (1080x1350, 8 s), seconds 0.0-3.6, padded to 1080x1920 with the animation's own paper colour #F5F6F2 (animation placed at y = 200 px). Lines not edited."
+        },
+        {
+          "id": "zugersee-draw-2",
+          "src": "marketing/assets/niton/zugersee-depth_draw-9x16-part2.mp4",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Seegrund und Höhendaten © swisstopo (swissBATHY3D, swissALTI3D)",
+          "source": "zugersee-depth: generator line-drawing animation products/map-art/previews/anim/zugersee-depth.mp4 (1080x1350, 8 s), seconds 3.0-8.0 plus a 1.5 s hold of the last frame, padded to 1080x1920 with the animation's own paper colour #F5F6F2 (animation placed at y = 200 px). Part 2 starts where part 1's hook beat ends, so the drawing runs on without a jump. Lines not edited."
+        },
+        {
+          "id": "zugersee-poster",
+          "src": "marketing/assets/niton/zugersee-depth_poster-9x16.webp",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Seegrund und Höhendaten © swisstopo (swissBATHY3D, swissALTI3D)",
+          "source": "zugersee-depth: 50x70 print file products/map-art/out/zugersee-depth_50x70.png; 4 mm bleed (47 px per side) trimmed, resized to 1215 px wide (Lanczos), centred on a 1620x2880 canvas in the brand colour Nebel #E8ECEA with the brand poster shadow (tokens.json shadow.poster). Poster pixels not recoloured, cropped or retouched."
+        },
+        {
+          "id": "zugersee-detail",
+          "src": "marketing/assets/niton/zugersee-depth_detail-9x16.webp",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Seegrund und Höhendaten © swisstopo (swissBATHY3D, swissALTI3D)",
+          "source": "zugersee-depth: 1:1 pixel crop (1080x1920 px = 9.1 x 16.3 cm at 300 dpi) of the 50x70 print file products/map-art/out/zugersee-depth_50x70.png after trimming the bleed, centred on the Fixpunkt (deepest point). Not retouched."
+        }
+      ]
+    },
+    {
+      "id": "niton-e3a-eiger-drawing-satisfying",
+      "catalog_item": "hoehenlinien-eiger-moench-jungfrau",
+      "platform": "tiktok",
+      "format": "Satisfying line drawing, minimal text (19 s)",
+      "hook": "Alle 20 Meter eine Linie.",
+      "angle": "Format test on one product. A = satisfying drawing; B = POV gift with stills; C = colourway choice. The product stays the same, the format changes.",
+      "script": [
+        {
+          "t": 0,
+          "dur": 2.5,
+          "text": "Alle 20 Meter eine Linie.",
+          "visual": "clip:eiger-draw-1"
+        },
+        {
+          "t": 2.5,
+          "dur": 5,
+          "text": "",
+          "visual": "clip:eiger-draw-2"
+        },
+        {
+          "t": 7.5,
+          "dur": 3,
+          "text": "Höhenlinien-Poster: Eiger, Mönch, Jungfrau",
+          "visual": "eiger-poster"
+        },
+        {
+          "t": 10.5,
+          "dur": 3.5,
+          "text": "Wo die Linien eng werden, wird es steil.\nDaten: © swisstopo",
+          "visual": "eiger-detail"
+        },
+        {
+          "t": 14,
+          "dur": 2.5,
+          "text": "",
+          "visual": "eiger-poster"
+        }
+      ],
+      "caption": "Höhenlinien-Poster: Eiger, Mönch, Jungfrau. Alle 20 m eine Linie, berechnet aus dem Höhenmodell swissALTI3D. 50 × 70 oder 30 × 40 cm. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "hashtags": [
+        "höhenlinien",
+        "wandern",
+        "schweizerberge",
+        "wandbild"
+      ],
+      "cta_url": "products/hoehenlinien-eiger-moench-jungfrau/",
+      "cta_text": "Shop in Vorbereitung",
+      "sound_note": "Stummes Video. Beim Posten in der TikTok-App einen ruhigen, instrumentalen Track aus der Commercial Music Library wählen (z. B. Piano oder Ambient, leise). Keine Songs aus der allgemeinen Bibliothek.",
+      "status": "rendered",
+      "asset": "marketing/out/niton/niton-e3a-eiger-drawing-satisfying/video.mp4",
+      "posted": null,
+      "metrics": null,
+      "variant_of": null,
+      "lang": "de",
+      "experiment_id": "niton-e3-format",
+      "hook_variant": "A",
+      "test_variable": "format",
+      "post_order": 3,
+      "schedule_day": 3,
+      "human_watch_required": true,
+      "visual_assets": [
+        {
+          "id": "eiger-draw-1",
+          "src": "marketing/assets/niton/eiger-moench-jungfrau-contour_draw-9x16-part1.mp4",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "eiger-moench-jungfrau-contour: generator line-drawing animation products/map-art/previews/anim/eiger-moench-jungfrau-contour.mp4 (1080x1350, 8 s), seconds 0.0-3.1, padded to 1080x1920 with the animation's own paper colour #F5F6F2 (animation placed at y = 200 px). Lines not edited."
+        },
+        {
+          "id": "eiger-draw-2",
+          "src": "marketing/assets/niton/eiger-moench-jungfrau-contour_draw-9x16-part2.mp4",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "eiger-moench-jungfrau-contour: generator line-drawing animation products/map-art/previews/anim/eiger-moench-jungfrau-contour.mp4 (1080x1350, 8 s), seconds 2.5-8.0 plus a 1.5 s hold of the last frame, padded to 1080x1920 with the animation's own paper colour #F5F6F2 (animation placed at y = 200 px). Part 2 starts where part 1's hook beat ends, so the drawing runs on without a jump. Lines not edited."
+        },
+        {
+          "id": "eiger-poster",
+          "src": "marketing/assets/niton/eiger-moench-jungfrau-contour_poster-9x16.webp",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "eiger-moench-jungfrau-contour: 50x70 print file products/map-art/out/eiger-moench-jungfrau-contour_50x70.png; 4 mm bleed (47 px per side) trimmed, resized to 1215 px wide (Lanczos), centred on a 1620x2880 canvas in the brand colour Nebel #E8ECEA with the brand poster shadow (tokens.json shadow.poster). Poster pixels not recoloured, cropped or retouched."
+        },
+        {
+          "id": "eiger-detail",
+          "src": "marketing/assets/niton/eiger-moench-jungfrau-contour_detail-9x16.webp",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "eiger-moench-jungfrau-contour: 1:1 pixel crop (1080x1920 px = 9.1 x 16.3 cm at 300 dpi) of the 50x70 print file products/map-art/out/eiger-moench-jungfrau-contour_50x70.png after trimming the bleed, centred on the Fixpunkt (Eiger summit, north face above it), placed at 70 % of the crop height. Not retouched."
+        }
+      ]
+    },
+    {
+      "id": "niton-e1b-saentis-drawing-quiz",
+      "catalog_item": "hoehenlinien-saentis",
+      "platform": "tiktok",
+      "format": "Satisfying demo: line drawing, then the finished poster (19 s)",
+      "hook": "Erkennst du diesen Berg?",
+      "angle": "Hook test, peak body. B = quiz hook; the answer (title) follows right after the drawing, so it is not engagement bait. The caption does not name the peak, to keep the quiz.",
+      "script": [
+        {
+          "t": 0,
+          "dur": 2.5,
+          "text": "Erkennst du diesen Berg?",
+          "visual": "clip:saentis-draw-1"
+        },
+        {
+          "t": 2.5,
+          "dur": 5,
+          "text": "",
+          "visual": "clip:saentis-draw-2"
+        },
+        {
+          "t": 7.5,
+          "dur": 3,
+          "text": "Höhenlinien-Poster: Säntis, 2502 m",
+          "visual": "saentis-poster"
+        },
+        {
+          "t": 10.5,
+          "dur": 3.5,
+          "text": "Alle 20 m eine Linie, jede fünfte kräftiger.\nDaten: © swisstopo",
+          "visual": "saentis-detail"
+        },
+        {
+          "t": 14,
+          "dur": 2.5,
+          "text": "",
+          "visual": "saentis-poster"
+        }
+      ],
+      "caption": "Erkennst du den Berg? Die Auflösung kommt gleich nach der Zeichnung. Höhenlinien-Poster aus offenen Höhendaten, alle 20 m eine Linie, 50 × 70 oder 30 × 40 cm. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "hashtags": [
+        "höhenlinien",
+        "wandern",
+        "schweizerberge",
+        "wandbild",
+        "posterliebe"
+      ],
+      "cta_url": "products/hoehenlinien-saentis/",
+      "cta_text": "Shop in Vorbereitung",
+      "sound_note": "Stummes Video. Beim Posten in der TikTok-App einen ruhigen, instrumentalen Track aus der Commercial Music Library wählen (z. B. Piano oder Ambient, leise). Keine Songs aus der allgemeinen Bibliothek.",
+      "status": "rendered",
+      "asset": "marketing/out/niton/niton-e1b-saentis-drawing-quiz/video.mp4",
+      "posted": null,
+      "metrics": null,
+      "variant_of": "niton-e1a-saentis-drawing-demo",
+      "lang": "de",
+      "experiment_id": "niton-e1-hook-peak",
+      "hook_variant": "B",
+      "test_variable": "hook",
+      "post_order": 4,
+      "schedule_day": 4,
+      "human_watch_required": true,
+      "visual_assets": [
+        {
+          "id": "saentis-draw-1",
+          "src": "marketing/assets/niton/saentis-contour_draw-9x16-part1.mp4",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "saentis-contour: generator line-drawing animation products/map-art/previews/anim/saentis-contour.mp4 (1080x1350, 8 s), seconds 0.0-3.1, padded to 1080x1920 with the animation's own paper colour #F5F6F2 (animation placed at y = 200 px). Lines not edited."
+        },
+        {
+          "id": "saentis-draw-2",
+          "src": "marketing/assets/niton/saentis-contour_draw-9x16-part2.mp4",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "saentis-contour: generator line-drawing animation products/map-art/previews/anim/saentis-contour.mp4 (1080x1350, 8 s), seconds 2.5-8.0 plus a 1.5 s hold of the last frame, padded to 1080x1920 with the animation's own paper colour #F5F6F2 (animation placed at y = 200 px). Part 2 starts where part 1's hook beat ends, so the drawing runs on without a jump. Lines not edited."
+        },
+        {
+          "id": "saentis-poster",
+          "src": "marketing/assets/niton/saentis-contour_poster-9x16.webp",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "saentis-contour: 50x70 print file products/map-art/out/saentis-contour_50x70.png; 4 mm bleed (47 px per side) trimmed, resized to 1215 px wide (Lanczos), centred on a 1620x2880 canvas in the brand colour Nebel #E8ECEA with the brand poster shadow (tokens.json shadow.poster). Poster pixels not recoloured, cropped or retouched."
+        },
+        {
+          "id": "saentis-detail",
+          "src": "marketing/assets/niton/saentis-contour_detail-9x16.webp",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "saentis-contour: 1:1 pixel crop (1080x1920 px = 9.1 x 16.3 cm at 300 dpi) of the 50x70 print file products/map-art/out/saentis-contour_50x70.png after trimming the bleed, centred on the Fixpunkt (Säntis summit), placed at 70 % of the crop height. Not retouched."
+        }
+      ]
+    },
+    {
+      "id": "niton-e2b-zugersee-depth-callout",
+      "catalog_item": "seetiefen-zugersee",
+      "platform": "tiktok",
+      "format": "Depth reveal: shoreline, then the depth lines from shallow to deep (19 s)",
+      "hook": "Am Ufer dieses Sees aufgewachsen? Dann kennst du diese Form.",
+      "angle": "Hook test, lake body. B = audience call-out to people who grew up at the lake (no place name in the hook; the title names it generic-noun-first).",
+      "script": [
+        {
+          "t": 0,
+          "dur": 3,
+          "text": "Am Ufer dieses Sees aufgewachsen? Dann kennst du diese Form.",
+          "visual": "clip:zugersee-draw-1"
+        },
+        {
+          "t": 3,
+          "dur": 4.5,
+          "text": "",
+          "visual": "clip:zugersee-draw-2"
+        },
+        {
+          "t": 7.5,
+          "dur": 3,
+          "text": "Seetiefen-Poster: Zugersee",
+          "visual": "zugersee-poster"
+        },
+        {
+          "t": 10.5,
+          "dur": 3.5,
+          "text": "Alle 10 m eine Tiefenlinie, bis 198 m.\nDaten: © swisstopo",
+          "visual": "zugersee-detail"
+        },
+        {
+          "t": 14,
+          "dur": 2.5,
+          "text": "",
+          "visual": "zugersee-poster"
+        }
+      ],
+      "caption": "Seetiefen-Poster: Zugersee, bis 198 m tief. Alle 10 m eine Tiefenlinie, aus dem Seegrund-Modell swissBATHY3D. 50 × 70 oder 30 × 40 cm. Seegrund und Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "hashtags": [
+        "seetiefen",
+        "schweizerseen",
+        "wandbild",
+        "posterliebe"
+      ],
+      "cta_url": "products/seetiefen-zugersee/",
+      "cta_text": "Shop in Vorbereitung",
+      "sound_note": "Stummes Video. Beim Posten in der TikTok-App einen ruhigen, instrumentalen Track aus der Commercial Music Library wählen (z. B. Piano oder Ambient, leise). Keine Songs aus der allgemeinen Bibliothek.",
+      "status": "rendered",
+      "asset": "marketing/out/niton/niton-e2b-zugersee-depth-callout/video.mp4",
+      "posted": null,
+      "metrics": null,
+      "variant_of": "niton-e2a-zugersee-depth-result",
+      "lang": "de",
+      "experiment_id": "niton-e2-hook-lake",
+      "hook_variant": "B",
+      "test_variable": "hook",
+      "post_order": 5,
+      "schedule_day": 5,
+      "human_watch_required": true,
+      "visual_assets": [
+        {
+          "id": "zugersee-draw-1",
+          "src": "marketing/assets/niton/zugersee-depth_draw-9x16-part1.mp4",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Seegrund und Höhendaten © swisstopo (swissBATHY3D, swissALTI3D)",
+          "source": "zugersee-depth: generator line-drawing animation products/map-art/previews/anim/zugersee-depth.mp4 (1080x1350, 8 s), seconds 0.0-3.6, padded to 1080x1920 with the animation's own paper colour #F5F6F2 (animation placed at y = 200 px). Lines not edited."
+        },
+        {
+          "id": "zugersee-draw-2",
+          "src": "marketing/assets/niton/zugersee-depth_draw-9x16-part2.mp4",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Seegrund und Höhendaten © swisstopo (swissBATHY3D, swissALTI3D)",
+          "source": "zugersee-depth: generator line-drawing animation products/map-art/previews/anim/zugersee-depth.mp4 (1080x1350, 8 s), seconds 3.0-8.0 plus a 1.5 s hold of the last frame, padded to 1080x1920 with the animation's own paper colour #F5F6F2 (animation placed at y = 200 px). Part 2 starts where part 1's hook beat ends, so the drawing runs on without a jump. Lines not edited."
+        },
+        {
+          "id": "zugersee-poster",
+          "src": "marketing/assets/niton/zugersee-depth_poster-9x16.webp",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Seegrund und Höhendaten © swisstopo (swissBATHY3D, swissALTI3D)",
+          "source": "zugersee-depth: 50x70 print file products/map-art/out/zugersee-depth_50x70.png; 4 mm bleed (47 px per side) trimmed, resized to 1215 px wide (Lanczos), centred on a 1620x2880 canvas in the brand colour Nebel #E8ECEA with the brand poster shadow (tokens.json shadow.poster). Poster pixels not recoloured, cropped or retouched."
+        },
+        {
+          "id": "zugersee-detail",
+          "src": "marketing/assets/niton/zugersee-depth_detail-9x16.webp",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Seegrund und Höhendaten © swisstopo (swissBATHY3D, swissALTI3D)",
+          "source": "zugersee-depth: 1:1 pixel crop (1080x1920 px = 9.1 x 16.3 cm at 300 dpi) of the 50x70 print file products/map-art/out/zugersee-depth_50x70.png after trimming the bleed, centred on the Fixpunkt (deepest point). Not retouched."
+        }
+      ]
+    },
+    {
+      "id": "niton-e4a-thunersee-depth-result",
+      "catalog_item": "seetiefen-thunersee",
+      "platform": "tiktok",
+      "format": "Depth reveal: shoreline, then the depth lines from shallow to deep (19 s)",
+      "hook": "So tief ist dieser See wirklich.",
+      "angle": "Motif test: same hook and structure as niton-e2a (lake) with another lake. Compare with e2a to see whether the motif or the hook carries.",
+      "script": [
+        {
+          "t": 0,
+          "dur": 3,
+          "text": "So tief ist dieser See wirklich.",
+          "visual": "clip:thunersee-draw-1"
+        },
+        {
+          "t": 3,
+          "dur": 4.5,
+          "text": "",
+          "visual": "clip:thunersee-draw-2"
+        },
+        {
+          "t": 7.5,
+          "dur": 3,
+          "text": "Seetiefen-Poster: Thunersee",
+          "visual": "thunersee-poster"
+        },
+        {
+          "t": 10.5,
+          "dur": 3.5,
+          "text": "Alle 10 m eine Tiefenlinie, bis 216 m.\nDaten: © swisstopo",
+          "visual": "thunersee-detail"
+        },
+        {
+          "t": 14,
+          "dur": 2.5,
+          "text": "",
+          "visual": "thunersee-poster"
+        }
+      ],
+      "caption": "Seetiefen-Poster: Thunersee, bis 216 m tief. Alle 10 m eine Tiefenlinie, aus dem Seegrund-Modell swissBATHY3D. 50 × 70 oder 30 × 40 cm. Seegrund und Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "hashtags": [
+        "seetiefen",
+        "schweizerseen",
+        "wandbild",
+        "posterliebe"
+      ],
+      "cta_url": "products/seetiefen-thunersee/",
+      "cta_text": "Shop in Vorbereitung",
+      "sound_note": "Stummes Video. Beim Posten in der TikTok-App einen ruhigen, instrumentalen Track aus der Commercial Music Library wählen (z. B. Piano oder Ambient, leise). Keine Songs aus der allgemeinen Bibliothek.",
+      "status": "rendered",
+      "asset": "marketing/out/niton/niton-e4a-thunersee-depth-result/video.mp4",
+      "posted": null,
+      "metrics": null,
+      "variant_of": null,
+      "lang": "de",
+      "experiment_id": "niton-e4-motif",
+      "hook_variant": "A",
+      "test_variable": "motif",
+      "post_order": 6,
+      "schedule_day": 6,
+      "human_watch_required": true,
+      "visual_assets": [
+        {
+          "id": "thunersee-draw-1",
+          "src": "marketing/assets/niton/thunersee-depth_draw-9x16-part1.mp4",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Seegrund und Höhendaten © swisstopo (swissBATHY3D, swissALTI3D)",
+          "source": "thunersee-depth: generator line-drawing animation products/map-art/previews/anim/thunersee-depth.mp4 (1080x1350, 8 s), seconds 0.0-3.6, padded to 1080x1920 with the animation's own paper colour #F5F6F2 (animation placed at y = 200 px). Lines not edited."
+        },
+        {
+          "id": "thunersee-draw-2",
+          "src": "marketing/assets/niton/thunersee-depth_draw-9x16-part2.mp4",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Seegrund und Höhendaten © swisstopo (swissBATHY3D, swissALTI3D)",
+          "source": "thunersee-depth: generator line-drawing animation products/map-art/previews/anim/thunersee-depth.mp4 (1080x1350, 8 s), seconds 3.0-8.0 plus a 1.5 s hold of the last frame, padded to 1080x1920 with the animation's own paper colour #F5F6F2 (animation placed at y = 200 px). Part 2 starts where part 1's hook beat ends, so the drawing runs on without a jump. Lines not edited."
+        },
+        {
+          "id": "thunersee-poster",
+          "src": "marketing/assets/niton/thunersee-depth_poster-9x16.webp",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Seegrund und Höhendaten © swisstopo (swissBATHY3D, swissALTI3D)",
+          "source": "thunersee-depth: 50x70 print file products/map-art/out/thunersee-depth_50x70.png; 4 mm bleed (47 px per side) trimmed, resized to 1215 px wide (Lanczos), centred on a 1620x2880 canvas in the brand colour Nebel #E8ECEA with the brand poster shadow (tokens.json shadow.poster). Poster pixels not recoloured, cropped or retouched."
+        },
+        {
+          "id": "thunersee-detail",
+          "src": "marketing/assets/niton/thunersee-depth_detail-9x16.webp",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Seegrund und Höhendaten © swisstopo (swissBATHY3D, swissALTI3D)",
+          "source": "thunersee-depth: 1:1 pixel crop (1080x1920 px = 9.1 x 16.3 cm at 300 dpi) of the 50x70 print file products/map-art/out/thunersee-depth_50x70.png after trimming the bleed, centred on the lake west of the deepest point (map field at 36 % / 50 %), both shores visible. Not retouched."
+        }
+      ]
+    },
+    {
+      "id": "niton-e3b-eiger-pov-gift",
+      "catalog_item": "hoehenlinien-eiger-moench-jungfrau",
+      "platform": "tiktok",
+      "format": "POV gift scenario, stills with slow Ken Burns (19 s)",
+      "hook": "POV: Du suchst ein Geschenk für jemanden, der jeden Sommer in den Bergen ist.",
+      "angle": "Format test. B = POV gift. A hypothetical situation addressed to the viewer (\"POV: Du suchst ...\"), not a customer story; the caption says so. Shows the real catalog price and that the frame is not included.",
+      "script": [
+        {
+          "t": 0,
+          "dur": 4,
+          "text": "POV: Du suchst ein Geschenk für jemanden, der jeden Sommer in den Bergen ist.",
+          "visual": "eiger-poster"
+        },
+        {
+          "t": 4,
+          "dur": 3,
+          "text": "Gemessen, nicht erfunden: alle 20 m eine Linie.",
+          "visual": "eiger-detail"
+        },
+        {
+          "t": 7,
+          "dur": 3,
+          "text": "Höhenlinien-Poster: Eiger, Mönch, Jungfrau",
+          "visual": "eiger-poster"
+        },
+        {
+          "t": 10,
+          "dur": 3,
+          "text": "Auch in Nachtblau.\nDaten: © swisstopo",
+          "visual": "eiger-nachtblau-poster"
+        },
+        {
+          "t": 13,
+          "dur": 3.5,
+          "text": "50 × 70 cm, ohne Rahmen: CHF 54.90, Versand inklusive",
+          "visual": "eiger-poster"
+        }
+      ],
+      "caption": "POV als Szenario: eine Geschenkidee für Menschen, die gern in den Bergen sind. Höhenlinien-Poster: Eiger, Mönch, Jungfrau, 50 × 70 cm für CHF 54.90, Versand inklusive, ohne Rahmen. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "hashtags": [
+        "geschenkidee",
+        "wandern",
+        "höhenlinien",
+        "schweizerberge"
+      ],
+      "cta_url": "products/hoehenlinien-eiger-moench-jungfrau/",
+      "cta_text": "Shop in Vorbereitung",
+      "sound_note": "Stummes Video. Beim Posten in der TikTok-App einen ruhigen, instrumentalen Track aus der Commercial Music Library wählen (z. B. Piano oder Ambient, leise). Keine Songs aus der allgemeinen Bibliothek.",
+      "status": "rendered",
+      "asset": "marketing/out/niton/niton-e3b-eiger-pov-gift/video.mp4",
+      "posted": null,
+      "metrics": null,
+      "variant_of": "niton-e3a-eiger-drawing-satisfying",
+      "lang": "de",
+      "experiment_id": "niton-e3-format",
+      "hook_variant": "B",
+      "test_variable": "format",
+      "post_order": 7,
+      "schedule_day": 7,
+      "human_watch_required": true,
+      "visual_assets": [
+        {
+          "id": "eiger-poster",
+          "src": "marketing/assets/niton/eiger-moench-jungfrau-contour_poster-9x16.webp",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "eiger-moench-jungfrau-contour: 50x70 print file products/map-art/out/eiger-moench-jungfrau-contour_50x70.png; 4 mm bleed (47 px per side) trimmed, resized to 1215 px wide (Lanczos), centred on a 1620x2880 canvas in the brand colour Nebel #E8ECEA with the brand poster shadow (tokens.json shadow.poster). Poster pixels not recoloured, cropped or retouched."
+        },
+        {
+          "id": "eiger-detail",
+          "src": "marketing/assets/niton/eiger-moench-jungfrau-contour_detail-9x16.webp",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "eiger-moench-jungfrau-contour: 1:1 pixel crop (1080x1920 px = 9.1 x 16.3 cm at 300 dpi) of the 50x70 print file products/map-art/out/eiger-moench-jungfrau-contour_50x70.png after trimming the bleed, centred on the Fixpunkt (Eiger summit, north face above it), placed at 70 % of the crop height. Not retouched."
+        },
+        {
+          "id": "eiger-nachtblau-poster",
+          "src": "marketing/assets/niton/eiger-moench-jungfrau-contour-midnight_poster-9x16.webp",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "eiger-moench-jungfrau-contour-midnight: 50x70 print file products/map-art/out/eiger-moench-jungfrau-contour-midnight_50x70.png; 4 mm bleed (47 px per side) trimmed, resized to 1215 px wide (Lanczos), centred on a 1620x2880 canvas in the brand colour Nebel #E8ECEA with the brand poster shadow (tokens.json shadow.poster). Poster pixels not recoloured, cropped or retouched."
+        }
+      ]
+    },
+    {
+      "id": "niton-e1c-saentis-drawing-number",
+      "catalog_item": "hoehenlinien-saentis",
+      "platform": "tiktok",
+      "format": "Satisfying demo: line drawing, then the finished poster (19 s)",
+      "hook": "2502 m ü. M., Linie für Linie gezeichnet.",
+      "angle": "Hook test, peak body. C = specific number first (official summit height from swissNAMES3D).",
+      "script": [
+        {
+          "t": 0,
+          "dur": 2.5,
+          "text": "2502 m ü. M., Linie für Linie gezeichnet.",
+          "visual": "clip:saentis-draw-1"
+        },
+        {
+          "t": 2.5,
+          "dur": 5,
+          "text": "",
+          "visual": "clip:saentis-draw-2"
+        },
+        {
+          "t": 7.5,
+          "dur": 3,
+          "text": "Höhenlinien-Poster: Säntis, 2502 m",
+          "visual": "saentis-poster"
+        },
+        {
+          "t": 10.5,
+          "dur": 3.5,
+          "text": "Alle 20 m eine Linie, jede fünfte kräftiger.\nDaten: © swisstopo",
+          "visual": "saentis-detail"
+        },
+        {
+          "t": 14,
+          "dur": 2.5,
+          "text": "",
+          "visual": "saentis-poster"
+        }
+      ],
+      "caption": "Höhenlinien-Poster: Säntis, 2502 m ü. M. Alle 20 m eine Linie, berechnet aus dem Höhenmodell swissALTI3D. 50 × 70 oder 30 × 40 cm. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "hashtags": [
+        "höhenlinien",
+        "wandern",
+        "schweizerberge",
+        "wandbild",
+        "posterliebe"
+      ],
+      "cta_url": "products/hoehenlinien-saentis/",
+      "cta_text": "Shop in Vorbereitung",
+      "sound_note": "Stummes Video. Beim Posten in der TikTok-App einen ruhigen, instrumentalen Track aus der Commercial Music Library wählen (z. B. Piano oder Ambient, leise). Keine Songs aus der allgemeinen Bibliothek.",
+      "status": "rendered",
+      "asset": "marketing/out/niton/niton-e1c-saentis-drawing-number/video.mp4",
+      "posted": null,
+      "metrics": null,
+      "variant_of": "niton-e1a-saentis-drawing-demo",
+      "lang": "de",
+      "experiment_id": "niton-e1-hook-peak",
+      "hook_variant": "C",
+      "test_variable": "hook",
+      "post_order": 8,
+      "schedule_day": 8,
+      "human_watch_required": true,
+      "visual_assets": [
+        {
+          "id": "saentis-draw-1",
+          "src": "marketing/assets/niton/saentis-contour_draw-9x16-part1.mp4",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "saentis-contour: generator line-drawing animation products/map-art/previews/anim/saentis-contour.mp4 (1080x1350, 8 s), seconds 0.0-3.1, padded to 1080x1920 with the animation's own paper colour #F5F6F2 (animation placed at y = 200 px). Lines not edited."
+        },
+        {
+          "id": "saentis-draw-2",
+          "src": "marketing/assets/niton/saentis-contour_draw-9x16-part2.mp4",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "saentis-contour: generator line-drawing animation products/map-art/previews/anim/saentis-contour.mp4 (1080x1350, 8 s), seconds 2.5-8.0 plus a 1.5 s hold of the last frame, padded to 1080x1920 with the animation's own paper colour #F5F6F2 (animation placed at y = 200 px). Part 2 starts where part 1's hook beat ends, so the drawing runs on without a jump. Lines not edited."
+        },
+        {
+          "id": "saentis-poster",
+          "src": "marketing/assets/niton/saentis-contour_poster-9x16.webp",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "saentis-contour: 50x70 print file products/map-art/out/saentis-contour_50x70.png; 4 mm bleed (47 px per side) trimmed, resized to 1215 px wide (Lanczos), centred on a 1620x2880 canvas in the brand colour Nebel #E8ECEA with the brand poster shadow (tokens.json shadow.poster). Poster pixels not recoloured, cropped or retouched."
+        },
+        {
+          "id": "saentis-detail",
+          "src": "marketing/assets/niton/saentis-contour_detail-9x16.webp",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "saentis-contour: 1:1 pixel crop (1080x1920 px = 9.1 x 16.3 cm at 300 dpi) of the 50x70 print file products/map-art/out/saentis-contour_50x70.png after trimming the bleed, centred on the Fixpunkt (Säntis summit), placed at 70 % of the crop height. Not retouched."
+        }
+      ]
+    },
+    {
+      "id": "niton-e2c-zugersee-depth-number",
+      "catalog_item": "seetiefen-zugersee",
+      "platform": "tiktok",
+      "format": "Depth reveal: shoreline, then the depth lines from shallow to deep (19 s)",
+      "hook": "198 Meter bis zum Grund.",
+      "angle": "Hook test, lake body. C = specific number first (greatest depth from swissBATHY3D, as in the catalog).",
+      "script": [
+        {
+          "t": 0,
+          "dur": 3,
+          "text": "198 Meter bis zum Grund.",
+          "visual": "clip:zugersee-draw-1"
+        },
+        {
+          "t": 3,
+          "dur": 4.5,
+          "text": "",
+          "visual": "clip:zugersee-draw-2"
+        },
+        {
+          "t": 7.5,
+          "dur": 3,
+          "text": "Seetiefen-Poster: Zugersee",
+          "visual": "zugersee-poster"
+        },
+        {
+          "t": 10.5,
+          "dur": 3.5,
+          "text": "Alle 10 m eine Tiefenlinie, bis 198 m.\nDaten: © swisstopo",
+          "visual": "zugersee-detail"
+        },
+        {
+          "t": 14,
+          "dur": 2.5,
+          "text": "",
+          "visual": "zugersee-poster"
+        }
+      ],
+      "caption": "Seetiefen-Poster: Zugersee, bis 198 m tief. Alle 10 m eine Tiefenlinie, aus dem Seegrund-Modell swissBATHY3D. 50 × 70 oder 30 × 40 cm. Seegrund und Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "hashtags": [
+        "seetiefen",
+        "schweizerseen",
+        "wandbild",
+        "posterliebe"
+      ],
+      "cta_url": "products/seetiefen-zugersee/",
+      "cta_text": "Shop in Vorbereitung",
+      "sound_note": "Stummes Video. Beim Posten in der TikTok-App einen ruhigen, instrumentalen Track aus der Commercial Music Library wählen (z. B. Piano oder Ambient, leise). Keine Songs aus der allgemeinen Bibliothek.",
+      "status": "rendered",
+      "asset": "marketing/out/niton/niton-e2c-zugersee-depth-number/video.mp4",
+      "posted": null,
+      "metrics": null,
+      "variant_of": "niton-e2a-zugersee-depth-result",
+      "lang": "de",
+      "experiment_id": "niton-e2-hook-lake",
+      "hook_variant": "C",
+      "test_variable": "hook",
+      "post_order": 9,
+      "schedule_day": 9,
+      "human_watch_required": true,
+      "visual_assets": [
+        {
+          "id": "zugersee-draw-1",
+          "src": "marketing/assets/niton/zugersee-depth_draw-9x16-part1.mp4",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Seegrund und Höhendaten © swisstopo (swissBATHY3D, swissALTI3D)",
+          "source": "zugersee-depth: generator line-drawing animation products/map-art/previews/anim/zugersee-depth.mp4 (1080x1350, 8 s), seconds 0.0-3.6, padded to 1080x1920 with the animation's own paper colour #F5F6F2 (animation placed at y = 200 px). Lines not edited."
+        },
+        {
+          "id": "zugersee-draw-2",
+          "src": "marketing/assets/niton/zugersee-depth_draw-9x16-part2.mp4",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Seegrund und Höhendaten © swisstopo (swissBATHY3D, swissALTI3D)",
+          "source": "zugersee-depth: generator line-drawing animation products/map-art/previews/anim/zugersee-depth.mp4 (1080x1350, 8 s), seconds 3.0-8.0 plus a 1.5 s hold of the last frame, padded to 1080x1920 with the animation's own paper colour #F5F6F2 (animation placed at y = 200 px). Part 2 starts where part 1's hook beat ends, so the drawing runs on without a jump. Lines not edited."
+        },
+        {
+          "id": "zugersee-poster",
+          "src": "marketing/assets/niton/zugersee-depth_poster-9x16.webp",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Seegrund und Höhendaten © swisstopo (swissBATHY3D, swissALTI3D)",
+          "source": "zugersee-depth: 50x70 print file products/map-art/out/zugersee-depth_50x70.png; 4 mm bleed (47 px per side) trimmed, resized to 1215 px wide (Lanczos), centred on a 1620x2880 canvas in the brand colour Nebel #E8ECEA with the brand poster shadow (tokens.json shadow.poster). Poster pixels not recoloured, cropped or retouched."
+        },
+        {
+          "id": "zugersee-detail",
+          "src": "marketing/assets/niton/zugersee-depth_detail-9x16.webp",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Seegrund und Höhendaten © swisstopo (swissBATHY3D, swissALTI3D)",
+          "source": "zugersee-depth: 1:1 pixel crop (1080x1920 px = 9.1 x 16.3 cm at 300 dpi) of the 50x70 print file products/map-art/out/zugersee-depth_50x70.png after trimming the bleed, centred on the Fixpunkt (deepest point). Not retouched."
+        }
+      ]
+    },
+    {
+      "id": "niton-e4b-pilatus-drawing-demo",
+      "catalog_item": "hoehenlinien-pilatus",
+      "platform": "tiktok",
+      "format": "Satisfying demo: line drawing, then the finished poster (19 s)",
+      "hook": "Schau zu, wie aus Höhendaten ein Berg wird.",
+      "angle": "Motif test: same hook and structure as niton-e1a (peak) with another peak.",
+      "script": [
+        {
+          "t": 0,
+          "dur": 2.5,
+          "text": "Schau zu, wie aus Höhendaten ein Berg wird.",
+          "visual": "clip:pilatus-draw-1"
+        },
+        {
+          "t": 2.5,
+          "dur": 5,
+          "text": "",
+          "visual": "clip:pilatus-draw-2"
+        },
+        {
+          "t": 7.5,
+          "dur": 3,
+          "text": "Höhenlinien-Poster: Pilatus, 2128 m",
+          "visual": "pilatus-poster"
+        },
+        {
+          "t": 10.5,
+          "dur": 3.5,
+          "text": "Alle 10 m eine Linie, jede fünfte kräftiger.\nDaten: © swisstopo",
+          "visual": "pilatus-detail"
+        },
+        {
+          "t": 14,
+          "dur": 2.5,
+          "text": "",
+          "visual": "pilatus-poster"
+        }
+      ],
+      "caption": "Höhenlinien-Poster: Pilatus, 2128 m ü. M. (Tomlishorn). Alle 10 m eine Linie, berechnet aus dem Höhenmodell swissALTI3D. 50 × 70 oder 30 × 40 cm. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "hashtags": [
+        "höhenlinien",
+        "wandern",
+        "schweizerberge",
+        "wandbild",
+        "posterliebe"
+      ],
+      "cta_url": "products/hoehenlinien-pilatus/",
+      "cta_text": "Shop in Vorbereitung",
+      "sound_note": "Stummes Video. Beim Posten in der TikTok-App einen ruhigen, instrumentalen Track aus der Commercial Music Library wählen (z. B. Piano oder Ambient, leise). Keine Songs aus der allgemeinen Bibliothek.",
+      "status": "rendered",
+      "asset": "marketing/out/niton/niton-e4b-pilatus-drawing-demo/video.mp4",
+      "posted": null,
+      "metrics": null,
+      "variant_of": null,
+      "lang": "de",
+      "experiment_id": "niton-e4-motif",
+      "hook_variant": "A",
+      "test_variable": "motif",
+      "post_order": 10,
+      "schedule_day": 10,
+      "human_watch_required": true,
+      "visual_assets": [
+        {
+          "id": "pilatus-draw-1",
+          "src": "marketing/assets/niton/pilatus-contour_draw-9x16-part1.mp4",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "pilatus-contour: generator line-drawing animation products/map-art/previews/anim/pilatus-contour.mp4 (1080x1350, 8 s), seconds 1.0-4.1 (the nearly empty first 1.0 s are skipped), padded to 1080x1920 with the animation's own paper colour #F5F6F2 (animation placed at y = 200 px). Lines not edited."
+        },
+        {
+          "id": "pilatus-draw-2",
+          "src": "marketing/assets/niton/pilatus-contour_draw-9x16-part2.mp4",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "pilatus-contour: generator line-drawing animation products/map-art/previews/anim/pilatus-contour.mp4 (1080x1350, 8 s), seconds 3.5-8.0 plus a 1.5 s hold of the last frame, padded to 1080x1920 with the animation's own paper colour #F5F6F2 (animation placed at y = 200 px). Part 2 starts where part 1's hook beat ends, so the drawing runs on without a jump. Lines not edited."
+        },
+        {
+          "id": "pilatus-poster",
+          "src": "marketing/assets/niton/pilatus-contour_poster-9x16.webp",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "pilatus-contour: 50x70 print file products/map-art/out/pilatus-contour_50x70.png; 4 mm bleed (47 px per side) trimmed, resized to 1215 px wide (Lanczos), centred on a 1620x2880 canvas in the brand colour Nebel #E8ECEA with the brand poster shadow (tokens.json shadow.poster). Poster pixels not recoloured, cropped or retouched."
+        },
+        {
+          "id": "pilatus-detail",
+          "src": "marketing/assets/niton/pilatus-contour_detail-9x16.webp",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "pilatus-contour: 1:1 pixel crop (1080x1920 px = 9.1 x 16.3 cm at 300 dpi) of the 50x70 print file products/map-art/out/pilatus-contour_50x70.png after trimming the bleed, centred on the Fixpunkt (Tomlishorn), placed at 70 % of the crop height. Not retouched."
+        }
+      ]
+    },
+    {
+      "id": "niton-e3c-eiger-colourway-choice",
+      "catalog_item": "hoehenlinien-eiger-moench-jungfrau",
+      "platform": "tiktok",
+      "format": "Choice / comparison of the two listed colourways, stills (17.5 s)",
+      "hook": "Papier oder Nachtblau?",
+      "angle": "Format test. C = \"which one?\" choice between the two real variants (Papier, Nachtblau) of the same design. No poll mechanics, no \"comment to get the link\".",
+      "script": [
+        {
+          "t": 0,
+          "dur": 2.5,
+          "text": "Papier oder Nachtblau?",
+          "visual": "eiger-poster"
+        },
+        {
+          "t": 2.5,
+          "dur": 3,
+          "text": "Papier: dunkle Linien auf hellem Grund.",
+          "visual": "eiger-detail"
+        },
+        {
+          "t": 5.5,
+          "dur": 3,
+          "text": "Nachtblau: helle Linien auf dunklem Grund.",
+          "visual": "eiger-nachtblau-poster"
+        },
+        {
+          "t": 8.5,
+          "dur": 3,
+          "text": "Gleiche Höhendaten, alle 20 m eine Linie.",
+          "visual": "eiger-nachtblau-detail"
+        },
+        {
+          "t": 11.5,
+          "dur": 3.5,
+          "text": "Höhenlinien-Poster: Eiger, Mönch, Jungfrau.\nDaten: © swisstopo",
+          "visual": "eiger-poster"
+        }
+      ],
+      "caption": "Höhenlinien-Poster: Eiger, Mönch, Jungfrau in zwei Farben, Papier und Nachtblau. Gleiche Höhendaten, alle 20 m eine Linie. 50 × 70 oder 30 × 40 cm. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "hashtags": [
+        "höhenlinien",
+        "wandbild",
+        "wohnzimmerdeko",
+        "posterliebe"
+      ],
+      "cta_url": "products/hoehenlinien-eiger-moench-jungfrau/",
+      "cta_text": "Shop in Vorbereitung",
+      "sound_note": "Stummes Video. Beim Posten in der TikTok-App einen ruhigen, instrumentalen Track aus der Commercial Music Library wählen (z. B. Piano oder Ambient, leise). Keine Songs aus der allgemeinen Bibliothek.",
+      "status": "rendered",
+      "asset": "marketing/out/niton/niton-e3c-eiger-colourway-choice/video.mp4",
+      "posted": null,
+      "metrics": null,
+      "variant_of": "niton-e3a-eiger-drawing-satisfying",
+      "lang": "de",
+      "experiment_id": "niton-e3-format",
+      "hook_variant": "C",
+      "test_variable": "format",
+      "post_order": 11,
+      "schedule_day": 12,
+      "human_watch_required": false,
+      "visual_assets": [
+        {
+          "id": "eiger-poster",
+          "src": "marketing/assets/niton/eiger-moench-jungfrau-contour_poster-9x16.webp",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "eiger-moench-jungfrau-contour: 50x70 print file products/map-art/out/eiger-moench-jungfrau-contour_50x70.png; 4 mm bleed (47 px per side) trimmed, resized to 1215 px wide (Lanczos), centred on a 1620x2880 canvas in the brand colour Nebel #E8ECEA with the brand poster shadow (tokens.json shadow.poster). Poster pixels not recoloured, cropped or retouched."
+        },
+        {
+          "id": "eiger-detail",
+          "src": "marketing/assets/niton/eiger-moench-jungfrau-contour_detail-9x16.webp",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "eiger-moench-jungfrau-contour: 1:1 pixel crop (1080x1920 px = 9.1 x 16.3 cm at 300 dpi) of the 50x70 print file products/map-art/out/eiger-moench-jungfrau-contour_50x70.png after trimming the bleed, centred on the Fixpunkt (Eiger summit, north face above it), placed at 70 % of the crop height. Not retouched."
+        },
+        {
+          "id": "eiger-nachtblau-poster",
+          "src": "marketing/assets/niton/eiger-moench-jungfrau-contour-midnight_poster-9x16.webp",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "eiger-moench-jungfrau-contour-midnight: 50x70 print file products/map-art/out/eiger-moench-jungfrau-contour-midnight_50x70.png; 4 mm bleed (47 px per side) trimmed, resized to 1215 px wide (Lanczos), centred on a 1620x2880 canvas in the brand colour Nebel #E8ECEA with the brand poster shadow (tokens.json shadow.poster). Poster pixels not recoloured, cropped or retouched."
+        },
+        {
+          "id": "eiger-nachtblau-detail",
+          "src": "marketing/assets/niton/eiger-moench-jungfrau-contour-midnight_detail-9x16.webp",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhendaten © swisstopo (swissALTI3D, swissNAMES3D 2026)",
+          "source": "eiger-moench-jungfrau-contour-midnight: 1:1 pixel crop (1080x1920 px = 9.1 x 16.3 cm at 300 dpi) of the 50x70 print file products/map-art/out/eiger-moench-jungfrau-contour-midnight_50x70.png after trimming the bleed, centred on the Fixpunkt (Eiger summit, north face above it), placed at 70 % of the crop height. Not retouched."
+        }
+      ]
+    },
+    {
+      "id": "niton-e4c-relief-berner-oberland-stills",
+      "catalog_item": "relief-berner-oberland",
+      "platform": "tiktok",
+      "format": "Relief stills with slow Ken Burns (17 s); the generator has no animation for relief designs",
+      "hook": "Eine ganze Region, gezeichnet aus Höhendaten.",
+      "angle": "Motif test: the region relief, as a stills-only baseline. Its full swissALTIRegio source reference is in the caption, as swisstopo requires for that dataset.",
+      "script": [
+        {
+          "t": 0,
+          "dur": 2.5,
+          "text": "Eine ganze Region, gezeichnet aus Höhendaten.",
+          "visual": "relief-poster"
+        },
+        {
+          "t": 2.5,
+          "dur": 3,
+          "text": "Licht aus Nordwesten, Höhen 1,5-fach überhöht.",
+          "visual": "relief-detail"
+        },
+        {
+          "t": 5.5,
+          "dur": 3,
+          "text": "Relief-Poster:\nBerner Oberland",
+          "visual": "relief-poster"
+        },
+        {
+          "t": 8.5,
+          "dur": 3.5,
+          "text": "Ohne Beschriftungen und Wege.\nDaten: © swisstopo",
+          "visual": "relief-detail2"
+        },
+        {
+          "t": 12,
+          "dur": 2.5,
+          "text": "",
+          "visual": "relief-poster"
+        }
+      ],
+      "caption": "Relief-Poster: Berner Oberland, 40 × 51 km als Schattenrelief mit Licht aus Nordwesten, ohne Beschriftungen und Wege. 50 × 70 oder 30 × 40 cm. Höhenmodell swissALTIRegio: Bundesamt für Landestopografie swisstopo; Tarquini S., I. Isola, M. Favalli, A. Battistini, G. Dotta (2023). TINITALY, a digital elevation model of Italy with a 10 meters cell size (Version 1.1). Istituto Nazionale di Geofisica e Vulcanologia (INGV). https://doi.org/10.13127/tinitaly/1.1; DGM Österreich, geoland.at; DGM1, Bayerische Vermessungsverwaltung – www.geodaten.bayern.de; DGM1, Baden-Württemberg: LGL, www.lgl-bw.de, dl-de/by-2-0; RGEAlti, Institut National de l'information géographique et forestière, données originales téléchargées sur https://geoservices.ign.fr/rgealti#telechargement5m, mise à jour du juillet 2023. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "hashtags": [
+        "schattenrelief",
+        "schweizerberge",
+        "wandbild",
+        "posterliebe"
+      ],
+      "cta_url": "products/relief-berner-oberland/",
+      "cta_text": "Shop in Vorbereitung",
+      "sound_note": "Stummes Video. Beim Posten in der TikTok-App einen ruhigen, instrumentalen Track aus der Commercial Music Library wählen (z. B. Piano oder Ambient, leise). Keine Songs aus der allgemeinen Bibliothek.",
+      "status": "rendered",
+      "asset": "marketing/out/niton/niton-e4c-relief-berner-oberland-stills/video.mp4",
+      "posted": null,
+      "metrics": null,
+      "variant_of": null,
+      "lang": "de",
+      "experiment_id": "niton-e4-motif",
+      "hook_variant": "A",
+      "test_variable": "motif",
+      "post_order": 12,
+      "schedule_day": 13,
+      "human_watch_required": false,
+      "visual_assets": [
+        {
+          "id": "relief-poster",
+          "src": "marketing/assets/niton/berner-oberland-relief_poster-9x16.webp",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhenmodell swissALTIRegio: Bundesamt für Landestopografie swisstopo (full source reference in the caption)",
+          "source": "berner-oberland-relief: 50x70 print file products/map-art/out/berner-oberland-relief_50x70.png; 4 mm bleed (47 px per side) trimmed, resized to 1215 px wide (Lanczos), centred on a 1620x2880 canvas in the brand colour Nebel #E8ECEA with the brand poster shadow (tokens.json shadow.poster). Poster pixels not recoloured, cropped or retouched."
+        },
+        {
+          "id": "relief-detail",
+          "src": "marketing/assets/niton/berner-oberland-relief_detail-9x16.webp",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhenmodell swissALTIRegio: Bundesamt für Landestopografie swisstopo (full source reference in the caption)",
+          "source": "berner-oberland-relief: 1:1 pixel crop (1080x1920 px = 9.1 x 16.3 cm at 300 dpi) of the 50x70 print file products/map-art/out/berner-oberland-relief_50x70.png after trimming the bleed, centred on the high Alps south-east of the centre (map field at 62 % / 70 %). Not retouched."
+        },
+        {
+          "id": "relief-detail2",
+          "src": "marketing/assets/niton/berner-oberland-relief_detail2-9x16.webp",
+          "kind": "illustration",
+          "license": "own design; geodata © swisstopo, OGD",
+          "credit": "Höhenmodell swissALTIRegio: Bundesamt für Landestopografie swisstopo (full source reference in the caption)",
+          "source": "berner-oberland-relief: 1:1 pixel crop (1080x1920 px = 9.1 x 16.3 cm at 300 dpi) of the 50x70 print file products/map-art/out/berner-oberland-relief_50x70.png after trimming the bleed, centred on the two lakes in the north (map field at 40 % / 17 %). Not retouched."
+        }
+      ]
+    },
+    {
+      "id": "niton-idea-niton-stone-story",
+      "catalog_item": null,
+      "platform": "tiktok",
+      "format": "Curiosity gap / explainer (brand story)",
+      "hook": "Jede Höhe der Schweiz beginnt bei einem Stein im Genfersee.",
+      "angle": "Brand story (BRAND.md hook 3, tagline «Alle Höhen beginnen im See»): the Repère Pierre du Niton, 373,6 m ü. M., then a cut to a peak drawing itself and the brand reveal. Blocked: (1) the GeoIV Art. 5 para. 2 value must be checked on fedlex first (BRAND.md section 1; only Wikipedia was read); (2) a picture of the stone is needed with a recorded licence (own photo, or a Wikimedia Commons file with its licence). No AI imagery.",
+      "script": [
+        {
+          "t": 0,
+          "dur": 3,
+          "text": "Jede Höhe der Schweiz beginnt bei einem Stein im Genfersee.",
+          "visual": "(photo of the Pierre du Niton, licence to be recorded)"
+        },
+        {
+          "t": 3,
+          "dur": 3,
+          "text": "Repère Pierre du Niton: 373,6 m ü. M.",
+          "visual": "(same photo, slow zoom)"
+        },
+        {
+          "t": 6,
+          "dur": 5,
+          "text": "",
+          "visual": "clip:eiger-draw-2"
+        },
+        {
+          "t": 11,
+          "dur": 3,
+          "text": "Davon haben wir unseren Namen.",
+          "visual": "eiger-poster"
+        }
+      ],
+      "caption": "",
+      "hashtags": [
+        "höhenlinien",
+        "schweizerberge",
+        "wusstestdu"
+      ],
+      "cta_url": null,
+      "cta_text": "Shop in Vorbereitung",
+      "sound_note": "Stummes Video. Beim Posten in der TikTok-App einen ruhigen, instrumentalen Track aus der Commercial Music Library wählen (z. B. Piano oder Ambient, leise). Keine Songs aus der allgemeinen Bibliothek.",
+      "status": "idea",
+      "asset": null,
+      "posted": null,
+      "metrics": null,
+      "variant_of": null,
+      "lang": "de",
+      "notes": "Not scheduled. Script it only after the fedlex check and a licensed photo exist."
+    },
+    {
+      "id": "niton-idea-data-to-poster-process",
+      "catalog_item": "hoehenlinien-saentis",
+      "platform": "tiktok",
+      "format": "Before/after process",
+      "hook": "Von Messpunkten zum Poster.",
+      "angle": "BRAND.md hook 7: the raw elevation grid as dots, then the lines, then the colourway, then the finished poster. Blocked: the generator has no export of the raw grid (dots) frames, and the number of grid points is not in the sidecar; every number must come from the generator (see report, request to the map-art agent).",
+      "script": [],
+      "caption": "",
+      "hashtags": [],
+      "cta_url": "products/hoehenlinien-saentis/",
+      "cta_text": "Shop in Vorbereitung",
+      "sound_note": "Stummes Video. Beim Posten in der TikTok-App einen ruhigen, instrumentalen Track aus der Commercial Music Library wählen (z. B. Piano oder Ambient, leise). Keine Songs aus der allgemeinen Bibliothek.",
+      "status": "idea",
+      "asset": null,
+      "posted": null,
+      "metrics": null,
+      "variant_of": null,
+      "lang": "de",
+      "notes": "Not scheduled. Needs a generator change first."
+    },
+    {
+      "id": "niton-pin-p1-eiger-flat-render",
+      "catalog_item": "hoehenlinien-eiger-moench-jungfrau",
+      "platform": "pinterest",
+      "format": "Static pin, 3:4 flat render (BRAND.md P1)",
+      "hook": "Höhenlinien-Poster: Eiger, Mönch, Jungfrau, 50 × 70 cm, minimalistisch",
+      "angle": "Search pin for \"Bergposter minimalistisch\" and \"Höhenlinien Poster\". The flat render is the generator preview (900x1200 on Nebel, committed).",
+      "script": [],
+      "caption": "Minimalistisches Bergposter aus Höhenlinien: alle 20 m eine Linie, jede fünfte kräftiger, berechnet aus dem Höhenmodell swissALTI3D. 8,2 × 10,4 km der Berner Alpen, Norden oben, ohne Wege und Beschriftungen. 50 × 70 cm für CHF 54.90 oder 30 × 40 cm für CHF 34.90, Versand inklusive, ohne Rahmen. Digitale Ansicht der Druckdatei. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "hashtags": [],
+      "cta_url": "products/hoehenlinien-eiger-moench-jungfrau/",
+      "sound_note": null,
+      "status": "idea",
+      "asset": "products/map-art/previews/eiger-moench-jungfrau-contour.webp",
+      "posted": null,
+      "metrics": null,
+      "variant_of": null,
+      "lang": "de",
+      "title": "Höhenlinien-Poster: Eiger, Mönch, Jungfrau, 50 × 70 cm, minimalistisch",
+      "description": "Minimalistisches Bergposter aus Höhenlinien: alle 20 m eine Linie, jede fünfte kräftiger, berechnet aus dem Höhenmodell swissALTI3D. 8,2 × 10,4 km der Berner Alpen, Norden oben, ohne Wege und Beschriftungen. 50 × 70 cm für CHF 54.90 oder 30 × 40 cm für CHF 34.90, Versand inklusive, ohne Rahmen. Digitale Ansicht der Druckdatei. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "board": "Berg Poster minimalistisch",
+      "target_path": "products/hoehenlinien-eiger-moench-jungfrau/",
+      "alt_text": "Höhenlinien-Poster in der Farbe Papier: feine dunkle Höhenlinien auf hellem Grund, darunter als Titel die Koordinaten 46.5776° N 8.0053° E.",
+      "pin_ready": true,
+      "notes": "Post only once the store is live: the pin link must open the product page. Replace target_path/cta_url with the absolute URL then. Prices must still equal data/catalog/niton.json on the day of posting."
+    },
+    {
+      "id": "niton-pin-p2-saentis-drawing-video",
+      "catalog_item": "hoehenlinien-saentis",
+      "platform": "pinterest",
+      "format": "Video pin, 4:5, 8 s line drawing, loops (BRAND.md P2)",
+      "hook": "Höhenlinien-Poster: Säntis, ein Berg zeichnet sich aus echten Höhendaten",
+      "angle": "The generator animation as-is (no text, silent). Pinterest needs a cover image: use products/map-art/previews/saentis-contour.webp.",
+      "script": [],
+      "caption": "Linie für Linie, von unten bis zum Gipfel auf 2502 m ü. M.: so entsteht das Höhenlinien-Poster: Säntis. Alle 20 m eine Linie, berechnet aus dem Höhenmodell swissALTI3D. Wandbild für Wanderer, 50 × 70 oder 30 × 40 cm. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "hashtags": [],
+      "cta_url": "products/hoehenlinien-saentis/",
+      "sound_note": null,
+      "status": "idea",
+      "asset": "products/map-art/previews/anim/saentis-contour.mp4",
+      "posted": null,
+      "metrics": null,
+      "variant_of": null,
+      "lang": "de",
+      "title": "Höhenlinien-Poster: Säntis, ein Berg zeichnet sich aus echten Höhendaten",
+      "description": "Linie für Linie, von unten bis zum Gipfel auf 2502 m ü. M.: so entsteht das Höhenlinien-Poster: Säntis. Alle 20 m eine Linie, berechnet aus dem Höhenmodell swissALTI3D. Wandbild für Wanderer, 50 × 70 oder 30 × 40 cm. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "board": "Berge als Wandbild",
+      "target_path": "products/hoehenlinien-saentis/",
+      "alt_text": "Animation: Höhenlinien eines Berges werden von der tiefsten bis zur höchsten Linie nacheinander gezeichnet.",
+      "pin_ready": true,
+      "notes": "Post only once the store is live: the pin link must open the product page. Replace target_path/cta_url with the absolute URL then."
+    },
+    {
+      "id": "niton-pin-p3-thunersee-depth-video",
+      "catalog_item": "seetiefen-thunersee",
+      "platform": "pinterest",
+      "format": "Video pin, 4:5, 8 s depth drawing (BRAND.md P3)",
+      "hook": "Seetiefen-Poster: Thunersee, so tief ist der See (216 m)",
+      "angle": "Lake depth reveal as a search pin. Cover image: products/map-art/previews/thunersee-depth.webp.",
+      "script": [],
+      "caption": "Erst das Ufer, dann alle 10 m eine Tiefenlinie bis zur tiefsten Stelle bei 216 m: das Seetiefen-Poster: Thunersee, aus dem Seegrund-Modell swissBATHY3D. Wandbild in Blaustufen, 50 × 70 oder 30 × 40 cm. Seegrund und Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "hashtags": [],
+      "cta_url": "products/seetiefen-thunersee/",
+      "sound_note": null,
+      "status": "idea",
+      "asset": "products/map-art/previews/anim/thunersee-depth.mp4",
+      "posted": null,
+      "metrics": null,
+      "variant_of": null,
+      "lang": "de",
+      "title": "Seetiefen-Poster: Thunersee, so tief ist der See (216 m)",
+      "description": "Erst das Ufer, dann alle 10 m eine Tiefenlinie bis zur tiefsten Stelle bei 216 m: das Seetiefen-Poster: Thunersee, aus dem Seegrund-Modell swissBATHY3D. Wandbild in Blaustufen, 50 × 70 oder 30 × 40 cm. Seegrund und Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "board": "See Poster",
+      "target_path": "products/seetiefen-thunersee/",
+      "alt_text": "Animation: das Ufer eines langen Sees, dann füllen Tiefenlinien in Blautönen den See von flach bis tief.",
+      "pin_ready": true,
+      "notes": "Post only once the store is live: the pin link must open the product page. Replace target_path/cta_url with the absolute URL then."
+    },
+    {
+      "id": "niton-pin-p4-eiger-colourways",
+      "catalog_item": "hoehenlinien-eiger-moench-jungfrau",
+      "platform": "pinterest",
+      "format": "Static pin 2:3, two colourways side by side (BRAND.md P4, reduced to the two listed colours)",
+      "hook": "Welche Farbe passt zu deinem Wohnzimmer? Höhenlinien-Poster in Papier und Nachtblau",
+      "angle": "BRAND.md P4 shows three colourways; only Papier and Nachtblau are listed for this design, so the pin shows those two.",
+      "script": [],
+      "caption": "Das gleiche Motiv in zwei Farben: Papier mit dunklen Linien auf hellem Grund, Nachtblau mit hellen Linien auf dunklem Grund. Höhenlinien-Poster: Eiger, Mönch, Jungfrau, alle 20 m eine Linie. Digitale Ansicht der Druckdatei. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "hashtags": [],
+      "cta_url": "products/hoehenlinien-eiger-moench-jungfrau/",
+      "sound_note": null,
+      "status": "idea",
+      "asset": null,
+      "posted": null,
+      "metrics": null,
+      "variant_of": null,
+      "lang": "de",
+      "title": "Welche Farbe passt zu deinem Wohnzimmer? Höhenlinien-Poster in Papier und Nachtblau",
+      "description": "Das gleiche Motiv in zwei Farben: Papier mit dunklen Linien auf hellem Grund, Nachtblau mit hellen Linien auf dunklem Grund. Höhenlinien-Poster: Eiger, Mönch, Jungfrau, alle 20 m eine Linie. Digitale Ansicht der Druckdatei. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "board": "Wohnzimmer Wandbild",
+      "target_path": "products/hoehenlinien-eiger-moench-jungfrau/",
+      "alt_text": "Zwei Höhenlinien-Poster nebeneinander: links hell mit dunklen Linien, rechts dunkelblau mit hellen Linien.",
+      "pin_ready": false,
+      "notes": "Needs a 1000x1500 side-by-side still made from the two 50x70 print files (same method as marketing/assets/niton/*_poster-9x16.webp). Post only once the store is live: the pin link must open the product page. Replace target_path/cta_url with the absolute URL then."
+    },
+    {
+      "id": "niton-pin-p5-gift-hausberg",
+      "catalog_item": "hoehenlinien-pilatus",
+      "platform": "pinterest",
+      "format": "Static pin 2:3, gift card style (BRAND.md P5)",
+      "hook": "Geschenkidee für Wanderer: Höhenlinien-Poster: Pilatus, 2128 m",
+      "angle": "Gift angle as a written line, not a customer quote: the sentence is set as our own copy, without quotation of a person.",
+      "script": [],
+      "caption": "Für alle, die jeden Sommer auf denselben Berg steigen: das Höhenlinien-Poster: Pilatus, alle 10 m eine Linie, aus dem Höhenmodell swissALTI3D. 50 × 70 oder 30 × 40 cm, ohne Rahmen, Versand inklusive. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "hashtags": [],
+      "cta_url": "products/hoehenlinien-pilatus/",
+      "sound_note": null,
+      "status": "idea",
+      "asset": null,
+      "posted": null,
+      "metrics": null,
+      "variant_of": null,
+      "lang": "de",
+      "title": "Geschenkidee für Wanderer: Höhenlinien-Poster: Pilatus, 2128 m",
+      "description": "Für alle, die jeden Sommer auf denselben Berg steigen: das Höhenlinien-Poster: Pilatus, alle 10 m eine Linie, aus dem Höhenmodell swissALTI3D. 50 × 70 oder 30 × 40 cm, ohne Rahmen, Versand inklusive. Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "board": "Geschenkideen Wandern",
+      "target_path": "products/hoehenlinien-pilatus/",
+      "alt_text": "Höhenlinien-Poster mit feinen dunklen Linien auf hellem Grund, darüber der Satz «Für alle, die jeden Sommer auf denselben Berg steigen».",
+      "pin_ready": false,
+      "notes": "Needs a 1000x1500 pin graphic: the Pilatus flat render plus the line in Barlow. Gift deadlines (e.g. Mother's Day 9 May 2027) only with measured delivery times. Post only once the store is live: the pin link must open the product page. Replace target_path/cta_url with the absolute URL then."
+    },
+    {
+      "id": "niton-pin-p6-size-comparison",
+      "catalog_item": null,
+      "platform": "pinterest",
+      "format": "Static pin 2:3, true size diagram (replaces the room mockup of BRAND.md P6)",
+      "hook": "Bilderwand mit Bergpostern: 50 × 70 und 30 × 40 cm im Grössenvergleich",
+      "angle": "The brand allows room mockups only as labelled, true-to-scale visualisations from licensed mockup sources; none exist. The honest size diagram (BRAND.md section 4, item 3) carries the same \"Bilderwand\" search intent.",
+      "script": [],
+      "caption": "Wie gross ist 50 × 70 cm wirklich? Die beiden Posterformate neben einem A4-Blatt und einem Meterstab, massstabgetreu. Beide passen in Standardrahmen. Höhenlinien-, Seetiefen- und Relief-Poster aus Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "hashtags": [],
+      "cta_url": "shop/",
+      "sound_note": null,
+      "status": "idea",
+      "asset": null,
+      "posted": null,
+      "metrics": null,
+      "variant_of": null,
+      "lang": "de",
+      "title": "Bilderwand mit Bergpostern: 50 × 70 und 30 × 40 cm im Grössenvergleich",
+      "description": "Wie gross ist 50 × 70 cm wirklich? Die beiden Posterformate neben einem A4-Blatt und einem Meterstab, massstabgetreu. Beide passen in Standardrahmen. Höhenlinien-, Seetiefen- und Relief-Poster aus Höhendaten © swisstopo. Niton ist unabhängig und steht in keiner Verbindung zu swisstopo.",
+      "board": "Bilderwand Ideen",
+      "target_path": "shop/",
+      "alt_text": "Massstabgetreue Skizze: zwei Posterumrisse 50 × 70 cm und 30 × 40 cm neben einem A4-Blatt und einem 1-m-Massstab.",
+      "pin_ready": false,
+      "notes": "Needs a size-diagram graphic (vector, own drawing). No room mockups, no AI rooms. Post only once the store is live: the pin link must open the product page. Replace target_path/cta_url with the absolute URL then."
+    }
+  ]
+}

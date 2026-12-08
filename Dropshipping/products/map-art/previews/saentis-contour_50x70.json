@@ -430,8 +430,8 @@
  "outputs": {
   "print_png": {
    "path": "out/saentis-contour_50x70.png",
-   "sha256": "58103e4459183c946eb521ab4994b3e8c7207f6b2e60a95c5dc657ebbc4ff797",
-   "bytes": 15387644,
+   "sha256": "f37499df71671cacb4139d92e862c235044b9485c659658a9c875b13849380dd",
+   "bytes": 15387642,
    "px": [
     6000,
     8362

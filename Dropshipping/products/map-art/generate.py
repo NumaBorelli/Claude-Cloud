@@ -100,7 +100,14 @@ def pkg_versions() -> dict:
 
 
 def srgb_icc() -> bytes:
-    return ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
+    """sRGB ICC profile with a fixed creation date. LittleCMS stamps the current time into the
+    header (bytes 24-35), which made every print file differ by a few bytes between runs. The
+    profile ID (bytes 84-99) is all zero, so no checksum inside the profile needs updating."""
+    icc = bytearray(ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes())
+    if any(icc[84:100]):
+        raise RuntimeError("sRGB profile carries a profile ID; the fixed date would invalidate it")
+    icc[24:36] = (2026).to_bytes(2, "big") + (1).to_bytes(2, "big") + (1).to_bytes(2, "big") + bytes(6)
+    return bytes(icc)
 
 
 def to_map_px(e, n, bbox, wpx, hpx):

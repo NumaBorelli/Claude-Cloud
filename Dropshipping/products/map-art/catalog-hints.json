@@ -139,7 +139,7 @@
      "dpi": 300,
      "map_scale": "1:19’500",
      "print_file": "products/map-art/out/eiger-moench-jungfrau-contour_50x70.png",
-     "print_sha256": "27cddac6c86dbafdc17c1e77d0e37b4b01e5035a1c4eaa81a005f3c0e559f437",
+     "print_sha256": "e1f5105f04909684a2d005f293c2cc7e34e8c30a32211229401a893b12b135e4",
      "pdf": "products/map-art/out/eiger-moench-jungfrau-contour_50x70.pdf",
      "sidecar": "products/map-art/previews/eiger-moench-jungfrau-contour_50x70.json"
     },
@@ -160,7 +160,7 @@
      "dpi": 300,
      "map_scale": "1:32’500",
      "print_file": "products/map-art/out/eiger-moench-jungfrau-contour_30x40.png",
-     "print_sha256": "a3b15a113efbe3329b5f81fe5ea804c715e5a950babd2f144da59c0f8730a869",
+     "print_sha256": "56c5fab55463ed256716aa84d1bcd9dc17d9ad310feb7fbc82ae35f67b5f6e17",
      "pdf": "products/map-art/out/eiger-moench-jungfrau-contour_30x40.pdf",
      "sidecar": "products/map-art/previews/eiger-moench-jungfrau-contour_30x40.json"
     }
@@ -320,7 +320,7 @@
      "dpi": 300,
      "map_scale": "1:19’500",
      "print_file": "products/map-art/out/eiger-moench-jungfrau-contour-midnight_50x70.png",
-     "print_sha256": "9f6b11558446aedd62666f58c82df6e17d19acedfc52455a2eb17d3d21e0cb81",
+     "print_sha256": "f7379197ca9da5c8b33a9350a3c4cbe68765d5efb77daf133c79f045d4c71bc1",
      "pdf": "products/map-art/out/eiger-moench-jungfrau-contour-midnight_50x70.pdf",
      "sidecar": "products/map-art/previews/eiger-moench-jungfrau-contour-midnight_50x70.json"
     },
@@ -341,7 +341,7 @@
      "dpi": 300,
      "map_scale": "1:32’500",
      "print_file": "products/map-art/out/eiger-moench-jungfrau-contour-midnight_30x40.png",
-     "print_sha256": "f94804a3dcf93e870216ae899929cf7a1e0707d839f4be97cf8c0e0350c9a0ac",
+     "print_sha256": "eea9083b2b1d0611fa67c34b15eb2d3b4de0b67204a03fea8e039c2e033aa534",
      "pdf": "products/map-art/out/eiger-moench-jungfrau-contour-midnight_30x40.pdf",
      "sidecar": "products/map-art/previews/eiger-moench-jungfrau-contour-midnight_30x40.json"
     }
@@ -472,6 +472,16 @@
     "named_review_only": {
      "path": "products/map-art/previews/named/pilatus-contour.webp",
      "note": "REVIEW ONLY: shows the place name in the title; do not publish before the Swissreg check"
+    },
+    "animation": {
+     "path": "products/map-art/previews/anim/pilatus-contour.mp4",
+     "px": [
+      1080,
+      1350
+     ],
+     "bytes": 629533,
+     "kind": "video",
+     "caption_de": "Animation: die Linien der Druckdatei werden nacheinander gezeichnet"
     }
    },
    "sizes": [
@@ -492,7 +502,7 @@
      "dpi": 300,
      "map_scale": "1:15’700",
      "print_file": "products/map-art/out/pilatus-contour_50x70.png",
-     "print_sha256": "587a14a8fe4d4866e6ae1165f8c48b7b1687dfb605bcaac2c0c6b08391545f2f",
+     "print_sha256": "1b5f1bf6a10a9ff95842eb4bf0f9614cd926e36fa8b96490ca7bda551c88f70e",
      "pdf": "products/map-art/out/pilatus-contour_50x70.pdf",
      "sidecar": "products/map-art/previews/pilatus-contour_50x70.json"
     },
@@ -513,7 +523,7 @@
      "dpi": 300,
      "map_scale": "1:26’200",
      "print_file": "products/map-art/out/pilatus-contour_30x40.png",
-     "print_sha256": "b9942f34967fe312770a388a95488b389ec7eed6653d4e6e47076f91305e17f7",
+     "print_sha256": "9dfb0431145546e23b0b753c4950a4e53272298152c541cf36738355d9b28037",
      "pdf": "products/map-art/out/pilatus-contour_30x40.pdf",
      "sidecar": "products/map-art/previews/pilatus-contour_30x40.json"
     }
@@ -642,6 +652,16 @@
     "named_review_only": {
      "path": "products/map-art/previews/named/saentis-contour.webp",
      "note": "REVIEW ONLY: shows the place name in the title; do not publish before the Swissreg check"
+    },
+    "animation": {
+     "path": "products/map-art/previews/anim/saentis-contour.mp4",
+     "px": [
+      1080,
+      1350
+     ],
+     "bytes": 475415,
+     "kind": "video",
+     "caption_de": "Animation: die Linien der Druckdatei werden nacheinander gezeichnet"
     }
    },
    "sizes": [
@@ -662,7 +682,7 @@
      "dpi": 300,
      "map_scale": "1:17’100",
      "print_file": "products/map-art/out/saentis-contour_50x70.png",
-     "print_sha256": "58103e4459183c946eb521ab4994b3e8c7207f6b2e60a95c5dc657ebbc4ff797",
+     "print_sha256": "f37499df71671cacb4139d92e862c235044b9485c659658a9c875b13849380dd",
      "pdf": "products/map-art/out/saentis-contour_50x70.pdf",
      "sidecar": "products/map-art/previews/saentis-contour_50x70.json"
     },
@@ -683,7 +703,7 @@
      "dpi": 300,
      "map_scale": "1:28’600",
      "print_file": "products/map-art/out/saentis-contour_30x40.png",
-     "print_sha256": "824a5f0c3bf6b30e343a296038add6e41048f328f80764f04e342344094ebcc9",
+     "print_sha256": "54916eb4e09fcab36b07e9931c38a7316d7ee46dd046a492f35f78a263e101fe",
      "pdf": "products/map-art/out/saentis-contour_30x40.pdf",
      "sidecar": "products/map-art/previews/saentis-contour_30x40.json"
     }
@@ -832,7 +852,7 @@
      "dpi": 300,
      "map_scale": "1:17’100",
      "print_file": "products/map-art/out/saentis-contour-alpengluehen_50x70.png",
-     "print_sha256": "89ac3b449355e14ae1cd13542cab87331d54f5174133cb3b61e0dfc0b6a218c0",
+     "print_sha256": "2bc546a8b469c03531cec3572051b5da0c743f022d27db58343c3a0c1a6e76a6",
      "pdf": "products/map-art/out/saentis-contour-alpengluehen_50x70.pdf",
      "sidecar": "products/map-art/previews/saentis-contour-alpengluehen_50x70.json"
     },
@@ -853,7 +873,7 @@
      "dpi": 300,
      "map_scale": "1:28’600",
      "print_file": "products/map-art/out/saentis-contour-alpengluehen_30x40.png",
-     "print_sha256": "a8dec7561cd7f58d6b8566cb774822a651347cdc40a396e795dd85fc360da8e6",
+     "print_sha256": "508cea476e440a217ac2978e4ef7e54d4393b88016c30571a1d982a0c51e2532",
      "pdf": "products/map-art/out/saentis-contour-alpengluehen_30x40.pdf",
      "sidecar": "products/map-art/previews/saentis-contour-alpengluehen_30x40.json"
     }
@@ -990,7 +1010,7 @@
       1080,
       1350
      ],
-     "bytes": 153146,
+     "bytes": 153508,
      "kind": "video",
      "caption_de": "Animation: die Linien der Druckdatei werden nacheinander gezeichnet"
     }
@@ -1013,7 +1033,7 @@
      "dpi": 300,
      "map_scale": "1:27’300",
      "print_file": "products/map-art/out/zugersee-depth_50x70.png",
-     "print_sha256": "8f95efbe7159733f11b6ec3f1682746cb00762599f346a0cdb61942d90b4d3c3",
+     "print_sha256": "dda6fe77cc38716c21189fb60ab7d27f87794cf06fa94cf27ae03fcd7ee1b0c5",
      "pdf": "products/map-art/out/zugersee-depth_50x70.pdf",
      "sidecar": "products/map-art/previews/zugersee-depth_50x70.json"
     },
@@ -1034,7 +1054,7 @@
      "dpi": 300,
      "map_scale": "1:48’500",
      "print_file": "products/map-art/out/zugersee-depth_30x40.png",
-     "print_sha256": "d1967cdfc98e70d53da59df7a733ee746f4b659d78008df12112cd9aeba20dec",
+     "print_sha256": "3153968db51daaa419ad18be6bc4cce4fdf95b3502cf345d9d7610cdccca8b2f",
      "pdf": "products/map-art/out/zugersee-depth_30x40.pdf",
      "sidecar": "products/map-art/previews/zugersee-depth_30x40.json"
     }
@@ -1162,6 +1182,16 @@
     "named_review_only": {
      "path": "products/map-art/previews/named/thunersee-depth.webp",
      "note": "REVIEW ONLY: shows the place name in the title; do not publish before the Swissreg check"
+    },
+    "animation": {
+     "path": "products/map-art/previews/anim/thunersee-depth.mp4",
+     "px": [
+      1080,
+      1350
+     ],
+     "bytes": 126288,
+     "kind": "video",
+     "caption_de": "Animation: die Linien der Druckdatei werden nacheinander gezeichnet"
     }
    },
    "sizes": [
@@ -1182,7 +1212,7 @@
      "dpi": 300,
      "map_scale": "1:40’900",
      "print_file": "products/map-art/out/thunersee-depth_50x70.png",
-     "print_sha256": "167bc0a77868530a513866c923c681ae92529f0a19259957275a1ed50d8ba811",
+     "print_sha256": "d213d4edac33b5c16ef7826693d6a4ddc6e44d9cee4b81f878e71d24557b5511",
      "pdf": "products/map-art/out/thunersee-depth_50x70.pdf",
      "sidecar": "products/map-art/previews/thunersee-depth_50x70.json"
     },
@@ -1203,7 +1233,7 @@
      "dpi": 300,
      "map_scale": "1:68’300",
      "print_file": "products/map-art/out/thunersee-depth_30x40.png",
-     "print_sha256": "2255022635e93c1eb9e371c05833783334b867d5eb76c009ffd747a766082461",
+     "print_sha256": "14e2d9ddca1a176239732af8cd1933628b5e1d77d96af1b386423a77cf038007",
      "pdf": "products/map-art/out/thunersee-depth_30x40.pdf",
      "sidecar": "products/map-art/previews/thunersee-depth_30x40.json"
     }
@@ -1332,7 +1362,7 @@
      "dpi": 300,
      "map_scale": "1:95’200",
      "print_file": "products/map-art/out/berner-oberland-relief_50x70.png",
-     "print_sha256": "c2e785b5d5b01eccb24877a846ce7dd036824c3675acf21be05874d86124c024",
+     "print_sha256": "9b7187def945626acfb11d2f3850ee300216e07acd35dc5e844321984625d330",
      "pdf": "products/map-art/out/berner-oberland-relief_50x70.pdf",
      "sidecar": "products/map-art/previews/berner-oberland-relief_50x70.json"
     },
@@ -1353,7 +1383,7 @@
      "dpi": 300,
      "map_scale": "1:158’800",
      "print_file": "products/map-art/out/berner-oberland-relief_30x40.png",
-     "print_sha256": "b20c159e61ba25e3425bbb27a27fa89dc0a33bedf727ad960183a2422b4bd8b0",
+     "print_sha256": "95f0485dae4d3921709cdec39e3185c7122fb65795d2131e54328adb9354015d",
      "pdf": "products/map-art/out/berner-oberland-relief_30x40.pdf",
      "sidecar": "products/map-art/previews/berner-oberland-relief_30x40.json"
     }
@@ -1470,7 +1500,7 @@
      "dpi": 300,
      "map_scale": "1:95’200",
      "print_file": "products/map-art/out/berner-oberland-relief-alpengluehen_50x70.png",
-     "print_sha256": "03ece01badb9d6b9d8aaca612c489d47bc6fddc4972664fc7b87f59d3e52d089",
+     "print_sha256": "28f7ce9232638ada22923ab78a074268d5f6e67d8e20f891fe57c3cb4c3053dd",
      "pdf": "products/map-art/out/berner-oberland-relief-alpengluehen_50x70.pdf",
      "sidecar": "products/map-art/previews/berner-oberland-relief-alpengluehen_50x70.json"
     },
@@ -1491,7 +1521,7 @@
      "dpi": 300,
      "map_scale": "1:158’800",
      "print_file": "products/map-art/out/berner-oberland-relief-alpengluehen_30x40.png",
-     "print_sha256": "0ba52af2c8ba4e88f7d6925dda38c82d78956d36e491b400b73bf51a08df9b63",
+     "print_sha256": "e23484a07a75c2f45e7428afc418823330cc5f8cdac5a223eba443c073c89767",
      "pdf": "products/map-art/out/berner-oberland-relief-alpengluehen_30x40.pdf",
      "sidecar": "products/map-art/previews/berner-oberland-relief-alpengluehen_30x40.json"
     }
