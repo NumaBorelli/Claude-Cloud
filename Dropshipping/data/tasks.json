@@ -69,6 +69,17 @@
       ]
     },
     {
+      "id": "niton-first-posts",
+      "title": "Watch, finish and post the first 10 Niton TikTok videos",
+      "area": "marketing",
+      "status": "open",
+      "requires_human": true,
+      "requires_authorization": false,
+      "why": "Twelve videos are rendered and passed the automated checks (data/content/niton.json). Posting is manual, because TikTok's API cannot post publicly without an audit. The first 10 videos of a store need a human watch before they go out.",
+      "how": "Render locally (node marketing/render.mjs --store niton --concept <id>) or run the render-content workflow with store \"niton\". Watch each video in full, then set its status to \"ready-to-post\". When posting from the phone: pick a sound from the Commercial Music Library, switch on \"Disclose post content > Your brand\", and use thumbnail.jpg and caption.txt. Keep the schedule in post_order/schedule_day, with variants of the same body at least 48 h apart. Once the store is live, set the bio link, the absolute cta_url and cta_text \"Link in der Bio\", then re-render the unposted concepts. Record the metrics at 48 h and 7 days.",
+      "blocks": []
+    },
+    {
       "id": "github-safety-settings",
       "title": "Set the GitHub Actions spending limit to $0 and turn on two-factor authentication",
       "area": "infra",
