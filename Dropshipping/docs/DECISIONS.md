@@ -52,3 +52,22 @@ Newest entries go at the bottom. Each entry gives the decision, the evidence beh
   - Uptime: UptimeRobot free (commercial use allowed) plus an Actions health check.
   - Recurring reasoning: Claude cloud scheduled tasks, so no token sits in the public repo.
   - Domains: provider subdomains only (no legitimate free custom domain was found).
+
+## D7: Launch scope. Switzerland only, sole proprietorship, Stripe Checkout (2026-12-08)
+
+- **Decision:**
+  - The owner operates as an (initially unregistered) sole proprietor (*Einzelunternehmen*), with store brands as trading names.
+  - Stores sell to Switzerland only at launch, with German-first legal pages.
+  - Checkout is Stripe Checkout Sessions created by a free Cloudflare Worker: prices are looked up on the server, and the hosted Stripe page takes cards and wallets, plus TWINT once the store is live and approved. Stripe Payment Links are the fallback.
+  - Typical orders are designed to stay at or below about CHF 62 including shipping, so no Swiss import VAT or carrier clearance fee reaches the customer. Above that, the cart shows an import-charge notice.
+  - Cookieless GoatCounter needs no consent banner on CH-only stores, only a privacy-notice entry and an opt-out.
+- **Evidence:** `research/legal/` (statutes quoted from fedlex; Stripe CH pricing and TWINT requirements re-checked):
+  - No fixed fees anywhere: Stripe CH charges 2.9% + CHF 0.30 per Swiss card.
+  - A GmbH needs CHF 20k capital.
+  - Selling to the EU adds paid representatives (GPSR responsible person, GDPR Art. 27), IOSS, a statutory withdrawal right with an online withdrawal button from 19.6.2026, and consent banners.
+- **Rejected:**
+  - PayPal cart upload (deprecated, and prices can be tampered with).
+  - Payrexx (prohibits dropshipping).
+  - SumUp (not designed for delivery more than 7 days after payment).
+  - wallee and Datatrans (fixed fees).
+- **Revisit:** EU expansion once a CH store has proven demand. Commercial-register entry and VAT become mandatory at CHF 100k turnover.

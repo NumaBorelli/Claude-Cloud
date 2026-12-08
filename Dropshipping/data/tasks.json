@@ -22,20 +22,20 @@
       "requires_human": true,
       "requires_authorization": true,
       "why": "Swiss law (UWG Art. 3 para. 1 lit. s) requires online sellers to show a clear identity and address. The owner provides their details as the legal operator.",
-      "how": "To be documented by the legal research (see research/legal/).",
+      "how": "Decide which postal address to publish: home or a business address, not a P.O. box (research/legal/legal-operator-memo.md). Then add the GitHub secret OPERATOR_JSON: {legal_name, street, postal_code, city, country, email, phone?, legal_form?}. It is used only at build time and never committed.",
       "blocks": [
         "any store leaving preview mode"
       ]
     },
     {
       "id": "payment-provider-account",
-      "title": "Open a payment provider account",
+      "title": "Open a Stripe account as a sole proprietor",
       "area": "payments",
       "status": "open",
       "requires_human": true,
       "requires_authorization": true,
       "why": "Opening a payment account means accepting the provider's contract, so the owner must do it personally. The provider is chosen in research/legal/.",
-      "how": "To be documented by the payments research.",
+      "how": "Use a CHF IBAN in your own name and complete identity verification. Set the public business details (terms and privacy URLs), the statement descriptor and email receipts. Request TWINT only after the first store is live. Keys go into Cloudflare Worker secrets, never into the repo. See research/legal/payments.md.",
       "blocks": [
         "checkout",
         "any store leaving preview mode"
@@ -49,7 +49,7 @@
       "requires_human": true,
       "requires_authorization": true,
       "why": "Ordering from suppliers creates financial obligations and needs an account that accepts the platform's terms.",
-      "how": "To be documented by the supplier research (see research/suppliers/).",
+      "how": "CJdropshipping (free account plus API key, stored as a GitHub secret) and Gelato for print-on-demand. See research/suppliers/platforms.md.",
       "blocks": [
         "order fulfilment",
         "official supplier product images"
@@ -63,7 +63,7 @@
       "requires_human": true,
       "requires_authorization": false,
       "why": "Posting content needs an account owned by the account holder, within TikTok's age rules. Content is prepared automatically.",
-      "how": "To be documented by the marketing research (see research/marketing/).",
+      "how": "Create a TikTok Business Account: it gets a bio link at any follower count and uses only the Commercial Music Library. Switch on the 'Your brand' disclosure on every promotional post. See research/legal/platform-terms.md and research/marketing/tiktok-organic-playbook.md.",
       "blocks": [
         "publishing marketing content"
       ]
@@ -142,6 +142,70 @@
       "how": "The coordinator prepares the task prompts; the owner approves creating them (Claude Code /schedule).",
       "blocks": [
         "continuous research"
+      ]
+    },
+    {
+      "id": "ahv-self-employed",
+      "title": "Clarify AHV status: register as self-employed with the cantonal compensation office, or confirm the side-income rule (net up to CHF 2,500/year) applies",
+      "area": "legal",
+      "status": "open",
+      "requires_human": true,
+      "requires_authorization": true,
+      "why": "Self-employment income is subject to AHV contributions; the side-income exemption only applies under the AHVV 19 conditions.",
+      "how": "See research/legal/legal-operator-memo.md.",
+      "blocks": [
+        "any store going live"
+      ]
+    },
+    {
+      "id": "bookkeeping-tax",
+      "title": "Set up simple bookkeeping (income and expenses, kept 10 years) and declare the income in the tax return",
+      "area": "legal",
+      "status": "open",
+      "requires_human": true,
+      "requires_authorization": false,
+      "why": "Sole proprietors must keep records (OR 957 para. 2) and are taxed on the profit. The dashboard will export order and cost data to help.",
+      "how": "See research/legal/legal-operator-memo.md.",
+      "blocks": []
+    },
+    {
+      "id": "sample-orders",
+      "title": "Order one sample of each product before listing it (costs money; needs your approval per product)",
+      "area": "supplier",
+      "status": "open",
+      "requires_human": true,
+      "requires_authorization": true,
+      "why": "Checks quality and the real delivery time to CH, and gives original product photos and video footage. No supplier grants image rights by default.",
+      "how": "The product agents will list the exact variant and supplier URL per product in data/products.json.",
+      "blocks": [
+        "listing a product as available",
+        "original product photos"
+      ]
+    },
+    {
+      "id": "trademark-check",
+      "title": "Confirm the trademark search for each store name before launch",
+      "area": "legal",
+      "status": "open",
+      "requires_human": true,
+      "requires_authorization": false,
+      "why": "A store name that collides with a registered mark creates legal risk (MSchG).",
+      "how": "Search swissreg.ch and the EUIPO eSearch for each proposed brand name; the brand agents pre-check and list the results.",
+      "blocks": [
+        "store launch"
+      ]
+    },
+    {
+      "id": "test-purchase",
+      "title": "Run a Stripe test-mode purchase, then one real purchase and refund it, per store",
+      "area": "payments",
+      "status": "open",
+      "requires_human": true,
+      "requires_authorization": true,
+      "why": "Checkout is only 'tested' after a real end-to-end payment and refund (launch gate).",
+      "how": "See research/legal/launch-gate.md.",
+      "blocks": [
+        "store going live"
       ]
     }
   ]
