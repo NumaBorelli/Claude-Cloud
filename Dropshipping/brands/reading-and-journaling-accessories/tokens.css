@@ -1,0 +1,244 @@
+/*
+ * LESEMOND design tokens (brand kit for the reading-and-journaling-accessories store).
+ * Mirrors tokens.json. Variable names match stores/_template/src/styles/tokens.css, so a fork
+ * can replace its tokens.css with this file (then point the font URLs at public/fonts/).
+ *
+ * Contrast: every text pair below meets WCAG 2.2 AA (4.5:1) on bg, surface and surface-2 in both
+ * themes; UI borders and focus rings meet 3:1 (73 pairs checked on 2026-12-08, 0 failures).
+ * Re-check if you change a value.
+ *
+ * Fonts: self-hosted, SIL OFL 1.1 (fonts/OFL-*.txt). Never load them from a CDN.
+ * Font URLs are relative to this file (brand kit layout: ./fonts/). In a store, use ../fonts/ or
+ * the base-path-aware URL your build produces.
+ */
+
+/* ---- Fonts (latin subset; covers German, French, Italian, CHF, en dash, guillemets) ---- */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/instrument-serif-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/instrument-serif-latin-400-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/literata-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Literata';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/literata-latin-400-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/literata-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Metric-matched local fallbacks: reduce layout shift while the web fonts load (tuned for Georgia). */
+@font-face {
+  font-family: 'Literata Fallback';
+  src: local('Georgia');
+  size-adjust: 107.4%;
+  ascent-override: 109.6%;
+  descent-override: 28.7%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Instrument Serif Fallback';
+  src: local('Georgia');
+  size-adjust: 75.8%;
+  ascent-override: 130.7%;
+  descent-override: 40.9%;
+  line-gap-override: 0%;
+}
+
+:root {
+  color-scheme: light;
+
+  /* ---- Colour: light theme "Papier" (default) ---- */
+  --color-bg: #f4eee3;            /* Papier: page background */
+  --color-surface: #fbf8f2;       /* Seite: cards, drawers, inputs */
+  --color-surface-2: #ebe3d4;     /* Vorsatzpapier: wells, table stripes */
+  --color-text: #1f1b2d;          /* Nachttinte */
+  --color-muted: #5a5269;         /* Daemmerung: secondary text */
+  --color-text-muted: var(--color-muted); /* template alias */
+  --color-border: #ddd2c0;
+  --color-border-strong: #857a66; /* inputs and other UI boundaries (3:1) */
+  --color-accent: #8a2846;        /* Lesebaendchen (ribbon berry): primary buttons, links */
+  --color-accent-hover: #6e1d37;
+  --color-accent-contrast: #ffffff;
+  --color-accent-soft: #f4e1e6;
+  --color-link: #8a2846;
+  --color-focus: #3949ab;
+  --color-highlight: #f5df9e;     /* Textmarker swipe behind 1-3 words; ink text only */
+  --color-moon: #e9c46a;          /* Mondgold: decorative on paper, text only on night surfaces */
+  --color-ink: #1f1b2d;           /* fixed: night bands in the light theme */
+  --color-paper: #f3ede2;         /* fixed: text on night bands */
+  --color-success: #2c6a3f;
+  --color-danger: #b0281c;
+  --color-notice-bg: #f8e7b5;     /* preview banner, import-charge notice */
+  --color-notice-text: #463606;
+  --color-notice-border: #d9b54f;
+  --color-placeholder-bg: #f5df9e;
+  --color-overlay: rgb(22 19 31 / 0.55);
+
+  /* Vibe tabs (chip/tab backgrounds only, always with --color-ink text) */
+  --color-vibe-herzklopfen: #ebb9c5;
+  --color-vibe-kuschelkapitel: #f1d58f;
+  --color-vibe-fernweh: #bbd5e1;
+  --color-vibe-nachtschicht: #c9bee6;
+  --color-vibe-tinte-und-tweed: #c2cda8;
+
+  /* Image fallback (template): a hue per product, set inline as --fallback-hue */
+  --fallback-saturation: 24%;
+  --fallback-light: 88%;
+  --fallback-ink-light: 28%;
+
+  /* ---- Typography ---- */
+  --font-display: 'Instrument Serif', 'Instrument Serif Fallback', Georgia, 'Times New Roman', serif;
+  --font-body: 'Literata', 'Literata Fallback', Georgia, 'Times New Roman', serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-prose: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --text-2xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  --text-3xl: clamp(2.25rem, 1.6rem + 3vw, 3.5rem);
+  --text-hero: clamp(2.75rem, 1.7rem + 5vw, 5.5rem);
+  --leading-display: 1.05;
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-body: 1.6;
+  --weight-regular: 400;
+  --weight-medium: 600;   /* Literata ships 400 and 600 here; 500 maps to 600 */
+  --weight-semibold: 600;
+  --tracking-caps: 0.12em;
+
+  /* ---- Spacing (4 px base) ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-section: clamp(3.5rem, 2.25rem + 5vw, 7rem);
+
+  /* ---- Layout ---- */
+  --width-page: 72rem;
+  --width-prose: 40rem;
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --header-height: 4rem;
+  --card-min: 15rem;
+  --image-ratio: 4 / 5;
+  --cover-ratio: 2 / 3;
+
+  /* ---- Shape and depth ---- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-book: 3px 12px 12px 3px;  /* product and vibe cards read as book covers (spine left) */
+  --radius-tab: 8px 8px 0 0;         /* sticky-note tabs */
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --shadow-sm: 0 1px 2px rgb(31 27 45 / 0.08);
+  --shadow-md: 0 6px 18px rgb(31 27 45 / 0.10);
+  --shadow-lg: 0 22px 50px rgb(31 27 45 / 0.22);
+  --shadow-spine: inset 5px 0 0 rgb(31 27 45 / 0.10);
+  --shadow-lamp: 0 0 90px 10px rgb(233 196 106 / 0.22); /* warm glow, night bands only */
+
+  /* ---- Motion: "page turn", calm and short ---- */
+  --duration-fast: 140ms;
+  --duration-base: 260ms;
+  --duration-slow: 480ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-page: cubic-bezier(0.3, 0.7, 0.2, 1);
+
+  /* ---- Layers ---- */
+  --z-header: 20;
+  --z-drawer: 50;
+}
+
+/* ---- Night theme: system dark mode, and .theme-night bands (hero, footer) in the light theme ---- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-bg: #16131f;
+    --color-surface: #1f1b2d;
+    --color-surface-2: #2a253b;
+    --color-text: #f3ede2;
+    --color-muted: #b8afc6;
+    --color-border: #3a3450;
+    --color-border-strong: #7a7096;
+    --color-accent: #e9c46a;
+    --color-accent-hover: #f2d68e;
+    --color-accent-contrast: #1f1b2d;
+    --color-accent-soft: #3a3122;
+    --color-link: #f0cf7e;
+    --color-focus: #f2d68e;
+    --color-highlight: #4b3a5c;
+    --color-success: #86d39c;
+    --color-danger: #ff9a8f;
+    --color-notice-bg: #3a2f10;
+    --color-notice-text: #fbe7ae;
+    --color-notice-border: #7a6320;
+    --color-placeholder-bg: #4b3a5c;
+    --color-overlay: rgb(0 0 0 / 0.6);
+    --fallback-saturation: 16%;
+    --fallback-light: 22%;
+    --fallback-ink-light: 80%;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-md: 0 6px 18px rgb(0 0 0 / 0.45);
+    --shadow-lg: 0 22px 50px rgb(0 0 0 / 0.6);
+    --shadow-spine: inset 5px 0 0 rgb(0 0 0 / 0.35);
+  }
+}
+
+.theme-night {
+  color-scheme: dark;
+  --color-bg: #16131f;
+  --color-surface: #1f1b2d;
+  --color-surface-2: #2a253b;
+  --color-text: #f3ede2;
+  --color-muted: #b8afc6;
+  --color-text-muted: var(--color-muted);
+  --color-border: #3a3450;
+  --color-border-strong: #7a7096;
+  --color-accent: #e9c46a;
+  --color-accent-hover: #f2d68e;
+  --color-accent-contrast: #1f1b2d;
+  --color-accent-soft: #3a3122;
+  --color-link: #f0cf7e;
+  --color-focus: #f2d68e;
+  --color-highlight: #4b3a5c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}

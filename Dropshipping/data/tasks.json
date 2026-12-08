@@ -43,13 +43,13 @@
     },
     {
       "id": "supplier-account",
-      "title": "Open a supplier / dropshipping platform account",
+      "title": "Open free Gelato and CJdropshipping accounts (Gelato first: the map-art store launches first)",
       "area": "supplier",
       "status": "open",
       "requires_human": true,
       "requires_authorization": true,
       "why": "Ordering from suppliers creates financial obligations and needs an account that accepts the platform's terms.",
-      "how": "CJdropshipping (free account plus API key, stored as a GitHub secret) and Gelato for print-on-demand. See research/suppliers/platforms.md.",
+      "how": "Gelato: read the Swiss base prices, shipping and production country per poster size, and whether its invoice carries 8.1% Swiss VAT. Each poster size is listed only if product + shipping incl. VAT <= CHF 20.13 (30x40) or CHF 31.95 (50x70). CJdropshipping (for crafts, later): CH shipping per SKU, one-parcel consolidation, and the cost and minimums of the DE/FR/IT safety-insert service. See research/suppliers/platforms.md.",
       "blocks": [
         "order fulfilment",
         "official supplier product images"
@@ -57,7 +57,7 @@
     },
     {
       "id": "tiktok-accounts",
-      "title": "Create TikTok accounts for the stores (or decide not to)",
+      "title": "Create two TikTok Business Accounts (map-art store, craft-kit store) and a Pinterest business account for map art",
       "area": "marketing",
       "status": "open",
       "requires_human": true,
@@ -176,7 +176,7 @@
       "requires_human": true,
       "requires_authorization": true,
       "why": "Checks quality and the real delivery time to CH, and gives original product photos and video footage. No supplier grants image rights by default.",
-      "how": "The product agents will list the exact variant and supplier URL per product in data/products.json.",
+      "how": "Estimated budget: craft kits about CHF 50-75, reading-bundle parts about CHF 20-40, one Gelato test print about CHF 15-30 (research/reviews/niche-review.md). Before buying craft samples, check own-brand kits at Lidl/Aldi Suisse, Flying Tiger, Pipoo, Migros, Coop, Galaxus and Craftinglove in a browser (review R6).",
       "blocks": [
         "listing a product as available",
         "original product photos"
@@ -190,7 +190,7 @@
       "requires_human": true,
       "requires_authorization": false,
       "why": "A store name that collides with a registered mark creates legal risk (MSchG).",
-      "how": "Search swissreg.ch and the EUIPO eSearch for each proposed brand name; the brand agents pre-check and list the results.",
+      "how": "Search swissreg.ch and the EUIPO eSearch for each store name, AND for every peak and lake name used in poster titles (classes 16, 20, 27). 'Matterhorn' is a registered mark of Zermatt Tourismus.",
       "blocks": [
         "store launch"
       ]
@@ -207,6 +207,28 @@
       "blocks": [
         "store going live"
       ]
+    },
+    {
+      "id": "swisstopo-confirmation",
+      "title": "Optional: email swisstopo (geodata@swisstopo.ch) to confirm swissBATHY3D falls under the open-data terms for commercial prints",
+      "area": "legal",
+      "status": "open",
+      "requires_human": true,
+      "requires_authorization": false,
+      "why": "The terms cover commercial use, but the swissBATHY3D sample data is marked 'for test purposes only'. A written confirmation removes the remaining doubt.",
+      "how": "See research/reviews/niche-review.md, map-art legality section.",
+      "blocks": []
+    },
+    {
+      "id": "eu-expansion-decision",
+      "title": "Decide in advance whether a working Swiss test would justify paid EU set-up costs for DACH (EU representatives, IOSS intermediary)",
+      "area": "legal",
+      "status": "open",
+      "requires_human": true,
+      "requires_authorization": true,
+      "why": "Most German-language TikTok reach is in DE/AT. Serving it means fixed costs, which conflict with the CHF 0 rule (D7/D8).",
+      "how": "Revisit after 8 weeks of crafts data. See research/legal/store-compliance-ch-eu.md, part B.",
+      "blocks": []
     }
   ]
 }

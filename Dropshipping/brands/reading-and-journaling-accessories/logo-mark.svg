@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t">
+  <title id="t">Lesemond</title>
+  <!-- Lesemond compact mark and favicon: a ribbon bookmark (Lesebaendchen) with a crescent moon
+       cut out of it, on a night-ink book cover. Pure shapes, no font. Works down to 16 px.
+       Colours: ink #1F1B2D, moon gold #E9C46A (see tokens.json). -->
+  <rect width="64" height="64" rx="14" fill="#1F1B2D"/>
+  <path fill="#E9C46A" fill-rule="evenodd" d="M18.5 0H45.5V56L32 45.5L18.5 56Z M40.72 27.02A9.4 9.4 0 1 1 31.06 14.15A8.08 8.08 0 0 0 40.72 27.02Z"/>
+</svg>

@@ -63,7 +63,10 @@
         "Design IP: florals/abstracts only, no characters",
         "No German retail price collected (search budget exhausted)",
         "Red list (legal research A10): warnings for the sharp needle or tool must be in German, French and Italian unless symbols suffice (PrSV Art. 8); print them on our own insert.",
-        "Red list #4 and #8: adults-only positioning, never a children's activity; choose kits without glue or other chemical mixtures."
+        "Red list #4 and #8: adults-only positioning, never a children's activity; choose kits without glue or other chemical mixtures.",
+        "Listing gate (cross-review research/reviews/niche-review.md): verified product + shipping cost to CH must be <= CHF 14.59 (35% floor after fees and allowances).",
+        "Plan a 12% returns/defects/lost-parcel allowance for the first 3 months (cross-review), not 8%.",
+        "Launch gate: DE/FR/IT safety insert in every parcel (PrSV Art. 8); the supplier insert service (cost, minimums) is unverified."
       ],
       "supplier_offers": [
         {
@@ -95,6 +98,116 @@
           "orders": 36,
           "checked": "2026-12-08",
           "notes": "indicative public listing (search-results page, prices shown in CHF to a Swiss visitor; 'free shipping' badge; shipping to CH, cost and days not verified on a product page). 'Lemon Town' kit with frame."
+        }
+      ],
+      "rejection_reason": null
+    },
+    {
+      "id": "punch-needle-starter-plus-coaster-bundle",
+      "name": "Punch-needle starter kit + coaster kit (bundle)",
+      "niche": "adult-slow-craft-kits",
+      "store": null,
+      "status": "selected",
+      "summary": "Bundle of the punch-needle starter kit and a coaster kit: a first project plus a \"second project\" follow-up, shipped as one parcel.",
+      "why": "Cross-review swap for the standalone coaster kit: 49% base margin, 39% under both stresses, stays below the CHF 62 import threshold.",
+      "target_price": {
+        "amount": 39.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 6.5,
+        "shipping": 4.5,
+        "currency": "CHF",
+        "basis": "Cross-review estimate (research/reviews/niche-review.md, section 4.2): sum of both indicative listings; one-parcel shipping unverified."
+      },
+      "est_gross_margin_pct": 49,
+      "scores": {
+        "demand": 4,
+        "competition": 3,
+        "margin": 3,
+        "organic_marketing": 5,
+        "shipping_feasibility": 4,
+        "risk": 3,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "Galaxus: Folia punch needle set CHF 16.50.",
+          "source": "https://www.galaxus.ch/en/s2/product/folia-punch-needle-set-needlework-sets-12933417",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Galaxus: Figured'Art punch needle kit 'Pretty Blue Whale' CHF 19.70.",
+          "source": "https://www.galaxus.ch/en/s5/product/figuredart-punch-needle-kit-pretty-blue-whale-craft-sets-42063932",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Manor: DMC punch needle kit 'Panda Patrick' CHF 27.95 (page fetched by research sub-agent).",
+          "source": "https://www.manor.ch/de/p/10002335760",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "AliExpress punch needle kits CHF 5.49-12.69, sold counts 24-36 per listing (fragmented, quality unproven).",
+          "source": "https://www.aliexpress.com/w/wholesale-punch-needle-kit.html",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Etsy SS26: beginner needlepoint kit searches +175%; 'Soft Stitch Era'.",
+          "source": "https://community.etsy.com/forum/etsy-success-300/topic/etsy-insights-explore-the-trends-shaping-spring-and-summer-2026-165859/",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Both items must ship as one parcel from one supplier (unverified).",
+        "Listing gate: product + shipping <= CHF 21.09 (reviewer formula at CHF 39.90, 35% floor).",
+        "Plan a 12% allowance for the first 3 months.",
+        "Launch gate: DE/FR/IT safety insert (PrSV Art. 8)."
+      ],
+      "supplier_offers": [
+        {
+          "supplier": "aliexpress-direct",
+          "url": "https://www.aliexpress.com/w/wholesale-punch-needle-kit.html",
+          "price": 5.75,
+          "currency": "CHF",
+          "shipping_cost": null,
+          "shipping_days": null,
+          "ships_to": [
+            "CH"
+          ],
+          "rating": null,
+          "orders": 27,
+          "checked": "2026-12-08",
+          "notes": "indicative public listing (search-results page, prices shown in CHF to a Swiss visitor; 'free shipping' badge; shipping to CH, cost and days not verified on a product page). GATYZTORY floral kit incl. hoop, tool and yarn."
+        },
+        {
+          "supplier": "aliexpress-direct",
+          "url": "https://www.aliexpress.com/w/wholesale-punch-needle-kit.html",
+          "price": 12.69,
+          "currency": "CHF",
+          "shipping_cost": null,
+          "shipping_days": null,
+          "ships_to": [
+            "CH"
+          ],
+          "rating": null,
+          "orders": 36,
+          "checked": "2026-12-08",
+          "notes": "indicative public listing (search-results page, prices shown in CHF to a Swiss visitor; 'free shipping' badge; shipping to CH, cost and days not verified on a product page). 'Lemon Town' kit with frame."
+        },
+        {
+          "supplier": "aliexpress-direct",
+          "url": "https://www.aliexpress.com/w/wholesale-punch-needle-kit.html",
+          "price": 2.35,
+          "currency": "CHF",
+          "shipping_cost": null,
+          "shipping_days": null,
+          "ships_to": [
+            "CH"
+          ],
+          "rating": 4.3,
+          "orders": 162,
+          "checked": "2026-12-08",
+          "notes": "indicative public listing (search-results page, prices shown in CHF to a Swiss visitor; 'free shipping' badge; shipping to CH, cost and days not verified on a product page). Coaster kit."
         }
       ],
       "rejection_reason": null
@@ -159,7 +272,10 @@
         "Some listings are written for children: rewrite for adults only",
         "Swiss branded kits at CHF 15.70-16.45 cap the price",
         "Red list (legal research A10): warnings for the sharp needle or tool must be in German, French and Italian unless symbols suffice (PrSV Art. 8); print them on our own insert.",
-        "Red list #4 and #8: adults-only positioning, never a children's activity; choose kits without glue or other chemical mixtures."
+        "Red list #4 and #8: adults-only positioning, never a children's activity; choose kits without glue or other chemical mixtures.",
+        "Listing gate (cross-review research/reviews/niche-review.md): verified product + shipping cost to CH must be <= CHF 10.27 (35% floor after fees and allowances).",
+        "Plan a 12% returns/defects/lost-parcel allowance for the first 3 months (cross-review), not 8%.",
+        "Launch gate: DE/FR/IT safety insert in every parcel (PrSV Art. 8); the supplier insert service (cost, minimums) is unverified."
       ],
       "supplier_offers": [
         {
@@ -189,7 +305,7 @@
       "summary": "Three beginner kits in one box (progressive difficulty) with a German video course; the order-value lifter.",
       "why": "Lifts order value to ~CHF 40 while staying below the ~CHF 62 import-VAT line; 'three evenings, three pieces' is a series format for content.",
       "target_price": {
-        "amount": 39.9,
+        "amount": 44.9,
         "currency": "CHF"
       },
       "est_unit_cost": {
@@ -198,7 +314,7 @@
         "currency": "CHF",
         "basis": "Product: 3 x CHF 4.50 (see single kit). Shipping is an estimate (no CH shipping quote retrieved): CHF 3.50 up to ~150 g, 4.50 up to ~300 g, 6.00 up to ~600 g, 7.00 for ~0.6-0.9 kg, 0.50 extra for an add-on in a consolidated parcel; replace with the CJ calculator value per SKU. Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
       },
-      "est_gross_margin_pct": 41,
+      "est_gross_margin_pct": 47,
       "scores": {
         "demand": 4,
         "competition": 3,
@@ -229,7 +345,10 @@
         "Items must ship as one parcel (CJ consolidation); separate AliExpress sellers would mean several parcels",
         "Same IP and quality risks as the single kit",
         "Red list (legal research A10): warnings for the sharp needle or tool must be in German, French and Italian unless symbols suffice (PrSV Art. 8); print them on our own insert.",
-        "Red list #4 and #8: adults-only positioning, never a children's activity; choose kits without glue or other chemical mixtures."
+        "Red list #4 and #8: adults-only positioning, never a children's activity; choose kits without glue or other chemical mixtures.",
+        "Repriced 39.90 -> 44.90 by cross-review (41% base / 30% under stress at 39.90; 47% / 36% at 44.90). Listing gate: product + shipping <= CHF 23.79 (reviewer formula: 0.65*price - Stripe fee - CHF 0.20 disputes - 8% allowance); must arrive as one parcel.",
+        "Plan a 12% returns/defects/lost-parcel allowance for the first 3 months (cross-review), not 8%.",
+        "Launch gate: DE/FR/IT safety insert in every parcel (PrSV Art. 8); the supplier insert service (cost, minimums) is unverified."
       ],
       "supplier_offers": [],
       "rejection_reason": null
@@ -360,7 +479,7 @@
       "name": "Punch needle coaster kit (set of coasters)",
       "niche": "adult-slow-craft-kits",
       "store": null,
-      "status": "selected",
+      "status": "candidate",
       "summary": "Small punch-needle project that makes a set of coasters; gift-friendly entry product.",
       "why": "Quick first project; cheap; good gift for Mother's Day. Promoted to selected as the store's fourth product after the needle minder moved to candidate (red list); no Swiss retail price was collected, so the CHF 19.90 price is set level with the entry embroidery kit.",
       "target_price": {
@@ -394,7 +513,8 @@
         "No Swiss retail price evidence",
         "Low price may signal low quality",
         "Red list (legal research A10): warnings for the sharp needle or tool must be in German, French and Italian unless symbols suffice (PrSV Art. 8); print them on our own insert.",
-        "Red list #4 and #8: adults-only positioning, never a children's activity; choose kits without glue or other chemical mixtures."
+        "Red list #4 and #8: adults-only positioning, never a children's activity; choose kits without glue or other chemical mixtures.",
+        "Cross-review: standalone costs more than a complete Folia set (CHF 16.50); sold only as part of punch-needle-starter-plus-coaster-bundle."
       ],
       "supplier_offers": [
         {
@@ -665,7 +785,7 @@
       "name": "Padded quilted book sleeve (sized for German paperbacks)",
       "niche": "reading-and-journaling-accessories",
       "store": null,
-      "status": "selected",
+      "status": "candidate",
       "summary": "Quilted fabric sleeve with batting and zip/snap, inner size stated for German Taschenbuch and Klappenbroschur formats.",
       "why": "Hero product: protects books in the bag, highly visual (slide-in, pattern reveal); low AliExpress saturation (max ~137 sold per listing).",
       "target_price": {
@@ -723,7 +843,9 @@
       "risks": [
         "Wrong inner size is the main return driver: state dimensions per book format",
         "Stitching and batting quality vary",
-        "Fabric prints may copy Etsy makers; no book/author/franchise prints (publishers license these)"
+        "Fabric prints may copy Etsy makers; no book/author/franchise prints (publishers license these)",
+        "Listing gate (cross-review research/reviews/niche-review.md): verified product + shipping cost to CH must be <= CHF 12.58 (35% floor after fees and allowances).",
+        "Cross-review: bundle part / add-on only (never sold alone); falls below the 35% floor standalone. Must not be checkable out without a main item (addon_only)."
       ],
       "supplier_offers": [
         {
@@ -749,7 +871,7 @@
       "name": "Wooden thumb page holder",
       "niche": "reading-and-journaling-accessories",
       "store": null,
-      "status": "selected",
+      "status": "candidate",
       "summary": "Wooden ring that holds a book open with one thumb; offered in 2 sizes; sold as add-on and in bundles.",
       "why": "Best 2-second demo in the niche ('read one-handed, coffee in the other'); traffic hook for the bundles.",
       "target_price": {
@@ -793,7 +915,8 @@
         "Saturated commodity",
         "Thumb sizes vary",
         "Cheap wood may splinter",
-        "Do not use the brand name 'Thumb Thing'"
+        "Do not use the brand name 'Thumb Thing'",
+        "Cross-review: bundle part / add-on only (never sold alone); falls below the 35% floor standalone. Must not be checkable out without a main item (addon_only)."
       ],
       "supplier_offers": [
         {
@@ -858,7 +981,9 @@
         "Bookmarks must be flexible magnetic-sheet type, not small neodymium magnets (red list A10 #4); no child-oriented motifs",
         "Above CHF 62 only if combined with other items: the cart needs the import-charge notice (legal research A9)",
         "Needs one consolidated parcel (CJ); four AliExpress sellers would mean four parcels",
-        "Landed cost unverified until samples and CJ quotes exist"
+        "Landed cost unverified until samples and CJ quotes exist",
+        "Listing gate (cross-review research/reviews/niche-review.md): verified product + shipping cost to CH must be <= CHF 23.79 (35% floor after fees and allowances).",
+        "Plan a 12% returns/defects/lost-parcel allowance for the first 3 months (cross-review), not 8%."
       ],
       "supplier_offers": [],
       "rejection_reason": null
@@ -937,7 +1062,7 @@
       "name": "Leather refillable travel journal (A6 or standard)",
       "niche": "reading-and-journaling-accessories",
       "store": null,
-      "status": "selected",
+      "status": "shortlisted",
       "summary": "Cowhide cover with elastic band and refill inserts; journaling hero product.",
       "why": "Etsy says traveler journal searches doubled; 'set up my journal' content. Selected as the store's fourth product (highest margin of the remaining candidates, 4,000+ sold at 4.9 on the supplier side) on condition that a Swiss or German retail price check confirms the CHF 34.90 target before listing.",
       "target_price": {
@@ -976,7 +1101,9 @@
         "No Swiss or German retail price collected: target price unvalidated",
         "'Traveler's Notebook' is reportedly a trademark of Traveler's Company (unverified here): never use it in titles",
         "Leather smell and stitching vary",
-        "Skin-contact leather: ask the supplier for a chromium VI test report; whether Swiss chemical rules require one is a question for the legal agent"
+        "Skin-contact leather: ask the supplier for a chromium VI test report; whether Swiss chemical rules require one is a question for the legal agent",
+        "Listing gate (cross-review research/reviews/niche-review.md): verified product + shipping cost to CH must be <= CHF 19.43 (35% floor after fees and allowances).",
+        "Demoted by cross-review: listing has 4,000+ sales (fails the saturation test); no Swiss price anchor."
       ],
       "supplier_offers": [
         {
@@ -1372,7 +1499,10 @@
         "No Swiss cross or coat of arms in designs",
         "Made-to-order: returns only for defects (state clearly)",
         "No 'Swiss made', 'printed in Switzerland', Swiss-cross or similar origin claims in titles or ads (coordinator rule; MSchG Art. 47, UWG Art. 3, legal research A8); place names such as 'Matterhorn' describe the motif only.",
-        "Production location per order is Gelato's choice (over 85% in-country, not all): if an order is produced abroad, import charges can apply above CHF 62."
+        "Production location per order is Gelato's choice (over 85% in-country, not all): if an order is produced abroad, import charges can apply above CHF 62.",
+        "Listing gate (cross-review research/reviews/niche-review.md): verified product + shipping cost to CH must be <= CHF 20.13 (35% floor after fees and allowances).",
+        "swissALTI3D covers CH + Liechtenstein only: border peaks (e.g. Matterhorn, Italian side) need Copernicus GLO-30 blending with attribution, or a fully Swiss subject.",
+        "\"Matterhorn\" is a registered, enforced word mark of Zermatt Tourismus: generic-noun-first titles, no peak names in brands, Swissreg check per name before listing."
       ],
       "supplier_offers": [
         {
@@ -1400,7 +1530,7 @@
       "store": null,
       "status": "selected",
       "summary": "Large format of the contour posters.",
-      "why": "Higher order value; produced in Switzerland by Gelato's hub, so the CHF 62 import line does not bind (if Gelato confirms CH production for this size).",
+      "why": "Higher order value; produced in Switzerland by Gelato's hub, so the CHF 62 import line does not bind (if Gelato confirms CH production for this size). Lead product of the map-art store (cross-review: 46% margin even under both stresses).",
       "target_price": {
         "amount": 54.9,
         "currency": "CHF"
@@ -1447,7 +1577,67 @@
         "Cost proxy only",
         "Frame not included; standard 50x70 frames are widely available in CH",
         "No 'Swiss made', 'printed in Switzerland', Swiss-cross or similar origin claims in titles or ads (coordinator rule; MSchG Art. 47, UWG Art. 3, legal research A8); place names such as 'Matterhorn' describe the motif only.",
-        "Production location per order is Gelato's choice (over 85% in-country, not all): if an order is produced abroad, import charges can apply above CHF 62."
+        "Production location per order is Gelato's choice (over 85% in-country, not all): if an order is produced abroad, import charges can apply above CHF 62.",
+        "Listing gate (cross-review research/reviews/niche-review.md): verified product + shipping cost to CH must be <= CHF 31.95 (35% floor after fees and allowances).",
+        "swissALTI3D covers CH + Liechtenstein only: border peaks (e.g. Matterhorn, Italian side) need Copernicus GLO-30 blending with attribution, or a fully Swiss subject.",
+        "\"Matterhorn\" is a registered, enforced word mark of Zermatt Tourismus: generic-noun-first titles, no peak names in brands, Swissreg check per name before listing."
+      ],
+      "supplier_offers": [],
+      "rejection_reason": null
+    },
+    {
+      "id": "relief-region-print-50x70",
+      "name": "Shaded-relief region art print 50x70",
+      "niche": "swiss-map-art-pod",
+      "store": null,
+      "status": "selected",
+      "summary": "Original shaded-relief artwork of a wider Swiss region (no trail data), printed on demand.",
+      "why": "Replaces the hiking-region map (cross-review): avoids head-on competition with swisstopo mySwissMap; same economics as the 50x70 peak poster.",
+      "target_price": {
+        "amount": 54.9,
+        "currency": "CHF"
+      },
+      "est_unit_cost": {
+        "product": 14,
+        "shipping": 7,
+        "currency": "CHF",
+        "basis": "Product: proxy CHF 14.00 for 50x70 (estimate scaled from the 30x40 proxy; no 50x70 price retrieved). POD cost is a proxy: Printful list price (30x40 cm enhanced matte poster EUR 8.41 incl. VAT, shipping from EUR 4.99; framed with mat from USD 22.95), because Gelato's Swiss prices returned 403. Domestic Swiss shipping CHF 7.00 for a poster tube, 9.00 framed, 2.50-3.00 flat (estimates). Margin model: final price incl. delivery, no VAT deducted (operator not VAT-registered); Stripe 2.9% + CHF 0.30 per order; disputes CHF 0.20 per order; allowance 5% of price (8% kits/bundles, 3% POD) for refunds, defect replacements and lost parcels (see research/market/niche-report.md section 2)."
+      },
+      "est_gross_margin_pct": 55,
+      "scores": {
+        "demand": 3,
+        "competition": 3,
+        "margin": 4,
+        "organic_marketing": 3,
+        "shipping_feasibility": 5,
+        "risk": 4,
+        "longevity": 4
+      },
+      "evidence": [
+        {
+          "claim": "swisstopo free geodata may be used commercially and processed; source reference '© swisstopo' mandatory.",
+          "source": "https://www.swisstopo.admin.ch/ogd-conditions",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Switzerland is a Gelato production-hub country; >85% of Gelato orders produced in the destination country.",
+          "source": "https://support.gelato.com/en/articles/8996076-where-do-you-print-locally",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Etsy (CH storefront, search snapshot): Switzerland elevation map print CHF 41.92 and topographic giclée poster CHF 32.61 with free shipping; Alps vintage relief map CHF 31.30; framed 3D Eiger map CHF 150.70.",
+          "source": "https://www.etsy.com/ch/market/switzerland_3d_map",
+          "accessed": "2026-12-08"
+        },
+        {
+          "claim": "Etsy SS26 'Everyday Exhibits': wall art decor searches +110%, gallery print +80%.",
+          "source": "https://community.etsy.com/forum/etsy-success-300/topic/etsy-insights-explore-the-trends-shaping-spring-and-summer-2026-165859/",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "risks": [
+        "Same Gelato cost gate as the 50x70 poster: product + shipping incl. VAT <= CHF 31.95.",
+        "\"© swisstopo\" printed on the poster; production data only."
       ],
       "supplier_offers": [],
       "rejection_reason": null
@@ -1501,7 +1691,9 @@
         "Terms of the specific swisstopo lake-floor dataset (swissBATHY3D) not checked: verify it is among the free OGD products",
         "No competitor search for lake bathymetry prints was possible (search budget exhausted): absence of competition is not proven",
         "No 'Swiss made', 'printed in Switzerland', Swiss-cross or similar origin claims in titles or ads (coordinator rule; MSchG Art. 47, UWG Art. 3, legal research A8); place names such as 'Matterhorn' describe the motif only.",
-        "Production location per order is Gelato's choice (over 85% in-country, not all): if an order is produced abroad, import charges can apply above CHF 62."
+        "Production location per order is Gelato's choice (over 85% in-country, not all): if an order is produced abroad, import charges can apply above CHF 62.",
+        "Listing gate (cross-review research/reviews/niche-review.md): verified product + shipping cost to CH must be <= CHF 20.13 (35% floor after fees and allowances).",
+        "swissBATHY3D coverage is partial (Lake Zurich main basin only below 5 m, no Lake Lugano, Lago Maggiore Swiss part only): choose fully covered lakes or state coverage on the print. Use production data only, never the sample data."
       ],
       "supplier_offers": [],
       "rejection_reason": null
@@ -1511,7 +1703,7 @@
       "name": "Hiking region map poster 40x50 cm (e.g. Engadin, Berner Oberland, Alpstein)",
       "niche": "swiss-map-art-pod",
       "store": null,
-      "status": "selected",
+      "status": "candidate",
       "summary": "Stylised shaded-relief map with selected marked trails from swisstopo data.",
       "why": "Ties into Switzerland's most popular sport (57% of residents hike); gift for hikers. Selected as the store's fourth product; it needs more design work than the contour posters, so it launches second.",
       "target_price": {
@@ -1555,7 +1747,8 @@
         "Trail data licensing: use swisstopo data only (not third-party trail apps)",
         "Map design takes more effort than contour posters",
         "No 'Swiss made', 'printed in Switzerland', Swiss-cross or similar origin claims in titles or ads (coordinator rule; MSchG Art. 47, UWG Art. 3, legal research A8); place names such as 'Matterhorn' describe the motif only.",
-        "Production location per order is Gelato's choice (over 85% in-country, not all): if an order is produced abroad, import charges can apply above CHF 62."
+        "Production location per order is Gelato's choice (over 85% in-country, not all): if an order is produced abroad, import charges can apply above CHF 62.",
+        "Cross-review: fails against swisstopo mySwissMap (CHF 22.80, custom sections + GPX) at 2.0-2.6x the price. Replaced by a relief-art region print."
       ],
       "supplier_offers": [],
       "rejection_reason": null

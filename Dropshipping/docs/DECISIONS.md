@@ -71,3 +71,24 @@ Newest entries go at the bottom. Each entry gives the decision, the evidence beh
   - SumUp (not designed for delivery more than 7 days after payment).
   - wallee and Datatrans (fixed fees).
 - **Revisit:** EU expansion once a CH store has proven demand. Commercial-register entry and VAT become mandatory at CHF 100k turnover.
+
+## D8: Two stores, map art first (2026-12-08)
+
+- **Decision:**
+  1. The map-art print-on-demand store (Gelato) launches first.
+  2. The craft-kit store launches second, not before about March 2027. It also hosts a reading collection: the cozy reading set, with the book sleeve and thumb page holder only as bundle parts or add-ons.
+  3. There is no standalone reading store. Its parked brand kit is in `brands/reading-and-journaling-accessories/`.
+  4. Two TikTok accounts, and Pinterest as a co-primary channel for map art.
+- **Evidence:** independent cross-review `research/reviews/niche-review.md`.
+  - **Reach:** Switzerland is only about 6% of the German-language TikTok audience, and country setting has low weight in TikTok's ranking. Swiss-motif content is the exception: it attracts Swiss viewers.
+  - **Competition:** reading accessories fail the private-label test (Orell Füssli sells sleeves at CHF 19.90) and the saturation test.
+  - **Map art economics:** no samples and no China transit. The 50x70 poster keeps 46% margin under stress.
+  - **Craft-kit timing:** Chinese New Year (6 Feb 2027) disrupts supply, and DE/FR/IT safety inserts are required (PrSV Art. 8).
+- **Product changes:**
+  - Coaster kit → "starter + coaster" bundle at CHF 39.90.
+  - 3-design set repriced to CHF 44.90.
+  - Leather journal demoted.
+  - Hiking map → shaded-relief region print.
+  - Per-product listing gates: verified product + shipping cost must stay under each product's 35%-floor limit.
+- **Expectations:** 0–5 orders per month per store in months 1–3 (estimate). Early success is judged on Swiss click-through and add-to-cart rates.
+- **Revisit:** after 8 weeks of data, choose between three options: French-speaking Switzerland for map art, a standalone reading store, or DACH for crafts. The DACH option means paid EU representatives, so it needs the owner's decision under the CHF 0 rule.
