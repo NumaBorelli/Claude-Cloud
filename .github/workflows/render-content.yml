@@ -1,0 +1,84 @@
+# Renders TikTok posting packages (video, thumbnail, caption, checklist, meta) from
+# Dropshipping/data/content/<slug>.json. Output is uploaded as a short-lived artifact;
+# no binaries are committed. Posting is manual (see Dropshipping/marketing/README.md).
+name: render-content
+
+on:
+  workflow_dispatch:
+    inputs:
+      store:
+        description: 'Store slug (data/content/<slug>.json). Empty = every store with scripted concepts.'
+        required: false
+        default: ''
+      concept:
+        description: 'Concept id. Empty = all concepts with status "scripted".'
+        required: false
+        default: ''
+  push:
+    branches: [main]
+    paths:
+      - 'Dropshipping/data/content/**'
+      - 'Dropshipping/marketing/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-content-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: Dropshipping
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      # The renderer uses Node built-ins only, so no npm install is needed.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install ffmpeg
+        working-directory: .
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          ffmpeg -version | head -1
+          ffmpeg -hide_banner -filters | grep -E 'drawtext|xfade|zoompan|loudnorm|drawbox'
+
+      - name: Render posting packages
+        env:
+          STORE: ${{ github.event.inputs.store }}
+          CONCEPT: ${{ github.event.inputs.concept }}
+        run: |
+          set -u
+          status=0
+          rendered=0
+          if [ -n "$STORE" ]; then stores="$STORE"; else
+            stores=$(for f in data/content/*.json; do b=$(basename "$f" .json); case "$b" in _*) ;; *) echo "$b";; esac; done)
+          fi
+          for s in $stores; do
+            [ -f "data/content/$s.json" ] && [ -f "data/catalog/$s.json" ] || { echo "skip $s: content or catalog file missing"; continue; }
+            if [ -n "$CONCEPT" ]; then sel="--concept $CONCEPT"; else
+              node -e "const c=require('./data/content/$s.json').concepts||[];process.exit(c.some(x=>x.status==='scripted')?0:3)" || { echo "skip $s: no scripted concepts"; continue; }
+              sel="--all-scripted"
+            fi
+            rendered=$((rendered+1))
+            node marketing/render.mjs --store "$s" $sel || status=1
+          done
+          echo "stores rendered: $rendered"
+          exit $status
+
+      - name: Upload posting packages
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: posting-packages
+          path: Dropshipping/marketing/out/
+          retention-days: 7
+          if-no-files-found: ignore

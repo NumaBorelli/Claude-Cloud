@@ -4,92 +4,335 @@
   "title": "data/content/<slug>.json",
   "description": "Marketing concepts, scripts and the posting queue of one store. Owner: creative. Optional experiment fields per research/marketing/content-experiment-framework.md.",
   "type": "object",
-  "required": ["updated", "store", "concepts"],
+  "required": [
+    "updated",
+    "store",
+    "concepts"
+  ],
   "properties": {
-    "updated": { "$ref": "common.schema.json#/$defs/date" },
-    "store": { "$ref": "common.schema.json#/$defs/slug" },
-    "concepts": { "type": "array", "items": { "$ref": "#/$defs/concept" } }
+    "updated": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "store": {
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/concept"
+      }
+    }
   },
   "$defs": {
     "concept": {
       "type": "object",
-      "required": ["id", "platform", "status"],
+      "required": [
+        "id",
+        "platform",
+        "status"
+      ],
       "properties": {
-        "id": { "type": "string", "minLength": 1 },
-        "catalog_item": { "$ref": "common.schema.json#/$defs/nullableString" },
-        "platform": { "type": "string", "minLength": 1 },
-        "format": { "type": "string" },
-        "hook": { "type": "string" },
-        "angle": { "type": "string" },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "catalog_item": {
+          "$ref": "common.schema.json#/$defs/nullableString"
+        },
+        "platform": {
+          "type": "string",
+          "minLength": 1
+        },
+        "format": {
+          "type": "string"
+        },
+        "hook": {
+          "type": "string"
+        },
+        "angle": {
+          "type": "string"
+        },
         "script": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["t", "dur"],
+            "required": [
+              "t",
+              "dur"
+            ],
             "properties": {
-              "t": { "type": "number", "minimum": 0 },
-              "dur": { "type": "number", "exclusiveMinimum": 0 },
-              "text": { "type": "string" },
-              "visual": { "type": "string" }
+              "t": {
+                "type": "number",
+                "minimum": 0
+              },
+              "dur": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "text": {
+                "type": "string"
+              },
+              "visual": {
+                "type": "string"
+              }
             }
           }
         },
-        "caption": { "type": "string" },
-        "hashtags": { "$ref": "common.schema.json#/$defs/stringList" },
-        "cta_url": { "type": ["string", "null"] },
-        "sound_note": { "type": ["string", "null"] },
-        "status": { "enum": ["idea", "scripted", "rendered", "ready-to-post", "posted", "retired"] },
-        "asset": { "type": ["string", "null"] },
-        "posted": { "type": ["string", "null"] },
-        "metrics": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/metrics" }] },
-        "variant_of": { "type": ["string", "null"] },
-        "lang": { "enum": ["de", "en"] },
+        "caption": {
+          "type": "string"
+        },
+        "hashtags": {
+          "$ref": "common.schema.json#/$defs/stringList"
+        },
+        "cta_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sound_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "idea",
+            "scripted",
+            "rendered",
+            "ready-to-post",
+            "posted",
+            "retired"
+          ]
+        },
+        "asset": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "posted": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "metrics": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/metrics"
+            }
+          ]
+        },
+        "variant_of": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lang": {
+          "enum": [
+            "de",
+            "en"
+          ]
+        },
         "voice": {
           "anyOf": [
-            { "type": "null" },
+            {
+              "type": "null"
+            },
             {
               "type": "object",
               "properties": {
-                "engine": { "type": ["string", "null"] },
-                "voice_id": { "type": ["string", "null"] },
-                "license": { "type": ["string", "null"] }
+                "engine": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "voice_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "license": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
               }
             }
           ]
         },
         "music": {
           "anyOf": [
-            { "type": "null" },
+            {
+              "type": "null"
+            },
             {
               "type": "object",
               "properties": {
-                "title": { "type": ["string", "null"] },
-                "url": { "type": ["string", "null"] },
-                "license": { "type": ["string", "null"] },
-                "accessed": { "$ref": "common.schema.json#/$defs/nullableDate" }
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "license": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "accessed": {
+                  "$ref": "common.schema.json#/$defs/nullableDate"
+                }
               }
             }
           ]
         },
-        "hook_variant": { "type": "string" },
-        "experiment_id": { "type": "string" }
+        "hook_variant": {
+          "type": "string"
+        },
+        "experiment_id": {
+          "type": "string"
+        },
+        "cta_text": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "End-card call to action text (optional)."
+        },
+        "free_claim_ok": {
+          "type": "boolean",
+          "description": "Set true only if a gratis/free claim in the script is factually true (render gate)."
+        },
+        "visual_assets": {
+          "type": "array",
+          "description": "Extra rights-cleared visuals for the script beats (own footage or licensed).",
+          "items": {
+            "type": "object",
+            "required": [
+              "src"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "src": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "license": {
+                "type": "string"
+              },
+              "credit": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              }
+            }
+          }
+        }
       }
     },
     "metrics": {
       "type": "object",
       "description": "Measured numbers only (manual entry or API). Every field nullable.",
       "properties": {
-        "captured_at": { "type": ["string", "null"] },
-        "views": { "type": ["integer", "null"], "minimum": 0 },
-        "likes": { "type": ["integer", "null"], "minimum": 0 },
-        "comments": { "type": ["integer", "null"], "minimum": 0 },
-        "shares": { "type": ["integer", "null"], "minimum": 0 },
-        "saves": { "type": ["integer", "null"], "minimum": 0 },
-        "avg_watch_s": { "type": ["number", "null"], "minimum": 0 },
-        "completion_rate": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
-        "profile_visits": { "type": ["integer", "null"], "minimum": 0 },
-        "link_clicks": { "type": ["integer", "null"], "minimum": 0 },
-        "source": { "enum": ["manual", "api", null] }
+        "captured_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "views": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "likes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "comments": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "shares": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "saves": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "avg_watch_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "completion_rate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "profile_visits": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "link_clicks": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "source": {
+          "enum": [
+            "manual",
+            "api",
+            null
+          ]
+        }
       }
     }
   }
