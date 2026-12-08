@@ -295,7 +295,7 @@ export function terms(h) {
     {
       id: 'prices',
       heading: 'Prices',
-      body: html`<p>All prices are final prices in ${currency === 'CHF' ? 'Swiss francs (CHF), as required by the Swiss Price Indication Ordinance (PBV)' : currency}. ${vatSentence(h)} Shipping costs are not included in the product prices; they are listed on the ${h.link(h.page('shipping'), 'shipping page')} and shown before you place your order. Whether import duties and import VAT are included is also stated on the shipping page.</p>`,
+      body: html`<p>All prices are final prices in ${currency === 'CHF' ? 'Swiss francs (CHF), as required by the Swiss Price Indication Ordinance (PBV)' : currency}. ${vatSentence(h)} ${shippingIncluded(h) ? html`Shipping to addresses in the delivery countries is included in the product prices; no shipping costs are added. Whether import duties and import VAT are included is stated on the ${h.link(h.page('shipping'), 'shipping page')}.` : html`Shipping costs are not included in the product prices; they are listed on the ${h.link(h.page('shipping'), 'shipping page')} and shown before you place your order. Whether import duties and import VAT are included is also stated on the shipping page.`}</p>`,
     },
     { id: 'payment', heading: 'Payment', body: payment },
     {
@@ -338,6 +338,12 @@ export function terms(h) {
 
 // ---------------------------------------------------------------------------
 
+/** Shipping is included in the product prices (store policy shipping_fee = 0). @param {any} h */
+function shippingIncluded(h) {
+  const fee = h.policy('shipping_fee');
+  return Boolean(fee) && Number(fee.amount) === 0;
+}
+
 /** @param {any} h */
 export function shipping(h) {
   const fee = h.policy('shipping_fee');
@@ -346,11 +352,10 @@ export function shipping(h) {
   if (!fee) {
     costs = html`<p>Shipping costs per order: ${h.missing('policies.shipping_fee')}</p>`;
   } else if (Number(fee.amount) === 0) {
-    costs = html`<p>Shipping is free.</p>`;
+    costs = html`<p>Shipping is included in the product prices. No shipping costs are added, whatever the order value.</p>`;
   } else {
-    costs = html`<p>Shipping costs per order: ${h.money(fee)}.${freeFrom ? html` Shipping is free for orders from ${h.money(freeFrom)}.` : ''}</p>`;
+    costs = html`<p>Shipping costs per order: ${h.money(fee)}.${freeFrom ? html` Shipping is free for orders from ${h.money(freeFrom)}.` : ''}</p><p>The shipping costs are shown before you place your order.</p>`;
   }
-  costs = html`${costs}<p>The shipping costs are shown before you place your order.</p>`;
 
   const duties = h.policy('duties');
   const dutiesIntro = 'Parcels sent from abroad can be subject to import VAT, customs duties and clearance fees charged by the carrier.';

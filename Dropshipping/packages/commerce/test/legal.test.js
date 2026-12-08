@@ -367,7 +367,24 @@ test('shipping formats money with Intl and renders day ranges', () => {
   const de = renderLegalPage('shipping', ctx({ lang: 'de', operator, store }));
   assert.ok(de.html.includes('Schweiz'));
   const free = renderLegalPage('shipping', ctx({ operator, store: makeStore({ policies: { ...policies, shipping_fee: { amount: 0, currency: 'CHF' } } }) }));
-  assert.match(free.html, /Shipping is free\./);
+  assert.match(free.html, /Shipping is included in the product prices\./);
+  assert.ok(!free.html.includes('shown before you place your order'), 'no "costs shown before ordering" when there are none');
+});
+
+test('shipping included (fee 0): terms and shipping page say so in both languages, never "not included"', () => {
+  const store = makeStore({ policies: { ...policies, shipping_fee: { amount: 0, currency: 'CHF' }, free_shipping_from: null } });
+  const termsDe = renderLegalPage('terms', ctx({ lang: 'de', operator, store }));
+  assert.match(termsDe.html, /Versand an die Lieferadressen in den Lieferländern ist in den Produktpreisen inbegriffen/);
+  assert.ok(!termsDe.html.includes('nicht in den Produktpreisen enthalten'));
+  const termsEn = renderLegalPage('terms', ctx({ operator, store }));
+  assert.match(termsEn.html, /included in the product prices; no shipping costs are added/);
+  assert.ok(!termsEn.html.includes('not included in the product prices'));
+  const shipDe = renderLegalPage('shipping', ctx({ lang: 'de', operator, store }));
+  assert.match(shipDe.html, /Der Versand ist in den Produktpreisen inbegriffen/);
+  assert.ok(!shipDe.html.includes('kostenlos'));
+  // with a fee, the terms keep the "not included" wording
+  const paid = renderLegalPage('terms', ctx({ lang: 'de', operator, store: makeStore({ policies }) }));
+  assert.ok(paid.html.includes('nicht in den Produktpreisen enthalten'));
 });
 
 test('German texts use Swiss orthography (no sharp s)', () => {

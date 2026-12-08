@@ -295,7 +295,7 @@ export function terms(h) {
     {
       id: 'prices',
       heading: 'Preise',
-      body: html`<p>Alle Preise sind Endpreise in ${currency === 'CHF' ? 'Schweizer Franken (CHF) gemäss der Preisbekanntgabeverordnung (PBV)' : currency}. ${vatSentence(h)} Die Versandkosten sind nicht in den Produktpreisen enthalten; sie sind auf der ${h.link(h.page('shipping'), 'Seite Versand')} aufgeführt und werden vor der Bestellung angezeigt. Ob Zölle und Einfuhrmehrwertsteuer im Preis enthalten sind, steht ebenfalls auf der Seite Versand.</p>`,
+      body: html`<p>Alle Preise sind Endpreise in ${currency === 'CHF' ? 'Schweizer Franken (CHF) gemäss der Preisbekanntgabeverordnung (PBV)' : currency}. ${vatSentence(h)} ${shippingIncluded(h) ? html`Der Versand an die Lieferadressen in den Lieferländern ist in den Produktpreisen inbegriffen; es kommen keine Versandkosten hinzu. Ob Zölle und Einfuhrmehrwertsteuer im Preis enthalten sind, steht auf der ${h.link(h.page('shipping'), 'Seite Versand')}.` : html`Die Versandkosten sind nicht in den Produktpreisen enthalten; sie sind auf der ${h.link(h.page('shipping'), 'Seite Versand')} aufgeführt und werden vor der Bestellung angezeigt. Ob Zölle und Einfuhrmehrwertsteuer im Preis enthalten sind, steht ebenfalls auf der Seite Versand.`}</p>`,
     },
     { id: 'payment', heading: 'Zahlung', body: payment },
     {
@@ -338,6 +338,12 @@ export function terms(h) {
 
 // ---------------------------------------------------------------------------
 
+/** Shipping is included in the product prices (store policy shipping_fee = 0). @param {any} h */
+function shippingIncluded(h) {
+  const fee = h.policy('shipping_fee');
+  return Boolean(fee) && Number(fee.amount) === 0;
+}
+
 /** @param {any} h */
 export function shipping(h) {
   const fee = h.policy('shipping_fee');
@@ -346,11 +352,10 @@ export function shipping(h) {
   if (!fee) {
     costs = html`<p>Versandkosten pro Bestellung: ${h.missing('policies.shipping_fee')}</p>`;
   } else if (Number(fee.amount) === 0) {
-    costs = html`<p>Der Versand ist kostenlos.</p>`;
+    costs = html`<p>Der Versand ist in den Produktpreisen inbegriffen. Es kommen keine Versandkosten hinzu, unabhängig vom Bestellwert.</p>`;
   } else {
-    costs = html`<p>Versandkosten pro Bestellung: ${h.money(fee)}.${freeFrom ? html` Ab einem Bestellwert von ${h.money(freeFrom)} ist der Versand kostenlos.` : ''}</p>`;
+    costs = html`<p>Versandkosten pro Bestellung: ${h.money(fee)}.${freeFrom ? html` Ab einem Bestellwert von ${h.money(freeFrom)} ist der Versand kostenlos.` : ''}</p><p>Die Versandkosten werden vor der Bestellung angezeigt.</p>`;
   }
-  costs = html`${costs}<p>Die Versandkosten werden vor der Bestellung angezeigt.</p>`;
 
   const duties = h.policy('duties');
   const dutiesIntro = 'Sendungen aus dem Ausland können Einfuhrmehrwertsteuer, Zollabgaben und Verzollungsgebühren des Transporteurs auslösen.';
