@@ -92,3 +92,22 @@ Newest entries go at the bottom. Each entry gives the decision, the evidence beh
   - Per-product listing gates: verified product + shipping cost must stay under each product's 35%-floor limit.
 - **Expectations:** 0–5 orders per month per store in months 1–3 (estimate). Early success is judged on Swiss click-through and add-to-cart rates.
 - **Revisit:** after 8 weeks of data, choose between three options: French-speaking Switzerland for map art, a standalone reading store, or DACH for crafts. The DACH option means paid EU representatives, so it needs the owner's decision under the CHF 0 rule.
+
+## D9: Order pipeline. Stripe webhook → order Worker → Gelato draft, the owner confirms (2026-12-08)
+
+- **Decision:**
+  - A separate Cloudflare Worker, `workers/orders` (Workers Free, D1, KV, one Cron Trigger), receives Stripe Checkout webhooks. It stores each order without the customer's name, address, email or phone, and creates a Gelato **draft** order.
+  - The owner confirms every draft in the Gelato dashboard (`GELATO_AUTO_CONFIRM="0"`). Auto-confirm is a switch, and it never applies to test orders, amount mismatches or countries outside `ships_to`.
+  - Print files are stored in Workers KV in chunks. Gelato gets them only as expiring, order-bound, HMAC-signed links served by the Worker.
+  - The order lines travel in Checkout Session metadata, set on the server by the checkout Worker. The order Worker therefore needs no Stripe API key.
+- **Why:**
+  - **CHF 0 without a card:** setting up R2 goes through a subscription checkout. Pages and static assets are public and capped at 25 MiB, and the largest print file is 32 MiB.
+  - **No customer data at rest outside Stripe and Gelato:** the address passes from the signed event straight to Gelato. Stripe's 3-day redelivery serves as the retry queue.
+  - **The owner approves every supplier payment** (`research/suppliers/platforms.md` §4).
+- **Consequences:**
+  - Each order needs one manual confirmation in Gelato and one manual tracking email, because no free email sender can reach customers.
+  - The Gelato product UIDs must be looked up with a Gelato key before launch. Until then a paid order is held, and Stripe retries it, instead of being guessed.
+  - Confirmed orders are paid from the owner's card or wallet at Gelato (cost of goods).
+  - The privacy notice describes the order service when `checkout.order_service` is `orders-worker`.
+- **Evidence:** `workers/orders/README.md` (sources, the "Unverified" list, the free-plan budget); 46 tests.
+- **Revisit:** after the first sandbox order (does Gelato fetch files when the draft is created? the Worker CPU limit when streaming large files), and after the first 10 orders (auto-confirm on?).

@@ -1,0 +1,64 @@
+# Cloudflare Worker "orders": Stripe webhook -> order store (D1) -> Gelato draft
+# order -> status sync. STATUS: implemented and tested with mocks; not deployed.
+# Owner setup, in order: README.md ("Owner setup"). Everything here is on the
+# Workers Free plan: D1 and KV need no card. R2 is NOT used (it asks for a card).
+#
+# No secrets in this file: it is in a PUBLIC repository. Secrets are set with
+#   npx wrangler secret put <NAME>        (from workers/orders/)
+#   STRIPE_TEST_WEBHOOK_SECRET   whsec_... of the TEST-mode endpoint  .../stripe/webhook/test
+#   STRIPE_WEBHOOK_SECRET        whsec_... of the LIVE-mode endpoint  .../stripe/webhook/live (only at launch)
+#   GELATO_TEST_API_KEY          API key of a separate Gelato sandbox account (no payment method)
+#   GELATO_API_KEY               API key of the main Gelato account (only at launch)
+#   GELATO_TEST_WEBHOOK_SECRET   random value (>= 32 chars) set as the header value in the sandbox account's webhook
+#   GELATO_WEBHOOK_SECRET        random value (>= 32 chars) set as the header value in the main account's webhook
+#   FILE_URL_SECRET              random value (>= 32 chars) that signs the print-file links for Gelato
+# The Worker needs NO Stripe API key: the order lines arrive in the signed event's metadata.
+# Test and live never share a secret: the Worker refuses to run if two are identical.
+
+name = "portfolio-orders"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# "1" = confirm Gelato drafts automatically (Gelato then charges the owner's
+# payment method). Keep "0": every supplier order waits for the owner to
+# confirm the draft in the Gelato dashboard. Even with "1", orders whose
+# amount does not match the catalog, test-mode orders and orders to a country
+# outside the store's ships_to stay drafts.
+GELATO_AUTO_CONFIRM = "0"
+# Days a signed print-file link stays valid (1-90). Gelato may download the
+# file when the draft is created or only when it is confirmed (not documented);
+# the link must outlive the owner's review. The link also stops working when
+# the order is refunded, cancelled, shipped or failed.
+FILE_URL_TTL_DAYS = "30"
+# Header Gelato sends with each webhook (set the same name in Gelato's webhook
+# settings, value = GELATO_[TEST_]WEBHOOK_SECRET).
+GELATO_WEBHOOK_HEADER = "x-webhook-token"
+# Optional: base URL of this Worker for the print-file links, e.g.
+# "https://portfolio-orders.<subdomain>.workers.dev". Empty = the URL Stripe calls.
+PUBLIC_BASE_URL = ""
+# Optional: a Gelato shipmentMethodUid. Empty = Gelato's default for the product.
+GELATO_SHIPMENT_METHOD_UID = ""
+# Optional: delete closed orders (delivered, cancelled, refunded, failed) after
+# this many days (minimum 30). Empty = keep. The legal agent decides the period;
+# the order store holds no name, address, email or phone (README, "Retention").
+ORDER_RETENTION_DAYS = ""
+
+# Order store. Create it with `npx wrangler d1 create portfolio-orders` and put
+# the printed database_id here (an identifier, not a secret).
+[[d1_databases]]
+binding = "DB"
+database_name = "portfolio-orders"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# Print files (chunked; see src/files.js). Create it with
+# `npx wrangler kv namespace create PRINT_FILES` and put the printed id here.
+[[kv_namespaces]]
+binding = "PRINT_FILES"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Status sync with Gelato every 3 hours (UTC), a cross-check for missed webhooks.
+[triggers]
+crons = ["17 */3 * * *"]

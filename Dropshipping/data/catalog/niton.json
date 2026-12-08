@@ -14,11 +14,11 @@
       },
       "compare_at": null,
       "summary": "Eiger, Mönch und Jungfrau als Höhenlinien: 8,2 × 10,4 km der Berner Alpen, gezeichnet aus dem Höhenmodell von swisstopo. In Papier oder Nachtblau.",
-      "description_md": "Die drei bekanntesten Gipfel der Berner Alpen, so wie das Höhenmodell sie misst. Alle 20 Meter eine Linie, jede fünfte etwas kräftiger. Wo die Linien eng zusammenrücken, wird es steil, etwa in der Eiger-Nordwand.\n\nDer Ausschnitt ist 8,2 km breit und 10,4 km hoch, Norden ist oben. Ein Punkt markiert den Gipfel des Eigers; die Gipfelhöhen stammen aus swissNAMES3D. Wege, Strassen und Ortsnamen gibt es nicht: nur die Form der Berge.\n\nZwei Farben: **Papier** mit dunklen Linien auf hellem Grund, **Nachtblau** mit hellen Linien auf dunklem Grund.",
+      "description_md": "Die drei bekanntesten Gipfel der Berner Alpen, so wie das Höhenmodell sie misst. Alle 20 Meter eine Linie (im Format 30 × 40 cm alle 40 Meter), jede fünfte etwas kräftiger. Wo die Linien eng zusammenrücken, wird es steil, etwa in der Eiger-Nordwand.\n\nDer Ausschnitt ist 8,2 km breit und 10,4 km hoch, Norden ist oben. Ein Punkt markiert den Gipfel des Eigers; die Gipfelhöhen stammen aus swissNAMES3D. Wege, Strassen und Ortsnamen gibt es nicht: nur die Form der Berge.\n\nZwei Farben: **Papier** mit dunklen Linien auf hellem Grund, **Nachtblau** mit hellen Linien auf dunklem Grund.",
       "motif": {
         "Ausschnitt": "8,2 × 10,4 km, Norden oben",
         "Massstab": "1:19 500 (bei 50 × 70 cm)",
-        "Höhenlinien": "alle 20 m, Zählkurven alle 100 m",
+        "Höhenlinien": "alle 20 m, Zählkurven alle 100 m (bei 50 × 70 cm); bei 30 × 40 cm alle 40 m, Zählkurven alle 200 m",
         "Gipfel": "Eiger 3967 m, Mönch 4106 m, Jungfrau 4158 m ü. M.",
         "Koordinaten": "46.5776° N, 8.0053° E (Eiger)",
         "Nicht enthalten": "Wege, Strassen, Ortsnamen"
@@ -188,7 +188,30 @@
           "q": "Kann ich damit wandern gehen?",
           "a": "Nein. Das Poster zeigt nur die Form der Landschaft, ohne Wege, Strassen und Hütten. Zum Wandern brauchst du eine Landeskarte."
         }
-      ]
+      ],
+      "fulfilment": {
+        "supplier": "gelato",
+        "product_uid": null,
+        "variants": {
+          "50x70-papier": {
+            "product_uid": null,
+            "print_file": "eiger-moench-jungfrau-contour_50x70.png"
+          },
+          "50x70-nachtblau": {
+            "product_uid": null,
+            "print_file": "eiger-moench-jungfrau-contour-midnight_50x70.png"
+          },
+          "30x40-papier": {
+            "product_uid": null,
+            "print_file": "eiger-moench-jungfrau-contour_30x40.png"
+          },
+          "30x40-nachtblau": {
+            "product_uid": null,
+            "print_file": "eiger-moench-jungfrau-contour-midnight_30x40.png"
+          }
+        },
+        "notes": "product_uid stays null until looked up with the Gelato product catalog API (workers/orders/scripts/find-gelato-product-uids.mjs): an unframed portrait poster in the variant size, paper as promised in specs.Papier."
+      }
     },
     {
       "id": "seetiefen-thunersee",
@@ -301,7 +324,22 @@
           "q": "Sieht das Poster gedruckt genauso aus wie hier?",
           "a": "Die Bilder hier sind digitale Ansichten der Druckdatei, kein Foto eines Drucks. Farben auf Papier können je nach Bildschirm und Papier leicht abweichen. Fotos eines echten Drucks zeigen wir, sobald der erste Testdruck da ist."
         }
-      ]
+      ],
+      "fulfilment": {
+        "supplier": "gelato",
+        "product_uid": null,
+        "variants": {
+          "50x70": {
+            "product_uid": null,
+            "print_file": "thunersee-depth_50x70.png"
+          },
+          "30x40": {
+            "product_uid": null,
+            "print_file": "thunersee-depth_30x40.png"
+          }
+        },
+        "notes": "product_uid stays null until looked up with the Gelato product catalog API (workers/orders/scripts/find-gelato-product-uids.mjs): an unframed portrait poster in the variant size, paper as promised in specs.Papier."
+      }
     },
     {
       "id": "relief-berner-oberland",
@@ -418,7 +456,22 @@
           "q": "Kann ich damit wandern gehen?",
           "a": "Nein. Das Poster zeigt nur die Form der Landschaft, ohne Wege, Strassen und Hütten. Zum Wandern brauchst du eine Landeskarte."
         }
-      ]
+      ],
+      "fulfilment": {
+        "supplier": "gelato",
+        "product_uid": null,
+        "variants": {
+          "50x70": {
+            "product_uid": null,
+            "print_file": "berner-oberland-relief_50x70.png"
+          },
+          "30x40": {
+            "product_uid": null,
+            "print_file": "berner-oberland-relief_30x40.png"
+          }
+        },
+        "notes": "product_uid stays null until looked up with the Gelato product catalog API (workers/orders/scripts/find-gelato-product-uids.mjs): an unframed portrait poster in the variant size, paper as promised in specs.Papier."
+      }
     },
     {
       "id": "hoehenlinien-pilatus",
@@ -432,11 +485,11 @@
       },
       "compare_at": null,
       "summary": "Der Pilatus als Höhenlinien: 6,6 × 8,4 km rund um Tomlishorn und Esel, gezeichnet aus dem Höhenmodell von swisstopo.",
-      "description_md": "Der Hausberg von Luzern, so wie das Höhenmodell ihn misst. Alle 10 Meter eine Linie, jede fünfte etwas kräftiger. Ein Punkt markiert das Tomlishorn (2128 m), den höchsten Punkt des Pilatus; gleich daneben liegt der Esel (2119 m).\n\nDer Ausschnitt ist 6,6 km breit und 8,4 km hoch, Norden ist oben. Wege, Bahnen und Ortsnamen gibt es nicht: nur die Form des Bergs.",
+      "description_md": "Der Hausberg von Luzern, so wie das Höhenmodell ihn misst. Alle 10 Meter eine Linie (im Format 30 × 40 cm alle 20 Meter), jede fünfte etwas kräftiger. Ein Punkt markiert das Tomlishorn (2128 m), den höchsten Punkt des Pilatus; gleich daneben liegt der Esel (2119 m).\n\nDer Ausschnitt ist 6,6 km breit und 8,4 km hoch, Norden ist oben. Wege, Bahnen und Ortsnamen gibt es nicht: nur die Form des Bergs.",
       "motif": {
         "Ausschnitt": "6,6 × 8,4 km, Norden oben",
         "Massstab": "1:15 700 (bei 50 × 70 cm)",
-        "Höhenlinien": "alle 10 m, Zählkurven alle 50 m",
+        "Höhenlinien": "alle 10 m, Zählkurven alle 50 m (bei 50 × 70 cm); bei 30 × 40 cm alle 20 m, Zählkurven alle 100 m",
         "Gipfel": "Tomlishorn 2128 m, Esel 2119 m ü. M.",
         "Koordinaten": "46.9739° N, 8.2412° E (Tomlishorn)",
         "Nicht enthalten": "Wege, Bahnen, Ortsnamen"
@@ -534,7 +587,22 @@
           "q": "Kann ich damit wandern gehen?",
           "a": "Nein. Das Poster zeigt nur die Form der Landschaft, ohne Wege, Strassen und Hütten. Zum Wandern brauchst du eine Landeskarte."
         }
-      ]
+      ],
+      "fulfilment": {
+        "supplier": "gelato",
+        "product_uid": null,
+        "variants": {
+          "50x70": {
+            "product_uid": null,
+            "print_file": "pilatus-contour_50x70.png"
+          },
+          "30x40": {
+            "product_uid": null,
+            "print_file": "pilatus-contour_30x40.png"
+          }
+        },
+        "notes": "product_uid stays null until looked up with the Gelato product catalog API (workers/orders/scripts/find-gelato-product-uids.mjs): an unframed portrait poster in the variant size, paper as promised in specs.Papier."
+      }
     },
     {
       "id": "seetiefen-zugersee",
@@ -647,7 +715,22 @@
           "q": "Sieht das Poster gedruckt genauso aus wie hier?",
           "a": "Die Bilder hier sind digitale Ansichten der Druckdatei, kein Foto eines Drucks. Farben auf Papier können je nach Bildschirm und Papier leicht abweichen. Fotos eines echten Drucks zeigen wir, sobald der erste Testdruck da ist."
         }
-      ]
+      ],
+      "fulfilment": {
+        "supplier": "gelato",
+        "product_uid": null,
+        "variants": {
+          "50x70": {
+            "product_uid": null,
+            "print_file": "zugersee-depth_50x70.png"
+          },
+          "30x40": {
+            "product_uid": null,
+            "print_file": "zugersee-depth_30x40.png"
+          }
+        },
+        "notes": "product_uid stays null until looked up with the Gelato product catalog API (workers/orders/scripts/find-gelato-product-uids.mjs): an unframed portrait poster in the variant size, paper as promised in specs.Papier."
+      }
     },
     {
       "id": "hoehenlinien-saentis",
@@ -661,11 +744,11 @@
       },
       "compare_at": null,
       "summary": "Der Säntis als Höhenlinien: 7,2 × 9,2 km des Alpsteins, gezeichnet aus dem Höhenmodell von swisstopo.",
-      "description_md": "Der höchste Berg im Alpstein, so wie das Höhenmodell ihn misst. Alle 20 Meter eine Linie, jede fünfte etwas kräftiger. Ein Punkt markiert den Gipfel des Säntis (2502 m); gleich daneben liegt der Altmann (2435 m).\n\nDer Ausschnitt ist 7,2 km breit und 9,2 km hoch, Norden ist oben. Wege, Bahnen und Ortsnamen gibt es nicht: nur die Form des Gebirges.",
+      "description_md": "Der höchste Berg im Alpstein, so wie das Höhenmodell ihn misst. Alle 20 Meter eine Linie (im Format 30 × 40 cm alle 40 Meter), jede fünfte etwas kräftiger. Ein Punkt markiert den Gipfel des Säntis (2502 m); gleich daneben liegt der Altmann (2435 m).\n\nDer Ausschnitt ist 7,2 km breit und 9,2 km hoch, Norden ist oben. Wege, Bahnen und Ortsnamen gibt es nicht: nur die Form des Gebirges.",
       "motif": {
         "Ausschnitt": "7,2 × 9,2 km, Norden oben",
         "Massstab": "1:17 100 (bei 50 × 70 cm)",
-        "Höhenlinien": "alle 20 m, Zählkurven alle 100 m",
+        "Höhenlinien": "alle 20 m, Zählkurven alle 100 m (bei 50 × 70 cm); bei 30 × 40 cm alle 40 m, Zählkurven alle 200 m",
         "Gipfel": "Säntis 2502 m, Altmann 2435 m ü. M.",
         "Koordinaten": "47.2494° N, 9.3432° E (Säntis)",
         "Nicht enthalten": "Wege, Bahnen, Ortsnamen"
@@ -763,7 +846,22 @@
           "q": "Kann ich damit wandern gehen?",
           "a": "Nein. Das Poster zeigt nur die Form der Landschaft, ohne Wege, Strassen und Hütten. Zum Wandern brauchst du eine Landeskarte."
         }
-      ]
+      ],
+      "fulfilment": {
+        "supplier": "gelato",
+        "product_uid": null,
+        "variants": {
+          "50x70": {
+            "product_uid": null,
+            "print_file": "saentis-contour_50x70.png"
+          },
+          "30x40": {
+            "product_uid": null,
+            "print_file": "saentis-contour_30x40.png"
+          }
+        },
+        "notes": "product_uid stays null until looked up with the Gelato product catalog API (workers/orders/scripts/find-gelato-product-uids.mjs): an unframed portrait poster in the variant size, paper as promised in specs.Papier."
+      }
     }
   ]
 }

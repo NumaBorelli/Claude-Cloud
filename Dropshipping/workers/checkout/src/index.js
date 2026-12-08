@@ -141,6 +141,35 @@ export function priceLines(body, catalog, { maxLines }) {
   return result;
 }
 
+/** Stripe's limit for one metadata value (https://docs.stripe.com/metadata). */
+const METADATA_VALUE_MAX = 500;
+
+/**
+ * The priced lines as Checkout Session metadata, for the orders Worker
+ * (workers/orders/src/lines.js decodes them): `lines_parts` plus `lines_0` …,
+ * each a comma-separated list of `<id>[/<variant>]*<qty>` of at most 500
+ * characters. Ids are kebab-case, so the separators never occur inside them.
+ * Only ids and quantities: no prices, no personal data.
+ * @param {{id: string, variant: string|null, qty: number}[]} lines
+ * @returns {Record<string, string>}
+ */
+export function encodeOrderLines(lines) {
+  /** @type {string[]} */
+  const parts = [];
+  let current = '';
+  for (const l of lines) {
+    const token = `${l.id}${l.variant ? `/${l.variant}` : ''}*${l.qty}`;
+    if (current && current.length + 1 + token.length > METADATA_VALUE_MAX) {
+      parts.push(current);
+      current = token;
+    } else {
+      current = current ? `${current},${token}` : token;
+    }
+  }
+  if (current) parts.push(current);
+  return Object.fromEntries([['lines_parts', String(parts.length)], ...parts.map((p, i) => [`lines_${i}`, p])]);
+}
+
 /**
  * Build the Checkout Session parameters.
  * @param {object} input
@@ -193,7 +222,9 @@ export function sessionParams({ slug, base, lang, catalog, lines, termsConsent, 
             },
           }
         : undefined,
-    metadata: { store: slug, terms_version: termsVersion ?? '' },
+    // The order lines go into the session metadata for the orders Worker (workers/orders):
+    // it reads them from the signed checkout.session.completed event and needs no Stripe key.
+    metadata: { store: slug, terms_version: termsVersion ?? '', ...encodeOrderLines(lines) },
     // The description appears on Stripe's receipt email (the order confirmation): G5.
     payment_intent_data: { description, metadata: { store: slug, terms_version: termsVersion ?? '' } },
   };

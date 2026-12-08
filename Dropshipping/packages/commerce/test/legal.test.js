@@ -458,3 +458,26 @@ test('the meta description is plain text (the page escapes it); a blank store na
   const en = renderLegalPage('returns', { lang: 'en', store: makeStore({ name: '' }), operator: null });
   assert.match(en.description, /^Returns and warranty at this online shop: /);
 });
+
+test('order service (D9): described only when checkout.order_service is orders-worker', () => {
+  const pol = { ...policies, supplier_name: 'Gelato' };
+  for (const lang of ['en', 'de']) {
+    const plainStore = makeStore({ policies: pol, languages: [lang], checkout: { provider: 'stripe-checkout', status: 'configured' } });
+    const plain = renderLegalPage('privacy', ctx({ lang, operator, store: plainStore }));
+    assert.ok(!/second service|zweiten Dienst/.test(plain.html), `${lang}: no order service without the flag`);
+    assert.ok(!/order service\)|Bestelldienst\)/.test(plain.html));
+    assert.match(plain.html, lang === 'de' ? /falls der Transporteur dies verlangt/ : /where the carrier requires it/);
+
+    const withStore = makeStore({ policies: pol, languages: [lang], checkout: { provider: 'stripe-checkout', status: 'configured', order_service: 'orders-worker' } });
+    const out = renderLegalPage('privacy', ctx({ lang, operator, store: withStore }));
+    assert.match(out.html, lang === 'de' ? /zweiten Dienst/ : /second service/);
+    assert.match(out.html, lang === 'de' ? /speichert der Dienst nicht/ : /does not store your name/);
+    assert.match(out.html, lang === 'de' ? /Cloudflare, Inc\. \(Bestelldienst\), USA/ : /Cloudflare, Inc\. \(order service\), USA/);
+    assert.match(out.html, lang === 'de' ? /an den Lieferanten \(Gelato\)/ : /to the supplier \(Gelato\)/);
+    assert.ok(!/falls der Transporteur dies verlangt|where the carrier requires it/.test(out.html));
+
+    // The flag means nothing without stripe-checkout.
+    const links = makeStore({ policies: pol, languages: [lang], checkout: { provider: 'stripe-payment-links', status: 'configured', order_service: 'orders-worker' } });
+    assert.ok(!/second service|zweiten Dienst/.test(renderLegalPage('privacy', ctx({ lang, operator, store: links })).html));
+  }
+});

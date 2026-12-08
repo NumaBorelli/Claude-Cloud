@@ -174,6 +174,10 @@ export function privacy(h) {
   if (ordering && provider === 'stripe-checkout') {
     orders = html`${orders}<p>To start the payment, your browser sends the products and quantities in your cart to a checkout service that we operate on Cloudflare Workers (Cloudflare, Inc., USA). The service looks up the prices and creates the payment session with Stripe. Apart from technical connection data such as your IP address, it receives no personal data. It stores nothing, with one exception to prevent abuse: Cloudflare may count, on behalf of the service, how many payments are started from your IP address. This counter covers at most one minute at a time.</p>`;
   }
+  const supplierName = h.policy('supplier_name');
+  if (ordering && h.orderService === 'orders-worker') {
+    orders = html`${orders}<p>After payment, Stripe notifies a second service that we also operate on Cloudflare Workers (Cloudflare, Inc., USA). It receives your name, delivery address, email address, phone number (if given) and the products ordered from Stripe and passes these details directly to our supplier${supplierName ? html` ${supplierName}` : ''}, which produces and ships your order. The service does not store your name, delivery address, email address or phone number. It stores the order number, the products ordered, the amounts, the order status and the parcel's tracking number.</p>`;
+  }
   // Mailbox provider (G3), when configured in stores.json contact.mailbox_provider.
   const mailbox = h.contact.mailbox_provider;
   if (mailbox) {
@@ -184,7 +188,7 @@ export function privacy(h) {
   const fulfilment = ordering && {
     id: 'fulfilment',
     heading: 'Order fulfilment',
-    body: html`<p>Products are shipped directly by our supplier (dropshipping). To deliver your order, we pass your name, your delivery address and the products ordered, and, where the carrier requires it, your email address or phone number, to the supplier and through it to the shipping and logistics companies involved. Dispatch location of the supplier: ${h.pol('ships_from')}.</p>`,
+    body: html`<p>Products are shipped directly by our supplier (dropshipping). ${h.orderService === 'orders-worker' ? html`To deliver your order, we pass your name, delivery address, email address, phone number (if given) and the products ordered to the supplier${supplierName ? html` (${supplierName})` : ''} and through it to the shipping and logistics companies involved.` : 'To deliver your order, we pass your name, your delivery address and the products ordered, and, where the carrier requires it, your email address or phone number, to the supplier and through it to the shipping and logistics companies involved.'} Dispatch location of the supplier: ${h.pol('ships_from')}.</p>`,
   };
 
   const optOut = html`<p>You can prevent the counting at any time by blocking the analytics script with a content blocker or by disabling JavaScript for this website. The store works without it.</p>`;
@@ -213,6 +217,7 @@ export function privacy(h) {
   if (ordering) {
     const pname = providerName(h);
     if (provider === 'stripe-checkout') abroadItems.push(html`<li>Cloudflare, Inc. (checkout service), USA: ${safeguards};</li>`);
+    if (h.orderService === 'orders-worker') abroadItems.push(html`<li>Cloudflare, Inc. (order service), USA: ${safeguards};</li>`);
     abroadItems.push(html`<li>${pname ? html`${pname} (payment)` : 'the payment provider'}, which may process data in other countries: on the basis of the safeguards stated in its privacy statement;</li>`);
     abroadItems.push(html`<li>the supplier and the shipping and logistics companies involved (dispatch location: ${h.pol('ships_from')}): the disclosure is directly connected with the performance of the contract with you (Art. 17 para. 1 lit. b no. 1 FADP).</li>`);
   }

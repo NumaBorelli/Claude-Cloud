@@ -1,7 +1,7 @@
 // Unit tests for the checkout Worker with a mocked fetch (no network, no Stripe).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { formEncode, handleRequest, priceLines, readBody, SESSION_TTL_SECONDS, sessionParams, stripeKeyFor } from '../src/index.js';
+import { encodeOrderLines, formEncode, handleRequest, priceLines, readBody, SESSION_TTL_SECONDS, sessionParams, stripeKeyFor } from '../src/index.js';
 
 const BASE = 'https://shop.pages.dev/';
 const catalog = {
@@ -57,6 +57,8 @@ test('creates a session with server-side prices, shipping, terms version and COR
   assert.equal(form.get('shipping_address_collection[allowed_countries][0]'), 'CH');
   assert.equal(form.get('consent_collection[terms_of_service]'), 'required');
   assert.equal(form.get('metadata[terms_version]'), 'abcd1234');
+  assert.equal(form.get('metadata[lines_parts]'), '1', 'order lines for the orders Worker (workers/orders)');
+  assert.equal(form.get('metadata[lines_0]'), 'mug*2,lamp/brass*1');
   assert.match(form.get('payment_intent_data[description]'), /terms version abcd1234/);
   assert.match(form.get('custom_text[terms_of_service_acceptance][message]'), /https:\/\/shop\.pages\.dev\/terms\//);
   assert.equal(form.get('client_reference_id'), 'shop-r1');
@@ -246,4 +248,20 @@ test('S14: inherited property names are not catalog items or variants', async ()
   for (const store of ['constructor', '__proto__', 'toString']) {
     assert.equal((await handleRequest(post({ ...order, store }), env, { fetch: mockFetch([]) })).status, 404, store);
   }
+});
+
+test('encodeOrderLines splits long orders into metadata values of at most 500 characters', () => {
+  const lines = Array.from({ length: 20 }, (_, i) => ({ id: `item-${String(i).padStart(2, '0')}-${'x'.repeat(60)}`, variant: `v${'y'.repeat(30)}`, qty: 10 }));
+  const meta = encodeOrderLines(lines);
+  const parts = Number(meta.lines_parts);
+  assert.ok(parts > 1);
+  const tokens = [];
+  for (let i = 0; i < parts; i++) {
+    assert.ok(meta[`lines_${i}`].length <= 500);
+    tokens.push(...meta[`lines_${i}`].split(','));
+  }
+  assert.equal(tokens.length, 20);
+  assert.equal(tokens[0], `${lines[0].id}/${lines[0].variant}*10`);
+  assert.ok(Object.keys(meta).length + 2 <= 50, "within Stripe's 50 metadata keys");
+  assert.deepEqual(encodeOrderLines([{ id: 'mug', variant: null, qty: 1 }]), { lines_parts: '1', lines_0: 'mug*1' });
 });

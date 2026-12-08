@@ -56,6 +56,32 @@
       ]
     },
     {
+      "id": "gelato-sandbox",
+      "title": "Open a second Gelato account as a sandbox (no payment method) and connect it to the order Worker",
+      "area": "supplier",
+      "status": "open",
+      "requires_human": true,
+      "requires_authorization": true,
+      "why": "Gelato has no separate sandbox: a second account without a payment method lets test orders create drafts that can never be paid (D9). The order Worker refuses to run if a test and a live key are the same.",
+      "how": "Sign up for a second free Gelato account (stop if it asks for a card). Create an API key, then run wrangler secret put GELATO_TEST_API_KEY in workers/orders/. Generate a random value and set it with wrangler secret put GELATO_TEST_WEBHOOK_SECRET. In that Gelato account, add a webhook to <order Worker URL>/gelato/webhook/test with the header x-webhook-token set to that value. See workers/orders/README.md, \"Owner setup\".",
+      "blocks": [
+        "test-purchase"
+      ]
+    },
+    {
+      "id": "gelato-product-uids",
+      "title": "List the Gelato product UIDs for the Niton poster sizes and send them to the coordinator",
+      "area": "supplier",
+      "status": "open",
+      "requires_human": true,
+      "requires_authorization": false,
+      "why": "Each catalog variant needs the exact Gelato product UID. They are null in data/catalog/niton.json, because they cannot be verified without an API key and must not be guessed. Until they are set, paid orders are held (Stripe retries for 3 days).",
+      "how": "In Dropshipping/, run node workers/orders/scripts/find-gelato-product-uids.mjs with GELATO_API_KEY set to the sandbox key in the environment (not on the command line, so it stays out of shell history). The script only reads the catalog. Send the coordinator the candidate UIDs it lists for matte posters in 30x40 and 50x70 cm; they are not secret. The agents fill them in, rebuild the fulfilment map and run the tests.",
+      "blocks": [
+        "test-purchase"
+      ]
+    },
+    {
       "id": "tiktok-accounts",
       "title": "Create two TikTok Business Accounts (map-art store, craft-kit store) and a Pinterest business account for map art",
       "area": "marketing",
@@ -112,6 +138,19 @@
       "how": "See section 8 of research/infrastructure/recommended-architecture.md for step-by-step instructions. Security review S5: scope the API token to \"Cloudflare Pages: Edit\" on this one account only, and give it an expiry date.",
       "blocks": [
         "any store going live"
+      ]
+    },
+    {
+      "id": "orders-worker-setup",
+      "title": "Set up and deploy the order Worker (D1, KV, secrets, print-file upload, Stripe test webhook)",
+      "area": "supplier",
+      "status": "open",
+      "requires_human": true,
+      "requires_authorization": true,
+      "why": "Without it, a paid order reaches nobody: no Gelato order is created and no status is tracked (D9). Everything runs on the Cloudflare Workers Free plan.",
+      "how": "Follow workers/orders/README.md, \"Owner setup\", steps 1, 4 and 5. Create the D1 database and the KV namespace, apply the migration, deploy, and set FILE_URL_SECRET. Upload the print files from this computer with scripts/upload-print-files.mjs (dry run first, then --apply). Add the Stripe test-mode webhook and set STRIPE_TEST_WEBHOOK_SECRET, then deploy the updated checkout Worker. Stop if any screen asks for a card. Send the coordinator the D1 and KV ids (identifiers, not secrets) so they can be committed to wrangler.toml.",
+      "blocks": [
+        "test-purchase"
       ]
     },
     {

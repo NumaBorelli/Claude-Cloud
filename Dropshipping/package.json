@@ -12,7 +12,7 @@
   },
   "scripts": {
     "validate": "node scripts/validate-data.mjs",
-    "test": "node --test \"packages/commerce/test/*.test.js\" \"scripts/test/*.test.mjs\" \"workers/checkout/test/*.test.mjs\"",
+    "test": "node --test \"packages/commerce/test/*.test.js\" \"scripts/test/*.test.mjs\" \"workers/checkout/test/*.test.mjs\" \"workers/orders/test/*.test.mjs\"",
     "build": "node scripts/build-all.mjs",
     "build:template": "node scripts/build-all.mjs --with-template",
     "check-links": "node scripts/check-links.mjs",

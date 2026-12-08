@@ -170,6 +170,13 @@
           "description": "stripe-checkout: URL of the checkout Worker (public), e.g. https://portfolio-checkout.<account>.workers.dev/checkout",
           "$ref": "common.schema.json#/$defs/httpUrl"
         },
+        "order_service": {
+          "description": "stripe-checkout (optional): which service receives paid orders. orders-worker = workers/orders (Stripe webhook -> Gelato draft order, D9). The privacy notice describes it only when set.",
+          "enum": [
+            "none",
+            "orders-worker"
+          ]
+        },
         "stripe_prices": {
           "description": "stripe-checkout (optional): Stripe Price IDs per cart line key (item id, or item id::variant id). Public IDs, not secrets. Without one the Worker sends the catalog price as price_data. scripts/check-stripe-prices.mjs compares them with the catalog.",
           "type": "object",
@@ -443,6 +450,10 @@
           }
         },
         "ships_from": {
+          "$ref": "common.schema.json#/$defs/nullableString"
+        },
+        "supplier_name": {
+          "description": "Public business name of the supplier that receives delivery data (e.g. Gelato). Named in the privacy notice. Never a person's name.",
           "$ref": "common.schema.json#/$defs/nullableString"
         },
         "processing_days": {

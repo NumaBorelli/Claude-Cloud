@@ -48,6 +48,7 @@ This file is authoritative. If you need to deviate, say so in your final report;
 - **Base paths:** every site reads `SITE_ORIGIN` and `BASE_PREFIX` from the environment (both default to empty for local dev). Never hard-code `/Claude-Cloud`. Every internal link and asset goes through the base path.
 - **Database:** JSON files in `data/`, versioned in git and validated against `schemas/` in CI. This can move to Cloudflare D1 later if write-heavy workloads appear.
 - **Automation:** GitHub Actions (`deploy`, `monitor` on cron, `validate` on PR). Predictable recurring work is plain scripts. Reasoning work (research refresh, content ideas) runs Claude through the existing subscription only, never through a billed API key.
+- **Orders (D9):** `workers/checkout` creates the Stripe Checkout Session, with prices from the server-side catalog and the order lines in its metadata. `workers/orders` receives the Stripe webhook, keeps the order state in D1 without customer contact data, and creates a Gelato draft order. The owner confirms each draft in Gelato. Print files are served to Gelato through signed, expiring links. Catalog items map to supplier products through their `fulfilment` block, which generates `workers/orders/src/fulfilment-map.js`.
 - **Video:** ffmpeg (installed locally, and present on GitHub `ubuntu-latest` runners). Render in CI and do not commit large binaries (keep files under 5 MB in git).
 
 ## Data shapes
@@ -126,6 +127,8 @@ Every score is 1–5 where 5 is best. For `competition`, 5 means low competition
                  "depicts_product": false,
                  "credit": "", "license": "", "source": "" }],
     "shipping": { "estimate_days": "", "ships_from": "", "basis": "" },
+    "fulfilment": { "supplier": "gelato|manual", "product_uid": null, "print_file": "",
+                    "variants": { "<variant-id>": { "product_uid": null, "print_file": "" } } },
     "faq": [{ "q": "", "a": "" }], "tags": [""] }] }
 ```
 `compare_at` stays `null` unless the item really sold at that price for a meaningful period. Fake reference prices are illegal under the Swiss Price Indication Ordinance (PBV). An image of `kind: "product"` must show the actual item sold, normally a supplier image used with permission. Until such images exist, use `illustration` or `lifestyle` and say so honestly. The optional `depicts_product: true` marks an image that is an exact digital view of the item sold, for example the flat render of the actual print file of a print-on-demand poster. It is never used for mockups or kit illustrations. Product JSON-LD includes only images with `kind: "product"` or `depicts_product: true`.

@@ -22,6 +22,7 @@ Status: **implemented, untested**. No Stripe or Cloudflare account exists yet, a
    - shipping from the store policies, and shipping countries from `ships_to`;
    - phone collection, plus the terms consent with the store's terms URL and **terms version**;
    - `metadata.store`, `metadata.terms_version`, and a `payment_intent_data.description` that carries the terms version. That description appears on Stripe's receipt;
+   - the order lines in `metadata.lines_parts` / `metadata.lines_0` … (`<item>[/<variant>]*<qty>`, comma-separated, at most 500 characters per value). Only ids and quantities. The orders Worker (`workers/orders`) reads them from the signed `checkout.session.completed` event, so it needs no Stripe key;
    - `success_url` = `<base>cart/?checkout=success` (no session ID in the URL), `cancel_url` = `<base>cart/?checkout=cancelled`.
 6. It returns `{url}`. The browser goes to Stripe's hosted page. **Card data never touches the Worker or our pages.**
 
@@ -60,7 +61,7 @@ Both keys are restricted keys with only "Checkout Sessions: write" (add "Prices:
 
 ## Not implemented
 
-- The webhook (`checkout.session.completed`) for automatic order records. Orders are read in the Stripe Dashboard.
+- Anything after the payment, in this Worker. The webhook (`checkout.session.completed` and the delayed-payment events) goes to a separate Worker, `workers/orders`. It stores the order without personal data and creates the Gelato draft order. See `workers/orders/README.md`.
 - A bot check (for example Turnstile). It would be a third-party script and needs a privacy-notice entry.
 - The rate limit is per IP and per Cloudflare location: it slows down a single client, not distributed card testing. Stripe Radar and 3DS are the main defence.
 

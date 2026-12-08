@@ -121,6 +121,8 @@ export function createHelpers(ctx, dict) {
     eu: hasEuMarket(store.markets),
     hosting: ctx.hosting === 'cloudflare-pages' ? 'cloudflare-pages' : 'github-pages',
     checkoutProvider: String(store.checkout?.provider ?? 'none'),
+    // 'orders-worker' when paid orders go through workers/orders (D9); only with stripe-checkout.
+    orderService: store.checkout?.provider === 'stripe-checkout' && store.checkout?.order_service === 'orders-worker' ? 'orders-worker' : 'none',
     analyticsProvider: String(store.analytics?.provider ?? 'none'),
     contact: store.contact ?? {},
     missing,

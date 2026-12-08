@@ -174,6 +174,10 @@ export function privacy(h) {
   if (ordering && provider === 'stripe-checkout') {
     orders = html`${orders}<p>Um die Zahlung zu starten, sendet Ihr Browser die Produkte und Mengen in Ihrem Warenkorb an einen Checkout-Dienst, den wir auf Cloudflare Workers (Cloudflare, Inc., USA) betreiben. Der Dienst ermittelt die Preise und erstellt die Zahlungssitzung bei Stripe. Ausser technischen Verbindungsdaten wie Ihrer IP-Adresse erhält er keine Personendaten. Er speichert nichts, mit einer Ausnahme zum Schutz vor Missbrauch: Cloudflare kann für den Dienst zählen, wie oft von Ihrer IP-Adresse aus eine Zahlung gestartet wird. Dieser Zähler gilt jeweils für höchstens eine Minute.</p>`;
   }
+  const supplierName = h.policy('supplier_name');
+  if (ordering && h.orderService === 'orders-worker') {
+    orders = html`${orders}<p>Nach der Zahlung meldet Stripe die Bestellung an einen zweiten Dienst, den wir ebenfalls auf Cloudflare Workers (Cloudflare, Inc., USA) betreiben. Er erhält von Stripe Ihren Namen, Ihre Lieferadresse, Ihre E-Mail-Adresse, Ihre Telefonnummer (falls angegeben) und die bestellten Produkte und gibt diese Angaben unmittelbar an unseren Lieferanten${supplierName ? html` ${supplierName}` : ''} weiter, der Ihre Bestellung herstellt und versendet. Name, Lieferadresse, E-Mail-Adresse und Telefonnummer speichert der Dienst nicht. Er speichert die Bestellnummer, die bestellten Produkte, die Beträge, den Bestellstatus und die Sendungsnummer des Pakets.</p>`;
+  }
   // Mailbox provider (G3), when configured in stores.json contact.mailbox_provider.
   const mailbox = h.contact.mailbox_provider;
   if (mailbox) {
@@ -184,7 +188,7 @@ export function privacy(h) {
   const fulfilment = ordering && {
     id: 'fulfilment',
     heading: 'Auftragsabwicklung',
-    body: html`<p>Die Produkte werden direkt von unserem Lieferanten versandt (Dropshipping). Zur Lieferung geben wir Ihren Namen, Ihre Lieferadresse und die bestellten Produkte sowie, falls der Transporteur dies verlangt, Ihre E-Mail-Adresse oder Telefonnummer an den Lieferanten und über ihn an die beteiligten Versand- und Logistikunternehmen weiter. Versandort des Lieferanten: ${h.pol('ships_from')}.</p>`,
+    body: html`<p>Die Produkte werden direkt von unserem Lieferanten versandt (Dropshipping). ${h.orderService === 'orders-worker' ? html`Zur Lieferung geben wir Ihren Namen, Ihre Lieferadresse, Ihre E-Mail-Adresse, Ihre Telefonnummer (falls angegeben) und die bestellten Produkte an den Lieferanten${supplierName ? html` (${supplierName})` : ''} und über ihn an die beteiligten Versand- und Logistikunternehmen weiter.` : 'Zur Lieferung geben wir Ihren Namen, Ihre Lieferadresse und die bestellten Produkte sowie, falls der Transporteur dies verlangt, Ihre E-Mail-Adresse oder Telefonnummer an den Lieferanten und über ihn an die beteiligten Versand- und Logistikunternehmen weiter.'} Versandort des Lieferanten: ${h.pol('ships_from')}.</p>`,
   };
 
   const optOut = html`<p>Sie können die Zählung jederzeit verhindern, indem Sie das Analyse-Skript mit einem Inhaltsblocker blockieren oder JavaScript für diese Website deaktivieren. Der Shop funktioniert auch ohne.</p>`;
@@ -213,6 +217,7 @@ export function privacy(h) {
   if (ordering) {
     const pname = providerName(h);
     if (provider === 'stripe-checkout') abroadItems.push(html`<li>Cloudflare, Inc. (Checkout-Dienst), USA: ${safeguards};</li>`);
+    if (h.orderService === 'orders-worker') abroadItems.push(html`<li>Cloudflare, Inc. (Bestelldienst), USA: ${safeguards};</li>`);
     abroadItems.push(html`<li>${pname ? html`${pname} (Zahlung)` : 'der Zahlungsanbieter'}, der Daten auch in anderen Staaten bearbeiten kann: gestützt auf die in seiner Datenschutzerklärung genannten Garantien;</li>`);
     abroadItems.push(html`<li>der Lieferant und die beteiligten Versand- und Logistikunternehmen (Versandort: ${h.pol('ships_from')}): Die Bekanntgabe steht in unmittelbarem Zusammenhang mit der Abwicklung des Vertrags mit Ihnen (Art. 17 Abs. 1 lit. b Ziff. 1 DSG).</li>`);
   }

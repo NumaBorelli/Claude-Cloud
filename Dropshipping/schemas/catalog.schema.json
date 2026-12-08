@@ -29,6 +29,14 @@
     }
   },
   "$defs": {
+    "printFile": {
+      "description": "File name of the print-ready file (no path; the files themselves are never in git). The orders Worker serves it to the supplier from KV under this name, behind an expiring signed URL. null = no file yet.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,120}\\.(png|pdf|jpg|jpeg|tif|tiff)$"
+    },
     "item": {
       "type": "object",
       "required": [
@@ -276,6 +284,66 @@
                   }
                 }
               }
+            }
+          }
+        },
+        "fulfilment": {
+          "description": "Optional, internal: how a paid order of this item is produced by the orders Worker (workers/orders). Not shown on the site. Regenerate workers/orders/src/fulfilment-map.js after a change (node workers/orders/scripts/build-fulfilment-map.mjs).",
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "supplier"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "supplier": {
+              "description": "gelato = the Worker creates a Gelato draft order; manual = the owner orders by hand (the Worker only records the paid order)",
+              "enum": [
+                "gelato",
+                "manual"
+              ]
+            },
+            "product_uid": {
+              "description": "Supplier product UID for the item (or the default for all variants). null = not yet looked up in the supplier's product catalog API: never guess one.",
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "print_file": {
+              "$ref": "#/$defs/printFile"
+            },
+            "variants": {
+              "description": "Per-variant product UID and print file; keys are variant ids of this item.",
+              "type": "object",
+              "propertyNames": {
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              "additionalProperties": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "product_uid": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 300
+                  },
+                  "print_file": {
+                    "$ref": "#/$defs/printFile"
+                  }
+                }
+              }
+            },
+            "notes": {
+              "type": "string",
+              "maxLength": 500
             }
           }
         }
