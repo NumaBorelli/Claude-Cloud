@@ -14,6 +14,14 @@ import none from './none.js';
 import paypalStandardCart from './paypal-standard-cart.js';
 import stripePaymentLinks from './stripe-payment-links.js';
 import stripeCheckout from './stripe-checkout.js';
+import { addonRule } from '../cart-math.js';
+
+/** Result when the cart holds only add-on items (catalog addon_only). */
+const ADDON_ONLY = Object.freeze({
+  ok: false,
+  code: 'addon-only',
+  message: 'Add-on items can only be ordered together with another product.',
+});
 
 /** @type {Record<string, import('./types.js').CheckoutProvider>} */
 export const PROVIDERS = Object.freeze({
@@ -93,6 +101,7 @@ export function resolveCheckout(store, { preview }) {
  */
 export function canCheckout(resolved, lines) {
   if (!resolved?.enabled) return none.canCheckout(lines, {});
+  if (!addonRule(lines).ok) return { ...ADDON_ONLY };
   return getProvider(resolved.provider).canCheckout(lines, resolved.config);
 }
 
@@ -105,6 +114,7 @@ export function canCheckout(resolved, lines) {
  */
 export async function beginCheckout(resolved, lines, ctx) {
   if (!resolved?.enabled) return none.begin(lines, {}, ctx);
+  if (!addonRule(lines).ok) return { ...ADDON_ONLY };
   try {
     return await getProvider(resolved.provider).begin(lines, resolved.config, ctx);
   } catch (err) {

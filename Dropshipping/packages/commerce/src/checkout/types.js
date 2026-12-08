@@ -51,7 +51,10 @@
 /**
  * @typedef {object} CheckoutResult
  * @property {boolean} ok
- * @property {'redirected'|'not-accepting-orders'|'unsupported-cart'|'misconfigured'|'error'} [code]
+ * @property {'redirected'|'not-accepting-orders'|'unsupported-cart'|'addon-only'|'misconfigured'|'error'} [code]
+ *   addon-only: the cart holds only catalog addon_only items (checked by
+ *   canCheckout/beginCheckout in ./index.js before any provider, by
+ *   stripe-payment-links for every add-on line, and again by the Worker).
  * @property {string} [message]  human-readable reason when ok is false
  */
 

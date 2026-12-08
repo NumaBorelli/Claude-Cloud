@@ -56,6 +56,10 @@ const stripePaymentLinks = {
     return { payment_links: links, adjustable_quantity: Boolean(config?.adjustable_quantity) };
   },
   canCheckout(lines, config) {
+    // One link = one line, so an add-on (catalog addon_only) would be bought alone: never allowed.
+    if (lines.some((l) => l.addon_only === true)) {
+      return { ok: false, code: 'addon-only', message: 'Add-on items can only be ordered together with another product, which this checkout does not support.' };
+    }
     if (!lines.length) return { ok: false, code: 'unsupported-cart', message: 'Your cart is empty.' };
     if (lines.length > 1) {
       return {

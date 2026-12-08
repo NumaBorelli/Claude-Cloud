@@ -1,7 +1,7 @@
 // Build-time context of the store: config, catalog, preview gate, URLs, i18n.
 // Every page and component imports from here. Runs only at build time (Node).
 
-import { listedItems, loadCatalog, loadStore } from '@portfolio/commerce/data';
+import { listedItems, loadCatalog, loadProducts, loadStore } from '@portfolio/commerce/data';
 import { readOperator } from '@portfolio/commerce/operator';
 import { assertLiveAllowed, previewGate } from '@portfolio/commerce/preview';
 import { resolveCheckout } from '@portfolio/commerce/checkout';
@@ -64,6 +64,26 @@ export const items = listedItems(catalog).map((item, index) => ({
   images: item.images ?? [],
   tags: item.tags ?? [],
 }));
+
+const researchNames = new Map(loadProducts().map((p) => [p.id, p.name]));
+
+/**
+ * Components of a bundle item (catalog `bundle`, descriptive only): display
+ * name = the part's label, else the listed item with that research_id (linked),
+ * else the research product name.
+ * @param {any} item
+ * @returns {{qty: number, name: string, href: string|null}[]}
+ */
+export function bundleParts(item) {
+  return (item.bundle?.items ?? []).map((part) => {
+    const listed = items.find((i) => i.id !== item.id && i.research_id && i.research_id === part.research_id);
+    return {
+      qty: part.qty,
+      name: part.label ?? listed?.title ?? researchNames.get(part.research_id) ?? part.research_id,
+      href: listed ? productPath(listed) : null,
+    };
+  });
+}
 
 /** Distinct tags, sorted, for the shop filter. */
 export const tags = [...new Set(items.flatMap((i) => i.tags))].sort((a, b) => a.localeCompare(b, lang));

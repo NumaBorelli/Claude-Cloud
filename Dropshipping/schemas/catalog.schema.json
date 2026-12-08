@@ -226,6 +226,54 @@
               "minLength": 1
             }
           }
+        },
+        "addon_only": {
+          "description": "true = add-on: can only be ordered together with at least one main (non-add-on) item. Enforced in the cart, by the stripe-checkout Worker, and by stripe-payment-links (an add-on gets no standalone payment link).",
+          "type": "boolean",
+          "default": false
+        },
+        "bundle": {
+          "description": "Optional, purely descriptive: what the set contains (shown on the product page as 'Im Set enthalten'). No stock logic.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "items"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 20,
+              "items": {
+                "type": "object",
+                "required": [
+                  "research_id",
+                  "qty"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "research_id": {
+                    "$ref": "common.schema.json#/$defs/slug",
+                    "description": "data/products.json id of the component"
+                  },
+                  "qty": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 99
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120,
+                    "description": "Optional display name; default: the listed catalog item with this research_id, else the products.json name"
+                  }
+                }
+              }
+            }
+          }
         }
       },
       "not": {

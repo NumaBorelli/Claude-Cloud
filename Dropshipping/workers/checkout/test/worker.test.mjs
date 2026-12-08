@@ -14,6 +14,7 @@ const catalog = {
   items: {
     mug: { title: 'Mug', price_minor: 2490, variants: {} },
     lamp: { title: 'Lamp', price_minor: 5900, variants: { brass: { label: 'Brass', price_minor: 6900 } } },
+    holder: { title: 'Holder', price_minor: 990, variants: {}, addon_only: true },
   },
 };
 const env = { STORES: JSON.stringify({ shop: BASE }), STRIPE_SECRET_KEY: 'sk_test_dummy' };
@@ -102,4 +103,17 @@ test('priceLines merges duplicate lines and enforces the per-line cap', () => {
 test('formEncode flattens nested objects and arrays the way Stripe expects', () => {
   const body = formEncode({ a: 1, b: { c: [{ d: 'x' }, { d: 'y' }] }, skip: undefined });
   assert.equal(body.toString(), 'a=1&b%5Bc%5D%5B0%5D%5Bd%5D=x&b%5Bc%5D%5B1%5D%5Bd%5D=y');
+});
+
+test('add-on items are rejected server-side unless a main item is in the order (R3)', async () => {
+  const calls = [];
+  const alone = await handleRequest(post({ store: 'shop', lines: [{ id: 'holder', qty: 2 }] }), env, { fetch: mockFetch(calls) });
+  assert.equal(alone.status, 409);
+  assert.match((await alone.json()).error, /together with another product/);
+  assert.equal(calls.some((c) => c.url.startsWith('https://api.stripe.com/')), false, 'no Stripe session for add-ons alone');
+  const withMain = await handleRequest(post({ store: 'shop', lines: [{ id: 'holder', qty: 1 }, { id: 'mug', qty: 1 }] }), env, { fetch: mockFetch(calls) });
+  assert.equal(withMain.status, 200);
+  // a client cannot hide the flag: it comes from the catalog, not the request
+  const tampered = await handleRequest(post({ store: 'shop', lines: [{ id: 'holder', qty: 1, addon_only: false }] }), env, { fetch: mockFetch([]) });
+  assert.equal(tampered.status, 409);
 });

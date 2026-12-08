@@ -15,6 +15,7 @@ const catalogData = Object.fromEntries(
       currency: item.price.currency,
       image: item.images[0]?.src ?? null,
       url: productPath(item),
+      addon_only: item.addon_only === true,
       variants: Object.fromEntries(item.variants.map((v: any) => [v.id, { label: v.label, price: v.price }])),
     },
   ]),
@@ -66,6 +67,7 @@ const cartConfig = {
           <div><dt>{t.cart_shipping}</dt><dd data-cart-shipping></dd></div>
           <div class="summary-total"><dt>{t.cart_total}</dt><dd data-cart-total></dd></div>
         </dl>
+        <p class="notice small import-notice" role="status" data-addon-notice hidden></p>
         <p class="notice small import-notice" data-import-notice hidden>
           {importNotice} <a href={url('shipping/')}>{t.shipping_link}</a>
         </p>

@@ -34,6 +34,7 @@ export function buildCheckoutCatalog({ store, items, updated, terms = null }) {
         {
           title: item.title,
           price_minor: toMinor(item.price.amount),
+          addon_only: item.addon_only === true,
           stripe_price: stripePrices[item.id] ?? null,
           variants: Object.fromEntries(
             (item.variants ?? []).map((v) => [

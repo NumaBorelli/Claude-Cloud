@@ -5,7 +5,7 @@ import ProductImage from '../../components/ProductImage.astro';
 import Price from '../../components/Price.astro';
 import { renderMarkdown } from '@portfolio/commerce/markdown';
 import { productJsonLd } from '@portfolio/commerce/seo';
-import { abs, assetPath, describeDelivery, facts, fill, items, origin, preview, productPath, store, t, url, vatRegistered } from '../../lib/site.js';
+import { abs, assetPath, bundleParts, describeDelivery, facts, fill, items, origin, preview, productPath, store, t, url, vatRegistered } from '../../lib/site.js';
 
 export function getStaticPaths() {
   return items.map((item) => ({ params: { id: item.id }, props: { item } }));
@@ -29,7 +29,9 @@ const cartItem = {
   currency: item.price.currency,
   image: item.images[0]?.src ?? null,
   url: path,
+  addon_only: item.addon_only === true,
 };
+const parts = bundleParts(item);
 const shipsFrom = item.shipping?.ships_from ?? facts.shipsFrom;
 const delivery = item.shipping?.estimate_days ? fill(t.product_delivery, { days: item.shipping.estimate_days }) : describeDelivery();
 const specs = Object.entries(item.specs ?? {}).filter(([, v]) => v);
@@ -72,6 +74,8 @@ const specs = Object.entries(item.specs ?? {}).filter(([, v]) => v);
           {vatRegistered ? t.price_note_vat : t.price_note} (<a href={url('shipping/')}>{t.shipping_link}</a>)
         </p>
 
+        {item.addon_only && <p class="notice small" data-addon-only>{t.product_addon_only}</p>}
+
         <form class="buy-form" data-add-to-cart data-item={JSON.stringify(cartItem)}>
           {
             item.variants.length > 0 && (
@@ -102,6 +106,22 @@ const specs = Object.entries(item.specs ?? {}).filter(([, v]) => v);
           <p>{delivery}</p>
         </div>
 
+        {
+          parts.length > 0 && (
+            <section aria-labelledby="bundle-title" data-bundle>
+              <h2 id="bundle-title" class="h-small">
+                {t.bundle_contents}
+              </h2>
+              <ul class="benefits">
+                {parts.map((p) => (
+                  <li>
+                    {p.qty} × {p.href ? <a href={p.href}>{p.name}</a> : p.name}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
         {
           item.benefits?.length > 0 && (
             <section aria-labelledby="benefits-title">

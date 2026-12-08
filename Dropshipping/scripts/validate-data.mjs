@@ -191,6 +191,8 @@ if (existsSync(fixtureFile)) {
 // ---------------------------------------------------------------- catalogs
 /** @type {Map<string, Set<string>>} */
 const catalogIds = new Map();
+/** store slug -> ids of addon_only items */
+const addonIds = new Map();
 for (const file of listJson('catalog')) {
   const where = rel(file);
   const slug = basename(file, '.json');
@@ -209,6 +211,9 @@ for (const file of listJson('catalog')) {
   if (data.demo && !isTemplate) err(where, '"demo": true is only allowed in data/catalog/_template.json');
   const ids = unique(data.items, 'id', where, 'item id');
   catalogIds.set(slug, ids);
+  addonIds.set(slug, new Set((data.items ?? []).filter((i) => i?.addon_only === true).map((i) => i.id)));
+  const listed = (data.items ?? []).filter((i) => i?.status === 'listed');
+  if (listed.length && listed.every((i) => i.addon_only === true)) err(where, 'every listed item is addon_only: nothing can be ordered');
   const publicDir = join(ROOT, 'stores', slug, 'public');
   for (const item of data.items ?? []) {
     if (!item || typeof item !== 'object') continue;
@@ -219,6 +224,12 @@ for (const file of listJson('catalog')) {
       if (!productIds) notes.push(`${where} ${label}: research_id not checked (no data/products.json)`);
     }
     if (!isTemplate && !item.research_id && item.status === 'listed') warn(where, `${label} is listed without a research_id`);
+    // bundle: descriptive component list (research ids from data/products.json)
+    for (const part of item.bundle?.items ?? []) {
+      if (isTemplate || !part?.research_id) continue;
+      if (productIds && !productIds.has(part.research_id)) err(where, `${label}: bundle component "${part.research_id}" not found in data/products.json`);
+    }
+    if (item.bundle && item.addon_only) warn(where, `${label}: a bundle marked addon_only is unusual; check the flag`);
     if (store && item.price?.currency && store.currency && item.price.currency !== store.currency)
       err(where, `${label}: price currency ${item.price.currency} differs from the store currency ${store.currency}`);
     if (item.compare_at) {
@@ -253,6 +264,9 @@ for (const s of stores) {
   for (const field of ['payment_links', 'stripe_prices']) {
     for (const key of Object.keys(s?.checkout?.[field] ?? {})) {
       if (!ids.has(key.split('::')[0])) warn('data/stores.json', `store "${s.slug}": ${field} key "${key}" is not a catalog item id`);
+      // An add-on may never be bought alone, and a payment link checks out exactly one item.
+      if (field === 'payment_links' && addonIds.get(s.slug)?.has(key.split('::')[0]))
+        err('data/stores.json', `store "${s.slug}": payment_links key "${key}" is an addon_only item; add-ons get no standalone payment link`);
     }
   }
 }

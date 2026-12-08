@@ -3,7 +3,7 @@
 // stale or edited localStorage entry can never set its own price.
 
 import { canCheckout, beginCheckout } from '@portfolio/commerce/checkout';
-import { reconcileLines, shippingMinor, subtotalMinor } from '@portfolio/commerce/cart-math';
+import { addonRule, reconcileLines, shippingMinor, subtotalMinor } from '@portfolio/commerce/cart-math';
 import { fromMinor } from '@portfolio/commerce/format';
 import { announce, base, bindLineControls, cart, money, renderLines, slug, strings } from './cart-ui.js';
 
@@ -29,6 +29,11 @@ if (page) {
   const message = page.querySelector('[data-checkout-message]');
   const flash = page.querySelector('[data-cart-flash]');
   const importNotice = page.querySelector('[data-import-notice]');
+  const addonNotice = page.querySelector('[data-addon-notice]');
+  const addonText = (lines) => {
+    const rule = addonRule(lines);
+    return rule.ok ? '' : String(strings.cart_addon_only || '').replace('{items}', rule.addons.map((l) => l.title).join(', '));
+  };
 
   const showFlash = (text) => {
     if (!flash || !text) return;
@@ -68,12 +73,19 @@ if (page) {
     // Swiss import VAT / clearance-fee notice above the threshold (launch gate G4/B5).
     const over = Boolean(config.importNotice?.applies) && sub + (ship ?? 0) > Number(config.importNotice.thresholdMinor);
     importNotice?.toggleAttribute('hidden', !over);
+    // Add-on items need a main item in the cart (catalog addon_only); honest notice, no checkout.
+    const addonMsg = addonText(lines);
+    if (addonNotice) {
+      addonNotice.textContent = addonMsg;
+      addonNotice.toggleAttribute('hidden', !addonMsg);
+    }
     if (button && config.checkout?.enabled) {
       const check = canCheckout(config.checkout, lines);
       button.disabled = !check.ok;
+      const text = check.ok || check.code === 'addon-only' ? '' : check.message || '';
       if (message) {
-        message.textContent = check.ok ? '' : check.message || '';
-        message.toggleAttribute('hidden', check.ok);
+        message.textContent = text;
+        message.toggleAttribute('hidden', !text);
       }
     }
   }
@@ -94,7 +106,8 @@ if (page) {
       shippingMinor: shippingFor(sub),
     });
     if (!result.ok) {
-      button.disabled = false;
+      if (result.code === 'addon-only') result.message = addonText(lines) || result.message;
+      button.disabled = result.code === 'addon-only';
       if (message) {
         message.textContent = result.message || '';
         message.removeAttribute('hidden');

@@ -9,6 +9,8 @@
 //   - The browser sends ids and quantities only. Prices, titles, shipping and
 //     allowed countries come from the store's published checkout-catalog.json
 //     (built from data/catalog), never from the request.
+//   - Add-on items (catalog addon_only) are rejected unless the order also
+//     contains a main item.
 //   - STRIPE_SECRET_KEY is a Worker secret (wrangler secret put). Use a
 //     restricted key (Checkout Sessions: write). Never in the repo or browser.
 //   - CORS and the Origin check allow only the origins of the configured stores.
@@ -107,9 +109,13 @@ export function priceLines(body, catalog, { maxLines }) {
       unit_minor: unit,
       name: v ? `${item.title} (${v.label})` : item.title,
       stripe_price: (v ? v.stripe_price : item.stripe_price) ?? null,
+      addon_only: item.addon_only === true,
     });
   }
-  return [...merged.values()];
+  const result = [...merged.values()];
+  // Add-on items (catalog addon_only) need at least one main item in the same order.
+  if (result.every((l) => l.addon_only)) throw new HttpError(409, 'Add-on items can only be ordered together with another product.');
+  return result;
 }
 
 /**

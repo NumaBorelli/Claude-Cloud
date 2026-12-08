@@ -10,15 +10,32 @@
       "status": "listed",
       "title": "Sample Stoneware Mug",
       "subtitle": "DEMO item · glazed stoneware, 350 ml",
-      "price": { "amount": 24.9, "currency": "CHF" },
+      "price": {
+        "amount": 24.9,
+        "currency": "CHF"
+      },
       "compare_at": null,
       "summary": "Sample item for the reference template. Shows an illustration image, variants and a specification table.",
       "description_md": "This is **sample copy** for the template.\n\n## Care\n- Dishwasher safe (sample text)\n- Microwave safe (sample text)\n\nReal product copy must be factual and match the supplier's specification.",
-      "benefits": ["Sample benefit one", "Sample benefit two"],
-      "specs": { "Material": "Stoneware (sample)", "Capacity": "350 ml (sample)" },
+      "benefits": [
+        "Sample benefit one",
+        "Sample benefit two"
+      ],
+      "specs": {
+        "Material": "Stoneware (sample)",
+        "Capacity": "350 ml (sample)"
+      },
       "variants": [
-        { "id": "sand", "label": "Sand", "price": null },
-        { "id": "slate", "label": "Slate", "price": 26.9 }
+        {
+          "id": "sand",
+          "label": "Sand",
+          "price": null
+        },
+        {
+          "id": "slate",
+          "label": "Slate",
+          "price": 26.9
+        }
       ],
       "images": [
         {
@@ -32,9 +49,21 @@
           "height": 1000
         }
       ],
-      "shipping": { "estimate_days": null, "ships_from": null, "basis": null },
-      "faq": [{ "q": "Is this a real product?", "a": "No. This is a **DEMO** item of the reference template." }],
-      "tags": ["Kitchen", "Gifts"]
+      "shipping": {
+        "estimate_days": null,
+        "ships_from": null,
+        "basis": null
+      },
+      "faq": [
+        {
+          "q": "Is this a real product?",
+          "a": "No. This is a **DEMO** item of the reference template."
+        }
+      ],
+      "tags": [
+        "Kitchen",
+        "Gifts"
+      ]
     },
     {
       "id": "sample-linen-tote",
@@ -42,17 +71,28 @@
       "status": "listed",
       "title": "Sample Linen Tote",
       "subtitle": "DEMO item · no image yet",
-      "price": { "amount": 32, "currency": "CHF" },
+      "price": {
+        "amount": 32,
+        "currency": "CHF"
+      },
       "compare_at": null,
       "summary": "Sample item without an image, to show the image fallback.",
       "description_md": "Sample description.",
       "benefits": [],
-      "specs": { "Material": "Linen (sample)" },
+      "specs": {
+        "Material": "Linen (sample)"
+      },
       "variants": [],
       "images": [],
-      "shipping": { "estimate_days": "12-20", "ships_from": null, "basis": "Sample value for the template" },
+      "shipping": {
+        "estimate_days": "12-20",
+        "ships_from": null,
+        "basis": "Sample value for the template"
+      },
       "faq": [],
-      "tags": ["Bags"]
+      "tags": [
+        "Bags"
+      ]
     },
     {
       "id": "sample-desk-lamp",
@@ -60,21 +100,48 @@
       "status": "listed",
       "title": "Sample Desk Lamp",
       "subtitle": "DEMO item · three finishes",
-      "price": { "amount": 59, "currency": "CHF" },
+      "price": {
+        "amount": 59,
+        "currency": "CHF"
+      },
       "compare_at": null,
       "summary": "Sample item with three variants at different prices.",
       "description_md": "Sample description with a [link to the shipping page](../../shipping/).",
-      "benefits": ["Sample benefit"],
-      "specs": { "Power": "Sample value", "Cable": "Sample value" },
+      "benefits": [
+        "Sample benefit"
+      ],
+      "specs": {
+        "Power": "Sample value",
+        "Cable": "Sample value"
+      },
       "variants": [
-        { "id": "white", "label": "White", "price": null },
-        { "id": "black", "label": "Black", "price": null },
-        { "id": "brass", "label": "Brass", "price": 69 }
+        {
+          "id": "white",
+          "label": "White",
+          "price": null
+        },
+        {
+          "id": "black",
+          "label": "Black",
+          "price": null
+        },
+        {
+          "id": "brass",
+          "label": "Brass",
+          "price": 69
+        }
       ],
       "images": [],
-      "shipping": { "estimate_days": null, "ships_from": null, "basis": null },
+      "shipping": {
+        "estimate_days": null,
+        "ships_from": null,
+        "basis": null
+      },
       "faq": [],
-      "tags": ["Home", "Lighting"]
+      "tags": [
+        "Home",
+        "Lighting"
+      ]
     },
     {
       "id": "sample-cotton-throw",
@@ -82,7 +149,10 @@
       "status": "listed",
       "title": "Sample Cotton Throw",
       "subtitle": "DEMO item",
-      "price": { "amount": 45.5, "currency": "CHF" },
+      "price": {
+        "amount": 45.5,
+        "currency": "CHF"
+      },
       "compare_at": null,
       "summary": "Sample item.",
       "description_md": "Sample description.",
@@ -90,9 +160,15 @@
       "specs": {},
       "variants": [],
       "images": [],
-      "shipping": { "estimate_days": null, "ships_from": null, "basis": null },
+      "shipping": {
+        "estimate_days": null,
+        "ships_from": null,
+        "basis": null
+      },
       "faq": [],
-      "tags": ["Home"]
+      "tags": [
+        "Home"
+      ]
     },
     {
       "id": "sample-notebook-set",
@@ -100,17 +176,71 @@
       "status": "listed",
       "title": "Sample Notebook Set",
       "subtitle": "DEMO item · set of three",
-      "price": { "amount": 18.5, "currency": "CHF" },
+      "price": {
+        "amount": 18.5,
+        "currency": "CHF"
+      },
       "compare_at": null,
       "summary": "Sample item.",
       "description_md": "Sample description.",
       "benefits": [],
-      "specs": { "Pages": "Sample value" },
+      "specs": {
+        "Pages": "Sample value"
+      },
       "variants": [],
       "images": [],
-      "shipping": { "estimate_days": null, "ships_from": null, "basis": null },
+      "shipping": {
+        "estimate_days": null,
+        "ships_from": null,
+        "basis": null
+      },
       "faq": [],
-      "tags": ["Gifts", "Stationery"]
+      "tags": [
+        "Gifts",
+        "Stationery"
+      ],
+      "bundle": {
+        "items": [
+          {
+            "research_id": "demo-notebook-a5",
+            "qty": 3,
+            "label": "A5 notebook, dotted (DEMO)"
+          },
+          {
+            "research_id": "demo-bookmark",
+            "qty": 1,
+            "label": "Sample Bookmark (DEMO)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sample-bookmark-addon",
+      "research_id": null,
+      "status": "listed",
+      "addon_only": true,
+      "title": "Sample Bookmark",
+      "subtitle": "DEMO add-on · only together with another product",
+      "price": {
+        "amount": 4.9,
+        "currency": "CHF"
+      },
+      "compare_at": null,
+      "summary": "Sample add-on item. It can only be ordered together with another product.",
+      "description_md": "Sample description of an add-on item.",
+      "benefits": [],
+      "specs": {},
+      "variants": [],
+      "images": [],
+      "shipping": {
+        "estimate_days": null,
+        "ships_from": null,
+        "basis": null
+      },
+      "faq": [],
+      "tags": [
+        "Stationery"
+      ]
     },
     {
       "id": "sample-hidden-item",
@@ -118,7 +248,10 @@
       "status": "draft",
       "title": "Sample Draft Item",
       "subtitle": "DEMO item · status draft, never rendered",
-      "price": { "amount": 9.9, "currency": "CHF" },
+      "price": {
+        "amount": 9.9,
+        "currency": "CHF"
+      },
       "compare_at": null,
       "summary": "Draft items are not shown in the store.",
       "description_md": "",
@@ -126,7 +259,11 @@
       "specs": {},
       "variants": [],
       "images": [],
-      "shipping": { "estimate_days": null, "ships_from": null, "basis": null },
+      "shipping": {
+        "estimate_days": null,
+        "ships_from": null,
+        "basis": null
+      },
       "faq": [],
       "tags": []
     }

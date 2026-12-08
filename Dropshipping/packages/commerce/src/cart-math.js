@@ -18,6 +18,7 @@ export const MAX_LINES = 50;
  * @property {number} qty            1..MAX_QTY
  * @property {string|null} [image]   site-relative image src
  * @property {string|null} [url]     product page URL
+ * @property {boolean} [addon_only]  catalog addon_only: may only be bought together with a main item
  */
 
 /**
@@ -69,6 +70,7 @@ export function sanitizeLines(raw) {
       qty,
       image: typeof l.image === 'string' ? l.image : null,
       url: typeof l.url === 'string' ? l.url : null,
+      addon_only: l.addon_only === true,
     });
     if (out.length >= MAX_LINES) break;
   }
@@ -107,6 +109,7 @@ function pickItem(item) {
     currency: String(item.currency ?? 'CHF'),
     image: item.image ?? null,
     url: item.url ?? null,
+    addon_only: item.addon_only === true,
   };
 }
 
@@ -196,9 +199,23 @@ export function reconcileLines(lines, catalog) {
       variant_label: variantLabel,
       image: item.image ?? null,
       url: item.url ?? l.url ?? null,
+      addon_only: item.addon_only === true,
     };
-    if (next.price !== l.price || next.title !== l.title || next.currency !== l.currency) changed = true;
+    if (next.price !== l.price || next.title !== l.title || next.currency !== l.currency || next.addon_only !== (l.addon_only === true)) changed = true;
     out.push(next);
   }
   return { lines: out, changed };
+}
+
+/**
+ * Add-on rule (catalog `addon_only`): add-on items can only be ordered
+ * together with at least one main (non-add-on) item. An empty cart is "ok"
+ * here (emptiness is checked elsewhere).
+ * @param {CartLine[]} lines
+ * @returns {{ok: boolean, addons: CartLine[]}}  addons = the add-on lines when the rule fails
+ */
+export function addonRule(lines) {
+  const addons = lines.filter((l) => l.addon_only === true);
+  const ok = addons.length === 0 || addons.length < lines.length;
+  return { ok, addons: ok ? [] : addons };
 }

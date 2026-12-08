@@ -387,3 +387,58 @@ test('stripe-checkout adapter sends ids and quantities only and redirects to Str
   assert.deepEqual(catalog.items.lamp.variants.brass, { label: 'Brass', price_minor: 6900, stripe_price: 'price_1' });
   assert.equal(catalog.shipping.fee_minor, 490);
 });
+
+// ------------------------------------------------------------------ add-ons (R3)
+test('addonRule: add-ons need at least one main item', async () => {
+  const { addonRule } = await import('../src/cart-math.js');
+  const addon = { ...mug, id: 'holder', key: 'holder', title: 'Holder', qty: 1, addon_only: true };
+  const main = { ...mug, key: 'mug', qty: 1 };
+  assert.deepEqual(addonRule([]), { ok: true, addons: [] });
+  assert.equal(addonRule([main]).ok, true);
+  assert.equal(addonRule([main, addon]).ok, true);
+  const alone = addonRule([addon, { ...addon, id: 'b', key: 'b', title: 'B' }]);
+  assert.equal(alone.ok, false);
+  assert.deepEqual(alone.addons.map((l) => l.title), ['Holder', 'B']);
+});
+
+test('the addon_only flag comes from the catalog, survives storage and cannot be stripped', () => {
+  const stored = sanitizeLines([{ ...mug, id: 'holder', qty: 1, addon_only: true }]);
+  assert.equal(stored[0].addon_only, true);
+  assert.equal(addLine([], { ...mug, addon_only: true }, 1)[0].addon_only, true);
+  // a tampered line without the flag gets it back from the catalog
+  const { lines, changed } = reconcileLines([{ ...mug, key: 'mug', qty: 1, addon_only: false }], { mug: { title: 'Mug', price: 24.9, currency: 'CHF', addon_only: true } });
+  assert.equal(lines[0].addon_only, true);
+  assert.equal(changed, true);
+});
+
+test('checkout refuses a cart of add-ons only, for every provider', async () => {
+  const addon = { ...mug, id: 'holder', key: 'holder', qty: 1, addon_only: true };
+  const main = { ...mug, key: 'mug', qty: 1 };
+  const stripe = resolveCheckout({ checkout: { provider: 'stripe-checkout', status: 'tested', endpoint: 'https://w.example/checkout' } }, { preview: false });
+  assert.equal(canCheckout(stripe, [addon]).code, 'addon-only');
+  assert.equal(canCheckout(stripe, [main, addon]).ok, true);
+  const { beginCheckout } = await import('../src/checkout/index.js');
+  const res = await beginCheckout(stripe, [addon], { store: 's', location: { assign: () => assert.fail('must not redirect') } });
+  assert.equal(res.code, 'addon-only');
+  const links = resolveCheckout(
+    { checkout: { provider: 'stripe-payment-links', status: 'tested', payment_links: { holder: 'https://buy.stripe.com/x', mug: 'https://buy.stripe.com/y' } } },
+    { preview: false },
+  );
+  assert.equal(canCheckout(links, [addon]).code, 'addon-only');
+  assert.equal(stripeLinks.canCheckout([addon], { payment_links: { holder: 'https://buy.stripe.com/x' } }).code, 'addon-only', 'no standalone link for an add-on');
+  assert.equal(canCheckout(links, [main]).ok, true);
+});
+
+test('checkout catalog marks add-ons for the Worker', async () => {
+  const { buildCheckoutCatalog } = await import('../src/checkout-catalog.js');
+  const cat = buildCheckoutCatalog({
+    store: { slug: 's', currency: 'CHF', markets: ['CH'], policies: {} },
+    items: [
+      { id: 'mug', title: 'Mug', price: { amount: 24.9, currency: 'CHF' } },
+      { id: 'holder', title: 'Holder', price: { amount: 9.9, currency: 'CHF' }, addon_only: true },
+    ],
+    updated: '2026-12-08',
+  });
+  assert.equal(cat.items.mug.addon_only, false);
+  assert.equal(cat.items.holder.addon_only, true);
+});
