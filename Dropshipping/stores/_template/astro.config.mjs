@@ -10,6 +10,7 @@
 import { defineConfig } from 'astro/config';
 import { computeStoreBase, normalizeOrigin } from '@portfolio/commerce/paths';
 import { STORE_SLUG } from './store.config.mjs';
+import { cspConfig } from './csp.config.mjs';
 
 const site = normalizeOrigin(process.env.SITE_ORIGIN);
 
@@ -22,4 +23,8 @@ export default defineConfig({
   compressHTML: true,
   build: { format: 'directory', inlineStylesheets: 'auto' },
   devToolbar: { enabled: false },
+  // Content-Security-Policy as a <meta> tag on every page (security review S7); see csp.config.mjs.
+  security: { csp: cspConfig(STORE_SLUG) },
+  // No Markdown pages here; Shiki's inline styles would not pass the CSP anyway.
+  markdown: { syntaxHighlight: false },
 });

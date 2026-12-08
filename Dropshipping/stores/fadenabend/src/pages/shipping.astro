@@ -1,5 +1,11 @@
 ---
 import LegalPage from '../components/LegalPage.astro';
+import { importCharges } from '@portfolio/commerce/import-charges';
+import { policies, shippingIncluded } from '../lib/site.js';
+
+// Own meta description (QA-13). The legal text itself comes from the core.
+const { threshold_chf } = importCharges(policies);
+const description = `${shippingIncluded ? 'Der Versand ist im Preis inbegriffen. ' : ''}Hier steht, wie lange deine Fadenabend-Sets unterwegs sind und wann über CHF ${threshold_chf} Einfuhrabgaben anfallen können.`;
 ---
 
-<LegalPage page="shipping" />
+<LegalPage page="shipping" description={description} />

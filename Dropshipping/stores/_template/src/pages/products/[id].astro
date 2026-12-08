@@ -5,7 +5,7 @@ import ProductImage from '../../components/ProductImage.astro';
 import Price from '../../components/Price.astro';
 import { renderMarkdown } from '@portfolio/commerce/markdown';
 import { productJsonLd } from '@portfolio/commerce/seo';
-import { abs, assetPath, bundleParts, describeDelivery, facts, fill, items, origin, preview, productPath, store, t, url, vatRegistered } from '../../lib/site.js';
+import { abs, assetPath, bundleParts, describeDelivery, facts, fill, items, origin, preview, priceNote, productPath, store, t, url } from '../../lib/site.js';
 
 export function getStaticPaths() {
   return items.map((item) => ({ params: { id: item.id }, props: { item } }));
@@ -50,13 +50,13 @@ const specs = Object.entries(item.specs ?? {}).filter(([, v]) => v);
 
     <div class="product">
       <div class="gallery">
-        <ProductImage item={item} eager sizes="(min-width: 64rem) 50vw, 100vw" showNote />
+        <ProductImage item={item} eager priority showNote />
         {
           item.images.length > 1 && (
             <ul class="thumbs">
               {item.images.slice(1).map((_: any, i: number) => (
                 <li>
-                  <ProductImage item={item} index={i + 1} sizes="25vw" showNote />
+                  <ProductImage item={item} index={i + 1} showNote />
                 </li>
               ))}
             </ul>
@@ -71,7 +71,7 @@ const specs = Object.entries(item.specs ?? {}).filter(([, v]) => v);
           <Price item={item} showCompare />
         </p>
         <p class="small muted">
-          {vatRegistered ? t.price_note_vat : t.price_note} (<a href={url('shipping/')}>{t.shipping_link}</a>)
+          {priceNote} (<a href={url('shipping/')}>{t.shipping_link}</a>)
         </p>
 
         {item.addon_only && <p class="notice small" data-addon-only>{t.product_addon_only}</p>}

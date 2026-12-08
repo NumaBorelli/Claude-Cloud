@@ -65,7 +65,7 @@ const otherTags = tags.filter((tag) => !styleTags.some((c) => c.tag === tag) && 
         <>
           <ul class="grid-products" data-product-grid>
             {items.map((item, i) => (
-              <ProductCard item={item} eager={i < 2} headingLevel="h2" />
+              <ProductCard item={item} eager={i < 2} priority={i === 0} headingLevel="h2" />
             ))}
           </ul>
           <p class="muted" data-shop-none hidden>

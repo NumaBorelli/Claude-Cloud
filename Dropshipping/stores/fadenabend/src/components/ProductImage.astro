@@ -7,17 +7,22 @@ import { assetPath, t } from '../lib/site.js';
 interface Props {
   item: { id: string; title: string; images: { src: string; web?: string; alt: string; kind: string; width?: number; height?: number }[] };
   index?: number;
+  /** load immediately (the image is in the first viewport) */
   eager?: boolean;
-  sizes?: string;
+  /** fetchpriority="high": only for the one image that is the page's LCP candidate */
+  priority?: boolean;
   showNote?: boolean;
 }
-const { item, index = 0, eager = false, sizes = '(min-width: 48rem) 25vw, 50vw', showNote = false } = Astro.props;
+// No `sizes`: there is no srcset (one file per image), so sizes would have no effect (QA-14).
+const { item, index = 0, eager = false, priority = false, showNote = false } = Astro.props;
 const image = item.images[index] ?? null;
 
-// Stable hue per product for the fallback.
+// Stable hue per product for the fallback, in 12 steps of 30 degrees. A data
+// attribute instead of an inline style attribute, so the Content-Security-Policy
+// needs no 'unsafe-inline' for styles (security review S7).
 let hash = 0;
 for (const ch of item.id) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
-const hue = hash % 360;
+const hueStep = Math.round((hash % 360) / 30) % 12;
 const initials = item.title
   .split(/\s+/)
   .filter((w) => /^[\p{L}\p{N}]/u.test(w))
@@ -36,13 +41,12 @@ const initials = item.title
         height={image.height ?? 1000}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
-        fetchpriority={eager ? 'high' : undefined}
-        sizes={sizes}
+        fetchpriority={priority ? 'high' : undefined}
       />
       {showNote && image.kind === 'illustration' && <figcaption class="media-note">{t.illustration_note}</figcaption>}
     </figure>
   ) : (
-    <div class="media media-fallback" role="img" aria-label={`${item.title}: ${t.image_pending}`} style={`--fallback-hue: ${hue}`}>
+    <div class="media media-fallback" role="img" aria-label={`${item.title}: ${t.image_pending}`} data-hue={hueStep}>
       <span class="monogram" aria-hidden="true">
         {initials}
       </span>
@@ -69,6 +73,7 @@ const initials = item.title
     object-fit: cover;
   }
   .media-fallback {
+    --fallback-hue: 0;
     display: grid;
     place-items: center;
     --tint: hsl(var(--fallback-hue) var(--fallback-saturation) var(--fallback-light));
@@ -78,6 +83,39 @@ const initials = item.title
       repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--ink) 7%, transparent) 14px 15px),
       var(--tint);
     color: var(--ink);
+  }
+  .media-fallback[data-hue='1'] {
+    --fallback-hue: 30;
+  }
+  .media-fallback[data-hue='2'] {
+    --fallback-hue: 60;
+  }
+  .media-fallback[data-hue='3'] {
+    --fallback-hue: 90;
+  }
+  .media-fallback[data-hue='4'] {
+    --fallback-hue: 120;
+  }
+  .media-fallback[data-hue='5'] {
+    --fallback-hue: 150;
+  }
+  .media-fallback[data-hue='6'] {
+    --fallback-hue: 180;
+  }
+  .media-fallback[data-hue='7'] {
+    --fallback-hue: 210;
+  }
+  .media-fallback[data-hue='8'] {
+    --fallback-hue: 240;
+  }
+  .media-fallback[data-hue='9'] {
+    --fallback-hue: 270;
+  }
+  .media-fallback[data-hue='10'] {
+    --fallback-hue: 300;
+  }
+  .media-fallback[data-hue='11'] {
+    --fallback-hue: 330;
   }
   .monogram {
     font-family: var(--font-display);

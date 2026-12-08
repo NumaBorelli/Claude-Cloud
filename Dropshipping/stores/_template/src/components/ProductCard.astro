@@ -6,9 +6,11 @@ import Price from './Price.astro';
 interface Props {
   item: any;
   eager?: boolean;
+  /** fetchpriority="high" on the image: only for the page's LCP candidate */
+  priority?: boolean;
   headingLevel?: 'h2' | 'h3';
 }
-const { item, eager = false, headingLevel = 'h3' } = Astro.props;
+const { item, eager = false, priority = false, headingLevel = 'h3' } = Astro.props;
 const Heading = headingLevel;
 const { min } = priceRange(item);
 ---
@@ -22,7 +24,7 @@ const { min } = priceRange(item);
   data-tags={JSON.stringify(item.tags)}
 >
   <a class="card-link" href={productPath(item)}>
-    <ProductImage item={item} eager={eager} />
+    <ProductImage item={item} eager={eager} priority={priority} />
     <div class="card-body">
       <Heading class="card-title">{item.title}</Heading>
       {item.subtitle && <p class="card-subtitle">{item.subtitle}</p>}

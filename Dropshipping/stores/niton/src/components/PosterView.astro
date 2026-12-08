@@ -1,28 +1,40 @@
 ---
 // A poster lying on the calm "Nebel" wall: the flat render at its true ratio,
 // never cropped (the title block and the data credit stay visible).
+//
+// Wall ratio and poster scale come from the surrounding CSS as custom
+// properties (--wall-ratio, --poster-scale; defaults: the product card), not
+// from an inline style attribute, so the Content-Security-Policy needs no
+// 'unsafe-inline' for styles (security review S7).
 import { assetPath } from '../lib/site.js';
+
+/**
+ * Rendered width of a card poster, measured in Chrome at 320-2560 px (QA-02):
+ * 2 columns up to 30rem (31vw), 1 column up to ~41.5rem (67vw), 2 columns
+ * (32vw), 3 columns from ~63rem (21vw), capped by the page width at 254 px.
+ */
+const CARD_SIZES = '(min-width: 76rem) 254px, (min-width: 63rem) 21vw, (min-width: 41.5rem) 32vw, (min-width: 30.01rem) 67vw, 31vw';
 
 interface Props {
   image: { src: string; alt: string; width?: number; height?: number; thumb?: { src: string; width: number; height: number } };
+  /** load immediately (the poster is in the first viewport) */
   eager?: boolean;
+  /** fetchpriority="high": only for the one image that is the page's LCP candidate */
+  priority?: boolean;
+  /** rendered width; measured per context, see CARD_SIZES and the call sites */
   sizes?: string;
-  /** aspect ratio of the wall behind the poster */
-  wall?: string;
-  /** poster width as a share of the wall width */
-  scale?: string;
   /** alt text override ('' for decorative duplicates) */
   alt?: string;
   attrs?: Record<string, string>;
 }
-const { image, eager = false, sizes = '(min-width: 64rem) 22vw, (min-width: 40rem) 30vw, 46vw', wall = '4 / 5', scale = '70%', alt, attrs = {} } = Astro.props;
+const { image, eager = false, priority = false, sizes = CARD_SIZES, alt, attrs = {} } = Astro.props;
 const srcset = image.thumb ? `${assetPath(image.thumb.src)} ${image.thumb.width}w, ${assetPath(image.src)} ${image.width ?? 857}w` : undefined;
 ---
 
-<div class="poster-wall" style={`--wall-ratio: ${wall}; --poster-scale: ${scale}`} {...attrs}>
+<div class="poster-wall" {...attrs}>
   <img
     class="poster"
-    src={assetPath(image.thumb && !eager ? image.thumb.src : image.src)}
+    src={assetPath(image.thumb?.src ?? image.src)}
     srcset={srcset}
     sizes={srcset ? sizes : undefined}
     alt={alt ?? image.alt}
@@ -30,7 +42,7 @@ const srcset = image.thumb ? `${assetPath(image.thumb.src)} ${image.thumb.width}
     height={image.height ?? 1200}
     loading={eager ? 'eager' : 'lazy'}
     decoding="async"
-    fetchpriority={eager ? 'high' : undefined}
+    fetchpriority={priority ? 'high' : undefined}
   />
 </div>
 
@@ -39,13 +51,13 @@ const srcset = image.thumb ? `${assetPath(image.thumb.src)} ${image.thumb.width}
     position: relative;
     display: grid;
     place-items: center;
-    aspect-ratio: var(--wall-ratio);
+    aspect-ratio: var(--wall-ratio, 4 / 5);
     background: var(--color-surface-2);
     border-radius: var(--radius-sm);
     overflow: hidden;
   }
   .poster {
-    width: var(--poster-scale);
+    width: var(--poster-scale, 70%);
     height: auto;
     box-shadow: var(--shadow-poster);
     transition:

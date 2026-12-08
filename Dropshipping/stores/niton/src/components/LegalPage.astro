@@ -11,8 +11,10 @@ interface Props {
   page: 'impressum' | 'privacy' | 'terms' | 'shipping' | 'returns';
   pageLang?: string;
   active?: string | null;
+  /** meta description; defaults to the page title (QA-13: the store may pass its own) */
+  description?: string;
 }
-const { page, pageLang = lang, active = null } = Astro.props;
+const { page, pageLang = lang, active = null, description } = Astro.props;
 const doc = renderLegalPage(page, {
   lang: pageLang,
   store,
@@ -23,15 +25,20 @@ const doc = renderLegalPage(page, {
   updated: buildDate,
 });
 const d = dictionary(pageLang);
+// Break points in long German compounds of the title, so the h1 wraps at a hyphen
+// even in browsers without a German hyphenation dictionary (QA-04; the CSS has
+// hyphens: auto plus overflow-wrap as the general fallback).
+const SOFT_HYPHENS: Record<string, string> = { Geschäftsbedingungen: 'Geschäfts\u00ADbedingungen', Datenschutzerklärung: 'Datenschutz\u00ADerklärung' };
+const heading = doc.title.replace(/Geschäftsbedingungen|Datenschutzerklärung/g, (w: string) => SOFT_HYPHENS[w] ?? w);
 const allLangs = [lang, ...altLangs];
 const hrefFor = (l: string) => (l === lang ? url(`${page}/`) : url(`${l}/${page}/`));
 const others = allLangs.filter((l) => l !== pageLang);
 ---
 
-<Base title={doc.title} description={`${doc.title} · ${store.name}`} active={active} pageLang={pageLang}>
+<Base title={doc.title} description={description ?? `${doc.title} · ${store.name}`} active={active} pageLang={pageLang}>
   <div class="container legal">
     <header class="page-header">
-      <h1>{doc.title}</h1>
+      <h1>{heading}</h1>
       <p class="small">
         {d.legal_updated}: <time datetime={doc.updated}>{doc.updated}</time>
         {page === 'terms' && <> · {d.terms_version} <code data-terms-version>{termsVersion}</code></>}

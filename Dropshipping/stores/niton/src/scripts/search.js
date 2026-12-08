@@ -1,7 +1,7 @@
 // Search island: client-side search over <base>search-index.json (built at
 // build time). Query in the URL (?q=...), so results can be linked.
 
-import { searchIndex } from '@portfolio/commerce/search';
+import { formatSearchPrice, searchIndex } from '@portfolio/commerce/search';
 import { base, h, money, strings, fill } from './cart-ui.js';
 
 const form = /** @type {HTMLFormElement|null} */ (document.querySelector('[data-search-form]'));
@@ -46,7 +46,8 @@ async function run(query, push = false) {
           h('span', { class: 'search-hit-text' }, [
             h('span', { class: 'search-hit-title' }, [hit.title]),
             hit.subtitle ? h('span', { class: 'search-hit-sub' }, [hit.subtitle]) : null,
-            hit.price !== null ? h('span', { class: 'search-hit-price' }, [money(hit.price, hit.currency)]) : null,
+            // 'ab CHF 34.90' when the variants differ in price, like the product cards (QA-10)
+            hit.price !== null ? h('span', { class: 'search-hit-price' }, [formatSearchPrice(hit, money, strings.price_from)]) : null,
           ]),
         ]),
       ]),

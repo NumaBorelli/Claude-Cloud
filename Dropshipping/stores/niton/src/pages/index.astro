@@ -24,6 +24,13 @@ const doors = styles
 const regionList = regions.map((r) => ({ ...r, count: itemsOf(r, items).length })).filter((r) => r.count > 0);
 const prices = [...new Set(items.flatMap((i: any) => i.variants.map((v: any) => v.price)))].sort((a, b) => a - b);
 
+// Rendered poster widths, measured in Chrome at 320-2560 px (QA-02). The hero
+// poster is 60 % of a square wall: about 55 % of the viewport below 64rem, 26 %
+// above, at most 327 px. The door posters (44 % of a 4:3 wall): 40 % in one
+// column, 13 % in three columns from 48rem, at most 160 px.
+const HERO_SIZES = '(min-width: 80rem) 330px, (min-width: 64rem) 27vw, 56vw';
+const DOOR_SIZES = '(min-width: 80rem) 160px, (min-width: 48rem) 13vw, 41vw';
+
 // Values from the generator's design files (products/map-art/previews/*.json:
 // render.work_res_m), not typed in from memory.
 const steps = [
@@ -83,7 +90,7 @@ const steps = [
       {
         heroImage && lead && (
           <a class="hero-poster" href={url(`products/${lead.id}/`)} aria-label={lead.title}>
-            <PosterView image={heroImage} eager wall="1 / 1" scale="60%" sizes="(min-width: 64rem) 46vw, 100vw" alt={heroImage.alt} attrs={{ 'data-draw': '' }} />
+            <PosterView image={heroImage} eager priority sizes={HERO_SIZES} alt={heroImage.alt} attrs={{ 'data-draw': '' }} />
             <span class="hero-caption mono">{lead.subtitle}</span>
           </a>
         )
@@ -101,7 +108,7 @@ const steps = [
           {doors.map((d) => (
             <li>
               <a class="door" href={url(collectionPath('style', d.slug))}>
-                {d.cover && <PosterView image={d.cover} wall="4 / 3" scale="44%" sizes="(min-width: 64rem) 30vw, 100vw" alt="" />}
+                {d.cover && <PosterView image={d.cover} sizes={DOOR_SIZES} alt="" />}
                 <div class="door-body">
                   <p class="eyebrow">
                     {d.eyebrow} · {d.count === 1 ? '1 Motiv' : `${d.count} Motive`}
@@ -153,8 +160,8 @@ const steps = [
     {
       items.length ? (
         <ul class="grid-products">
-          {items.slice(0, 8).map((item, i) => (
-            <ProductCard item={item} eager={i < 2} />
+          {items.slice(0, 8).map((item) => (
+            <ProductCard item={item} />
           ))}
         </ul>
       ) : (
@@ -263,6 +270,8 @@ const steps = [
     margin: 0;
   }
   .hero-poster {
+    --wall-ratio: 1 / 1;
+    --poster-scale: 60%;
     display: block;
     position: relative;
     color: inherit;
@@ -330,6 +339,8 @@ const steps = [
     gap: var(--space-6) var(--space-5);
   }
   .door {
+    --wall-ratio: 4 / 3;
+    --poster-scale: 44%;
     display: block;
     color: inherit;
     text-decoration: none;

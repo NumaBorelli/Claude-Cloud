@@ -1,5 +1,9 @@
 ---
 import LegalPage from '../components/LegalPage.astro';
+import { shippingIncluded } from '../lib/site.js';
+
+// Own meta description (QA-13). The legal text itself comes from the core.
+const description = `${shippingIncluded ? 'Der Versand ist im Preis inbegriffen. ' : ''}Hier steht, wohin Niton liefert, wie lange ein Poster unterwegs ist und wann Einfuhrabgaben anfallen können.`;
 ---
 
-<LegalPage page="shipping" />
+<LegalPage page="shipping" description={description} />

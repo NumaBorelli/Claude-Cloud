@@ -11,7 +11,11 @@ const email = operator?.email ?? null;
 const usable = Boolean(endpoint || email);
 ---
 
-<Base title={t.contact_title} active="contact">
+<Base
+  title={t.contact_title}
+  description="Eine Frage zu einem Poster, einem Motiv oder deiner Bestellung? Schreib Niton. Unsere vollständige Adresse steht im Impressum."
+  active="contact"
+>
   <div class="container">
     <header class="page-header">
       <h1>{t.contact_title}</h1>

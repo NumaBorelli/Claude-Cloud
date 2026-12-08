@@ -35,7 +35,7 @@ const ordered = [...collection.items.filter((i: any) => !i.addon_only), ...colle
       ordered.length > 0 ? (
         <ul class="grid-products grid-collection">
           {ordered.map((item: any, i: number) => (
-            <ProductCard item={item} eager={i < 2} headingLevel="h2" showCollection={false} />
+            <ProductCard item={item} eager={i < 2} priority={i === 0} headingLevel="h2" showCollection={false} />
           ))}
         </ul>
       ) : (

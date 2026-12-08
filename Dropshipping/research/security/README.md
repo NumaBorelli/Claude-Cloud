@@ -45,6 +45,13 @@ There are **no Critical or High findings**.
 | S19 | Info | — | schema | `schemas/common.schema.json:14` via `contact.form_endpoint` | The form endpoint may be `http://`, which would send personal data in clear text. | Require `^https://` for `form_endpoint`. |
 | S20 | Info | — | npm | `stores/*/package.json` | `"@portfolio/commerce": "*"` names a scope that is unclaimed on npm (`npm view` returns 404). It is safe with `npm ci` and the lockfile, but a stray `npm install` outside the workspace could resolve to the public registry. | Only install from the root; optionally register the scope or use `file:` references. |
 
+**Fix status (2026-12-08):**
+- **Fixed in the repo:** S1, S2, S4, S5, S6, S7, S9, S10, S11, S12, S13, S14, S16, S17, S18 and S19.
+- **S7:** CSP meta tag with hashes in all three stores (`stores/*/csp.config.mjs`), plus `public/_headers` for Cloudflare. Browser sweep: 0 violations.
+- **Open, owner tasks in `data/tasks.json`:** S3 (`private-commit-email`), S15 (`github-safety-settings`), and the key and token scoping (`payment-provider-account`, `cloudflare-account`).
+- **Open until analytics is enabled:** S8.
+- **Accepted:** S20.
+
 ## Details
 
 ### S1 (Medium, after Stripe exists): a preview store can take real payments

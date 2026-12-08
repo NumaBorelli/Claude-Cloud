@@ -605,6 +605,10 @@ async function makeVoice(ctx, concept, beats, work, lang) {
   const tpl = ctx.opts['voice-cmd'] || process.env.RENDER_VOICE_CMD;
   const v = concept.voice || 'none';
   if (!tpl || v === 'none') return [];
+  // Both values end up in a shell command: allow only plain identifiers (security review S17).
+  for (const [k, val] of [['voice', v], ['lang', lang]]) {
+    if (!/^[a-z0-9_-]+$/i.test(String(val))) throw new Error(`refusing ${k} "${val}" in --voice-cmd: only letters, digits, "_" and "-" are allowed`);
+  }
   const out = [];
   for (const b of beats) {
     if (!b.text) continue;

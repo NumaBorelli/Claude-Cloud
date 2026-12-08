@@ -49,7 +49,9 @@ const en = {
   variant: 'Option',
   price_from: 'from',
   price_note_vat: 'incl. VAT, plus shipping',
+  price_note_vat_included: 'incl. VAT, shipping included',
   price_note: 'plus shipping',
+  price_note_included: 'Shipping included',
   shipping_link: 'Shipping',
   product_details: 'Details',
   product_specs: 'Specifications',
@@ -148,7 +150,9 @@ const en = {
 /** @type {typeof en} */
 // Fadenabend: German in "Du" (brand voice, brands/adult-slow-craft-kits/BRAND.md).
 // Legal pages stay in "Sie"; they come from @portfolio/commerce/legal.
-// Prices include shipping: price_note says so, and no VAT note is ever shown.
+// Prices include shipping (site.js shippingIncluded, from policies.shipping_fee;
+// the build fails otherwise). A VAT note appears only once the operator is
+// VAT-registered (site.js priceNote).
 const de = {
   skip: 'Zum Inhalt springen',
   nav_label: 'Hauptnavigation',
@@ -159,8 +163,8 @@ const de = {
   nav_contact: 'Kontakt',
   nav_search: 'Suche',
   cart: 'Korb',
-  cart_open: 'Warenkorb öffnen',
-  cart_close: 'Warenkorb schliessen',
+  cart_open: 'Korb öffnen',
+  cart_close: 'Korb schliessen',
   cart_title: 'Dein Korb',
   cart_empty: 'Dein Korb ist noch leer.',
   cart_empty_hint: 'Such dir ein Set aus: Alles ist drin, und wir zeigen dir jeden Schritt.',
@@ -173,7 +177,7 @@ const de = {
   cart_subtotal: 'Zwischensumme',
   cart_shipping: 'Versand',
   cart_shipping_free: 'inklusive',
-  cart_shipping_later: 'inklusive',
+  cart_shipping_later: 'Wird vor der Zahlung angezeigt',
   cart_total: 'Total',
   cart_added: 'Liegt im Korb.',
   cart_updated: 'Korb aktualisiert.',
@@ -194,11 +198,13 @@ const de = {
   checkout_success: 'Danke! Deine Zahlung ist beim Zahlungsanbieter angekommen. Die Bestätigung kommt per E-Mail.',
   checkout_cancelled: 'Zahlung abgebrochen. Dein Korb ist noch da.',
   add_to_cart: 'In den Korb',
-  add_to_cart_label: 'In den Warenkorb legen',
+  add_to_cart_label: 'In den Korb legen',
   variant: 'Variante',
   price_from: 'ab',
-  price_note_vat: 'Versand inklusive',
-  price_note: 'Versand inklusive',
+  price_note_vat: 'inkl. MWST, zzgl. Versand',
+  price_note_vat_included: 'inkl. MWST, Versand inklusive',
+  price_note: 'zzgl. Versand',
+  price_note_included: 'Versand inklusive',
   shipping_link: 'Versand',
   product_details: 'Das steckt drin',
   product_specs: 'Auf einen Blick',
@@ -329,6 +335,7 @@ export function clientStrings(lang) {
     image_pending: d.image_pending,
     shop_none_match: d.shop_none_match,
     search_hint: d.search_hint,
+    price_from: d.price_from,
     checkout_success: d.checkout_success,
     checkout_cancelled: d.checkout_cancelled,
     cart_items_one: d.cart_items(1),

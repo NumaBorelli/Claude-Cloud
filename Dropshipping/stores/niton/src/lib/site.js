@@ -140,10 +140,18 @@ export const describeDelivery = () =>
 /**
  * Shipping included in the prices? Derived from the store policy (one source
  * of truth): shipping_fee 0 means "Versand inklusive"; unknown or a fee means
- * "zzgl. Versand". Never a VAT note (the operator is not VAT-registered).
+ * "zzgl. Versand".
  */
 export const shippingIncluded = Boolean(policies.shipping_fee) && Number(policies.shipping_fee.amount) === 0;
-export const priceNote = vatRegistered ? t.price_note_vat : shippingIncluded ? t.price_note_included : t.price_note;
+// VAT note only once the operator is VAT-registered, combined with the shipping
+// note (QA-06): never "inkl. MWST, zzgl. Versand" while shipping is included.
+export const priceNote = vatRegistered
+  ? shippingIncluded
+    ? t.price_note_vat_included
+    : t.price_note_vat
+  : shippingIncluded
+    ? t.price_note_included
+    : t.price_note;
 
 /** First image of an item, preferring a small card rendition when the catalog has one. */
 export function cardImage(item) {

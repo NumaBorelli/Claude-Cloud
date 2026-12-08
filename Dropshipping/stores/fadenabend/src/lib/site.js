@@ -167,14 +167,31 @@ export const nav = [
   { href: url('faq/'), label: t.nav_faq, key: 'faq' },
 ];
 
-// Prices include shipping (store decision, coordinator brief): the store says
-// "Versand inklusive" everywhere and never shows a VAT note (the operator is not
-// VAT-registered). A shipping fee in data/stores.json would contradict that.
-export const SHIPPING_INCLUDED = true;
-const fee = store.policies?.shipping_fee;
-if (SHIPPING_INCLUDED && fee && Number(fee.amount) > 0) {
-  throw new Error(`fadenabend: prices include shipping, but policies.shipping_fee is ${fee.amount} ${fee.currency}. Fix data/stores.json or the store copy.`);
+// Prices include shipping (store decision, coordinator brief). Derived from the
+// store policy, the one source of truth (as in Niton): shipping_fee 0 means
+// "Versand inklusive". The store copy (hero, about, FAQ, footer, trust section)
+// promises exactly that, so the build fails when the policy says anything else:
+// a fee > 0, and also no fee at all (null = not decided), which the legal pages
+// would render as "zzgl. Versand" (QA-16).
+const fee = policies.shipping_fee ?? null;
+export const shippingIncluded = Boolean(fee) && Number(fee.amount) === 0;
+if (!shippingIncluded) {
+  throw new Error(
+    `fadenabend: the store copy says "Versand inklusive", but policies.shipping_fee is ${fee ? `${fee.amount} ${fee.currency ?? ''}`.trim() : 'not set'}. Set it to {"amount": 0, "currency": "CHF"} in data/stores.json, or change the store copy.`,
+  );
 }
+/**
+ * Price note next to prices. A VAT note only once the operator is VAT-registered,
+ * and then combined with the shipping note (QA-06): never "inkl. MWST, zzgl. Versand"
+ * while shipping is included.
+ */
+export const priceNote = vatRegistered
+  ? shippingIncluded
+    ? t.price_note_vat_included
+    : t.price_note_vat
+  : shippingIncluded
+    ? t.price_note_included
+    : t.price_note;
 
 /** Skill level from specs["Niveau"]: 1 (Einsteiger) to 3. */
 export function level(item) {

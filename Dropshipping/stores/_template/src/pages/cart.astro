@@ -68,7 +68,7 @@ const cartConfig = {
           <div class="summary-total"><dt>{t.cart_total}</dt><dd data-cart-total></dd></div>
         </dl>
         <p class="notice small import-notice" role="status" data-addon-notice hidden></p>
-        <p class="notice small import-notice" data-import-notice hidden>
+        <p class="notice small import-notice" role="status" data-import-notice hidden>
           {importNotice} <a href={url('shipping/')}>{t.shipping_link}</a>
         </p>
         {

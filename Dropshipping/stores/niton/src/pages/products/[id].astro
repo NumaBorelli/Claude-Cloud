@@ -91,6 +91,11 @@ const relatedStyle = related.length ? [] : (style ? itemsOf(style, items) : []).
 const more = (related.length ? related : relatedStyle).slice(0, 4);
 const moreTitle = related.length && region ? fill(t.more_from, { region: region.title }) : style ? fill(t.more_style, { style: style.eyebrow }) : '';
 const ogImage = item.images[0] ? assetPath(item.images[0].src) : null;
+// Rendered width of the stage poster (66 % of a 5:6 wall), measured in Chrome
+// at 320-2560 px (QA-02): about 60 % of the viewport below 64rem, 31 % above,
+// at most 390 px. Phones at DPR <= 2 now get the 560w file instead of 857w.
+// The detail crops have one file only, so they carry no sizes (QA-14).
+const STAGE_SIZES = '(min-width: 80rem) 390px, (min-width: 64rem) 32vw, 62vw';
 // "Höhenlinien-Poster: Eiger, …" -> the generic noun as a small first line.
 const [titleKind, titleMotif] = item.title.includes(': ') ? [item.title.split(': ')[0], item.title.split(': ').slice(1).join(': ')] : [null, item.title];
 ---
@@ -113,7 +118,7 @@ const [titleKind, titleMotif] = item.title.includes(': ') ? [item.title.split(':
             return (
               poster && (
                 <div class="stage-group" data-colour-group={g ?? undefined} hidden={gi > 0}>
-                  <PosterView image={poster} eager={gi === 0} wall="5 / 6" scale="66%" sizes="(min-width: 64rem) 52vw, 100vw" />
+                  <PosterView image={poster} eager={gi === 0} priority={gi === 0} sizes={STAGE_SIZES} />
                 </div>
               )
             );
@@ -259,7 +264,6 @@ const [titleKind, titleMotif] = item.title.includes(': ') ? [item.title.split(':
                     height={detail.height}
                     loading="lazy"
                     decoding="async"
-                    sizes="(min-width: 64rem) 26vw, (min-width: 40rem) 50vw, 100vw"
                   />
                   <figcaption class="small muted">{t.detail_caption}</figcaption>
                 </figure>
@@ -388,6 +392,8 @@ const [titleKind, titleMotif] = item.title.includes(': ') ? [item.title.split(':
   }
   .stage {
     grid-area: stage;
+    --wall-ratio: 5 / 6;
+    --poster-scale: 66%;
   }
   .buy {
     grid-area: buy;

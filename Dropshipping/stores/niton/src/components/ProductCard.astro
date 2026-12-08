@@ -8,9 +8,11 @@ import PosterView from './PosterView.astro';
 interface Props {
   item: any;
   eager?: boolean;
+  /** fetchpriority="high" on the poster: only for the page's LCP candidate */
+  priority?: boolean;
   headingLevel?: 'h2' | 'h3';
 }
-const { item, eager = false, headingLevel = 'h3' } = Astro.props;
+const { item, eager = false, priority = false, headingLevel = 'h3' } = Astro.props;
 const Heading = headingLevel;
 const { min } = priceRange(item);
 const image = cardImage(item);
@@ -29,7 +31,7 @@ const eyebrow = [style?.eyebrow, region?.title].filter(Boolean).join(' · ');
   data-tags={JSON.stringify(item.tags)}
 >
   <a class="card-link" href={productPath(item)}>
-    {image && <PosterView image={image.full ?? image} eager={eager} alt="" />}
+    {image && <PosterView image={image.full ?? image} eager={eager} priority={priority} alt="" />}
     <div class="card-body">
       {eyebrow && <p class="card-eyebrow">{eyebrow}</p>}
       <Heading class="card-title">{item.title}</Heading>
@@ -99,15 +101,17 @@ const eyebrow = [style?.eyebrow, region?.title].filter(Boolean).join(' · ');
   }
   .card-prices div {
     display: flex;
+    /* at 320 px format and price do not fit on one line in DM Mono (QA-09) */
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: var(--space-2);
+    gap: 0 var(--space-2);
     padding-top: var(--space-2);
   }
   .card-prices dt {
     color: var(--color-text-muted);
   }
   .card-prices dd {
-    margin: 0;
+    margin: 0 0 0 auto; /* a wrapped price stays right-aligned */
     color: var(--color-text);
   }
 </style>

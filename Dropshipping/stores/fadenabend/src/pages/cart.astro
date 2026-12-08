@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { safeJson } from '@portfolio/commerce/html';
 import { importCharges, shipsFromAbroad } from '@portfolio/commerce/import-charges';
 import { toMinor } from '@portfolio/commerce/format';
-import { checkout, fill, items, lang, preview, productPath, store, t, termsVersion, url } from '../lib/site.js';
+import { checkout, fill, items, lang, preview, productPath, shippingIncluded, store, t, termsVersion, url } from '../lib/site.js';
 import Icon from '../components/Icon.astro';
 
 // Catalog snapshot for re-pricing the stored cart (prices come from here, not from localStorage).
@@ -42,7 +42,11 @@ const cartConfig = {
 };
 ---
 
-<Base title={t.cart_title} active="cart">
+<Base
+  title={t.cart_title}
+  description={`Dein Korb bei Fadenabend: Sets ansehen, Mengen ändern und den Endpreis sehen${shippingIncluded ? ', Versand inklusive' : ''}.`}
+  active="cart"
+>
   <script is:inline type="application/json" id="catalog-data" set:html={safeJson(catalogData)} slot="head" />
   <script is:inline type="application/json" id="cart-config" set:html={safeJson(cartConfig)} slot="head" />
   <div class="container" data-cart-page>
@@ -74,7 +78,7 @@ const cartConfig = {
           <div class="summary-total"><dt>{t.cart_total}</dt><dd data-cart-total></dd></div>
         </dl>
         <p class="notice small import-notice" role="status" data-addon-notice hidden></p>
-        <p class="notice small import-notice" data-import-notice hidden>
+        <p class="notice small import-notice" role="status" data-import-notice hidden>
           {importNotice} <a href={url('shipping/')}>{t.import_more}</a>
         </p>
         {

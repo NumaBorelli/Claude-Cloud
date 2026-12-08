@@ -38,7 +38,7 @@ const ungrouped = items.filter((i) => !collections.some((c) => c.items.includes(
           </div>
           <ul class="grid-products grid-shop">
             {c.items.map((item, i) => (
-              <ProductCard item={item} eager={gi === 0 && i < 2} headingLevel="h3" showCollection={false} />
+              <ProductCard item={item} eager={gi === 0 && i < 2} priority={gi === 0 && i === 0} headingLevel="h3" showCollection={false} />
             ))}
           </ul>
         </section>

@@ -4,7 +4,7 @@
 // questions live on each product page (catalog item faq[]).
 import Base from '../layouts/Base.astro';
 import { importCharges } from '@portfolio/commerce/import-charges';
-import { checkout, facts, lang, policies, t, url } from '../lib/site.js';
+import { checkout, facts, lang, policies, shippingIncluded, t, url } from '../lib/site.js';
 import { legalTitle } from '@portfolio/commerce/legal';
 
 const pending = t.trust_policy_pending;
@@ -14,7 +14,10 @@ const groups = [
   {
     title: 'Zu den Sets',
     entries: [
-      { q: 'Brauche ich Vorkenntnisse?', a: 'Nein. Die Einsteiger-Sets beginnen beim Einspannen des Stoffs, und die Anleitung zeigt dir jeden Schritt, als PDF und als Video.' },
+      {
+        q: 'Brauche ich Vorkenntnisse?',
+        a: 'Nein. Die Einsteiger-Sets beginnen beim Einspannen des Stoffs, und die Anleitung zeigt dir jeden Schritt, als PDF und als Video. Die Anleitungen schreiben und filmen wir gerade selbst; sie folgen vor dem Verkaufsstart.',
+      },
       {
         q: 'Punch Needle oder Sticken: Was passt zu mir?',
         a: 'Beim Punchen wiederholst du eine einzige Bewegung und füllst Flächen mit kleinen Schlaufen. Beim Sticken lernst du ein paar Grundstiche und stickst feine Linien. Beides geht ohne Vorkenntnisse.',
@@ -37,7 +40,10 @@ const groups = [
   {
     title: 'Zu Bestellung und Versand',
     entries: [
-      { q: 'Was kostet der Versand?', a: 'Nichts extra: Der Versand ist im Preis inbegriffen. Der Preis beim Set ist der Preis, den du bezahlst.' },
+      {
+        q: 'Was kostet der Versand?',
+        a: shippingIncluded ? 'Nichts extra: Der Versand ist im Preis inbegriffen. Der Preis beim Set ist der Preis, den du bezahlst.' : pending,
+      },
       {
         q: 'Wie lange dauert die Lieferung?',
         a: facts.deliveryDays
@@ -70,7 +76,11 @@ const groups = [
 ];
 ---
 
-<Base title={t.faq_title} active="faq">
+<Base
+  title={t.faq_title}
+  description="Brauche ich Vorkenntnisse? Was kostet der Versand? Kurze, ehrliche Antworten zu den Sets von Fadenabend, zu Lieferung, Einfuhrsteuer und Rückgabe."
+  active="faq"
+>
   <div class="container">
     <header class="page-header">
       <h1>{t.faq_title}</h1>

@@ -27,7 +27,8 @@ interface Props {
 const {
   title,
   description = store.tagline,
-  image = null,
+  // share image of every page without its own (product pages pass their poster): QA-08
+  image = url('images/og/niton-home.jpg'),
   type = 'website',
   jsonLd = null,
   active = null,

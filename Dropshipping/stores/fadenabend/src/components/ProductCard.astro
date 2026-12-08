@@ -7,10 +7,12 @@ import Level from './Level.astro';
 interface Props {
   item: any;
   eager?: boolean;
+  /** fetchpriority="high" on the image: only for the page's LCP candidate */
+  priority?: boolean;
   headingLevel?: 'h2' | 'h3';
   showCollection?: boolean;
 }
-const { item, eager = false, headingLevel = 'h3', showCollection = true } = Astro.props;
+const { item, eager = false, priority = false, headingLevel = 'h3', showCollection = true } = Astro.props;
 const Heading = headingLevel;
 const { min } = priceRange(item);
 const collection = collectionOf(item);
@@ -25,7 +27,7 @@ const collection = collectionOf(item);
   data-tags={JSON.stringify(item.tags)}
 >
   <a class="card-link" href={productPath(item)}>
-    <ProductImage item={item} eager={eager} sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 45vw, 50vw" />
+    <ProductImage item={item} eager={eager} priority={priority} />
     <div class="card-body">
       {showCollection && collection && <p class="card-eyebrow">{collection.title}</p>}
       <Heading class="card-title">{item.title}</Heading>
@@ -40,6 +42,8 @@ const collection = collectionOf(item);
 
 <style>
   .card {
+    /* containing block for the visually hidden labels inside (QA-01) */
+    position: relative;
     display: flex;
   }
   .card-link {

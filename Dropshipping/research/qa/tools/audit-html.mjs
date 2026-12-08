@@ -214,8 +214,8 @@ for (const f of files.filter((x) => x.endsWith('.html')).sort()) {
     const str = JSON.stringify(data);
     if (/aggregateRating|"review"/i.test(str)) add('Blocker', page, 'jsonld', 'rating/review in JSON-LD');
     if (data.offers) add('Major', page, 'jsonld', 'offers in a preview build');
-    if (data['@type'] === 'Product' && data.image && listed.find((i) => i.id === data.sku)?.images.every((im) => im.kind !== 'product'))
-      add('Major', page, 'jsonld', 'image in Product JSON-LD although no image is kind "product"');
+    if (data['@type'] === 'Product' && data.image && listed.find((i) => i.id === data.sku)?.images.every((im) => im.kind !== 'product' && im.depicts_product !== true))
+      add('Major', page, 'jsonld', 'image in Product JSON-LD although no image is kind "product" or depicts_product');
   }
 
   // ------------------------------------------------ weight
@@ -275,7 +275,10 @@ if (existsSync(si)) {
     if (!pp) add('Major', 'search-index.json', 'catalog', `entry ${e.id} not listed`);
     else if (e.price !== null && e.price !== undefined && ![pp.base, ...pp.variants.values()].includes(chf(e.price)))
       add('Major', 'search-index.json', 'price', `${e.id}: ${e.price} not a catalog price`);
-    else if (pp.variants.size && chf(e.price) !== Math.min(...pp.variants.values())) add('Nit', 'search-index.json', 'price', `${e.id}: shows ${e.price}, lowest variant is ${Math.min(...pp.variants.values()) / 100} (no "ab" in search results)`);
+    else if (e.price_from != null && ![pp.base, ...pp.variants.values()].includes(chf(e.price_from)))
+      add('Major', 'search-index.json', 'price', `${e.id}: price_from ${e.price_from} not a catalog price`);
+    // The search page shows "ab <price_from>" when variant prices differ (formatSearchPrice).
+    else if (pp.variants.size && chf(e.price_from ?? e.price) !== Math.min(...pp.variants.values())) add('Nit', 'search-index.json', 'price', `${e.id}: shows ${e.price_from ?? e.price}, lowest variant is ${Math.min(...pp.variants.values()) / 100} (no "ab" in search results)`);
   }
   if (entries.length !== listed.length) add('Minor', 'search-index.json', 'catalog', `${entries.length} entries vs ${listed.length} listed items`);
 }

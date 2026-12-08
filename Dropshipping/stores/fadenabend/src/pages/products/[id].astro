@@ -1,6 +1,6 @@
 ---
 // Product page (Fadenabend): illustration, buy box with level, final price
-// ("Versand inklusive", never a VAT note), delivery estimate, safety note and
+// (site.js priceNote: "Versand inklusive"; a VAT note only once VAT-registered), delivery estimate, safety note and
 // set contents; below: the copy, "Auf einen Blick", FAQ and more from the
 // same collection. JSON-LD without ratings (core productJsonLd).
 import Base from '../../layouts/Base.astro';
@@ -24,6 +24,7 @@ import {
   items,
   origin,
   preview,
+  priceNote,
   productPath,
   safetyNote,
   store,
@@ -85,13 +86,13 @@ const trail = [
 
     <div class="product">
       <div class="gallery">
-        <ProductImage item={item} eager sizes="(min-width: 64rem) 34rem, 100vw" showNote />
+        <ProductImage item={item} eager priority showNote />
         {
           item.images.length > 1 && (
             <ul class="thumbs">
               {item.images.slice(1).map((_: any, i: number) => (
                 <li>
-                  <ProductImage item={item} index={i + 1} sizes="25vw" showNote />
+                  <ProductImage item={item} index={i + 1} showNote />
                 </li>
               ))}
             </ul>
@@ -110,7 +111,7 @@ const trail = [
             <Price item={item} showCompare />
           </p>
           <p class="price-note small">
-            {t.price_note} · <a href={url('shipping/')}>{t.shipping_link}</a>
+            {priceNote} · <a href={url('shipping/')}>{t.shipping_link}</a>
           </p>
         </div>
 

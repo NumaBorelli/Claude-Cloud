@@ -7,6 +7,12 @@ interface Props {
   active?: string | null;
 }
 const { active = null } = Astro.props;
+
+// aria-current (QA-12): "page" only on the link to this exact page; "true" on the
+// link of the section the page belongs to (e.g. the collection of a product).
+const slash = (p: string) => (p.endsWith('/') ? p : `${p}/`);
+const here = slash(Astro.url.pathname);
+const current = (href: string, key: string) => (slash(href) === here ? 'page' : active === key ? 'true' : undefined);
 ---
 
 <header class="site-header">
@@ -19,7 +25,7 @@ const { active = null } = Astro.props;
         {
           nav.map((item) => (
             <li>
-              <a href={item.href} aria-current={active === item.key ? 'page' : undefined}>
+              <a href={item.href} aria-current={current(item.href, item.key)}>
                 {item.label}
               </a>
             </li>
@@ -28,11 +34,11 @@ const { active = null } = Astro.props;
       </ul>
     </nav>
     <div class="header-actions">
-      <a class="icon-btn" href={url('search/')} aria-current={active === 'search' ? 'page' : undefined}>
+      <a class="icon-btn" href={url('search/')} aria-current={current(url('search/'), 'search')}>
         <Icon name="search" />
         <span class="visually-hidden">{t.nav_search}</span>
       </a>
-      <a class="icon-btn cart-button" href={url('cart/')} data-cart-open aria-current={active === 'cart' ? 'page' : undefined}>
+      <a class="icon-btn cart-button" href={url('cart/')} data-cart-open aria-current={current(url('cart/'), 'cart')}>
         <Icon name="bag" />
         <span class="visually-hidden" data-cart-label>{t.cart}</span>
         <span class="cart-badge" data-cart-count aria-hidden="true" hidden>0</span>
@@ -115,11 +121,11 @@ const { active = null } = Astro.props;
     transition: transform var(--duration-base) var(--ease-out);
   }
   .site-nav a:hover,
-  .site-nav a[aria-current='page'] {
+  .site-nav a[aria-current] {
     color: var(--color-text);
   }
   .site-nav a:hover::after,
-  .site-nav a[aria-current='page']::after {
+  .site-nav a[aria-current]::after {
     transform: scaleX(1);
   }
   .header-actions {

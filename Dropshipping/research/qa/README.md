@@ -36,6 +36,29 @@ Date: 2026-12-08. Scope: test and report only. No store, package, data or script
 
 Blocker: none. Major: QA-01.
 
+### Status after the fix round (2026-12-08)
+
+| | Status |
+|---|---|
+| QA-01 to QA-19 | fixed |
+| QA-20 | decided: Niton's poster renders carry `depicts_product: true` and appear in Product JSON-LD; detail crops and Fadenabend's illustrations do not |
+| QA-21 | decided: the legal texts keep the formal "Sie" (a deliberate register for contract text) |
+| QA-05 | the claim is qualified ("folgt vor dem Verkaufsstart"); producing the instructions is the task `kit-instructions` |
+
+Re-run results:
+
+| Check | Before | After |
+|---|---|---|
+| Browser tests, with the CSP active | 108 of 115 passed | 115 of 115 passed |
+| Overflow at 375 and 320 px (all pages) | 17 pages | 0 pages |
+| CSP violations (166 page loads and interactions) | not measured | 0 |
+| LCP, Niton contour and relief product pages | 2.8–3.3 s | 1.4–1.5 s |
+| `audit-html.mjs`, both stores | | no Blocker, Major or Minor findings |
+
+Still open: short default meta descriptions on the 404 and legal pages (Nit).
+
+In Git Bash, set `MSYS_NO_PATHCONV=1` before running the tools with `--base /…/`. Otherwise Git Bash rewrites the base into a Windows path, and every asset is reported as missing.
+
 ## Details
 
 ### QA-01 (Major): Fadenabend home page scrolls sideways on phones

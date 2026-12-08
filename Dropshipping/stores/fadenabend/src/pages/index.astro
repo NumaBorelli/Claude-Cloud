@@ -28,7 +28,7 @@ const steps = [
   {
     icon: 'needle',
     title: 'Loslegen',
-    body: 'Die Anleitung auf Deutsch zeigt dir jeden Schritt, als PDF und als Video. Du machst so lange, wie du Lust hast, und morgen weiter.',
+    body: 'Die Anleitung auf Deutsch zeigt dir jeden Schritt, als PDF und als Video. Wir schreiben und filmen sie gerade selbst; sie folgt vor dem Verkaufsstart. Du machst so lange, wie du Lust hast, und morgen weiter.',
   },
 ] as const;
 
@@ -73,7 +73,7 @@ const faq = [
         </div>
         <ul class="hero-facts small" aria-label="Kurz gesagt">
           <li>Versand inklusive</li>
-          <li>Anleitung auf Deutsch</li>
+          <li>Anleitung auf Deutsch (folgt vor dem Verkaufsstart)</li>
           <li>Ab 14 Jahren</li>
         </ul>
       </div>
@@ -141,7 +141,7 @@ const faq = [
       <a href={url('shop/')}>{t.nav_shop}</a>
     </div>
     <ul class="grid-products grid-three">
-      {starters.map((item, i) => <ProductCard item={item} eager={i < 1} />)}
+      {starters.map((item) => <ProductCard item={item} />)}
     </ul>
   </section>
 
@@ -457,6 +457,10 @@ const faq = [
   /* ---- Entry sets: a swipeable row on phones, three columns above ---- */
   @media (max-width: 39.99rem) {
     .grid-three {
+      /* The scroller must be the containing block of absolutely positioned
+         descendants (the visually hidden "Niveau:" label in each card), or
+         overflow-x does not clip them and the whole page scrolls sideways (QA-01). */
+      position: relative;
       grid-template-columns: none;
       grid-auto-flow: column;
       grid-auto-columns: 72%;

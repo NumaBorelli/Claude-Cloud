@@ -107,6 +107,19 @@ export const checkout = resolveCheckout(store, { preview });
 export const analytics = hasEuMarket(store.markets) ? [] : analyticsScripts(store.analytics);
 export const policies = store.policies ?? {};
 export const vatRegistered = Boolean(operator?.vat_id);
+/**
+ * Shipping included in the prices? Derived from the store policy (one source of
+ * truth): shipping_fee 0 means "shipping included"; unknown or a fee means "plus shipping".
+ */
+export const shippingIncluded = Boolean(policies.shipping_fee) && Number(policies.shipping_fee.amount) === 0;
+/** Price note: a VAT note only once the operator is VAT-registered, combined with the shipping note (QA-06). */
+export const priceNote = vatRegistered
+  ? shippingIncluded
+    ? t.price_note_vat_included
+    : t.price_note_vat
+  : shippingIncluded
+    ? t.price_note_included
+    : t.price_note;
 
 /** Terms version (content hash), shown on the terms page and in the cart (G5). */
 export const termsVersion = computeTermsVersion({ store, operator, hosting, preview });
