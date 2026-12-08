@@ -9,3 +9,7 @@ marketing/out/
 *.log
 .DS_Store
 Thumbs.db
+.venv/
+__pycache__/
+products/map-art/out/
+products/map-art/cache/

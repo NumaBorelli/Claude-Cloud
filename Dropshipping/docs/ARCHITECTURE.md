@@ -29,6 +29,9 @@ This file is authoritative. If you need to deviate, say so in your final report;
 | `stores/<slug>/` | one Astro site per store, its own design | that store's agent |
 | `apps/dashboard/` | management dashboard | dashboard |
 | `marketing/` | video and image pipeline; rendered output in `marketing/out/` (git-ignored) | creative |
+| `brands/<niche-id>/` | brand identity kit of one store: BRAND.md, tokens, logo SVGs, self-hosted fonts and their licenses | that store's brand agent |
+| `products/map-art/` | generator for original map-art poster designs from open geodata; print files in `products/map-art/out/` (git-ignored) | map-art agent |
+| `research/reviews/` | independent cross-reviews of decisions | reviewer agents |
 | `scripts/` | build, validate, new-store, health-check | platform |
 | `research/` | research reports in Markdown, with sources | per report |
 | `docs/` | architecture, coordination, decisions, status | coordinator |
