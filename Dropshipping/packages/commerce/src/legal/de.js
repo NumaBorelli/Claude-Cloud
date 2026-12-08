@@ -151,14 +151,14 @@ export function privacy(h) {
     if (name === 'PayPal') {
       orders = html`${intro}<p>Die Zahlung wird über PayPal abgewickelt. Beim Bezahlen werden Sie auf die Website von PayPal weitergeleitet. PayPal erhebt dort Ihre Zahlungsdaten und Ihre Lieferadresse als eigenständiger Verantwortlicher gemäss seiner eigenen Datenschutzerklärung. Wir erhalten von PayPal die für die Abwicklung nötigen Angaben (Name, Lieferadresse, E-Mail-Adresse, Betrag und Zahlungsstatus), nicht aber Ihre Karten- oder Kontodaten. Einzelheiten: ${h.link(PRIVACY_LINKS['paypal-standard-cart'], 'Datenschutzerklärung von PayPal')}.</p>`;
     } else if (name === 'Stripe') {
-      orders = html`${intro}<p>Die Zahlung wird über Stripe abgewickelt. Beim Bezahlen werden Sie auf eine von Stripe betriebene Zahlungsseite weitergeleitet. Stripe erhebt dort Ihre Zahlungsdaten und, soweit nötig, Ihre Lieferadresse als eigenständiger Verantwortlicher gemäss seiner eigenen Datenschutzerklärung. Wir erhalten von Stripe die für die Abwicklung nötigen Angaben (Name, Lieferadresse, E-Mail-Adresse, Betrag und Zahlungsstatus), nicht aber Ihre vollständigen Kartendaten. Einzelheiten: ${h.link(PRIVACY_LINKS['stripe-payment-links'], 'Datenschutzerklärung von Stripe')}.</p>`;
+      orders = html`${intro}<p>Die Zahlung wird über Stripe abgewickelt. Beim Bezahlen werden Sie auf eine von Stripe betriebene Zahlungsseite weitergeleitet. Stripe erhebt dort Ihre Zahlungsdaten und, soweit nötig, Ihre Lieferadresse als eigenständiger Verantwortlicher gemäss seiner eigenen Datenschutzerklärung. Wir erhalten von Stripe die für die Abwicklung nötigen Angaben (Name, Lieferadresse, E-Mail-Adresse, Telefonnummer, Betrag und Zahlungsstatus), nicht aber Ihre vollständigen Kartendaten. Die Telefonnummer verwenden wir nur für die Zustellung (siehe Abschnitt Auftragsabwicklung). Einzelheiten: ${h.link(PRIVACY_LINKS['stripe-payment-links'], 'Datenschutzerklärung von Stripe')}.</p>`;
     } else {
       orders = html`${intro}<p>Die Zahlung wird über einen externen Zahlungsanbieter abgewickelt: ${h.missing('checkout.provider')}</p>`;
     }
   }
 
   if (ordering && provider === 'stripe-checkout') {
-    orders = html`${orders}<p>Um die Zahlung zu starten, sendet Ihr Browser die Produkte und Mengen in Ihrem Warenkorb an einen Checkout-Dienst, den wir auf Cloudflare Workers (Cloudflare, Inc., USA) betreiben. Der Dienst ermittelt die Preise und erstellt die Zahlungssitzung bei Stripe. Ausser technischen Verbindungsdaten wie Ihrer IP-Adresse erhält er keine Personendaten, und er speichert nichts.</p>`;
+    orders = html`${orders}<p>Um die Zahlung zu starten, sendet Ihr Browser die Produkte und Mengen in Ihrem Warenkorb an einen Checkout-Dienst, den wir auf Cloudflare Workers (Cloudflare, Inc., USA) betreiben. Der Dienst ermittelt die Preise und erstellt die Zahlungssitzung bei Stripe. Ausser technischen Verbindungsdaten wie Ihrer IP-Adresse erhält er keine Personendaten. Er speichert nichts, mit einer Ausnahme zum Schutz vor Missbrauch: Cloudflare kann für den Dienst zählen, wie oft von Ihrer IP-Adresse aus eine Zahlung gestartet wird. Dieser Zähler gilt jeweils für höchstens eine Minute.</p>`;
   }
   // Mailbox provider (G3), when configured in stores.json contact.mailbox_provider.
   const mailbox = h.contact.mailbox_provider;

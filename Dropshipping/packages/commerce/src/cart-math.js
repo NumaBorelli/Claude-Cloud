@@ -39,6 +39,38 @@ export function clampQty(qty) {
   return Math.min(MAX_QTY, n);
 }
 
+// Cart lines come back from localStorage, which any script on the same origin
+// can write (on GitHub Pages every store and the dashboard share one origin).
+// `url` becomes an <a href> and `image` an <img src>, so only paths on this
+// site are kept (security review S9). Browsers drop tabs and newlines inside
+// URLs, strip leading control characters and spaces, and read "\" as "/", so
+// those characters are refused outright.
+const UNSAFE_URL_CHARS = /[\x00-\x20\x7f\\]/; // C0 controls, space, DEL, backslash
+
+/**
+ * Root-relative site path such as '/Claude-Cloud/niton/products/x/' (what
+ * productPath() builds): one leading slash, no scheme, not protocol-relative.
+ * @param {unknown} value
+ * @returns {string|null}
+ */
+export function safeSitePath(value) {
+  if (typeof value !== 'string' || UNSAFE_URL_CHARS.test(value)) return null;
+  return /^\/(?!\/)/.test(value) ? value : null;
+}
+
+/**
+ * Image path relative to the store base, such as 'images/posters/x.webp' (the
+ * catalog's `src`; the cart UI prefixes the base). A root-relative path is
+ * allowed too. No scheme (javascript:, data:, https:) and not protocol-relative.
+ * @param {unknown} value
+ * @returns {string|null}
+ */
+export function safeImagePath(value) {
+  if (typeof value !== 'string' || !value || UNSAFE_URL_CHARS.test(value)) return null;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(value) || value.startsWith('//')) return null;
+  return value;
+}
+
 /**
  * Keep only well-formed lines (storage can be stale or tampered with).
  * @param {unknown} raw
@@ -68,8 +100,8 @@ export function sanitizeLines(raw) {
       price,
       currency: typeof l.currency === 'string' ? l.currency : 'CHF',
       qty,
-      image: typeof l.image === 'string' ? l.image : null,
-      url: typeof l.url === 'string' ? l.url : null,
+      image: safeImagePath(l.image),
+      url: safeSitePath(l.url),
       addon_only: l.addon_only === true,
     });
     if (out.length >= MAX_LINES) break;
@@ -175,7 +207,9 @@ export function reconcileLines(lines, catalog) {
   /** @type {CartLine[]} */
   const out = [];
   for (const l of lines) {
-    const item = catalog[l.id];
+    // Own properties only: an id such as "__proto__" or "constructor" must not
+    // resolve to Object.prototype members (security review S9).
+    const item = catalog && Object.hasOwn(catalog, l.id) ? catalog[l.id] : null;
     if (!item) {
       changed = true;
       continue;
@@ -183,7 +217,7 @@ export function reconcileLines(lines, catalog) {
     let price = item.price;
     let variantLabel = null;
     if (l.variant) {
-      const v = item.variants?.[l.variant];
+      const v = item.variants && Object.hasOwn(item.variants, l.variant) ? item.variants[l.variant] : null;
       if (!v) {
         changed = true;
         continue;

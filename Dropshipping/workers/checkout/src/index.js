@@ -9,11 +9,19 @@
 //   - The browser sends ids and quantities only. Prices, titles, shipping and
 //     allowed countries come from the store's published checkout-catalog.json
 //     (built from data/catalog), never from the request.
+//   - The catalog's `mode` decides whether that build may take payments
+//     (security review S1): 'live' uses STRIPE_SECRET_KEY (must be sk_live_/
+//     rk_live_), 'test' uses STRIPE_TEST_SECRET_KEY (must be sk_test_/rk_test_),
+//     anything else ('disabled': every preview build without test_mode) -> 403.
+//     So a preview store can never create a live session, even when the live
+//     key is set for another store.
 //   - Add-on items (catalog addon_only) are rejected unless the order also
 //     contains a main item.
-//   - STRIPE_SECRET_KEY is a Worker secret (wrangler secret put). Use a
-//     restricted key (Checkout Sessions: write). Never in the repo or browser.
+//   - Both keys are Worker secrets (wrangler secret put). Use restricted keys
+//     (Checkout Sessions: write). Never in the repo or browser.
 //   - CORS and the Origin check allow only the origins of the configured stores.
+//     Origin is not authentication: the optional CHECKOUT_LIMITER binding caps
+//     session creation per IP (S2), and sessions expire after 60 minutes.
 //   - Card data never touches this Worker or the store pages: Stripe hosts the
 //     payment page.
 //
@@ -23,9 +31,18 @@
 //   MAX_LINES    optional, default 20
 //   TERMS_CONSENT  "required" (default) or "off": Stripe's terms checkbox
 //                (needs the terms URL in the Stripe Dashboard public details)
+//   USE_STRIPE_PRICES  "1" to charge Stripe Price IDs (checkout.stripe_prices)
+//                instead of the catalog amounts. Default off (S12): Stripe then
+//                charges a Price's own amount, which can drift from the shown
+//                price; run `npm run check:stripe-prices` before every deploy.
+// Secrets: STRIPE_SECRET_KEY (live), STRIPE_TEST_SECRET_KEY (test).
+// Optional binding: CHECKOUT_LIMITER (Workers rate limiting, see wrangler.toml).
 
 const STRIPE_API = 'https://api.stripe.com/v1/checkout/sessions';
 const MAX_BODY_BYTES = 8 * 1024;
+/** Checkout Session lifetime. Stripe allows 30 min to 24 h; 60 min stays clear of the minimum despite clock skew. */
+export const SESSION_TTL_SECONDS = 60 * 60;
+const KEY_PREFIX = { live: /^(sk|rk)_live_/, test: /^(sk|rk)_test_/ };
 const ID = /^[a-z0-9][a-z0-9-]{0,79}$/;
 const VARIANT = /^[a-z0-9][a-z0-9-]{0,39}$/;
 const STRIPE_PRICE = /^price_[A-Za-z0-9]+$/;
@@ -72,6 +89,11 @@ export function formEncode(params) {
   return body;
 }
 
+/** obj[key] when it is an own property of a plain object, else null. */
+function own(obj, key) {
+  return obj && typeof obj === 'object' && Object.hasOwn(obj, key) ? obj[key] : null;
+}
+
 /**
  * Validate the request lines against the published catalog.
  * @param {any} body
@@ -90,11 +112,12 @@ export function priceLines(body, catalog, { maxLines }) {
     const qty = line?.qty;
     if (!ID.test(id) || (variant !== null && !VARIANT.test(variant))) throw new HttpError(400, 'Invalid product.');
     if (!Number.isInteger(qty) || qty < 1) throw new HttpError(400, 'Invalid quantity.');
-    const item = catalog.items?.[id];
+    // Own properties only: "constructor", "toString" etc. pass the id pattern (S14).
+    const item = own(catalog.items, id);
     if (!item) throw new HttpError(409, 'A product in your cart is no longer available. Please reload the cart.');
     const hasVariants = item.variants && Object.keys(item.variants).length > 0;
     if (hasVariants && variant === null) throw new HttpError(409, 'Please choose a variant.');
-    const v = variant === null ? null : item.variants?.[variant];
+    const v = variant === null ? null : own(item.variants, variant);
     if (variant !== null && !v) throw new HttpError(409, 'A product variant in your cart is no longer available. Please reload the cart.');
     const key = `${id}::${variant ?? ''}`;
     const prev = merged.get(key);
@@ -121,8 +144,10 @@ export function priceLines(body, catalog, { maxLines }) {
 /**
  * Build the Checkout Session parameters.
  * @param {object} input
+ * @param {boolean} [input.useStripePrices]  charge Stripe Price IDs instead of catalog amounts (USE_STRIPE_PRICES)
+ * @param {number} [input.now]  current time in ms (tests)
  */
-export function sessionParams({ slug, base, lang, catalog, lines, termsConsent, reference }) {
+export function sessionParams({ slug, base, lang, catalog, lines, termsConsent, reference, useStripePrices = false, now = Date.now() }) {
   const currency = String(catalog.currency || 'CHF').toLowerCase();
   const subtotal = lines.reduce((sum, l) => sum + l.unit_minor * l.qty, 0);
   const fee = catalog.shipping?.fee_minor;
@@ -138,10 +163,15 @@ export function sessionParams({ slug, base, lang, catalog, lines, termsConsent, 
     mode: 'payment',
     locale,
     client_reference_id: reference,
-    success_url: `${base}cart/?checkout=success&session_id={CHECKOUT_SESSION_ID}`,
+    // Short-lived sessions limit stale prices and reuse of minted sessions (S2).
+    expires_at: Math.floor(now / 1000) + SESSION_TTL_SECONDS,
+    // No {CHECKOUT_SESSION_ID}: no store reads it, so it stays out of URLs and logs (S14).
+    success_url: `${base}cart/?checkout=success`,
     cancel_url: `${base}cart/?checkout=cancelled`,
+    // price_data from the catalog by default, so the charged amount is the shown
+    // amount; Stripe Price IDs only when USE_STRIPE_PRICES is "1" (S12).
     line_items: lines.map((l) =>
-      l.stripe_price && STRIPE_PRICE.test(l.stripe_price)
+      useStripePrices && l.stripe_price && STRIPE_PRICE.test(l.stripe_price)
         ? { price: l.stripe_price, quantity: l.qty }
         : { price_data: { currency, unit_amount: l.unit_minor, product_data: { name: l.name } }, quantity: l.qty },
     ),
@@ -167,6 +197,83 @@ export function sessionParams({ slug, base, lang, catalog, lines, termsConsent, 
     // The description appears on Stripe's receipt email (the order confirmation): G5.
     payment_intent_data: { description, metadata: { store: slug, terms_version: termsVersion ?? '' } },
   };
+}
+
+/**
+ * Read the body as text, at most `max` bytes (S14). A declared Content-Length
+ * over the cap is refused before anything is read; a body without one (chunked)
+ * is read as a stream and cut off at the cap.
+ * @param {Request} request
+ * @param {number} max
+ */
+export async function readBody(request, max) {
+  const declared = request.headers.get('Content-Length');
+  if (declared !== null && !(Number(declared) <= max)) throw new HttpError(413, 'Request too large.');
+  if (!request.body) return '';
+  const reader = request.body.getReader();
+  /** @type {Uint8Array[]} */
+  const chunks = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) {
+      await reader.cancel().catch(() => {});
+      throw new HttpError(413, 'Request too large.');
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const c of chunks) {
+    bytes.set(c, offset);
+    offset += c.byteLength;
+  }
+  return new TextDecoder().decode(bytes);
+}
+
+/**
+ * The Stripe key for a catalog mode (S1): live -> STRIPE_SECRET_KEY with a live
+ * prefix, test -> STRIPE_TEST_SECRET_KEY with a test prefix. Anything else is
+ * refused, so a preview build ('disabled') can never create a session and a
+ * test build can never reach the live key.
+ * @param {any} env
+ * @param {unknown} mode  checkout-catalog.json `mode`
+ * @returns {string}
+ */
+export function stripeKeyFor(env, mode) {
+  if (mode !== 'live' && mode !== 'test') throw new HttpError(403, 'This store is not accepting orders yet.');
+  const key = mode === 'test' ? env.STRIPE_TEST_SECRET_KEY : env.STRIPE_SECRET_KEY;
+  if (typeof key !== 'string' || !KEY_PREFIX[mode].test(key)) {
+    // The reason only, never the key.
+    console.log('checkout not configured', mode, key ? 'key prefix does not match the mode' : 'key missing');
+    throw new HttpError(500, 'Checkout is not configured.');
+  }
+  return key;
+}
+
+/**
+ * Optional per-IP rate limit (S2), only when the CHECKOUT_LIMITER binding
+ * exists. Cloudflare keeps the counter (per location, for the configured
+ * period of at most 60 s); the Worker stores nothing. Shared IPs (mobile
+ * carriers, offices) share one budget, so keep the limit generous. Per-IP
+ * limits do not stop distributed card testing: Stripe Radar rules and 3DS do.
+ * If the binding itself fails, checkout stays available (fail open).
+ * @param {any} env
+ * @param {Request} request
+ */
+async function rateLimit(env, request) {
+  if (!env.CHECKOUT_LIMITER || typeof env.CHECKOUT_LIMITER.limit !== 'function') return;
+  let success = true;
+  try {
+    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+    ({ success } = await env.CHECKOUT_LIMITER.limit({ key: ip }));
+  } catch (err) {
+    console.log('rate limiter error', /** @type {Error} */ (err)?.name ?? 'Error');
+    return;
+  }
+  if (!success) throw new HttpError(429, 'Too many checkout attempts. Please wait a minute and try again.');
 }
 
 /** @param {string|null} origin @param {string[]} allowed */
@@ -201,9 +308,9 @@ export async function handleRequest(request, env, deps = {}) {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders(origin, allowed) });
     if (request.method !== 'POST') throw new HttpError(405, 'Method not allowed.');
     if (!origin || !allowed.includes(origin)) throw new HttpError(403, 'Origin not allowed.');
+    await rateLimit(env, request);
     if (!(request.headers.get('Content-Type') || '').startsWith('application/json')) throw new HttpError(415, 'Send JSON.');
-    const text = await request.text();
-    if (text.length > MAX_BODY_BYTES) throw new HttpError(413, 'Request too large.');
+    const text = await readBody(request, MAX_BODY_BYTES);
     let body;
     try {
       body = JSON.parse(text);
@@ -211,15 +318,16 @@ export async function handleRequest(request, env, deps = {}) {
       throw new HttpError(400, 'Invalid JSON.');
     }
     const slug = String(body?.store ?? '');
-    const base = stores[slug];
-    if (!base) throw new HttpError(404, 'Unknown store.');
+    const base = own(stores, slug);
+    if (typeof base !== 'string') throw new HttpError(404, 'Unknown store.');
     if (new URL(base).origin !== origin) throw new HttpError(403, 'Origin not allowed for this store.');
-    if (!env.STRIPE_SECRET_KEY) throw new HttpError(500, 'Checkout is not configured.');
 
     const catalogRes = await doFetch(`${base}checkout-catalog.json`, { cf: { cacheTtl: 60 } });
     if (!catalogRes.ok) throw new HttpError(502, 'Checkout is temporarily unavailable.');
     const catalog = await catalogRes.json();
     if (catalog?.store !== slug) throw new HttpError(502, 'Checkout is temporarily unavailable.');
+    // Preview builds publish mode "disabled"; test builds get the test key only (S1).
+    const key = stripeKeyFor(env, catalog.mode);
 
     const lines = priceLines(body, catalog, { maxLines: Number(env.MAX_LINES) || 20 });
     const reference = `${slug}-${(deps.random ?? (() => crypto.randomUUID().slice(0, 8)))()}`;
@@ -231,10 +339,11 @@ export async function handleRequest(request, env, deps = {}) {
       lines,
       termsConsent: env.TERMS_CONSENT !== 'off',
       reference,
+      useStripePrices: env.USE_STRIPE_PRICES === '1',
     });
     const stripeRes = await doFetch(STRIPE_API, {
       method: 'POST',
-      headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`, 'Content-Type': 'application/x-www-form-urlencoded' },
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/x-www-form-urlencoded' },
       body: formEncode(params).toString(),
     });
     const session = await stripeRes.json().catch(() => null);

@@ -394,7 +394,17 @@
       "description": "Contact form. Without form_endpoint the store uses a mailto: fallback to the operator email.",
       "properties": {
         "form_endpoint": {
-          "$ref": "common.schema.json#/$defs/nullableHttpUrl"
+          "description": "HTTPS only: the form sends name, email and message (personal data) to this URL.",
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://[^/\\s]+"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "form_provider": {
           "$ref": "common.schema.json#/$defs/nullableString"

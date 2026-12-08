@@ -137,7 +137,7 @@ success_url / cancel_url on the store <------------------------------------
 - `consent_collection.terms_of_service=required`
 - `phone_number_collection.enabled=true`
 - `locale=de` (or the store language)
-- `success_url` pointing to the store's thank-you page, carrying `{CHECKOUT_SESSION_ID}`; `cancel_url` back to the cart
+- `success_url` pointing to the store's thank-you page (without the session id, which the store does not need: security review S14); `cancel_url` back to the cart
 - `client_reference_id` set to a store slug plus a random order reference
 - `metadata.store=<slug>`
 

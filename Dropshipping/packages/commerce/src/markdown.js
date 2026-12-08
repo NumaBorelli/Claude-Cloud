@@ -1,7 +1,8 @@
 // Minimal, safe Markdown renderer for catalog copy (description_md, FAQ answers).
 // Supports: paragraphs, ## / ### / #### headings, - and 1. lists, **bold**,
-// *italic*, `code`, [text](url) links (http(s), mailto and relative only),
-// hard line breaks. Everything else is escaped text. No raw HTML passes through.
+// *italic*, `code`, [text](url) links (http(s), mailto and relative only;
+// protocol-relative "//host" links are not links), hard line breaks.
+// Everything else is escaped text. No raw HTML passes through.
 
 import { escapeHtml } from './html.js';
 
@@ -16,6 +17,10 @@ function inline(text) {
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, label, href) => {
       const url = String(href).replace(/&amp;/g, '&');
       if (!/^(https?:\/\/|mailto:|\/|\.{0,2}\/|#)/i.test(url) || /^javascript:/i.test(url)) return label;
+      // Protocol-relative links ("//host/...") and backslashes (browsers read
+      // "/\host" as "//host") would leave the site while looking internal:
+      // rendered as plain text. Write external links as https://. (S16)
+      if (url.startsWith('//') || url.includes('\\')) return label;
       const external = /^https?:\/\//i.test(url);
       return `<a href="${escapeHtml(url)}"${external ? ' rel="noopener noreferrer"' : ''}>${label}</a>`;
     });

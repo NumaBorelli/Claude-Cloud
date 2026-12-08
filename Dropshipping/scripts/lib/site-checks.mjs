@@ -52,6 +52,19 @@ export function checkBuiltStore(dist, store, { preview }) {
       if (origin && !allowed.has(origin)) problems.push(`${page}: third-party script not on the allowlist: ${m[1]}`);
     }
   }
+  // The checkout Worker charges only for catalogs in mode "live" or "test" (security review S1):
+  // a preview build must never publish "live".
+  const checkoutCatalog = join(dist, 'checkout-catalog.json');
+  if (existsSync(checkoutCatalog)) {
+    let mode = null;
+    try {
+      mode = JSON.parse(readFileSync(checkoutCatalog, 'utf8')).mode ?? null;
+    } catch {
+      problems.push('checkout-catalog.json is not valid JSON');
+    }
+    if (!['live', 'test', 'disabled'].includes(mode)) problems.push(`checkout-catalog.json has no valid mode (${mode})`);
+    else if (preview && mode === 'live') problems.push('checkout-catalog.json publishes mode "live" in a preview build');
+  }
   const cart = join(dist, 'cart', 'index.html');
   if (!existsSync(cart)) problems.push('cart/index.html missing');
   else if (!readFileSync(cart, 'utf8').includes('data-import-notice')) problems.push('cart page lacks the import-charges notice (data-import-notice)');

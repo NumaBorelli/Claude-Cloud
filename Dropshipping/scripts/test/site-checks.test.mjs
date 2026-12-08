@@ -52,3 +52,13 @@ test('live builds may not contain the banner or legal placeholders; configured a
   rmSync(ok, { recursive: true, force: true });
   rmSync(bad, { recursive: true, force: true });
 });
+
+test('a preview build must not publish checkout mode "live" (security review S1)', () => {
+  const cart = { 'index.html': head(), 'cart/index.html': `${head()}<p data-import-notice hidden></p>` };
+  for (const [mode, ok] of [['disabled', true], ['test', true], ['live', false], [undefined, false]]) {
+    const dir = site({ ...cart, 'checkout-catalog.json': JSON.stringify({ store: 's', mode }) });
+    const problems = checkBuiltStore(dir, store, { preview: true });
+    assert.equal(problems.length === 0, ok, `mode ${mode}: ${problems.join('; ')}`);
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

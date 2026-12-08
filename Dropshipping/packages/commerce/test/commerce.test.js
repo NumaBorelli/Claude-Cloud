@@ -442,3 +442,112 @@ test('checkout catalog marks add-ons for the Worker', async () => {
   assert.equal(cat.items.mug.addon_only, false);
   assert.equal(cat.items.holder.addon_only, true);
 });
+
+// ------------------------------------------------------------------ security review S1, S9, S16
+test('S1: checkout-catalog mode is "disabled" unless a stripe-checkout build may take payments', async () => {
+  const { buildCheckoutCatalog, checkoutCatalogMode } = await import('../src/checkout-catalog.js');
+  const base = { store: { slug: 's', currency: 'CHF', markets: ['CH'], policies: {} }, items: [], updated: '2026-12-08' };
+  assert.equal(buildCheckoutCatalog(base).mode, 'disabled', 'default');
+  assert.equal(buildCheckoutCatalog({ ...base, mode: 'live' }).mode, 'live');
+  assert.equal(buildCheckoutCatalog({ ...base, mode: 'nonsense' }).mode, 'disabled');
+
+  const endpoint = 'https://w.example.workers.dev/checkout';
+  const sc = { provider: 'stripe-checkout', status: 'configured', endpoint };
+  const mode = (checkout, preview) => checkoutCatalogMode(resolveCheckout({ checkout }, { preview }));
+  assert.equal(mode({ provider: 'none', status: 'awaiting-configuration' }, true), 'disabled');
+  assert.equal(mode(sc, true), 'disabled', 'preview without test_mode');
+  assert.equal(mode({ ...sc, test_mode: true }, true), 'test', 'preview with test_mode');
+  assert.equal(mode({ ...sc, test_mode: true, status: 'awaiting-configuration' }, true), 'disabled');
+  assert.equal(mode({ ...sc, status: 'tested' }, false), 'live', 'live build');
+  assert.equal(mode({ ...sc, status: 'tested', test_mode: true }, false), 'live', 'test_mode only matters in preview');
+  const links = { provider: 'stripe-payment-links', status: 'tested', payment_links: { mug: 'https://buy.stripe.com/abc' } };
+  assert.equal(mode(links, false), 'disabled', 'only stripe-checkout uses the Worker');
+});
+
+test('S1: resolveCheckout in preview + test_mode requires sandbox / test credentials', () => {
+  const resolve = (checkout) => resolveCheckout({ checkout: { status: 'configured', test_mode: true, ...checkout } }, { preview: true });
+  const paypal = { provider: 'paypal-standard-cart', merchant_id: 'ABCDEFGHIJKLM' };
+  assert.equal(resolve({ ...paypal, sandbox: false }).enabled, false);
+  assert.match(resolve({ ...paypal, sandbox: false }).problems.join(), /sandbox: true/);
+  assert.equal(resolve(paypal).enabled, false, 'sandbox missing');
+  assert.equal(resolve({ ...paypal, sandbox: true }).enabled, true);
+
+  const links = { provider: 'stripe-payment-links' };
+  const live = resolve({ ...links, payment_links: { mug: 'https://buy.stripe.com/abc', lamp: 'https://buy.stripe.com/test_def' } });
+  assert.equal(live.enabled, false, 'one live link is enough to refuse');
+  assert.match(live.problems.join(), /test-mode Payment Links.*mug/);
+  assert.ok(!live.problems.join().includes('lamp'));
+  assert.equal(resolve({ ...links, payment_links: { mug: 'https://buy.stripe.com/test_abc' } }).enabled, true);
+
+  // live builds are unaffected (the preview gate decides whether a build is live)
+  const liveBuild = resolveCheckout({ checkout: { ...links, status: 'tested', payment_links: { mug: 'https://buy.stripe.com/abc' } } }, { preview: false });
+  assert.equal(liveBuild.enabled, true);
+  // stripe-checkout is enforced by the Worker (catalog mode + key prefix)
+  assert.equal(resolve({ provider: 'stripe-checkout', endpoint: 'https://w.example.workers.dev/checkout' }).enabled, true);
+});
+
+test('S9: sanitizeLines keeps site paths only for url and image', () => {
+  const line = (url, image) => sanitizeLines([{ ...mug, qty: 1, url, image }])[0];
+  // real values: productPath() under a base, and catalog image src relative to the base
+  for (const url of ['/Claude-Cloud/niton/products/eiger-moench-jungfrau-contour/', '/niton/products/x/', '/products/x/']) {
+    assert.equal(line(url, null).url, url);
+  }
+  for (const image of ['images/posters/eiger-moench-jungfrau-contour-card.webp', 'images/illustrations/punch-needle-starterset.svg', '/Claude-Cloud/x.png']) {
+    assert.equal(line(null, image).image, image);
+  }
+  const badUrls = [
+    'javascript:alert(document.domain)',
+    'JaVaScRiPt:alert(1)',
+    ' javascript:alert(1)',
+    'java\tscript:alert(1)',
+    'data:text/html,<script>alert(1)</script>',
+    'https://evil.example/',
+    '//evil.example/',
+    '/\\evil.example/',
+    '\\\\evil.example',
+    '/\t/evil.example',
+    'products/x/',
+    '',
+    42,
+  ];
+  for (const url of badUrls) assert.equal(line(url, null).url, null, JSON.stringify(url));
+  for (const image of ['javascript:alert(1)', 'data:image/svg+xml,<svg onload=alert(1)>', 'https://evil.example/x.png', '//evil.example/x.png', '\\\\evil\\x.png', ' x.png', '']) {
+    assert.equal(line(null, image).image, null, JSON.stringify(image));
+  }
+  // the line itself survives with the unsafe fields removed
+  const kept = line('javascript:alert(1)', '//evil.example/x.png');
+  assert.equal(kept.key, 'mug');
+  assert.equal(kept.price, 24.9);
+});
+
+test('S9: a stored cart line with a real store path survives the cart round trip', () => {
+  const memory = new Map();
+  const storage = { getItem: (k) => memory.get(k) ?? null, setItem: (k, v) => memory.set(k, v), removeItem: (k) => memory.delete(k) };
+  const cart = createCart('niton', { storage, target: null });
+  cart.add({ ...mug, url: '/Claude-Cloud/niton/products/mug/', image: 'images/posters/mug-card.webp' }, 1);
+  assert.equal(cart.items()[0].url, '/Claude-Cloud/niton/products/mug/');
+  assert.equal(cart.items()[0].image, 'images/posters/mug-card.webp');
+  memory.set('portfolio-cart:niton', JSON.stringify([{ ...mug, qty: 1, url: 'javascript:alert(1)' }]));
+  assert.equal(cart.items()[0].url, null);
+});
+
+test('S9: reconcileLines ignores inherited catalog keys such as __proto__', () => {
+  const catalog = { mug: { title: 'Mug', price: 24.9, currency: 'CHF', variants: { big: { label: 'Big', price: 30 } } } };
+  const lines = sanitizeLines([
+    { id: '__proto__', title: 'x', price: 1, currency: 'CHF', qty: 1 },
+    { id: 'constructor', title: 'x', price: 1, currency: 'CHF', qty: 1 },
+    { id: 'mug', variant: '__proto__', title: 'x', price: 1, currency: 'CHF', qty: 1 },
+    { id: 'mug', variant: 'toString', title: 'x', price: 1, currency: 'CHF', qty: 1 },
+    { id: 'mug', variant: 'big', title: 'x', price: 1, currency: 'CHF', qty: 1 },
+  ]);
+  const { lines: out, changed } = reconcileLines(lines, catalog);
+  assert.equal(changed, true);
+  assert.deepEqual(out.map((l) => [l.key, l.price]), [['mug::big', 30]]);
+  assert.deepEqual(reconcileLines(lines, null).lines, []);
+});
+
+test('S16: protocol-relative and backslash Markdown links are not rendered as links', () => {
+  const out = renderMarkdown('[a](//evil.example/x) [b](/\\evil.example) [c](/shop/) [d](https://example.com)');
+  assert.ok(!out.includes('evil.example'), out);
+  assert.match(out, /^<p>a b <a href="\/shop\/">c<\/a> <a href="https:\/\/example.com" rel="noopener noreferrer">d<\/a><\/p>$/);
+});

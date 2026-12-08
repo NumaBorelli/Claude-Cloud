@@ -1,8 +1,12 @@
 #!/usr/bin/env node
 // Tiny static server for _site/, mounted under BASE_PREFIX like GitHub Pages.
 //
-//   node scripts/serve-site.mjs [--port 4322] [--dir _site]
-//   then open http://localhost:4322/<BASE_PREFIX>/
+//   node scripts/serve-site.mjs [--port 4322] [--dir _site] [--host 127.0.0.1]
+//   then open http://127.0.0.1:4322/<BASE_PREFIX>/
+//
+// Listens on the loopback interface only (security review S18): _site may have
+// been built with a local OPERATOR_JSON. Pass --host 0.0.0.0 only to test from
+// another device on a network you trust.
 //
 // Behaves like GitHub Pages for what matters locally: dir/ -> dir/index.html,
 // dir -> 301 dir/, unknown paths -> 404 with _site/404.html. Local use only.
@@ -17,6 +21,7 @@ const args = process.argv.slice(2);
 const opt = (n, d) => (args.includes(n) ? args[args.indexOf(n) + 1] : d);
 const SITE = join(ROOT, opt('--dir', '_site'));
 const port = Number(opt('--port', process.env.PORT || 4322));
+const host = opt('--host', '127.0.0.1');
 const info = existsSync(join(SITE, 'build.json')) ? JSON.parse(readFileSync(join(SITE, 'build.json'), 'utf8')) : {};
 const prefix = normalizePrefix(info.base_prefix ?? process.env.BASE_PREFIX);
 
@@ -73,6 +78,6 @@ createServer((req, res) => {
   }
   if (existsSync(file)) return send(res, 200, file);
   return notFound(res);
-}).listen(port, () => {
-  log.info(`Serving ${SITE} at http://localhost:${port}${prefix}/`);
+}).listen(port, host, () => {
+  log.info(`Serving ${SITE} at http://${host.includes(':') ? `[${host}]` : host}:${port}${prefix}/`);
 });

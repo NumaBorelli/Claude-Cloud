@@ -45,8 +45,10 @@ if (page) {
   const reconciled = reconcileLines(cart.items(), catalog);
   // Niton: reconcileLines resets the image to the item image; a colourway
   // variant has its own (catalog-data variants[].image).
+  // Own properties only: ids come from localStorage (security review S9).
+  const own = (obj, key) => (obj && typeof obj === 'object' && Object.hasOwn(obj, key) ? obj[key] : null);
   const fresh = reconciled.lines.map((l) => {
-    const img = l.variant ? catalog[l.id]?.variants?.[l.variant]?.image : null;
+    const img = l.variant ? own(own(own(catalog, l.id), 'variants'), l.variant)?.image : null;
     return img ? { ...l, image: img } : l;
   });
   const changed = reconciled.changed || fresh.some((l, i) => l.image !== cart.items()[i]?.image);

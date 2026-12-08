@@ -62,13 +62,47 @@ export function getProvider(id) {
  */
 
 /**
+ * Stripe test-mode Payment Links. ASSUMPTION (security review S1): test-mode
+ * links have the form https://buy.stripe.com/test_<id>. Stripe's API reference
+ * shows exactly this form for a test-mode link ("livemode": false,
+ * "url": "https://buy.stripe.com/test_cN25nr0iZ7bUa7meUY",
+ * https://docs.stripe.com/api/payment-link/object, accessed 2026-12-08), but it
+ * does not state the prefix as a rule. If a real test link from the Dashboard
+ * does not match, checkout stays disabled in preview (fails closed) and this
+ * pattern must be revisited.
+ */
+export const STRIPE_TEST_PAYMENT_LINK = /^https:\/\/buy\.stripe\.com\/test_[A-Za-z0-9_]+$/;
+
+/**
+ * A preview store with checkout.test_mode must really use test credentials, so
+ * that no real money can be taken on a preview store (security review S1).
+ * @param {any} cfg  stores.json checkout
+ * @returns {string[]} problems
+ */
+export function testCredentialProblems(cfg) {
+  if (cfg?.provider === 'paypal-standard-cart' && cfg.sandbox !== true) {
+    return ['checkout.test_mode on a preview store needs checkout.sandbox: true (PayPal sandbox)'];
+  }
+  if (cfg?.provider === 'stripe-payment-links') {
+    const live = Object.entries(cfg.payment_links ?? {}).filter(([, u]) => !STRIPE_TEST_PAYMENT_LINK.test(String(u)));
+    if (live.length) {
+      return [`checkout.test_mode on a preview store needs test-mode Payment Links (https://buy.stripe.com/test_...): ${live.map(([k]) => k).join(', ')}`];
+    }
+  }
+  // stripe-checkout: enforced by the Worker (catalog mode "test" + a sk_test_/rk_test_ key).
+  return [];
+}
+
+/**
  * Decide at build time how checkout behaves on this build.
  *
  * Enabled when the provider is not `none`, its config has no problems, and either
  *   - the store is not in preview mode (live), or
  *   - checkout.test_mode is true and checkout.status is 'configured' or 'tested'
  *     (lets the owner run an end-to-end test with sandbox/test credentials
- *     while the store still shows the preview banner).
+ *     while the store still shows the preview banner). The credentials must
+ *     then really be test credentials (testCredentialProblems), otherwise
+ *     checkout stays disabled and the reason is listed in `problems`.
  *
  * @param {{checkout?: any}} store
  * @param {{preview: boolean}} opts
@@ -77,8 +111,9 @@ export function getProvider(id) {
 export function resolveCheckout(store, { preview }) {
   const cfg = store?.checkout ?? { provider: 'none' };
   const provider = getProvider(cfg.provider);
-  const problems = cfg.provider && !PROVIDERS[cfg.provider] ? [`unknown checkout provider "${cfg.provider}"`] : provider.validateConfig(cfg);
+  const problems = cfg.provider && !PROVIDERS[cfg.provider] ? [`unknown checkout provider "${cfg.provider}"`] : [...provider.validateConfig(cfg)];
   const testMode = Boolean(cfg.test_mode) && ['configured', 'tested'].includes(cfg.status);
+  if (preview && testMode) problems.push(...testCredentialProblems(cfg));
   const enabled = provider.id !== 'none' && problems.length === 0 && (!preview || testMode);
   const used = enabled ? provider : none;
   return {

@@ -151,14 +151,14 @@ export function privacy(h) {
     if (name === 'PayPal') {
       orders = html`${intro}<p>Payment is processed by PayPal. At checkout you are redirected to the PayPal website, where PayPal collects your payment details and delivery address as an independent controller under its own privacy statement. We receive from PayPal the information needed to process the order (name, delivery address, email address, amount and payment status), but not your card or account details. Details: ${h.link(PRIVACY_LINKS['paypal-standard-cart'], 'PayPal privacy statement')}.</p>`;
     } else if (name === 'Stripe') {
-      orders = html`${intro}<p>Payment is processed by Stripe. At checkout you are redirected to a payment page operated by Stripe, where Stripe collects your payment details and, where required, your delivery address as an independent controller under its own privacy policy. We receive from Stripe the information needed to process the order (name, delivery address, email address, amount and payment status), but not your full card details. Details: ${h.link(PRIVACY_LINKS['stripe-payment-links'], 'Stripe privacy policy')}.</p>`;
+      orders = html`${intro}<p>Payment is processed by Stripe. At checkout you are redirected to a payment page operated by Stripe, where Stripe collects your payment details and, where required, your delivery address as an independent controller under its own privacy policy. We receive from Stripe the information needed to process the order (name, delivery address, email address, phone number, amount and payment status), but not your full card details. We use the phone number only for delivery (see the section Order fulfilment). Details: ${h.link(PRIVACY_LINKS['stripe-payment-links'], 'Stripe privacy policy')}.</p>`;
     } else {
       orders = html`${intro}<p>Payment is processed by an external payment provider: ${h.missing('checkout.provider')}</p>`;
     }
   }
 
   if (ordering && provider === 'stripe-checkout') {
-    orders = html`${orders}<p>To start the payment, your browser sends the products and quantities in your cart to a checkout service that we operate on Cloudflare Workers (Cloudflare, Inc., USA). The service looks up the prices and creates the payment session with Stripe. Apart from technical connection data such as your IP address, it receives no personal data, and it stores nothing.</p>`;
+    orders = html`${orders}<p>To start the payment, your browser sends the products and quantities in your cart to a checkout service that we operate on Cloudflare Workers (Cloudflare, Inc., USA). The service looks up the prices and creates the payment session with Stripe. Apart from technical connection data such as your IP address, it receives no personal data. It stores nothing, with one exception to prevent abuse: Cloudflare may count, on behalf of the service, how many payments are started from your IP address. This counter covers at most one minute at a time.</p>`;
   }
   // Mailbox provider (G3), when configured in stores.json contact.mailbox_provider.
   const mailbox = h.contact.mailbox_provider;

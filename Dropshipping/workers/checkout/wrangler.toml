@@ -1,7 +1,11 @@
 # Cloudflare Worker for the stripe-checkout provider. STATUS: implemented, untested.
 # Deploy (the owner, after creating the Cloudflare and Stripe accounts):
-#   npx wrangler deploy                      (from workers/checkout/)
-#   npx wrangler secret put STRIPE_SECRET_KEY   (restricted key: Checkout Sessions write)
+#   npx wrangler deploy                              (from workers/checkout/)
+#   npx wrangler secret put STRIPE_TEST_SECRET_KEY   (restricted TEST key rk_test_...: Checkout Sessions write)
+#   npx wrangler secret put STRIPE_SECRET_KEY        (restricted LIVE key rk_live_...: Checkout Sessions write; only at launch)
+# The Worker picks the key by the store build's checkout-catalog.json `mode`
+# ('test' -> test key, 'live' -> live key, preview builds 'disabled' -> 403)
+# and refuses a key whose prefix does not match the mode. See README.md.
 # No secrets in this file: it is in a PUBLIC repository.
 name = "portfolio-checkout"
 main = "src/index.js"
@@ -13,3 +17,26 @@ workers_dev = true
 STORES = '{}'
 MAX_LINES = "20"
 TERMS_CONSENT = "required"
+# "1" = charge Stripe Price IDs from checkout.stripe_prices instead of the
+# catalog amounts. Keep "0" unless `npm run check:stripe-prices` runs before
+# every deploy: Stripe charges a Price's own amount (security review S12).
+USE_STRIPE_PRICES = "0"
+
+# Optional per-IP rate limit on session creation (security review S2). The
+# Worker uses it only when this binding exists. Before enabling, the owner must
+# confirm in the Cloudflare dashboard/docs that the Rate Limiting binding is
+# available on the Workers Free plan at no cost: Cloudflare's binding page
+# (https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)
+# and the Workers pricing and limits pages did not say so when checked on
+# 2026-12-08. Counters are per Cloudflare location and eventually consistent;
+# period must be 10 or 60 (seconds). namespace_id is any positive integer that
+# is unique within the account. Shared IPs share one budget, so keep the limit
+# generous. Enabling it changes nothing in the privacy notice: it already
+# mentions the short-lived per-IP counter.
+# [[ratelimits]]
+# name = "CHECKOUT_LIMITER"
+# namespace_id = "1001"
+#
+#   [ratelimits.simple]
+#   limit = 10
+#   period = 60
