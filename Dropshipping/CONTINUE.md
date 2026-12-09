@@ -99,6 +99,7 @@ None of these block the launch.
 - **Fadenabend content:** no `data/content/fadenabend.json` yet. It needs real kit footage after the samples arrive; do not use the illustrations as product shots.
 - **Fadenabend kit instructions:** an agent can draft the PDFs (DE/FR/IT safety notes as PrSV requires) once the real kit contents are known.
 - **`scripts/check-stripe-prices.mjs`** (checkout agent suggestion, not looked at yet): check which Stripe key it uses. It should use the restricted test key unless it is checking live prices.
+- **Trademark search:** round 1 (hit counts) is in `research/legal/trademark-search.md`. Round 2 (class-filtered lists) is waiting on the owner.
 - **Re-run QA** after larger store changes: `research/qa/tools/` (see "How to re-run" in `research/qa/README.md`).
 - **Security** (`research/security/README.md`):
   - S8: when analytics is switched on.
