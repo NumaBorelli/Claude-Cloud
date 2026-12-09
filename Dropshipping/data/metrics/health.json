@@ -1,20 +1,35 @@
 {
-  "checked_at": "2026-12-09T03:45:52.592Z",
+  "checked_at": "2026-12-09T21:02:53.542Z",
   "results": [
     {
       "target": "fadenabend",
       "url": "https://numaborelli.github.io/Claude-Cloud/fadenabend/",
-      "status": 404,
-      "ok": false,
-      "ms": 154,
+      "status": 200,
+      "ok": true,
+      "ms": 188,
       "checks": [
         {
           "name": "http-200",
-          "ok": false,
-          "detail": "HTTP 404"
+          "ok": true
         },
         {
           "name": "html",
+          "ok": true
+        },
+        {
+          "name": "base-path",
+          "ok": true
+        },
+        {
+          "name": "preview-banner",
+          "ok": true
+        },
+        {
+          "name": "noindex",
+          "ok": true
+        },
+        {
+          "name": "impressum-200",
           "ok": true
         }
       ],
@@ -23,17 +38,32 @@
     {
       "target": "niton",
       "url": "https://numaborelli.github.io/Claude-Cloud/niton/",
-      "status": 404,
-      "ok": false,
-      "ms": 105,
+      "status": 200,
+      "ok": true,
+      "ms": 142,
       "checks": [
         {
           "name": "http-200",
-          "ok": false,
-          "detail": "HTTP 404"
+          "ok": true
         },
         {
           "name": "html",
+          "ok": true
+        },
+        {
+          "name": "base-path",
+          "ok": true
+        },
+        {
+          "name": "preview-banner",
+          "ok": true
+        },
+        {
+          "name": "noindex",
+          "ok": true
+        },
+        {
+          "name": "impressum-200",
           "ok": true
         }
       ],
@@ -42,14 +72,13 @@
     {
       "target": "dashboard",
       "url": "https://numaborelli.github.io/Claude-Cloud/dashboard/",
-      "status": 404,
-      "ok": false,
-      "ms": 102,
+      "status": 200,
+      "ok": true,
+      "ms": 145,
       "checks": [
         {
           "name": "http-200",
-          "ok": false,
-          "detail": "HTTP 404"
+          "ok": true
         },
         {
           "name": "html",
