@@ -4,7 +4,7 @@ Handoff notes for the next session (coordinator or agents). Last updated **2026-
 
 Read this file first, then:
 - `docs/STATUS.md`: the status of each component;
-- `docs/LAUNCH.md`: the owner's steps, in order;
+- `docs/LAUNCH.md`: the owner's steps in order; `docs/OWNER-PLAN.md` is the detailed version the owner follows;
 - `data/tasks.json`: every open task, also shown on the dashboard.
 
 The rules in `docs/COORDINATION.md` and `docs/ARCHITECTURE.md` still apply:

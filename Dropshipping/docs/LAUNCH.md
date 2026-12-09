@@ -1,5 +1,7 @@
 # Launch guide: from preview to a live Niton store
 
+**The detailed click-by-click version is `docs/OWNER-PLAN.md`.** This page is the short overview.
+
 This is the order in which the owner's tasks unlock the first live store. Each step names the task in `data/tasks.json` (the dashboard shows the same list), what you do, and what the agents do once you report back. Details stay in each task's `how` and in the linked research. This page only gives the sequence.
 
 **Rules that apply to every step:**
