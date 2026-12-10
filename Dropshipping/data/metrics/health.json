@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-09T21:02:53.542Z",
+  "checked_at": "2026-12-10T14:30:26.039Z",
   "results": [
     {
       "target": "fadenabend",
       "url": "https://numaborelli.github.io/Claude-Cloud/fadenabend/",
       "status": 200,
       "ok": true,
-      "ms": 188,
+      "ms": 259,
       "checks": [
         {
           "name": "http-200",
@@ -40,7 +40,7 @@
       "url": "https://numaborelli.github.io/Claude-Cloud/niton/",
       "status": 200,
       "ok": true,
-      "ms": 142,
+      "ms": 354,
       "checks": [
         {
           "name": "http-200",
@@ -74,7 +74,7 @@
       "url": "https://numaborelli.github.io/Claude-Cloud/dashboard/",
       "status": 200,
       "ok": true,
-      "ms": 145,
+      "ms": 379,
       "checks": [
         {
           "name": "http-200",
